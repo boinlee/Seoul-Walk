@@ -34,7 +34,23 @@ const assert=require('node:assert/strict');
     // An ordinary tap still toggles the running control exactly once.
     await p.tap('#runBtn');await p.waitForTimeout(380);
     assert.equal(await p.locator('#runBtn').getAttribute('aria-pressed'),'true');
+    // Start via a direct link, so the regional overview has not yet loaded.
+    let count=0,releaseOverview;
+    const overviewGate=new Promise(r=>releaseOverview=r);
+    await p.route('**/assets/seoul/overview.json',async r=>{count++;await overviewGate;await r.continue()});
+    await p.goto((process.env.BASE_URL||'http://127.0.0.1:8945/')+'?street=ikseon');
+    await p.waitForSelector('#loader',{state:'hidden',timeout:50000});
+    await p.tap('#openMap');await p.waitForSelector('.mapModes .selected');
+    assert.equal(count,0);
+    const local=await p.locator('.atlasView canvas').getAttribute('aria-label');
+    assert.match(local,/240m/);
+    const response=p.waitForResponse('**/assets/seoul/overview.json');
+    await p.getByRole('button',{name:'서울 전체'}).tap();await p.waitForSelector('.atlasView [role=status]');
+    await p.getByRole('button',{name:'내 주변'}).tap();releaseOverview();
+    await (await response).finished();await p.waitForTimeout(250);
+    assert.equal(count,1);assert.equal(await p.locator('.atlasView canvas').getAttribute('aria-label'),local);
+    await p.getByRole('button',{name:'계속 걷기'}).tap();await p.waitForSelector('#overlay',{state:'hidden'});
     assert.deepEqual(errors,[]);
-    console.log('PASS · dropped tile, stale start, missing click, single activation')
+    console.log('PASS · dropped tile, stale start, missing click, single activation, delayed overview')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

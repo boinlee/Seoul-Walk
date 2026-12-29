@@ -163,5 +163,6 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   return {scene,spawn:[sx,sz,angle,origin===3?-.24:origin===1?-.115:.048],blocked,update,dispose,
+    mapFeatures:(x,z,r)=>getFeatures(x-r,z-r,2*r),
     get current(){return current},get road(){return road},get counts(){return [tiles.size,land.size,props.size,pending.size]}}
 }

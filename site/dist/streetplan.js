@@ -1,0 +1,124 @@
+// North-up detail map. All geometry comes from the same nearby tiles as the
+// scene, including the distinction between exposed water and bridge decks.
+const W=960,H=498,SCALE=4;
+const {atan2,cos,sin,hypot,abs,round,min,max}=Math;
+
+export function nextTurn(route,step,x,z){
+  const pts=route.points;
+  let d=hypot(pts[step][0]-x,pts[step][1]-z);
+  for(let i=step;i<pts.length-1;i++){
+    const [u,v]=pts[i],a=pts[i-1],b=pts[i+1];
+    const delta=atan2(b[1]-v,b[0]-u)-atan2(v-a[1],u-a[0]);
+    const angle=atan2(sin(delta),cos(delta));
+    if(abs(angle)>.64&&d>1.2)return {i,d,turn:abs(angle)>2.7?'뒤로':angle>0?'오른쪽':'왼쪽'};
+    d+=hypot(b[0]-u,b[1]-v)
+  }
+  return {i:pts.length-1,d,turn:'도착'}
+}
+export function cueAt(route,step,x,z){
+  const a=route.points[step-1],b=route.points[step],dx=b[0]-a[0],dz=b[1]-a[1];
+  const t=min(1,max(0,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));
+  const onLine=[a[0]+dx*t,a[1]+dz*t];
+  const far=hypot(onLine[0]-x,onLine[1]-z);
+  const {i,d,turn}=nextTurn(route,step,x,z);
+  const message=far>6?'코스까지 '+round(far)+' m':d>140?'':round(d)+' m 앞 '+turn;
+  return {onLine,i,message,offCourse:far>6}
+}
+function badge(g,x,y,text,bg,fg){
+  const w=g.measureText(text).width+36;
+  g.fillStyle=bg;g.beginPath();g.roundRect(x,y,w,53,19);g.fill();
+  g.fillStyle=fg;g.fillText(text,x+w/2,y+27);
+  return w
+}
+function labelRoads(g,features,xy,occupied){
+  const candidates=new Map();
+  for(const f of features){
+    if(!f.name||f.name.length>13)continue;
+    for(const s of f.lines){
+      const name=f.name;
+      // Restrict label anchors to the part of each road actually in view.
+      const [u,v]=xy([s.x,s.z]),dx=s.dx*SCALE,dz=s.dz*SCALE;
+      const t=min(1,max(0,((W/2-u)*dx+(H/2-v)*dz)/(dx*dx+dz*dz)));
+      const x=u+t*dx,y=v+t*dz;
+      if(x<0||x>W||y<0||y>H)continue;
+      const score=hypot(x-W/2,y-H/2)+f.type*16;
+      if(!candidates.has(name)||score<candidates.get(name).score)candidates.set(name,{name,score,x,y,dx,dy:dz})
+    }
+  }
+  g.font='bold 27px sans-serif';g.lineWidth=8;g.strokeStyle='#fff8e9';g.fillStyle='#594340';
+  for(const r of [...candidates.values()].sort((a,b)=>a.score-b.score)){
+    const hw=g.measureText(r.name).width/2+13;
+    for(const off of [0,-.22,.22,-.38,.38]){
+      const x=r.x+off*r.dx,y=r.y+off*r.dy;
+      if(x<hw+8||x>W-hw-8||y<34||y>H-30)continue;
+      if(occupied.some(([u,v,w,h])=>abs(x-u)<w+hw&&abs(y-v)<h+22))continue;
+      g.strokeText(r.name,x,y);g.fillText(r.name,x,y);
+      occupied.push([x,y,hw,21]);break
+    }
+    if(occupied.length>10)break
+  }
+}
+function arrow(g,x,y,rotation,color,size){
+  g.save();g.translate(x,y);g.rotate(rotation);g.scale(size,size);
+  g.beginPath();g.moveTo(0,-1.28);g.lineTo(.79,.86);g.lineTo(0,.49);g.lineTo(-.79,.86);g.closePath();
+  g.fillStyle=color;g.fill();g.lineWidth=.17;g.strokeStyle='#fff9ea';g.stroke();g.restore()
+}
+export function streetPlan(canvas,active,here,yaw,destination){
+  const g=canvas.getContext('2d');canvas.width=W;canvas.height=H;
+  const [x,z]=here,features=active.mapFeatures(x,z,W/(2*SCALE)+8);
+  const xy=([a,b])=>[W/2+(a-x)*SCALE,H/2+(b-z)*SCALE];
+  g.lineCap=g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='#eddfc8';g.fillRect(0,0,W,H);
+  function line(pts){
+    for(let i=0;i<pts.length;i++)i?g.lineTo(...xy(pts[i])):g.moveTo(...xy(pts[i]))
+  }
+  function path(f){
+    g.beginPath();line(f.p);
+    if(f.holes){g.closePath();for(const hole of f.holes){line(hole);g.closePath()}}
+  }
+  function pen(col,w){g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+  function area(kind,fill,edge){
+    g.fillStyle=fill;
+    for(const f of features)if(f.kind===kind){path(f);g.fill('evenodd');if(edge)pen(edge,1.65)}
+  }
+  area('p','#b3ca94');
+  const roads=features.filter(f=>f.kind==='r');
+  for(const bridge of [0,1]){
+    if(bridge)area('a','#69b5c1');
+    const ways=roads.filter(f=>f.bridge===bridge);
+    for(const f of ways){path(f);pen(bridge?'#96735b':'#d5b99a',f.width*SCALE+4)}
+    for(const f of ways){path(f);pen(['#fffefa','#fffbeb','#ffedca','#e69b7f','#f0d1a4'][f.type],f.width*SCALE)}
+  }
+  area('b','#d5b79f','#bf9e88');
+  for(const f of features)if(f.kind==='w'){path(f);pen('#805d4b',6)}
+  const occupied=[[W/2,H/2,71,58],[W-56,62,48,54],[77,H-37,80,42]];
+  let instruction='';
+  if(active.route){
+    const {route,step}=active,pts=route.points;
+    const {onLine,i,message,offCourse}=cueAt(route,step,x,z);
+    if(offCourse){
+      g.save();g.setLineDash([10,13]);g.beginPath();line([here,onLine]);pen('#157390',6);g.restore()
+    }
+    g.beginPath();line(pts);pen('#fff7d9',22);pen('#cb9d87',12);
+    g.beginPath();line([onLine,...pts.slice(step)]);pen('#b44433',13);
+    const [u,v]=xy(pts[i]);
+    if(u>24&&u<W-24&&v>24&&v<H-24&&hypot(u-W/2,v-H/2)>43){
+      g.beginPath();g.arc(u,v,14,0,Math.PI*2);g.fillStyle='#fff1b8';g.fill();pen('#9e3d30',6);
+      occupied.push([u,v,19,22])
+    }
+    instruction=message||destination+' 방면';
+    g.font='bold 29px sans-serif';
+    const w=badge(g,19,17,instruction,'#733c3b','#fff8db');occupied.push([19+w/2,44,w/2,30])
+  }
+  labelRoads(g,roads,xy,occupied);
+  g.font='bold 25px sans-serif';
+  g.beginPath();g.arc(W-53,53,36,0,7);g.fillStyle='#fff8e8';g.fill();
+  arrow(g,W-53,44,0,'#853f36',15);g.fillStyle='#593530';g.fillText('N',W-53,72);
+  g.fillStyle='#fffaec';g.beginPath();g.roundRect(16,H-67,133,52,14);g.fill();
+  g.fillStyle='#644137';g.fillText('25 m',82,H-49);
+  g.beginPath();g.moveTo(32,H-36);g.lineTo(32,H-27);g.lineTo(132,H-27);g.lineTo(132,H-36);pen('#644137',4);
+  g.beginPath();g.arc(W/2,H/2,41,0,7);g.fillStyle='#13758d42';g.fill();
+  arrow(g,W/2,H/2,-yaw,'#096684',29);
+  canvas.setAttribute('aria-label','내 주변 240m 골목 지도 · 위쪽은 북쪽 · 파란 화살표는 보는 방향'+(instruction?' · '+instruction:''));
+  canvas.onclick=null
+}
