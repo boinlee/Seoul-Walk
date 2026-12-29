@@ -64,6 +64,7 @@ export function decode(tile){
     if(b)Object.assign(f,{h:fields[0]/10,style:fields[1],name:fields[2]});
     // Building tags omitted by the compact pack. Check both ID and origin
     // so a repack cannot attach the summit models to an unrelated building.
+    if(b&&id===9840900&&p[0].join(',')==='17859.4,8579.8'){f.lakeTower=true;f.name='롯데월드타워'}
     if(b&&id===20295700&&p[0].join(',')==='7740.6,4254.9'){f.summit='pavilion';f.name='남산팔각정'}
     if(b&&id===3070800&&p[0].join(',')==='7724.1,4211.8'){f.summit='beacon';f.name='남산 봉수대'}
     if(b&&id===806800&&p[0].join(',')==='7714.8,4322.6')f.summit='mast';

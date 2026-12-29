@@ -24,7 +24,16 @@ const booths=[
     ['푸른 밤 엽서','남색 하늘 아래 가게마다 다른 불빛이 켜졌어요.']],
   ['도예','지운','방금 가마에서 꺼냈어요. 손에 편하게 잡히는 그릇이 있나요?',
     ['비취색 찻잔','손가락 끝에 잔잔한 물결처럼 유약 자국이 느껴져요.'],
-    ['매화 종지','작은 꽃잎 다섯 장이 접시 가장자리를 감싸고 있어요.']]
+    ['매화 종지','작은 꽃잎 다섯 장이 접시 가장자리를 감싸고 있어요.']],
+  ['책갈피','서우','책을 펼칠 때마다 강바람이 불면 좋겠어요. 어떤 책갈피가 좋으세요?',
+    ['나루 은행잎 책갈피','노란 잎맥 사이로 한강의 잔물결이 비쳐요.'],
+    ['나루 종이배 책갈피','책 모서리에 조그만 배를 띄웠어요.']],
+  ['노을 필름','여름','필름 한 장 남았는데 같이 찍을래요? 가로등에 불이 막 들어왔어요.',
+    ['송파의 노을 필름','빛이 살짝 샌 사진 뒤에 오늘 걸은 길을 적었어요.'],
+    ['송파의 흑백 필름','흑백으로 보니 가로수 그림자가 유난히 길어요.']],
+  ['호수 엽서','우림','호수에 일렁이는 달을 색연필로 그렸어요. 한 장 골라 보세요.',
+    ['석촌호수 달 엽서','종이 위 은박 달이 손을 기울일 때마다 빛나요.'],
+    ['석촌호수 꽃 엽서','물에 내려앉은 꽃잎을 작은 점으로 찍어 두었어요.']]
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -59,8 +68,8 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7][s.kind]);
-      actor.position.set(s.x,.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3][s.kind]);
+      actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
     space.stall=null;

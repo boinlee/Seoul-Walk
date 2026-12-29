@@ -1,6 +1,7 @@
 // Pure collision audit. The browser tests separately exercise loading and controls.
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {marketLayer} from '../site/dist/districts/marketplots.js';
 import {unpack,decode,size,cell,slice,obstructed,extent,contains} from '../site/dist/districts/geography.js';
 const read=name=>JSON.parse(readFileSync(new URL('../site/dist/assets/seoul/'+name+'.json',import.meta.url)));
 const {points,courses}=read('courses'),tiles=new Map(),seen=new Set([0]);
@@ -11,7 +12,7 @@ function check(x,z){
   if(key!==ix+','+iz){
     key=ix+','+iz;transitions++;
     const id=Math.floor(x/size)+'-'+Math.floor(z/size);
-    if(!tiles.has(id))tiles.set(id,decode(read(id)));
+    if(!tiles.has(id))tiles.set(id,[...decode(read(id)),...marketLayer(id)]);
     features=slice(tiles.get(id),ix,iz,cell)
   }
   checks++;assert(!obstructed(features,x,z),'blocked at '+x+', '+z)

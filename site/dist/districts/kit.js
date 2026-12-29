@@ -27,6 +27,11 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
   }
   function box(...a){add(geo.box,...a)}
   function ball(x,y,z,w,h,d,c,lit=false){add(geo.ball,x,y,z,w,h,d,c,0,0,0,lit)}
+  // Small petals are often just 1–3 pixels across on the phone. Reuse
+  // a twenty-face bud instead of a full sphere for every one of them.
+  function bud(x,y,z,r,h,d,c,lit=false){
+    add(geo.bud??=new T.IcosahedronGeometry(1,0),x,y,z,r,h,d,c,0,0,0,lit)
+  }
   function cylinder(rt=1){
     const k='c'+Math.round(rt*20);
     return geo[k]??=new T.CylinderGeometry(Math.round(rt*20)/20,1,1,12)
@@ -158,6 +163,6 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
     });
     own.forEach(a=>a.dispose());group.clear()
   }
-  return {group,shape:add,box,cyl,ball,rod,sign,glow,pool,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
+  return {group,shape:add,box,cyl,ball,bud,rod,sign,glow,pool,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
     update(t,night){for(const m of glowMats.values())m.opacity=.64+night*.36;for(const f of updates)f(t,night)}}
 }

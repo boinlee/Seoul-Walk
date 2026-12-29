@@ -1,6 +1,7 @@
 // Lakeside and stream banks follow mapped water polygons. Do not put fences on
 // the artificial cut at a tile edge, on a bridge, or across an approach path.
-import {face,iron,wood} from './streets.js';
+import {lakesidePath} from './lakewalk.js';
+import {face,iron,wood,strand} from './streets.js';
 import {segments,lineDistance,contains,size} from './geography.js';
 
 export function promenade(k,features,owns,X,Z,width,rand){
@@ -27,6 +28,10 @@ export function promenade(k,features,owns,X,Z,width,rand){
           p.box(-w*.5,.514,0,.12,1.014,.121,iron);
           p.box(-w*.5,.997,0,.17,.14,.167,0xffda85,0,0,0,true);
           for(let y of [.38,.68,.95])p.box(0,y,0,w+.077,y>.9?.094:.041,.106,y>.9?wood:iron)
+        }
+        if(lakesidePath(x,z)){
+          strand(k,p.point(-w/2,.922,.108),p.point(w/2,.922,.108),.287,5,[0xffae69,0xffedbe,0xff9ba5],.049);
+          if(j%2===1)p.glow(-w/2,.995,.121,1.294,0xffbd66)
         }
         if(j%4===0||n<4){
           const h=rand(.23,.53);

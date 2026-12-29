@@ -1,4 +1,5 @@
-import {diary,save,collect,$} from './journey.js';
+import {fountainTints,tintOf} from './districts/lakeart.js';
+import {diary,save,collect,btn,el,$} from './journey.js';
 import {viewpoints} from './districts/views.js';
 import {wishLight} from './districts/wish.js';
 import {streetMarket} from './districts/market.js';
@@ -58,7 +59,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     last=-1;record=-1;return false
   }
   function remember(){
-    diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),step,id:space.route?.id};
+    diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),step,id:space.route?.id};
     save()
   }
   function pause(){if(auto)toggle();remember()}
@@ -85,11 +86,26 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function frameView(){
     if(auto)toggle();
-    if(view?.target){
-      const [x,z]=view.target;
-      ctx.setLook(atan2(pos.x-x,pos.z-z),view.pitch??-.167)
+    if(view?.target||view?.aim){
+      const [x,z]=view.target||view.aim;
+      ctx.setLook(atan2(pos.x-x,pos.z-z),view.pitch??-.167);
+      ctx.hero().rotation.y=ctx.yaw()+Math.PI
     }
     remember();ctx.photo(true)
+  }
+  function chooseLight(){
+    pause();
+    const panel=ctx.modal('석촌호수 달빛 분수','fountain','분수에 비출 빛을 골라 사진으로 남겨 보세요.');
+    const current=tintOf(ctx.climate.season);
+    const row=el('div','','row');panel.append(row);
+    fountainTints.forEach(([name,first],i)=>{
+      const b=btn(name,()=>{
+        diary.fountain=i;save();ctx.close();frameView()
+      },row,'mini');
+      b.classList.toggle('selected',i===current);
+      b.style.borderBottom='4px solid #'+first.toString(16).padStart(6,'0')
+    });
+    btn('계절에 맞추기',()=>{delete diary.fountain;save();ctx.close();frameView()},panel)
   }
   function refresh(t){
     if(t<last+.12)return;
@@ -102,9 +118,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     wasNear=photo;
     const scene=viewpoints.find(c=>distance(c.spot)<(c.radius??(c.target?13:17)));
     const fresh=scene&&!(scene.target?diary.landmarkPhotos:diary.riverPhotos).includes(scene.name);
-    if(fresh&&view!==scene)toast(scene.name+(scene.target?'  ·  건축 사진 지점':'  ·  한강 사진 지점'),2100);
+    if(fresh&&!scene.fountain&&view!==scene)toast(scene.name+(scene.target?'  ·  건축 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
+    if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
     if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
@@ -157,7 +174,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(!visited.includes(view.name)){
         visited.push(view.name);collect(view.name+' · '+view.view)
       }
-      return view.name+' · '+view.view
+      return view.name+' · '+(view.fountain?fountainTints[tintOf(ctx.climate.season)][0]+' · ':'')+view.view
     }
     if(wish.caption())return wish.caption();
     if(wasNear){

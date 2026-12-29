@@ -57,7 +57,8 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
   geometry.rotateX(-Math.PI/2);
   const material=new T.ShaderMaterial({
     defines:river?{HAN_RIVER:1}:{},
-    uniforms:{lantern:{value:new T.Vector4()},rippleTint:{value:new T.Color()},ferry:{value:new T.Vector4(-1000,-1000,1,0)},time:{value:0},dusk:{value:0},farEdge:{value:depth/2*(round?-1:1)},mw:{value:width},md:{value:depth}},
+    uniforms:{showCenter:{value:new T.Vector2(-500,-500)},showLight:{value:new T.Color()},showAccent:{value:new T.Color()},
+      lantern:{value:new T.Vector4()},rippleTint:{value:new T.Color()},ferry:{value:new T.Vector4(-1000,-1000,1,0)},time:{value:0},dusk:{value:0},farEdge:{value:depth/2*(round?-1:1)},mw:{value:width},md:{value:depth}},
     vertexShader:`
       varying vec3 worldPoint;
       varying vec2 local;
@@ -72,7 +73,8 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
       varying vec2 local;
       uniform float time,dusk,farEdge,mw,md;
       uniform vec4 ferry,lantern;
-      uniform vec3 rippleTint;
+      uniform vec3 rippleTint,showLight,showAccent;
+      uniform vec2 showCenter;
       float hash(vec2 a){
         vec3 q=fract(vec3(a.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);
         return fract((q.x+q.y)*q.z);
@@ -118,6 +120,22 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
         water+=vec3(.15,.22,.22)*smoothstep(.92,.997,glint);
         water=mix(water,mix(vec3(.722,.416,.353),vec3(.051,.045,.109),dusk),smoothstep(35.,145.,dis)*.57);
         #ifdef HAN_RIVER
+          vec2 toShow=showCenter-worldPoint.xz;
+          if(dot(toShow,toShow)<4900.){
+            // Reflect each coloured column towards the observer. A wave
+            // changes the apparent direction and breaks up the light.
+            vec2 lateral=normalize(vec2(toEye.z,-toEye.x)+.00001);
+            float along=dot(toShow,-toEye.xz);
+            float rx=dot(toShow,lateral)+turbulence*(.78+.063*abs(along));
+            float fade=(1.-smoothstep(16.,65.,along))*smoothstep(-4.,.0,along);
+            float stripe=abs(fract(rx/1.267+.5)-.5);
+            float mixColor=.5+.5*cos(floor(abs(rx)/1.267)*.49-time*1.06);
+            vec3 jet=mix(showLight,showAccent,mixColor);
+            float beam=1.-smoothstep(.02,.39,stripe);
+            float flicker=smoothstep(.13,.76,ripple*.66+glint*.34);
+            water+=fade*jet*(.27+.77*beam)*flicker*(1.-smoothstep(16.,23.,abs(rx)));
+            water+=fade*vec3(1.,.62,.187)*(.37+flicker)*exp(-abs(rx)*.34);
+          }
           if(lantern.z>.5){
             vec2 d=worldPoint.xz-lantern.xy;
             float r=length(d);

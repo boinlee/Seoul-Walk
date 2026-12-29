@@ -3,6 +3,10 @@
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
+  {name:'달빛 분수',spot:[17849.9,8864.1],target:[17826,8900],view:'물 위에 뜬 초승달',
+    button:'분수 빛 고르기',fountain:true,radius:10.6,pitch:-.097},
+  {name:'롯데월드타워',spot:[17837.2,8847.1],target:[17902.95,8597.2],view:'하늘로 열린 두 날개',
+    button:'타워 사진 찍기',radius:6.7,pitch:-.525},
   {name:'남영역 철길',spot:[6328.6,5345.8],target:[6305,5354],view:'불 켜진 전동차',
     button:'전동차 사진 찍기',radius:7,pitch:-.116},
   {name:'남산 봉수대',spot:[7731.9,4220.3],target:[7732.73,4210.98],view:'다섯 연기 굴뚝',

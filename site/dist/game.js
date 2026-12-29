@@ -322,7 +322,11 @@ function updateCamera(dt){
     camera.rotation.set(-pitch,yaw,0,'YXZ');camera.updateMatrixWorld();return
   }
   if(roomKit){pitch=clamp(pitch,-.24,.45)}
-  const fov=Math.max(camera.aspect<.79?65:camera.aspect<1.2?59:53,53+Math.min(27,Math.max(0,-pitch)*76));
+  // At the lake the 555 m crown sits 65 degrees above the horizon.
+  // Keep the orbit above ground but let the virtual lens tilt further up.
+  const towerView=room==='real'&&hypot(pos.x-17837.2,pos.z-8847.1)<28;
+  const lift=towerView?T.MathUtils.smoothstep(-pitch,.31,.515):0;
+  const fov=lift*7+Math.max(camera.aspect<.79?65:camera.aspect<1.2?59:53,53+Math.min(27,Math.max(0,-pitch)*76));
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   let radius=(camera.aspect<.79?5.28:5.65),d=radius;
   if(roomKit)radius=d=4.05;
@@ -361,7 +365,7 @@ function updateCamera(dt){
   if(!room&&Math.abs(x)<14.3&&Math.abs(z+27)<3.15)y=Math.min(y,3.36);
   camera.position.set(x,y,z);camera.rotation.order='YXZ';
   const tilt=Math.atan2(y-pos.y-.922,r)-Math.atan(.439*Math.tan(fov*PI/360))*(1-adj);
-  camera.rotation.set(-mix(tilt,pitch,closeView),orbit,0);
+  camera.rotation.set(-mix(tilt,pitch,Math.max(closeView,lift)),orbit,0);
   camera.updateMatrixWorld()
 }
 
@@ -627,7 +631,7 @@ async function start(){
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);
   const context={modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
-    viewYaw:()=>yaw+aside,yaw:()=>yaw,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
+    viewYaw:()=>yaw+aside,yaw:()=>yaw,pitch:()=>pitch,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
   ({environment,network,xr}=extensions(context));
   window.addEventListener('pagehide',save);
   frame(performance.now());renderer.setAnimationLoop(frame);

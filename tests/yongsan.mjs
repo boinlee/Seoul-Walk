@@ -1,7 +1,8 @@
 // Check the generated market independently of Three.js, the camera and GPS.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {marketLayer,localTrade,tradeWindow,shopExit} from '../site/dist/districts/yongsan.js';
+import {marketLayer,shopExit} from '../site/dist/districts/marketplots.js';
+import {localTrade,tradeWindow} from '../site/dist/districts/yongsan.js';
 import {decode,slice,unpack,obstructed} from '../site/dist/districts/geography.js';
 import {marketRows,tradePins} from '../site/dist/districts/yongsan-data.js';
 import {indexTransit} from '../site/dist/districts/transit.js';

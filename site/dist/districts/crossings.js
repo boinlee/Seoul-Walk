@@ -2,7 +2,7 @@
 // export-order IDs, so reordering unrelated roads cannot relabel a bridge.
 export const crossings=[
   {name:'서강대교',anchor:[2489.6,5314.9],color:0xff924f,spot:[2527.2,5231],view:'밤섬의 붉은 아치'},
-  {name:'잠실대교',anchor:[16741.8,7008.1],color:0x72dfdb,spot:[16857.93,7198],view:'잠실 물빛 산책'},
+  {name:'잠실대교',anchor:[16741.8,7008.1],color:0x72dfdb,spot:[16857.93,7198],aim:[17902.95,8597.2],pitch:-.094,view:'잠실 물빛 산책'},
   {name:'원효대교',anchor:[4474.9,6687.7],color:0xffb976,spot:[3998.84,7000],view:'여의도 쪽 노을'}
 ];
 export function identifyCrossing(f){

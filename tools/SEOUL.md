@@ -17,6 +17,8 @@ python tools/barriers.py
 python tools/transit.py /tmp/korea.osm.pbf
 python tools/stream.py /tmp/korea.osm.pbf
 python tools/yongsan.py /tmp/korea.osm.pbf
+python tools/songpa.py
+node tests/seokchon.mjs
 node tests/yongsan.mjs
 node tests/real-network.mjs
 node tests/transit-net.mjs
@@ -145,3 +147,10 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/yongsan.cjs`는 지도의 자유 산책 네 곳을 키보드로 걷고 남영역에서 한강행 승차권을 받는다. 완주 도장이 생기지 않는지도 확인한다.
 - `node tests/namyeong.cjs`는 모바일 터치로 전동차 사진을 찍고 재접속 뒤 수첩, 앨범, 원래 산책으로 복귀를 확인한다.
 - `MOBILE=1 FAST_STEPS=15 COURSES=3-6 node tests/streets.cjs`는 로컬에서 보행 계산을 가속해 8,543m 전체 코스를 검사한다. 실제 소요 시간이나 성능 측정에는 사용하지 않는다.
+
+## 잠실대교에서 송파나루길까지
+
+- OSM 건물 914963586의 위치, 높이 555m, 123층 정보와 타일 17-8의 충돌 윤곽을 사용했다. 상층부 곡률, 벌어진 두 날개와 야간 창문은 게임 연출이다. Blender 4.5에서 `blender -b --python blender/jamsil.py`를 실행하면 [편집 원본](../blender/jamsil.blend)과 [게임 메시](../site/dist/assets/jamsil.glb)를 다시 만든다. 멀리 보이는 탑만 깊잇값을 조정해 휴대폰의 원거리 절단면을 유지한다.
+- [송파대로 배치 도구](songpa.py)는 포장된 도로와 보행로, 물, 기존 건물, 공원, 정류장과 횡단보도에서 떨어진 곳에 게임 상가 87채를 배치한다. [파생 좌표](../site/dist/districts/songpa-data.js)는 ODbL 1.0으로 제공한다. 잠실역 사거리의 교통섬은 522900253과 522900257, 붉은 자전거길은 544143972에서 가져왔다. 안내판과 분수는 창작 시설이다.
+- `node tests/seokchon.mjs`는 세 상인에게 다가갈 수 있는지, 설치물이 서호 안에 있는지, 모델과 지도 높이가 맞는지 확인한다. 전체 보행망 검사에도 용산·송파 상가를 포함한다.
+- `node tests/seokchon.cjs`로 석촌호수부터 전망길까지 터치로 걸으며 분수 색, 사진 두 장, 새로고침과 앨범을 확인한다. `node tests/songpa.cjs`는 키보드로 노을 사진관과 잠실역 사거리, 잠실대교와 전망길을 확인한다.

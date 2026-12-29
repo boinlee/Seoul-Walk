@@ -38,11 +38,11 @@ def source(path,route):
                 pins.append([round(x*10),round(z*10),category])
     return sorted(pins)
 
-def occupied(route):
+def occupied(route, east=range(4,8), south=range(4,7)):
     geometries=[]
     seen=set()
-    for i in range(4,8):
-        for j in range(4,7):
+    for i in east:
+        for j in south:
             for kind,key,*r in json.loads((OUTPUT/f'{i}-{j}.json').read_text()):
                 if (kind,key) in seen:continue
                 seen.add((kind,key))

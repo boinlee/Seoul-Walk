@@ -4,6 +4,31 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 잠실대교에서 석촌호수까지
+
+[달빛 분수](https://seoul-walk-pink.vercel.app/?street=jamsil) · [타워 전망길](https://seoul-walk-pink.vercel.app/?street=laketower) · [노을 사진관](https://seoul-walk-pink.vercel.app/?street=songpa) · [잠실대교](https://seoul-walk-pink.vercel.app/?street=jamsilbridge)
+
+![석촌호수의 분홍빛 물줄기](seok-pink.jpg)
+
+| [휴대폰에서 고른 비취빛](seok-mint-portrait.jpg) | [밤의 롯데월드타워](seok-tower-portrait.jpg) |
+| --- | --- |
+| ![달빛 분수 세로](seok-mint-portrait.jpg) | ![유리탑 야경](seok-tower-portrait.jpg) |
+
+휴대폰 터치 에뮬레이션으로 물가까지 걷고 분수 빛을 고른 뒤, 다시 뒤로 물러서서 오른쪽으로 약 20m 걸어 타워를 찍었습니다. [원래 위치 복원](seok-restored.jpg)과 [앨범](seok-album.jpg)도 확인했습니다. PC에서는 [사진관 주인 여름](seok-shop.jpg)과 [대화](seok-dialog.jpg)해 노을 필름을 받았습니다.
+
+아래는 성수에서 잠실로 가는 6,307m 코스를 로컬에서 가속 보행하고 같은 위치와 시각에서 비교한 화면입니다. 지도의 건물 윤곽과 교통섬에 게임 상점과 조형물을 더했습니다. 조명과 분수는 게임 연출입니다.
+
+| 성수에서 걸은 거리 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 4,120m · 잠실대교 야경 | ![이전 잠실대교 야경](seok-4120-before.jpg) | ![현재 잠실대교 야경](seok-4120.jpg) |
+| 4,850m · 한강 남단 | ![이전 한강 남단](seok-4850-before.jpg) | ![현재 한강 남단](seok-4850.jpg) |
+| 5,150m · 나루 서점 | ![이전 나루 서점](seok-5150-before.jpg) | ![현재 나루 서점](seok-5150.jpg) |
+| 5,450m · 송파대로 | ![이전 송파대로](seok-5450-before.jpg) | ![현재 송파대로](seok-5450.jpg) |
+| 5,550m · 노을 사진관 | ![이전 노을 사진관](seok-5550-before.jpg) | ![현재 노을 사진관](seok-5550.jpg) |
+| 5,750m · 잠실역 사거리 | ![이전 잠실역 사거리](seok-5750-before.jpg) | ![현재 잠실역 사거리](seok-5750.jpg) |
+| 5,950m · 산책 엽서 | ![이전 산책 엽서](seok-5950-before.jpg) | ![현재 산책 엽서](seok-5950.jpg) |
+| 6,285m · 송파나루길 | ![이전 송파나루길](seok-6285-before.jpg) | ![현재 송파나루길](seok-6285.jpg) |
+
 ## 남영역 철길과 용산 골목
 
 [해방촌](https://seoul-walk-pink.vercel.app/?street=haebangchon) · [후암동](https://seoul-walk-pink.vercel.app/?street=huam) · [남영역](https://seoul-walk-pink.vercel.app/?street=namyeong) · [원효로](https://seoul-walk-pink.vercel.app/?street=wonhyo)

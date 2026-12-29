@@ -1,7 +1,9 @@
 import * as T from 'three';
 import {makeKit} from './kit.js';
+import {lakesideShow} from './lakeart.js';
+import {skylineTower} from './laketower.js';
 import {namyeong} from './namyeong.js';
-import {marketLayer,shopExit} from './yongsan.js';
+import {marketLayer,shopExit} from './marketplots.js';
 import {contains,size,extent,cell,decode,source,nearest,slice,obstructed,lineDistance} from './geography.js';
 import {architecture,terrain} from './townscape.js';
 import {lakeSurface} from './waterfront.js';
@@ -45,9 +47,10 @@ export async function createSeoul(ctx,points,origin,saved){
   const gate=w.models.gate.clone(),tower=w.models.tower.clone();
   gate.position.set(6786,0,1562);gate.rotation.y=-.028;gate.scale.setScalar(1.38);
   tower.position.set(7792,0,4296);tower.scale.setScalar(2.44);scene.add(gate,tower);
-  const towerGlow=summitLights(tower);
+  const towerGlow=summitLights(tower),lakeTower=skylineTower(scene);
   sogangArch(kit);kit.finish();
   let [sx,sz,angle]=saved?[saved.x,saved.z,saved.yaw]:points[origin];
+  if(origin===9&&!saved)angle=2.554;
   let disposed=false,dirty=true,prevX=-100,prevZ=-100,lastShadow=-1,current=origin,road='',nextStreet=0;
   let wantLand=[],wantProps=[],wantTiles=new Set();
   // The optional layer never delays the first playable frame. If it arrives
@@ -55,7 +58,18 @@ export async function createSeoul(ctx,points,origin,saved){
   let transit=()=>[];
   // The rail viaduct is longer than a single prop cell. Keep the whole
   // structure alive only near the station, including its two approaches.
-  let rail;
+  let rail,show;
+  function updateLake(x,z){
+    const d=hypot(x-17826,z-8900);
+    if(!show&&d<190){
+      show=makeKit(new T.Group(),w.models,w.cache,384,true);
+      lakesideShow(show,water,ctx.climate);
+      show.finish();scene.add(show.group);dirty=true
+    }else if(show&&d>215){
+      show.dispose();show=null;dirty=true;
+      water.material.uniforms.showCenter.value.set(-500,-500)
+    }
+  }
   function updateRail(x,z){
     const distance=hypot(x-6291,z-5354);
     if(!rail&&distance<156){
@@ -79,7 +93,7 @@ export async function createSeoul(ctx,points,origin,saved){
     pending.set(id,promise);return promise
   }
   function request(x,z){
-    prevX=x;prevZ=z;updateRail(x,z);
+    prevX=x;prevZ=z;updateRail(x,z);updateLake(x,z);
     wantTiles=new Set(around(x,z,size,264).map(q=>q.id));
     wantLand=around(x,z,cell,132);wantProps=around(x,z,lot,54);
     for(const id of tiles.keys())if(!wantTiles.has(id))tiles.delete(id);
@@ -123,10 +137,10 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   function dispose(){
-    rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
+    show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
     for(const p of pools){p.geometry.dispose();p.material.dispose()}
     horizon.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
-    towerGlow.dispose();sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
+    lakeTower.dispose();towerGlow.dispose();sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
   }
   request(sx,sz);
   try{
@@ -209,6 +223,7 @@ export async function createSeoul(ctx,points,origin,saved){
       sun.target.position.copy(pos);sun.position.copy(pos).add(sunOffset);
       renderer.shadowMap.needsUpdate=true;dirty=false;lastShadow=step
     }
+    show?.update(t,night);lakeTower.update(pos,night,t);
     rail?.update(t,night);towerGlow.update(night);kit.update(t,night);arch.update(night,t);
     for(const k of props.values()){
       k.group.visible=hypot(k.cx-x,k.cz-z)<78;
@@ -223,7 +238,7 @@ export async function createSeoul(ctx,points,origin,saved){
       floor.material.emissiveIntensity=(ctx.climate.season===3?.52:ctx.climate.weather===2?.24:0)*(1-night*.87)
     }
   }
-  return {scene,spawn:[sx,sz,angle,saved?.pitch??(origin===3&&sz<4500?-.24:origin===1?-.115:.048)],blocked,underAwning,update,dispose,
+  return {scene,spawn:[sx,sz,angle,Number.isFinite(saved?.pitch)?T.MathUtils.clamp(saved.pitch,-.85,.882):(origin===3&&sz<4500?-.24:origin===1?-.115:origin===9&&!saved?-.061:.048)],blocked,underAwning,update,dispose,
     ripple:water.material.uniforms.lantern,rippleTint:water.material.uniforms.rippleTint,
     transit:(x,z,w)=>transit(x,z,w),
     stalls:()=>[...props.values()].flatMap(k=>k.stalls),

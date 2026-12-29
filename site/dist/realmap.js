@@ -4,14 +4,19 @@ import {names,metres,navigation} from './directions.js';
 import {source,unpack} from './districts/geography.js';
 import {connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
 
-// Free walks along the mapped Namsan–Hangang route. Starting here
+// Free walks along mapped streets and paths. Starting here
 // never sets a course leg or awards a long-distance completion stamp.
-const byways=[
+const byways={3:[
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
-];
+],9:[
+  ['jamsilbridge','잠실대교 야경길',16854,7191.5,-2.50,-.107],
+  ['songpa','송파대로 산책로',17528.4,8326.1,-2.58,-.077],
+  ['jamsilstation','잠실역 사거리',17651.2,8531.6,-2.44,.021],
+  ['laketower','타워 전망길',17837.2,8847.1,-.257,-.525]
+]};
 let network,overview;
 const routes=async()=>network??=await source('courses');
 async function basemap(){
@@ -123,10 +128,11 @@ export function realAtlas(ctx){
     }
   }
   const byway=(key,button)=>{
-    const place=byways.find(q=>q[0]===key);
+    const from=Number(Object.keys(byways).find(id=>byways[id].some(q=>q[0]===key)));
+    const place=byways[from]?.find(q=>q[0]===key);
     if(!place)return;
     const [,,x,z,yaw,pitch]=place;
-    return start(3,null,button,{from:3,x,z,yaw,pitch,step:1})
+    return start(from,null,button,{from,x,z,yaw,pitch,step:1})
   };
   function boarding(stop){
     const space=ctx.extra(),metro=stop.type===2,mode=metro?'지하철':'버스';
@@ -239,9 +245,9 @@ export function realAtlas(ctx){
       setTabs();paint();
       detail.replaceChildren();
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
-      if(!draft&&i===3){
-        detail.append(el('h3','용산 골목에서 자유 산책'));
-        for(const [key,title] of byways)btn(title,e=>byway(key,e.currentTarget),detail,'mini')
+      if(!draft&&byways[i]){
+        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':'잠실에서 자유 산책'));
+        for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');
       destination.setAttribute('aria-label',names[i]+'에서 걸어갈 목적지');
@@ -281,7 +287,7 @@ export function realAtlas(ctx){
       const route=restoreRoute(data.courses,saved);
       btn('마지막 위치에서 이어 걷기'+(route?'  ·  '+names[route.to]+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
     }
-    body.append(el('p','실제 지도에 게임 속 상가와 노점을 더했어요. 붉은 건물은 용산의 창작 상가예요. 게임용 산책 코스입니다.','note'));
+    body.append(el('p','실제 지도에 게임 속 상가와 노점을 더했어요. 붉은 건물은 용산과 잠실의 창작 상가예요. 게임용 산책 코스입니다.','note'));
     render()
   }
   return {map,start,byway}

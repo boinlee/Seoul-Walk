@@ -88,6 +88,7 @@ export function handrail(k,p,crossing,length,phase){
   }
 }
 export function bridgeLamp(k,x,z,angle,profile,no,side){
+  if(profile.name==='잠실대교'&&Math.hypot(x-16857.93,z-7198)<14.23)return;
   const p=face(k,x,z,angle);
   k.lamp(x,z);
   if(no%3!==1)return;

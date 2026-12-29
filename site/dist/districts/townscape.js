@@ -1,6 +1,7 @@
 // Ground layers are drawn north-up in metres. Cut the river out of the paving
 // before drawing the bridges, so water animation and walking share one shore.
 import * as T from 'three';
+import {islandPaint} from './songpa.js';
 import {paperHouse,eaves,roofMap} from './hanok.js';
 import {designPlaza} from './designplaza.js';
 import {forestFloor,isHill} from './forest.js';
@@ -63,7 +64,7 @@ function ground(features,x,z,cache,transit){
       g.lineCap='round'
     }
   }
-  paint(0);
+  paint(0);islandPaint(g,x,z,cell);
   for(const f of features)if(f.kind==='a'){
     path(f);stroke(1.16,'#b18a74');stroke(.58,'#f2d9ae');
     g.globalCompositeOperation='destination-out';g.fill('evenodd');g.globalCompositeOperation='source-over'
@@ -195,7 +196,7 @@ export function buildings(features,materials){
     for(let i=0;i<3;i++)batch.rgb.push(c.r,c.g,c.b)
   }
   for(const f of features){
-    if(f.kind!=='b'||f.summit||f.name==='광화문'||f.name==='남산서울타워')continue;
+    if(f.kind!=='b'||f.lakeTower||f.summit||f.name==='광화문'||f.name==='남산서울타워')continue;
     const x=f.cx,z=f.cz,h=f.h;
     const old=h<8.5&&((x-7484)**2+(z-793)**2<470**2||(x-7908)**2+(z-1806)**2<156**2||x>6500&&x<7090&&z<1562);
     const style=old?3:h>28?1:x>13000&&x<14500&&h<24?2:f.style;

@@ -62,9 +62,9 @@ export function lantern(p,u,y,v,hue=0xff8a50){
   for(let s of [-1,1])p.cyl(u,y+s*.283,v,.128,.079,ink);
   p.cyl(u,y-.38,v,.025,.118,brass);p.glow(u,y,v+.16,1.52,hue)
 }
-export function shop(k,x,z,angle,w,n,theme,full=true){
+export function shop(k,x,z,angle,w,n,theme,full=true,stock){
   const p=face(k,x,z,angle),[c,glass,bg,fg]=colorOf(theme,n);
-  const local=localTrade(x,z,n)||eastShop(x,z,n)||westShop(x,z,n);
+  const local=stock||localTrade(x,z,n)||eastShop(x,z,n)||westShop(x,z,n);
   const trad=!local&&[0,1,4].includes(theme),neon=theme===5||theme===7||!!local;
   const craft=trad&&k.awnings&&craftShop(x,z,n,angle,k.craftNames??=new Set());
   const name=local?.name||craft?.name||(n%12<6?rows:more)[theme][n%6];
