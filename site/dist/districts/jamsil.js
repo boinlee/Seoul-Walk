@@ -66,7 +66,7 @@ function observationWheel(k){
   k.group.userData.cabinPeriod=period;
   k.group.userData.cabinPose=(t,boardedAt=0)=>{
     const a=spin(t)-Math.round(boardedAt*n/period)*TAU/n;
-    return [x+sin(a)*r,h-cos(a)*r-.81,z+.93];
+    return [x+sin(a)*r,h-cos(a)*r-.64,z-1.91];
   };
   k.tick(t=>{
     const a=spin(t);rim.rotation.z=a;

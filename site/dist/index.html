@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#593d4b">
 <link rel="icon" href="data:,"><title>Seoul Wander</title>
-<meta name="description" content="서울의 가을을 내 속도로 걸으며 사진과 이야기를 모으는 3D 산책 게임. 북촌에서 청계천과 광화문을 지나 남산까지 걸어 보세요.">
+<meta name="description" content="사계절 서울의 열 동네를 걸으며 사진과 이야기를 모으는 3D 산책 게임. 한옥 골목에서 한강의 불꽃놀이까지, 나만의 엽서를 만들어 보세요.">
 <link rel="stylesheet" href="./style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.js"}}</script>
+<link rel="stylesheet" href="./travel.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -33,13 +34,19 @@
        <g fill="#482d40"><path d="M-1 52Q18 42 39 48L66 42V66H-1Z"/><path d="m6 31 6 .8 11-6.3v-2l2-.7 2 .7v2l11 6.3 6-.8-4 4.1H10Zm3 10 7-1 8-4h3l9 4 6 1-2 3H10Z"/><path d="M14 34h3v7h-3zm19 0h3v7h-3zm-10 0h4v7h-4zM13 43h4v9h-4zm20 0h4v9h-4zm-11 0h6v9h-6z"/></g></g>
        <circle cx="32" cy="32" r="29.8" fill="none" stroke="#ffedc6" stroke-width="1.7"/>
       </svg>
-      <span><strong id="district">북촌 한옥마을</strong><small><svg><use href="#sun"/></svg>17:42<span>·</span>가을</small></span>
+      <span><strong id="district">북촌 한옥마을</strong><small><svg><use href="#sun"/></svg><span id="time">17:42</span><span>·</span><span id="season">가을</span></small></span>
     </button>
     <nav>
       <button id="openMap" class="glass circle" title="산책 지도 (M)" aria-label="산책 지도"><svg><use href="#map"/></svg></button>
       <button id="openPhoto" class="glass circle" title="사진 모드 (P)" aria-label="사진 모드"><svg><use href="#camera"/></svg></button>
       <button id="openMenu" class="glass circle" title="메뉴" aria-label="메뉴"><svg><use href="#menu"/></svg></button>
     </nav>
+    <button class="glass" id="climateBtn"><svg><use href="#sun"/></svg><span>시간과 날씨</span></button>
+    <button class="glass" id="nearby" hidden></button>
+    <button class="glass" id="return" hidden>밖으로 나가기</button>
+    <button class="glass" id="rideExit" hidden>내리기</button>
+    <button class="glass" id="dismount" hidden>자전거 반납</button>
+    <a hidden id="osmCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>
     <div id="joystick" aria-label="이동 조이스틱"><i></i><i></i><i></i><i></i><div id="thumb"></div></div>
     <div id="actions">
       <button class="glass circle" id="runBtn" title="달리기 전환 (Shift)" aria-label="달리기" aria-pressed="false"><svg><use href="#run"/></svg></button>
@@ -59,7 +66,7 @@
     </section>
   </div>
   <div id="toast" role="status" hidden></div>
-  <div id="loader"><div class="loadingArt"><svg><use href="#leaf"/></svg></div><h1>Seoul Wander</h1><p>서울의 가을을 불러오는 중</p><div class="track"><b></b></div></div>
+  <div id="loader"><div class="loadingArt"><svg><use href="#leaf"/></svg></div><h1>Seoul Wander</h1><p>서울의 거리를 불러오는 중</p><div class="track"><b></b></div></div>
 </main>
 <script type="module" src="./game.js"></script>
 </body>

@@ -20,30 +20,24 @@ export function height(x,z){
   if(abs(x+13)<1.12)return -.25;
   return .33*sin((.5-z)*PI/10);
 }
-export function district(x,z){
-  if(z<-35||(x>15&&z<-30))return 3;
-  if(z<-9.58)return 1;
-  if(z<3.65)return 2;
-  return 0;
-}
 const obstacles=[];
 export function wall(x,z,w,d,top=1){
   obstacles.push([x-w/2,z-d/2,x+w/2,z+d/2,top]);
 }
 export function blocked(x,z,cam=false){
-  if(!cam && (abs(x)>39||z>36.5||z< -74))return true;
   if(!cam&&z<.5&&z> -9.5&&abs(x+13)>.82&&!bridges.some(b=>abs(x-b)<(b?1.67:2.81)))return true;
   const r=cam?.18:.32;
   for(const [a,b,c,d,h] of obstacles)if((!cam||h>1.7)&&x>a-r&&x<c+r&&z>b-r&&z<d+r)return true;
   return false;
 }
-export async function world(scene,progress){
+export async function world(root,progress){
+  const scene=new T.Group(),horizon=new T.Group();root.add(scene,horizon);
   const texloader=new T.TextureLoader(),cache=new Map(),gltf=new GLTFLoader(),models={};
   const textures=['paving','bricks','trail',...Array.from({length:4},(_,i)=>'leaves'+i),...[0,1,2,3,4,5].flatMap(i=>['flag'+i,'sign'+i,'menu'+i])];
   const scenenames=['dabang','hanok','village','gate','tower'];
   let loaded=0;
   const done=()=>progress(++loaded/(textures.length+scenenames.length));
-  const sky=makeSky();scene.add(sky);
+  const sky=makeSky();root.add(sky);
   await Promise.all([...textures.map(async n=>{
     const t=await texloader.loadAsync('./assets/'+n+'.webp');
     t.colorSpace=T.SRGBColorSpace;t.anisotropy=n.startsWith('leaves')?1:4;t.wrapS=t.wrapT=T.RepeatWrapping;
@@ -203,7 +197,7 @@ export async function world(scene,progress){
     shade(mx,mz,1.4,1);wall(mx,mz,.8,.34);
     for(let j of [-3.43,1,3.42])planter(side*rand(4.47,4.73),z+j,rand(.255,.404),pick([0xffc335,0xdb4365,0xe88135,0xff9f82]));
     if(i%2===0){
-      for(let j=-5;j<=5;j++)box(side*4.67,2.42,z+1.96*side+j*.292,.91,.053,.296,j%2?0xffe5b9:0xa44437,ry,-.26);
+      for(let j=-5;j<=5;j++)box(side*4.67,2.42,z+1.96*side+j*.292,.91,.053,.296,j%2?0xffe5b9:0xa44437,ry,paint,-.26);
       for(let j=-5;j<=5;j++)box(side*4.24,2.227,z+1.96*side+j*.292,.07,.176,.288,j%2?0xffe5b9:0xa44437);
     }
   }
@@ -213,14 +207,14 @@ export async function world(scene,progress){
       let x=s*(17.58+j*10.81),z=9.7+i*10.5;
       model('village',x,0,z,s*PI/2,1,true);wall(x,z,5.66,8.33,3.6)
     }
-    for(let x of [7,17.2,27.4,37.6]){
+    for(let x of [9.8,20.9,31.83]){
       model('village',s*x,0,40.25,PI,1,true);wall(x*s,40,8.33,5.5,3.6)
     }
-    for(let z of [-15.9,10.1,22.2,33.1]){
+    for(let z of [-15.9,10.1,22.2,31.54]){
       model('village',s*39.55,0,z,-s*PI/2,1,true);wall(39.55*s,z,5.6,8.33,3.6)
     }
   }
-  model('village',0,0,40.2,PI,.88,true);
+
   for(let z of [13.16,23.68,33.57]){
     const at=u=>V((u-.5)*10,(z>19?4.945:3.88)-2.8*u*(1-u)+.23*u,z+.6*u);
     for(let j=0;j<26;j++){
@@ -334,7 +328,7 @@ export async function world(scene,progress){
   const treeSpots=[];
   function tree(x,z,k,idx,near=true){
     let y=land(x,z),a=rand(0,6.28);
-    if(!near && abs(x)<39 && z> -73 && z<37)wall(x,z,.36*k,.36*k,3.6);
+    if(!near && abs(x)<46 && z> -73 && z<37)wall(x,z,.36*k,.36*k,3.6);
     if(near){wall(x,z,.488*k,.488*k,3.8);treeSpots.push({x,z,idx});if(y===0)shade(x,z,3*k,2*k)}
     let p=V(x,y-.1,z), mid=V(x+cos(a)*.22*k,y+2.4*k,z+sin(a)*.25*k),top=mid.clone().add(V(.42*k*cos(a+1),1.92*k,.33*k*sin(a+1)));
     rod(p,mid,.271*k,0x5f403b,'taper');rod(mid,top,.17*k,0x674236,'taper');
@@ -414,8 +408,9 @@ export async function world(scene,progress){
       if(i)inds.push(i*2-2,i*2-1,i*2,i*2-1,i*2+1,i*2)
     }
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setIndex(inds);
-    scene.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false})))
+    horizon.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false})))
   }
+  const cityLights={value:0};
   function skyline(){
     const windows=document.createElement('canvas');windows.width=256;windows.height=512;
     const ctx=windows.getContext('2d');ctx.fillStyle='#997f89';ctx.fillRect(0,0,256,512);
@@ -425,6 +420,17 @@ export async function world(scene,progress){
     }
     const map=new T.CanvasTexture(windows);map.colorSpace=T.SRGBColorSpace;
     const facade=new T.MeshBasicMaterial({map});
+    facade.userData.skyline=true;
+    facade.onBeforeCompile=shader=>{
+      shader.uniforms.cityLights=cityLights;
+      shader.fragmentShader='uniform float cityLights;\n'+shader.fragmentShader.replace('#include <fog_fragment>',`
+        #include <fog_fragment>
+        vec3 glass=texture2D(map,vMapUv).rgb;
+        float lamp=smoothstep(.30,.86,glass.r);
+        vec3 glow=mix(vec3(1.,.59,.33),vec3(1.,.91,.74),smoothstep(.43,.83,glass.g));
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,glow,cityLights*lamp*.96);
+      `)
+    };
     for(let i=0;i<195;i++){
       const a=rand(0,tau),r=rand(68,105),x=sin(a)*r,z=-cos(a)*r-9;
       if(z<-10&&abs(x)<38)continue;
@@ -516,13 +522,26 @@ export async function world(scene,progress){
     }
   }
   tile('paving',0,.008,-55.88,5.68,41.7,8.84);
-  // Tiled teahouses at the far end of the palace walk.
+  // Royal hall. Reuse the carved brackets and tile courses of the gate asset.
+  const royal=models.gate.clone();
+  royal.traverse(o=>{if(o.isMesh)o.visible=/^0[3456]/.test(o.name)});
+  royal.scale.set(.632,.78,.81);royal.position.set(0,-4.08,-72.98);scene.add(royal);
+  box(0,.28,-72.98,14.23,.58,6.83,0xbbad9e);
+  for(let j=0;j<4;j++)box(0,.078+j*.133,-68.89-j*.184,4.69,.149,.41,0xe3cdb1);
+  wall(0,-72.98,14.24,6.84,9);
+  for(let x of [-5.98,-3.7,-1.88,0,1.88,3.7,5.98]){
+    box(x,1.59,-70.254,1.66,2.08,.143,0x823d31);
+    for(let j=0;j<7;j++)box(x-.69+.23*j,1.84,-70.132,.139,1.23,.059,0xffc576,0,flat);
+    for(let j=0;j<4;j++)box(x,1.377+.305*j,-70.087,1.64,.043,.062,0x804233)
+  }
+  // Flanking pavilions.
   for(let i=-1;i<=1;i++){
-    const x=i*10.6;model('village',x,0,-72.54,0,1.16,true);wall(x,-72.54,6.64,6.4,4);
+    if(i===0)continue;
+    const x=i*13.4;model('village',x,0,-72.54,0,1.16,true);wall(x,-72.54,6.64,6.4,4);
     for(let s of [-1,1])lantern(x+s*3.54,2.93,-68.64,false)
   }
   for(let j=-5;j<=5;j++){
-    model('village',j*9.78,-.06,49,PI,1,true);
+    if(j!==0&&Math.abs(j)<5){model('village',j*9.78,-.06,49,PI,1,true);wall(j*9.78,49,8.25,5.6,3.6)}
     if(j!==0)tree(j*9.6,44,1.32,j%2?0:1,false)
   }
   // Direction boards near the two ends of the main path.
@@ -540,7 +559,7 @@ export async function world(scene,progress){
     wall(x,z,.26,.27)
   }
   guide(-3.56,2.52,['청계천   ·   광화문','북촌 한옥마을']);
-  guide(3.34,-32.12,['남산서울타워   →','←   나무 쉼터']);
+  guide(3.34,-32.12,['남산서울타워   →','↑   경복궁']);
   // Small glimmers picked up by the lens. Cull them whenever a solid surface
   // occludes their light source, as with the lamp glows.
   const starCanvas=document.createElement('canvas');starCanvas.width=starCanvas.height=128;
@@ -581,10 +600,15 @@ export async function world(scene,progress){
   for(const {g,mat,casts,arr} of batch.values()){
     const m=new T.InstancedMesh(g,mat,arr.length/2);
     for(let j=0;j<arr.length;j+=2){m.setMatrixAt(j/2,arr[j]);m.setColorAt(j/2,arr[j+1])}
-    m.receiveShadow=mat===paint;m.castShadow=casts;scene.add(m);
+    m.receiveShadow=mat===paint;m.castShadow=casts;(mat.userData?.skyline?horizon:scene).add(m);
   }
   
-  return {contact,update(t,camera){
+  blades.forEach((m,i)=>m.userData.foliage=i);
+  return {contact,models,cache,sky,cityLights,blades,air,fanG,flat,glowM,horizon,scene,water,grass,hill,update(t,camera){
+    horizon.position.set(camera.position.x,0,camera.position.z);
+    scene.visible=camera.position.x>-98&&camera.position.x<98&&camera.position.z<100;
+    if(!scene.visible)return;
+
     for(const [m,l] of lod){m.visible=camera.position.distanceToSquared(m.position)<19**2;l.visible=!m.visible}
     water.material.uniforms.time.value=t;dustM.uniforms.time.value=t;
     for(const [s,r,a,b,o,star] of twinkles){

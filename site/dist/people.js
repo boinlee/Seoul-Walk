@@ -384,7 +384,12 @@ function limbs(body,id,shirt,pants,shoes,skin,accent){
 }
 export function person(index=0,hanbok=false) {
   const id=((index%6)+6)%6;
-  const [hair,mid,hi,shirt,pants,accent,shoes]=styles[id],skin=warm[id];
+  const palette=styles[id].slice();
+  if(index>=6){
+    const [jacket,trim]=[[0xc3dfa3,0x966557],[0xa19ad6,0xf4cf69],[0xf1a172,0x4f6e5e],[0x6e899f,0xf2c277],[0x9c5561,0x4a2c35],[0x65988e,0x41527c]][index-6];
+    palette[3]=jacket;palette[5]=trim;palette[4]=0x43334f
+  }
+  const [hair,mid,hi,shirt,pants,accent,shoes]=palette,skin=warm[id];
   const root=new T.Group(), body=node(root),neck=node(body,0,92,0),head=node(neck,0,-92,0);
   root.name=['봄','하나','도윤','수아','시우','윤슬'][id];
   body.scale.setScalar(.01);

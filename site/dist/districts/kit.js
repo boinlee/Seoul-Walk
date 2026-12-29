@@ -115,7 +115,7 @@ export function makeKit(group,models={},cache=new Map()){
     group.traverse(o=>{
       if(o.isInstancedMesh)o.dispose();
       if(o.geometry&&!o.isSprite&&!keep.has(o.geometry))own.add(o.geometry);
-      for(const m of [o.material].flat())if(m&&!keep.has(m)){own.add(m);if(m.map&&!keep.has(m.map))own.add(m.map)}
+      for(const m of [o.material].flat())if(m&&!keep.has(m)){own.add(m);if(m.map&&m.userData.foliage===undefined&&!keep.has(m.map))own.add(m.map)}
     });
     own.forEach(a=>a.dispose());group.clear()
   }

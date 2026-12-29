@@ -287,7 +287,25 @@ export function buildRoom(k,id,decor={}){
     C(x,y+.052+r*1.72,z,r*.9,.016,0x502d20);
     O(x+r*1.01,y+r+.029,z,r*.482,r*.447,r*.207,col)
   }
-  // A single open side for the third-person camera, with a covered ceiling.
+  // Inward-facing paper screens let the follow camera pass through the door.
+  const front=picture('entry',({c,rect,gradient})=>{
+    rect(0,0,1000,600,industrial?'#74878b':palace?'#663d37':'#845436');
+    rect(0,58,1000,415,gradient('#91628c','#fc985e','#ffdf97'));
+    for(let j=0;j<28;j++){
+      const h=65+85*Math.sin(j*8)**2;
+      rect(j*39,473-h,41,h,'#926167');
+      for(let k=0;k<3;k++)rect(j*39+9+k*9,491-h,4,10,'#ffcd88')
+    }
+    const edge=industrial?'#30434f':palace?'#234c42':'#573324';
+    for(let j=0;j<=8;j++){
+      rect(j*125-5,45,10,446,edge);
+      for(let k=1;k<4;k++)rect(j*125+k*31,58,2,411,edge)
+    }
+    for(let y of [49,112,313,467,552])rect(0,y,1000,11,edge);
+    for(let j=0;j<8;j++)rect(j*125+7,490,111,45,industrial?'#56727c':'#ac7046');
+    rect(421,121,158,61,edge);c.font='bold 29px sans-serif';c.fillStyle='#fff1d1';c.textAlign='center';c.fillText('나가는 곳',500,162)
+  },0,H/2,5.99,12.08,H,PI);
+  panes.push(front.material);
   B(0,-.145,0,12.4,.25,12.4,trim);
   const floorTones=rail?[0xa4afb1,0xb3bcbb,0xbec3bc]:industrial?[0xd8c5ae,0xccbeac,0xd5c7b7]:
     palace?[0xa5653d,0xad6f46,0x935239]:[0xb47751,0xb87d54,0xc0885e,0xc7946b];

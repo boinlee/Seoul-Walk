@@ -27,11 +27,16 @@ export function experiences(api){
   let ride=null,started=-100,activeFire=false;
   const bursts=[];
   for(let j=0;j<8;j++){
-    const count=132,g=new T.BufferGeometry(),p=new Float32Array(count*3),velocity=[];
+    const count=104,g=new T.BufferGeometry(),p=new Float32Array(count*3*6),velocity=[];
+    const color=new T.Color([0xffb351,0xff4165,0x40d7ff,0xffe07e][j%4]);
+    const colors=new Float32Array(p.length);
+    for(let i=0;i<count;i++)for(let k=0;k<6;k++)
+      color.clone().multiplyScalar((1-k/6)**2).toArray(colors,(i*6+k)*3);
+    g.setAttribute('color',new T.BufferAttribute(colors,3));
     g.setAttribute('position',new T.BufferAttribute(p,3));
-    const m=new T.Points(g,new T.PointsMaterial({size:.184,color:[0xffcf56,0xff7991,0x87eaff,0xffefa4][j%4],transparent:true,blending:T.AdditiveBlending,depthWrite:false}));
-    m.position.set(14*Math.cos(j*2.8),7+(j*17%8),94+(j*3%7));m.frustumCulled=false;
-    for(let i=0;i<count;i++)velocity.push(new T.Vector3().randomDirection().multiplyScalar(2+Math.random()*4));
+    const m=new T.Points(g,new T.PointsMaterial({size:.234,vertexColors:true,fog:false,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));
+    m.position.set(10*Math.sin(j*2.5),8+(j*13%6),96+(j*3%7));m.frustumCulled=false;
+    for(let i=0;i<count;i++)velocity.push(new T.Vector3().randomDirection().multiplyScalar(3+Math.random()*2.12));
     bursts.push({m,p,velocity});fire.add(m)
   }
   fire.visible=false;
@@ -41,8 +46,8 @@ export function experiences(api){
     for(const item of choices)btn(item,()=>{collect(item);close();toast(item+' · '+verb)},b)
   }
   function explode(){
-    diary.climate.mode='fixed';diary.climate.minutes=1320;save();setLook(Math.PI,-.251);
-    started=api.now();activeFire=true;collect('한강 불꽃 사진');close()
+    diary.climate.mode='fixed';diary.climate.minutes=1320;save();setLook(Math.PI,-.251);api.position().set(0,0,76.8);
+    started=api.now();activeFire=true;collect('한강 불꽃 축제 티켓');close()
   }
   function activity(id){
     if(names[id]&&api.room()!==id){enter(id);return}
@@ -119,7 +124,10 @@ export function experiences(api){
         m.visible=a>=0&&a<2.46;if(!m.visible)continue;
         m.material.opacity=Math.min(1,(2.46-a)*.83);
         for(const [i,v] of velocity.entries()){
-          const d=1-Math.exp(-a*1.67);p[i*3]=v.x*d;p[i*3+1]=v.y*d-.89*a*a;p[i*3+2]=v.z*d
+          for(let k=0;k<6;k++){
+            const age=Math.max(0,a-.034*k),d=1-Math.exp(-age*1.67),n=(i*6+k)*3;
+            p[n]=v.x*d;p[n+1]=v.y*d-.89*age*age;p[n+2]=v.z*d
+          }
         }
         m.geometry.attributes.position.needsUpdate=true
       }
@@ -129,7 +137,7 @@ export function experiences(api){
     if(id==='wheel'){
       const park=api.park();
       if(dt>=park.cabinPeriod){off(true);return null}
-      const [x,y,z]=park.cabinPose(t,start);setLook(-.69,Math.atan2(y-3,24));return new T.Vector3(143+x,y,76+z)
+      const [x,y,z]=park.cabinPose(t,start);setLook(-.73,Math.atan2(y-3,22));return new T.Vector3(143+x,y,76+z)
     }
     if(id==='carousel'){
       if(dt>=14){off(true);return null}
@@ -137,7 +145,7 @@ export function experiences(api){
     }
     if(dt>9.8){off(true);return null}
     const f=T.MathUtils.smoothstep(dt,0,9.8),u=id==='cable'?f:1-f;
-    van.visible=true;van.position.set(21.25-.39*u,1.44+7.08*u,-34.7-18.25*u);api.position().copy(van.position);return van.position.clone().add(new T.Vector3(4.02,2.22,6.65))
+    van.visible=true;van.position.set(21.25-.39*u,1.44+7.08*u,-34.7-18.25*u);api.position().copy(van.position);return van.position.clone().add(new T.Vector3(3.97,2.66,5.61))
   }
   return {activity,names,update,off,get ride(){return ride}}
 }

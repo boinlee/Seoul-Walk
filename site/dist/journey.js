@@ -109,7 +109,7 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','이웃과 가까워지기'));
     for(const p of people){
-      const i=p.id===5?0:p.id-1,n=diary.friends[p.id]||0;
+      const i=p.area??(p.id===5?0:p.id-1),n=diary.friends[p.id]||0;
       const h=btn(p.name+' · '+(n?p.stamp:places[i]),()=>go(i,p),b,'visit');h.append(el('small','♥'.repeat(n)+'♡'.repeat(3-n)));
     }
     b.append(el('h3','숨은 포토스팟'));

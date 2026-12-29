@@ -46,6 +46,12 @@ function block(k,x,z,ry,w,d,h,index,name,detail=false,roof=false){
   upper(p,w,h,index);
   const [fx,,fz]=p.point(-Math.sign(Math.sin(ry)||1)*w/2,0,-d/2);
   if(ry)upper(face(k,fx,fz),d,h,index+1,true);
+  if(ry&&Math.abs(x)>17){
+    const [a,,b]=p.point(0,0,-d);
+    const back=face(k,a,b,ry+Math.PI);upper(back,w,h,index+1,true);
+    for(let j=-1;j<=1;j++)display(back,j*2.64,2.4,iron,j===0?0xf69571:0x7ab5aa,j===0);
+    back.sign(name,0,2.73,.29,4.46,.67,'#402c39','#ffca76',true)
+  }
   if(!roof){
     p.box(w*.168,h+.692,-d*.59,w*.377,1.38,d*.452,0x807e78);
     p.box(w*.168,h+1.419,-d*.59,w*.408,.157,d*.487,iron);

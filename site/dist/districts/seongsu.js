@@ -236,7 +236,26 @@ export function build(k){
     shed(k,wall,s*17.068,24.377,4.956,14.351,4.131);
     k.box(s*2.57,.007,8.456,.104,.026,10.939,0xbaac95)
   }
-  for(let j=0;j<5;j++)shed(k,wall,-23.671+j*11.834,-22.199,r(5.56,8.101),10.38,6.571,j);
+  // Open a through alley aligned with Ikseon. Workshops also face the back lane.
+  for(let j=0;j<5;j++){
+    if(j===2)continue;
+    const x=-23.671+j*11.834;
+    shed(k,wall,x,-22.199,r(5.56,8.101),10.38,6.571,j);
+    for(let u of [-3.24,0,3.24]){
+      k.box(x+u,2.47,-25.53,2.71,3.42,.18,ink);
+      k.box(x+u,2.47,-25.64,2.48,3.22,.06,j%2?0xffbb78:0xf59a73,0,0,0,true);
+      k.box(x+u,2.47,-25.695,.066,3.22,.06,ink);
+      for(let v of [1.84,3.51])k.box(x+u,v,-25.702,2.48,.066,.06,ink)
+    }
+    k.sign(['동네 공방','카페 성수','','서울 양품점','유리와 빛'][j],x,4.597,-25.773,4.4,.8,Math.PI,'#313447','#fdd695',true);
+    k.lamp(x+4.256,-26.15)
+  }
+  for(const s of [-1,1]){
+    k.cyl(s*4,2.76,-24,.114,5.52,ink);k.wall(s*4,-24,.23,.23);
+    k.tree(s*4.45,-21.55,.86,1);
+  }
+  k.box(0,5.22,-24,8.54,1.22,.244,ink);k.sign('성수동    ·    SEONGSU',0,5.22,-24.139,8.33,1.116,Math.PI,'#254047','#fcce87',true)
+
   for(let j=0;j<2;j++){
     const x=-13.716+j*5.037,z=-19.893;
     k.cyl(x,6.619,z,1.027,13.238,0xa24737,.673);

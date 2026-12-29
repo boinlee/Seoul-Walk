@@ -13,7 +13,7 @@ export function district(x,z){
   if(z>=48)return x<49?6:x<110?8:9;
   if(x< -45)return 7;
   if(x>45)return x<110?4:5;
-  if(z<-35||(x>15&&z<-30))return 3;
+  if((z<-35&&x>11)||(x>15&&z<-30))return 3;
   if(z<-9.58)return 1;
   if(z<3.65)return 2;
   return 0;
@@ -35,7 +35,7 @@ export const doors=[
  ['wheel','호수 대관람차',130.5,78.2],['carousel','회전목마',156,81.5],['lake','석촌호수',143,78],
  ...stations.map(([x,z],i)=>['station',places[i]+'역',x,z])
 ];
-export const roomNames={cafe:'달빛다방',books:'소담책방',home:'나의 자취방',station:'지하철 승강장',print:'세운인쇄',gift:'온점 소품실',palace:'근정전',gallery:'성수 전시관',roof:'옥상사진관',deck:'남산 전망대',memory:'기억의 골목',real:'광화문 실측 산책'};
+export const roomNames={cafe:'달빛다방',books:'소담책방',home:'나의 자취방',station:'지하철 승강장',print:'세운인쇄',gift:'온점 소품실',palace:'근정전',gallery:'성수 전시관',roof:'옥상사진관',deck:'남산 전망대',memory:'기억의 골목',real:'광화문 지도 산책'};
 export const spots=[['달빛다방의 창',-1,22],['홍예문의 빛',0,-25.9],['징검다리의 오후',-13,-4.5],['서울의 불빛',25,-52],['익선동 등불',78,20],['을지로 옥상',152.46,25.35],['강물에 핀 꽃',0,77.3],['작은 무대',-76,21.2],['벽돌과 그림자',78,69],['하늘의 바퀴',147,82]];
 export const souvenirs=['밤 라테','단청 조각','물빛 사진','전망대 엽서','가을 책갈피'];
 export function hits(walls,x,z,cam=false){
@@ -58,6 +58,8 @@ export function city(scene,core,invalid,onError){
     k.cyl(x,1.14,z,.066,2.28,0x6b4131);k.box(x,2.16,z,2.39,.55,.13,0x743e32);
     for(let s of [-1,1])k.sign(label,x,2.16,z+s*.074,2.34,.52,s===1?0:Math.PI,'#385856','#fff1ce')
   }
+  k.box(0,5.22,-70.096,3.52,1.23,.17,0x472e2b);
+  k.sign('勤 政 殿',0,5.222,-69.994,3.29,1.03,0,'#292327','#ffda88',true);
   // A traditional palace courtyard on the rear approach.
   for(let s of [-1,1]){
     for(let i=0;i<10;i++){

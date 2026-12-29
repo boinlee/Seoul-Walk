@@ -46,6 +46,26 @@ export function climate(scene,w,city,hemi,sun,fill,options){
   let last=-1;
   const maps=new Map([[2,w.blades.map(m=>m.map)]]),lerp=T.MathUtils.lerp,ss=T.MathUtils.smoothstep;
   const C=c=>new T.Color(c),rain=precipitation(scene,'rain',1520),snow=precipitation(scene,'snow',1190),petals=precipitation(scene,'petals',255);
+  // Let snow settle on upward-facing eaves and tiles, leaving vertical
+  // paintwork and lit windows clear. These materials are shared by GLB clones.
+  const cover={value:0},coated=new Set();
+  for(const key of ['dabang','village','hanok','gate']){
+    w.models[key].traverse(o=>{
+      const m=o.material;if(!o.isMesh||coated.has(m)||m.name.includes('hanji'))return;
+      coated.add(m);
+      m.onBeforeCompile=shader=>{
+        shader.uniforms.snowCover=cover;
+        shader.vertexShader='varying float snowTop;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          snowTop=smoothstep(.3,.91,(mat3(modelMatrix)*normal).y/length(modelMatrix[1].xyz))*smoothstep(1.6,2.35,(modelMatrix*vec4(position,1.)).y);
+        `);
+        shader.fragmentShader='uniform float snowCover; varying float snowTop;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+          #include <color_fragment>
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.79,.882,.99),snowTop*snowCover);
+        `)
+      }
+    })
+  }
   const stone=[],greens=[],windows=new Set();
   scene.traverse(o=>{
     if(o.material?.map?.source===w.cache.get('paving').source)stone.push(o.material);
@@ -59,6 +79,7 @@ export function climate(scene,w,city,hemi,sun,fill,options){
     const h=options.minutes/60,day=ss(h,5.35,7.4)*(1-ss(h,15.4,17.8)),night=(1-ss(h,4.65,5.7))+ss(h,18,19.8);
     const dawn=ss(h,4.32,5.1)*(1-ss(h,5.3,6.57)),mist=Math.max(options.weather===3?1:0,dawn*.78);
     const wet=options.weather===1,flurry=options.weather===2,season=options.season;
+    cover.value=season===3?.89:flurry?.42:0;
     const vec=w.sky.material.uniforms;
     vec.cycle.value.set(day,night,mist,wet?1:flurry?.68:0);
     vec.sun.value.set(.037+(day*.22)*Math.sin(h/4),.35+day*.48-.211*dawn+.08*night,-1).normalize();
@@ -68,6 +89,7 @@ export function climate(scene,w,city,hemi,sun,fill,options){
     hemi.intensity=lerp(1.59+day*.33,.96,night);fill.intensity=.64-night*.35;
     sun.color.setHex(0xffdf9f).lerp(C(0xfff4ce),day).lerp(C(0x96b7ff),night);
     sun.intensity=(3.34+.4*day-2.77*night)*(wet?.46:flurry?.63:1);
+    w.cityLights.value=night;
     w.glowM.opacity=lerp(.95,.26,day);
     w.horizon.traverse(o=>{if(o.material?.color)o.material.color.setRGB(1-.86*night,1-.87*night,1-.709*night)});
     for(const m of windows)m.emissiveIntensity=.48+.33*night-.35*day;
