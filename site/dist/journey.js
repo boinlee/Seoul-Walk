@@ -1,0 +1,133 @@
+import {places,spots} from './districts/city.js';
+import {clockText,seasons,weathers} from './climate.js';
+export const $=id=>document.getElementById(id);
+export function el(tag,t='',name=''){const x=document.createElement(tag);x.textContent=t;x.className=name;return x}
+export function btn(label,fn,parent=$('content'),cls=''){
+  const b=el('button',label,'option '+cls);parent.append(b);b.onclick=fn;return b
+}
+export function textInput(parent,label,value='',max=100){
+  const input=el('textarea');input.placeholder=label;input.value=value;input.maxLength=max;input.setAttribute('aria-label',label);parent.append(input);return input
+}
+export function read(key,fallback){
+  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+}
+export const diary=Object.assign({visited:[],found:[],friends:{},collection:[],letters:[],decor:{wall:0,rug:0,plant:0},style:'daily',climate:{season:2,weather:0,minutes:1062,mode:'walk'}},read('wander.v2',{}));
+export function save(){
+  try{localStorage.setItem('wander.v2',JSON.stringify(diary));return true}catch{return false}
+}
+export function collect(s){if(!diary.collection.includes(s))diary.collection.push(s);save()}
+const store='photos';
+let open;
+function database(){
+  if(!open)open=new Promise((resolve,reject)=>{
+    const r=indexedDB.open('seoul-wander-album',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore(store,{keyPath:'id'});
+    r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)
+  });return open
+}
+async function query(method,value){
+  const db=await database();
+  return new Promise((res,rej)=>{
+    const tx=db.transaction(store,method==='getAll'?'readonly':'readwrite');
+    const r=tx.objectStore(store)[method](value);
+    tx.oncomplete=()=>res(r.result);tx.onabort=()=>rej(tx.error);
+  })
+}
+function image(src,alt){
+  const img=el('img');img.src=src;img.alt=alt;return img
+}
+function download(src,name,parent){
+  const link=el('a','기기에 저장','main');link.href=src;link.download=name;parent.append(link);return link
+}
+function inkLines(ctx,text,width,count){
+  const lines=[];let line='';
+  for(const c of text){if(c==='\n'||ctx.measureText(line+c).width>width){lines.push(line);line=''}if(c!=='\n')line+=c}
+  lines.push(line);return lines.slice(0,count)
+}
+export function makeDiary({modal,toast,close,go,showMap,capture}){
+  const options=diary.climate;
+  function view(item,fromCamera=false){
+    const b=modal(item.place,'save',item.label),img=image(item.src,item.place);img.id='shot';b.append(img);
+    const row=el('div','','row');b.append(row);
+    download(item.src,'Seoul-'+item.id+'.jpg',row);
+    btn('엽서 만들기',()=>postcard(item),row);
+    if(fromCamera){
+      btn('앨범에 담기',async e=>{
+        const button=e.currentTarget;button.disabled=true;
+        try{await query('put',item);toast('여행 앨범에 사진을 담았어요.');close()}catch{button.disabled=false;toast('저장 공간이 부족해요. 기기에 저장해 주세요.')}
+      },b,'main');
+      btn('다시 찍기',close,b)
+    }else{
+      const row2=el('div','','row');b.append(row2);
+      btn('목록으로',album,row2);
+      btn('삭제',e=>{const del=e.currentTarget;del.textContent='정말 삭제할까요?';del.onclick=async()=>{try{await query('delete',item.id);album()}catch{toast('삭제할 수 없어요.')}}},row2)
+    }
+  }
+  function snap(){
+    const {src,place}=capture();
+    view({src,place,id:Date.now(),label:[seasons[options.season],weathers[options.weather],clockText(options.minutes)].join(' · ')},true)
+  }
+  async function album(){
+    const b=modal('여행 앨범','album','이 브라우저에 담아 둔 서울의 순간들');
+    const grid=el('div','','albumGrid');b.append(grid);
+    try{
+      const photos=(await query('getAll')).reverse();
+      if(!photos.length)b.append(el('p','카메라로 사진을 찍고 ‘앨범에 담기’를 누르면 여기에 모여요.'));
+      for(const item of photos){
+        const button=el('button');button.onclick=()=>view(item);button.append(image(item.src,item.place),el('span',item.place),el('small',item.label));grid.append(button)
+      }
+    }catch{b.append(el('p','이 브라우저에서 앨범 저장소를 열 수 없어요. 사진은 기기에 저장할 수 있어요.'))}
+  }
+  function postcard(item){
+    const b=modal('서울에서 보낸 엽서','card',item.label);
+    const cv=el('canvas');cv.width=1260;cv.height=924;b.append(cv);
+    const g=cv.getContext('2d'),img=image(item.src,item.place);
+    const msg=textInput(b,'사진에 남길 한마디',diary.letters[0]?.body||'이 풍경을 오래 기억할래요.',84);
+    const saveCard=el('a','엽서 저장','main');saveCard.download='서울엽서-'+item.id+'.jpg';b.append(saveCard);
+    function draw(){
+      if(!img.naturalWidth)return;
+      const portrait=img.naturalHeight>img.naturalWidth;
+      g.fillStyle='#fff4dc';g.fillRect(0,0,1260,924);
+      const w=portrait?548:1176,h=portrait?840:585;
+      g.save();g.beginPath();g.rect(42,42,w,h);g.clip();
+      const z=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+      g.drawImage(img,42+(w-img.naturalWidth*z)/2,42+(h-img.naturalHeight*z)/2,img.naturalWidth*z,img.naturalHeight*z);g.restore();
+      const x=portrait?638:53,y=portrait?174:706;
+      g.fillStyle='#66343c';g.font='bold 46px serif';g.fillText(item.place,x,y,portrait?540:800);
+      g.font='26px sans-serif';g.fillStyle='#a36244';g.fillText('SEOUL WANDER    /    '+item.label,x,y+49);
+      g.fillStyle='#53363b';g.font='31px serif';
+      inkLines(g,msg.value,portrait?529:986,portrait?9:3).forEach((s,i)=>g.fillText(s,x,y+104+44*i));
+      g.translate(1128,portrait?749:774);g.rotate(-.14);g.strokeStyle='#b7553d';g.lineWidth=5;
+      g.fillStyle='#b7553d';g.beginPath();g.arc(0,0,73,0,Math.PI*2);g.stroke();
+      g.font='bold 34px serif';g.textAlign='center';g.fillText('서 울',0,-1);g.font='20px sans-serif';g.fillText(diary.visited.length+'곳의 기억',0,35);
+      g.resetTransform();g.textAlign='left';saveCard.href=cv.toDataURL('image/jpeg',.94)
+    }
+    img.onload=draw;msg.oninput=draw;draw()
+  }
+  function journal(people){
+    const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
+    const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
+    b.append(el('h3','이웃과 가까워지기'));
+    for(const p of people){
+      const i=p.id===5?0:p.id-1,n=diary.friends[p.id]||0;
+      const h=btn(p.name+' · '+(n?p.stamp:places[i]),()=>go(i,p),b,'visit');h.append(el('small','♥'.repeat(n)+'♡'.repeat(3-n)));
+    }
+    b.append(el('h3','숨은 포토스팟'));
+    const tags=el('div','','tags');b.append(tags);
+    spots.forEach(([name],i)=>tags.append(el('span',diary.found.includes(i)?name:places[i]+' · ?',diary.found.includes(i)?'earned':'')));
+    b.append(el('h3','산책 기념품'));
+    if(!diary.collection.length)b.append(el('p','가게에 들어가거나 이웃을 만나 보세요.'));
+    else{const chips=el('div','','tags');b.append(chips);diary.collection.forEach(x=>chips.append(el('span',x,'earned')))}
+    for(const note of diary.letters)b.append(el('h3',note.date),el('p',note.body,'note'))
+  }
+  function write(){
+    const b=modal('북촌에서 쓴 편지','letter','수첩에 남기고 다음 엽서에도 옮길 수 있어요.');
+    const msg=textInput(b,'오늘 기억하고 싶은 순간은 무엇인가요?','',240);
+    btn('수첩에 간직하기',()=>{
+      if(!msg.value.trim()){msg.focus();return}
+      diary.letters.unshift({date:'북촌  ·  '+new Date().toLocaleDateString('ko-KR'),body:msg.value.trim()});
+      diary.letters=diary.letters.slice(0,80);collect('북촌 우표');close();toast('산책 수첩에 편지를 남겼어요.')
+    },b,'main')
+  }
+  return {journal,album,snap,write}
+}
