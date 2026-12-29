@@ -18,6 +18,8 @@ python tools/transit.py /tmp/korea.osm.pbf
 python tools/stream.py /tmp/korea.osm.pbf
 python tools/yongsan.py /tmp/korea.osm.pbf
 python tools/songpa.py
+python tools/ahyeon.py
+node tests/ahyeon.mjs
 node tests/seokchon.mjs
 node tests/yongsan.mjs
 node tests/real-network.mjs
@@ -154,3 +156,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - [송파대로 배치 도구](songpa.py)는 포장된 도로와 보행로, 물, 기존 건물, 공원, 정류장과 횡단보도에서 떨어진 곳에 게임 상가 87채를 배치한다. [파생 좌표](../site/dist/districts/songpa-data.js)는 ODbL 1.0으로 제공한다. 잠실역 사거리의 교통섬은 522900253과 522900257, 붉은 자전거길은 544143972에서 가져왔다. 안내판과 분수는 창작 시설이다.
 - `node tests/seokchon.mjs`는 세 상인에게 다가갈 수 있는지, 설치물이 서호 안에 있는지, 모델과 지도 높이가 맞는지 확인한다. 전체 보행망 검사에도 용산·송파 상가를 포함한다.
 - `node tests/seokchon.cjs`로 석촌호수부터 전망길까지 터치로 걸으며 분수 색, 사진 두 장, 새로고침과 앨범을 확인한다. `node tests/songpa.cjs`는 키보드로 노을 사진관과 잠실역 사거리, 잠실대교와 전망길을 확인한다.
+
+## 홍대 레드로드와 이대·북아현
+
+- OSM의 [레드로드 지점](https://www.openstreetmap.org/node/11014563992)과 와우산로35길에 인접한 보행로 고리 안에 무대와 여섯 매대를 놓았다. 무대, 그림, 음반과 책은 게임용 창작물이다. 사용자가 재생을 눌러야 기존 오리지널 연주가 시작되고, 멀어지거나 장면을 떠나면 연주가 멈춘다.
+- [배치 도구](ahyeon.py)는 홍대에서 광화문으로 가는 도중 이화여대8길, 북아현로11길과 14길 주변의 빈 구간에 가상 주택과 상점 184채를 배치한다. [좌표](../site/dist/districts/ahyeon-data.js)는 ODbL 1.0이다. 타일의 실측 건물과 분리하고, 고정 지물과 교통 시설을 비운 뒤 블록이 로드될 때 충돌과 진열을 더한다.
+- `node tests/ahyeon.mjs`에서 새 출발점 세 곳, 상점 모서리와 문 앞, 상인 두 명까지의 거리, 광장 경계와 이전 저장 위치를 검사한다. `node tests/ahyeon.cjs`는 키보드로 상인에게 다가가서 기념품을 받고 같이 사진을 찍는다. `node tests/redroad.cjs`는 터치로 연주 재생과 정지, 사진 확대, 수첩과 앨범 복원을 확인한다. 두 브라우저 검사 모두 `BASE_URL`로 공개판을 지정할 수 있다.

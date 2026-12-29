@@ -33,12 +33,31 @@ const booths=[
     ['송파의 흑백 필름','흑백으로 보니 가로수 그림자가 유난히 길어요.']],
   ['호수 엽서','우림','호수에 일렁이는 달을 색연필로 그렸어요. 한 장 골라 보세요.',
     ['석촌호수 달 엽서','종이 위 은박 달이 손을 기울일 때마다 빛나요.'],
-    ['석촌호수 꽃 엽서','물에 내려앉은 꽃잎을 작은 점으로 찍어 두었어요.']]
+    ['석촌호수 꽃 엽서','물에 내려앉은 꽃잎을 작은 점으로 찍어 두었어요.']],
+  ['리본','나리','낮에 남은 천으로 머리끈을 만들어 봤어요. 어떤 색이 좋아요?',
+    ['배꽃 리본','하얀 천에 노란 실로 꽃술을 수놓았어요. 손목에 살짝 둘러 봐요.'],
+    ['자줏빛 리본','가로등 아래에서 천을 뒤집으니 자줏빛 안감이 반짝여요.']],
+  ['수채화','유진','가게 문을 열기 전에 골목을 한 장씩 그려요. 마음에 드는 그림이 있나요?',
+    ['북아현 창문 그림','유리창의 주황색이 아직 마르지 않았어요. 조심스레 수첩을 펼쳐요.'],
+    ['북아현 지붕 그림','기와 사이에 웅크린 고양이까지 그려 넣었네요.']]
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
   const active=new Map(),{pos}=ctx;
   let next=0;
+  // Turn both walkers to the lens only for the souvenir portrait. Going
+  // back to the walk restores the approach heading, including on a course.
+  function pose(stall,caption){
+    const yaw=ctx.yaw(),pitch=ctx.pitch(),hero=ctx.hero(),rotation=hero.rotation.y;
+    const a=Math.atan2(pos.x-stall.x,pos.z-stall.z)+.372;
+    ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
+    space.portrait={stall,caption};
+    space.photoClosed=()=>{
+      ctx.setLook(yaw,pitch);hero.rotation.y=rotation;
+      space.portrait=null;space.photoClosed=null
+    };
+    ctx.photo(true)
+  }
   function greet(stall){
     pause();
     const [name,merchant,intro,...choices]=booths[stall.kind];
@@ -51,6 +70,7 @@ export function streetMarket(ctx,space,pause){
       collect(item);
       const receipt=ctx.modal(item,'dialog',place);
       receipt.append(el('p',line),el('small',fresh?'산책 수첩에 기념품을 담았어요.':'산책 수첩에 이미 담아 둔 기념품이에요.'));
+      if(stall.title)btn('같이 사진 찍기',()=>pose(stall,place+' · '+merchant+' · '+item),receipt);
       btn('산책 계속하기',ctx.close,receipt,'main')
     },row,i?'':'main'))
   }
@@ -68,7 +88,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -85,7 +105,7 @@ export function streetMarket(ctx,space,pause){
   return t=>{
     if(t>=next){next=t+.12;scan()}
     for(const [s,actor] of active){
-      const a=Math.atan2(pos.x-s.x,pos.z-s.z)-actor.rotation.y;
+      const a=(space.portrait?.stall===s?ctx.yaw():Math.atan2(pos.x-s.x,pos.z-s.z))-actor.rotation.y;
       actor.rotation.y+=Math.atan2(Math.sin(a),Math.cos(a))*.17;
       actor.userData.animate(t,0)
     }

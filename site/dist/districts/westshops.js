@@ -61,7 +61,17 @@ export function windowStock(p,u,w,shop,side){
   p.box(u,1.953,.236,w-.094,.048,.131,0xffcd80,0,0,0,true);
   p.box(u,.605,.295,w+.008,.082,.369,wood);
   const two=w>1.43;
-  if(n===0||n===2){
+  if(shop.ribbon){
+    for(const side of [-1,1])for(const j of [0,1]){
+      const x=u+side*w*.221,y=1.04+j*.594;
+      const tone=(side>0)===!!j?0xffb4b6:j?0xffebba:0xb789ce;
+      for(const s of [-1,1]){
+        p.ball(x+s*.136,y,.317,.148,.117,.049,tone);
+        p.box(x+s*.102,y-.118,.314,.108,.285,.056,tone,0,0,s*.512)
+      }
+      p.ball(x,y,.39,.067,.078,.04,brass)
+    }
+  }else if(n===0||n===2){
     for(const d of [-1,1]){
       const x=u+d*w*.221;
       print(p,x,1.446,.224,Math.min(.527,w*.39),seed+d+3);

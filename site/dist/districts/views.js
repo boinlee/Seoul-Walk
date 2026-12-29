@@ -3,6 +3,8 @@
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
+  {name:'홍대 레드로드',spot:[2339.5,3728.48],target:[2339.8,3718],view:'기타 버스킹',
+    button:'거리 공연 보기',concert:true,radius:10.6,pitch:-.045},
   {name:'달빛 분수',spot:[17849.9,8864.1],target:[17826,8900],view:'물 위에 뜬 초승달',
     button:'분수 빛 고르기',fountain:true,radius:10.6,pitch:-.097},
   {name:'롯데월드타워',spot:[17837.2,8847.1],target:[17902.95,8597.2],view:'하늘로 열린 두 날개',

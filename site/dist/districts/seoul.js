@@ -3,6 +3,7 @@ import {makeKit} from './kit.js';
 import {lakesideShow} from './lakeart.js';
 import {skylineTower} from './laketower.js';
 import {namyeong} from './namyeong.js';
+import {clearStage} from './redplots.js';
 import {marketLayer,shopExit} from './marketplots.js';
 import {contains,size,extent,cell,decode,source,nearest,slice,obstructed,lineDistance} from './geography.js';
 import {architecture,terrain} from './townscape.js';
@@ -146,6 +147,7 @@ export async function createSeoul(ctx,points,origin,saved){
   try{
     await Promise.all([...wantTiles].map(fetchTile));
     if(saved){
+      [sx,sz]=clearStage(sx,sz);
       const over=getFeatures(sx-1,sz-1,2).find(f=>f.booth&&contains(f,sx,sz));
       if(over)[sx,sz]=shopExit(over);
       const pier=rail?.walls.find(w=>sx>w[0]-.19&&sx<w[2]+.19&&sz>w[1]-.19&&sz<w[3]+.19);

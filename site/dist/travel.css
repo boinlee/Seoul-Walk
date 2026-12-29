@@ -185,3 +185,11 @@
 #content .wishEntry .note{margin:0;grid-column:1/-1}
 #content .wishEntry .mini{grid-area:1/2;margin:0;min-height:32px;font-size:13px;padding:6px 10px}
 @media(max-height:470px){.wish #content{padding:13px 22px}.wish #content .option{margin-top:5px;min-height:39px;padding-block:7px}.wish #content input[type=text]{margin-top:8px;padding:10px}}
+
+/* Leave the walker's legs and the middle of the viewfinder clear. Rotate
+   the native input so the high end stays at the top on touch browsers. */
+@media (min-height:410px), (orientation:portrait){
+  #shutter{left:auto;right:var(--r);transform:none}
+  #zoom{left:auto;right:calc(var(--r) - 47px);bottom:calc(var(--b) + 157px);
+    width:156px;height:42px;margin:0;transform:rotate(-90deg);cursor:pointer}
+}

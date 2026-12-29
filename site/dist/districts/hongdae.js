@@ -5,17 +5,27 @@ import {face,ink,wood,iron,cream,brass,half,display,storefront,blade,planter,str
 const fruit=[0xf68e42,0xffdf69,0x38b6a3,0xef557c,0xab84bf,0x78c4e9];
 const paint=['#327069','#aa473f','#513b68','#473546','#994440','#365267'];
 
-function musician(k,x,y,z){
+export function musician(k,x,y,z,angle=-.242,spotlight=false){
   const performer=person(4),body=performer.children[0];
   performer.position.set(x,y,z);
   performer.name='거리에서 만난 기타 연주자';
-  performer.rotation.y=-.242;
+  performer.rotation.y=angle;
   performer.scale.setScalar(1.12);
   // Keep the shared walker material alive when this block unloads.
   let cloth;
   performer.traverse(m=>{
     if(!m.isMesh)return;
-    if(!cloth){cloth=m.material.clone();cloth.onBeforeCompile=m.material.onBeforeCompile}
+    if(!cloth){
+      cloth=m.material.clone();
+      const rim=m.material.onBeforeCompile;
+      // An extra wash on the singer keeps the face readable at night.
+      // It uses vertex colours, without a point light on every street batch.
+      cloth.onBeforeCompile=spotlight?shader=>{
+        rim(shader);
+        shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
+          'outgoingLight+=diffuseColor.rgb*vec3(.61,.48,.39);\n#include <opaque_fragment>')
+      }:rim
+    }
     m.material=cloth
   });
   const arms=body.children.filter(o=>o.position.y===77);

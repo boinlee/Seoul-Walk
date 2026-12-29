@@ -7,13 +7,13 @@ from shapely import LineString, Polygon
 from barriers import decode
 from yongsan import occupied, root, OUTPUT
 
-def places():
-    course=next(q for q in json.loads((OUTPUT/'courses.json').read_text())['courses'] if q[:2]==[8,9])
+def places(pair=(8,9), east=range(16,18), south=range(7,9), start=5062, count=131, step=8.63):
+    course=next(q for q in json.loads((OUTPUT/'courses.json').read_text())['courses'] if q[:2]==list(pair))
     path=LineString(list(decode(course[3])))
-    fixed=occupied(path, range(16,18), range(7,9))
+    fixed=occupied(path, east, south)
     seen=[]
-    for i in range(131):
-        distance=5062+i*8.63
+    for i in range(count):
+        distance=start+i*step
         p=path.interpolate(distance)
         a,b=path.interpolate(distance-4),path.interpolate(distance+4)
         if a.distance(b)<7.6:continue

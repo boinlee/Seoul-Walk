@@ -119,7 +119,7 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
       rivers.append(el('span',c.name+(seen?' ✓':''),seen?'earned':''))
     }
     const city=el('div','','tags');
-    b.append(el('h3','서울 건축 사진 '+diary.landmarkPhotos.length+'/'+landmarks.length),city);
+    b.append(el('h3','서울 명소 사진 '+diary.landmarkPhotos.length+'/'+landmarks.length),city);
     for(const c of landmarks){
       const seen=diary.landmarkPhotos.includes(c.name);
       city.append(el('span',c.name+(seen?' ✓':''),seen?'earned':''))

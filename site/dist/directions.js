@@ -59,6 +59,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     last=-1;record=-1;return false
   }
   function remember(){
+    if(space.portrait)return; // The camera pose is temporary. Keep the saved walking direction.
     diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),step,id:space.route?.id};
     save()
   }
@@ -93,6 +94,36 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     remember();ctx.photo(true)
   }
+  let concert;
+  function stopShow(){concert?.pause()}
+  function openConcert(){
+    pause();
+    const [x,z]=view.target;
+    ctx.setLook(atan2(pos.x-x,pos.z-z),view.pitch);
+    ctx.hero().rotation.y=ctx.yaw()+Math.PI;
+    remember();
+    const panel=ctx.modal('홍대 레드로드','concert','오늘은 어쿠스틱 기타 한 대로 무대를 열어요.');
+    const live=concert&&!concert.paused;
+    btn(live?'연주 멈추기':'기타 연주 듣기',()=>{
+      ctx.close();
+      if(live)return stopShow();
+      if(!concert){
+        concert=new Audio(new URL('./assets/hongdae.mp3',import.meta.url));
+        window.addEventListener('pagehide',stopShow)
+      }
+      concert.volume=.67;
+      concert.play().then(()=>{
+        if(!concert||concert.paused)return;
+        if(!diary.collection.includes('레드로드 공연 티켓')){
+          collect('레드로드 공연 티켓');toast('산책 수첩에 공연 티켓을 넣었어요.')
+        }
+      }).catch(error=>{
+        if(concert&&error.name!=='AbortError')toast('기타 연주를 재생할 수 없어요. 브라우저의 소리 설정을 확인해 주세요.')
+      })
+    },panel,'main');
+    btn('공연 사진 찍기',()=>{ctx.close();frameView()},panel);
+    panel.append(el('small','무대에서 멀어지면 연주가 잦아들어요.'))
+  }
   function chooseLight(){
     pause();
     const panel=ctx.modal('석촌호수 달빛 분수','fountain','분수에 비출 빛을 골라 사진으로 남겨 보세요.');
@@ -118,9 +149,15 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     wasNear=photo;
     const scene=viewpoints.find(c=>distance(c.spot)<(c.radius??(c.target?13:17)));
     const fresh=scene&&!(scene.target?diary.landmarkPhotos:diary.riverPhotos).includes(scene.name);
-    if(fresh&&!scene.fountain&&view!==scene)toast(scene.name+(scene.target?'  ·  건축 사진 지점':'  ·  한강 사진 지점'),2100);
+    if(concert&&!concert.paused){
+      const away=distance([2338.8,3718]);
+      if(away>26)stopShow();
+      else concert.volume=.67*Math.min(1,(26-away)/11)
+    }
+    if(fresh&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
+    if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
     if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
     const near=distance(data.points[i])<210;
@@ -169,6 +206,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     return {x:dx*fraction,z:dz*fraction}
   };
   space.snapshot=()=>{
+    if(space.portrait)return space.portrait.caption;
     if(view){
       const visited=view.target?diary.landmarkPhotos:diary.riverPhotos;
       if(!visited.includes(view.name)){
@@ -187,6 +225,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const update=space.update,dispose=space.dispose;
   space.update=(t,...args)=>{update(t,...args);market(t);wish.update(t);refresh(t)};
   space.dispose=()=>{
+    if(concert){
+      window.removeEventListener('pagehide',stopShow);
+      stopShow();concert.removeAttribute('src');concert.load();concert=null
+    }
     wish.dispose();remember();window.removeEventListener('pagehide',remember);
     hud.hidden=true;hud.onclick=null;dispose()
   };

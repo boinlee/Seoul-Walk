@@ -587,6 +587,7 @@ function menu(){
 }
 
 function photo(on){
+  if(!on)extra?.photoClosed?.();
   if(on){clearTimeout(toastTimer);$('toast').hidden=true}
   resetControls();data.photo=on;$('photo').hidden=!on;$('hud').hidden=$('markers').hidden=on;
   data.hide=false;hero.visible=true;$('toggleHero').textContent='인물 숨기기';data.zoom=1;$('zoom').value=1;resize()

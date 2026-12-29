@@ -4,6 +4,39 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 홍대 공연에서 북아현 그림방까지
+
+[거리 공연 듣기](https://seoul-walk-pink.vercel.app/?street=redroad) · [나리의 리본 가게](https://seoul-walk-pink.vercel.app/?street=ewha) · [유진의 그림방](https://seoul-walk-pink.vercel.app/?street=ahyeon)
+
+![홍대 레드로드 노을](west-show.jpg)
+
+| [공연 조명](west-portrait.jpg) | [사진 확대](west-zoomed.jpg) | [앨범에 담긴 무대](west-album.jpg) |
+| --- | --- | --- |
+| ![공연](west-portrait.jpg) | ![확대](west-zoomed.jpg) | ![앨범](west-album.jpg) |
+
+휴대폰 터치 에뮬레이션에서 무대 쪽으로 걸어가 연주를 듣고 멈춘 다음 밤에 공연을 촬영했습니다. 연주자가 캐릭터 뒤에 가려져서 무대에 단을 놓고 촬영 방향을 조정했습니다. 줌 조작부도 오른쪽으로 옮겼습니다.
+
+| 이대 앞에서 나리와 | 북아현에서 유진과 |
+| --- | --- |
+| ![배꽃 리본](west-ewha-pose.jpg) | ![수채화](west-studio-pose.jpg) |
+
+PC에서는 각 골목의 출발점부터 키보드로 걸어가 상인에게 기념품을 받고 함께 사진을 찍었습니다. [배꽃 리본 가게 대화](west-ewha-dialog.jpg)와 [그림방 선물](west-studio-receipt.jpg)도 볼 수 있습니다.
+
+아래는 홍대에서 광화문까지 6,963m 코스 중 같은 거리와 시각을 맞춰 찍은 비교 화면입니다. 로컬에서 따라 걷기의 렌더링 사이에 보행 계산을 추가했습니다. 길과 광장의 위치는 지도에 따르고 무대·노점·작은 주택과 상점은 게임을 위해 꾸몄습니다.
+
+| 홍대부터 걸은 거리 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 415m · 광장 입구 | ![이전 광장 입구](west-415-before.jpg) | ![현재 광장 입구](west-415.jpg) |
+| 420m · 홍대 무대 | ![이전 홍대 무대](west-420-before.jpg) | ![현재 홍대 무대](west-420.jpg) |
+| 440m · 거리 음반전 | ![이전 거리 음반전](west-440-before.jpg) | ![현재 거리 음반전](west-440.jpg) |
+| 460m · 종이꽃 가게 | ![이전 종이꽃 가게](west-460-before.jpg) | ![현재 종이꽃 가게](west-460.jpg) |
+| 2,540m · 이대 앞 | ![이전 이대 앞](west-2540-before.jpg) | ![현재 이대 앞](west-2540.jpg) |
+| 2,780m · 골목 주택 | ![이전 골목 주택](west-2780-before.jpg) | ![현재 골목 주택](west-2780.jpg) |
+| 3,115m · 불 켜진 창가 | ![이전 불 켜진 창가](west-3115-before.jpg) | ![현재 불 켜진 창가](west-3115.jpg) |
+| 3,650m · 북아현로14길 | ![이전 북아현로14길](west-3650-before.jpg) | ![현재 북아현로14길](west-3650.jpg) |
+| 3,705m · 가게와 거리 전시 | ![이전 가게와 거리 전시](west-3705-before.jpg) | ![현재 가게와 거리 전시](west-3705.jpg) |
+| 3,812m · 그림 골목 | ![이전 그림 골목](west-3812-before.jpg) | ![현재 그림 골목](west-3812.jpg) |
+
 ## 잠실대교에서 석촌호수까지
 
 [달빛 분수](https://seoul-walk-pink.vercel.app/?street=jamsil) · [타워 전망길](https://seoul-walk-pink.vercel.app/?street=laketower) · [노을 사진관](https://seoul-walk-pink.vercel.app/?street=songpa) · [잠실대교](https://seoul-walk-pink.vercel.app/?street=jamsilbridge)

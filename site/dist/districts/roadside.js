@@ -1,6 +1,8 @@
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {lakeGardens,lakeClear} from './lakewalk.js';
+import {audience,artWalk} from './redroad.js';
 import {underpass} from './namyeong.js';
+import {westFrontage,studioDoor} from './ahyeon.js';
 import {roofTrim} from './marketplots.js';
 import {songpaShop,junction,vendorPoint} from './songpa.js';
 import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
@@ -100,6 +102,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
   junction(k,owns);
+  if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
   lakeGardens(k,features,owns,X,Z,width);
   summit(k,owns);
   promenade(k,features,owns,X,Z,width,rand);
@@ -126,9 +129,12 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     if(f.booth){
       const {x,z,angle,width,index}=f.booth;
       if(owns(x,z)){
-        const n=(index*7+floor(index/13))%12;
-        const local=f.booth.songpa?songpaShop(k,f,n):null;
-        shop(k,x,z,angle,width,local?.n??n,local?9:5,index%3!==0,local?.stock);
+        if(f.booth.ahyeon)westFrontage(k,f);
+        else{
+          const n=(index*7+floor(index/13))%12;
+          const local=f.booth.songpa?songpaShop(k,f,n):null;
+          shop(k,x,z,angle,width,local?.n??n,local?9:5,index%3!==0,local?.stock)
+        }
         roofTrim(k,f);occupied.push([x,z])
       }
       continue
@@ -203,14 +209,15 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   woodland(k,features,roads,owns,occupied);
   const crossings=transit.filter(s=>s.parts),stops=transit.filter(s=>!s.parts);
   const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(f.length>16?2.89:f.length>9?2.41:2.08)));
-  const vendors=X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):[];
+  const vendors=X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
+    X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const atDoor=(x,z)=>vendors.some(([a,b])=>hypot(a-x,b-z)<3.88);
   const fits=(x,z,gap=2.9)=>{
     if(atDoor(x,z))return false;
     // Keep the picture plane clear between the photo stop and the screen.
     if(z>1510&&z<1529&&x>7890&&x<7905)return false;
     if(x>17618&&x<17686&&z>8490&&z<8559&&Math.abs((x-17637.8)*.765-(z-8515.7)*.644)<5.8)return false;
-    if(lakeClear(x,z)||underpass(x,z)||summitClear(x,z)||!owns(x,z)||onStripes(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
+    if(lakeClear(x,z)||audience(x,z)||underpass(x,z)||summitClear(x,z)||!owns(x,z)||onStripes(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
     // Keep the sightline to the narrow bus sign clear along the curb.
     if(stops.some(s=>hypot(x-s.x,z-s.z)<6.84&&
        Math.abs((x-s.x)*Math.sin(s.angle)+(z-s.z)*Math.cos(s.angle))<1.39))return false;

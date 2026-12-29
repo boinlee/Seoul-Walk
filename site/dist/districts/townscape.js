@@ -45,6 +45,16 @@ function ground(features,x,z,cache,transit){
     }
   }
   const roads=features.filter(f=>f.kind==='r').sort((a,b)=>a.type-b.type);
+  const plaza=roads.find(f=>f.id===157147);
+  if(plaza){
+    path(plaza);g.fillStyle='#bf5146';g.fill();
+    g.save();g.clip();
+    for(let j=0;j<8;j++){
+      g.beginPath();g.arc(2338.8,3718,4+j*1.08,0,Math.PI*2);
+      stroke(j===6?.36:.158,j%2?'#fda972':'#ffd798')
+    }
+    g.restore()
+  }
   function paint(bridge){
     for(const f of roads)if(f.bridge===bridge){
       path(f);stroke(f.width+.72,bridge?'#665262':'#c7ae99');
@@ -65,6 +75,9 @@ function ground(features,x,z,cache,transit){
     }
   }
   paint(0);islandPaint(g,x,z,cell);
+  if(plaza)for(const f of roads)if(f===plaza||f.id===12334){
+    path(f);stroke(f.width,'#bc4444');stroke(.167,'#ffcf93',[.66,.58])
+  }
   for(const f of features)if(f.kind==='a'){
     path(f);stroke(1.16,'#b18a74');stroke(.58,'#f2d9ae');
     g.globalCompositeOperation='destination-out';g.fill('evenodd');g.globalCompositeOperation='source-over'

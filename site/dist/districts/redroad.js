@@ -1,0 +1,127 @@
+// A fictional show on the Red Road pedestrian island. The approach follows
+// Wausan-ro 35-gil. Leave the whole sight line open to the shopfronts.
+import {stage,stands} from './redplots.js';
+import {musician} from './hongdae.js';
+import {face,ink,iron,wood,brass,cream,strand} from './streets.js';
+export const audience=(x,z)=>x>2325&&x<2406&&z>3701&&z<3739;
+const lights=[0xff5272,0xffbb61,0x69ede9,0xffe08e];
+function poster(g,w,h){
+  g.scale(w/720,h/400);
+  const sky=g.createLinearGradient(0,0,0,400);
+  for(const [stop,tone] of [[0,'#21133b'],[.45,'#762851'],[.86,'#f76a5d'],[1,'#ffba61']])sky.addColorStop(stop,tone);
+  g.fillStyle=sky;g.fillRect(0,0,720,400);
+  g.fillStyle='#ffb363';g.beginPath();g.arc(360,192,135,0,Math.PI*2);g.fill();
+  for(let j=0;j<7;j++){
+    g.fillStyle='#c5415a';g.fillRect(212,180+j*22,296,3+j*1.35)
+  }
+  for(let j=0;j<87;j++){
+    const x=j*193%720,y=j*43%203;
+    if(Math.hypot(x-360,y-192)<141)continue;
+    const r=j%6?1.8:5;
+    g.fillStyle='#fff1bd';g.fillRect(x-r,y,r*2,2);g.fillRect(x,y-r*1.5,2,r*3)
+  }
+  for(let i=0;i<45;i++){
+    const x=i*16,h=88+32*Math.sin(i*3.65)+67*Math.abs(1-x/360);
+    g.fillStyle=i%3?'#352144':'#4b274b';g.fillRect(x,400-h,17,h);
+    g.fillStyle='#ffd585';
+    for(let j=0;j<8;j++)if((i+j)%3)g.fillRect(x+5,410-h+j*13,4,5)
+  }
+  g.fillStyle='#231b39';g.fillRect(505,109,6,174);g.fillRect(495,140,26,17);g.fillRect(501,128,14,11);
+  g.fillStyle='#ff97b7';g.fillRect(495,143,26,5);
+  g.fillStyle='#39213f';g.font='italic bold 54px sans-serif';g.textAlign='center';
+  g.fillText('LIVE',360,142)
+}
+function redStage(k){
+  const [x,z,angle,w,d]=stage,p=face(k,x,z,angle);
+  p.wall(0,0,w,d,5);
+  p.box(0,.24,0,7.8,.48,4.56,ink);
+  for(let i=-10;i<=10;i++)p.box(i*.368,.504,0,.362,.054,4.53,i%2?0xb6573a:0xc97c49);
+  p.box(0,.24,2.294,7.69,.087,.041,0xff5874,0,0,0,true);
+  p.box(0,2.37,-2.11,7.76,4.73,.25,ink);
+  k.sign('redroad-live',...p.point(0,2.562,-1.967),7.35,4.05,angle,null,null,false,poster);
+  for(const s of [-1,1]){
+    const u=s*3.69;
+    p.box(u,2.6,.25,.238,5.2,3.97,0x9c263d);
+    p.box(u,2.66,2.236,.164,5.26,.094,0xff4d57,0,0,0,true);
+    for(let j=-4;j<=4;j++)p.box(u+s*.134,2.71,j*.44,.151,4.98,.081,0xd7333a);
+    p.sign('R E D   R O A D',u+s*.227,3.82,.13,3.77,.8,'#bd2139','#ffecc6',true,s*Math.PI/2);
+    for(let i=0;i<9;i++)p.ball(u,1+i*.456,2.313,.068,.068,.068,cream,true);
+    const a=2.81*s;
+    p.box(a,1.336,1.435,1.03,1.61,.91,ink);
+    for(const [y,r] of [[1.044,.406],[1.833,.221]]){
+      for(const [v,scale,col] of [[1.91,1,0x6c5977],[1.94,.86,0x211d30],[1.96,.42,iron]])
+        p.rod([a,y,v],[a,y,v+.035],r*scale,col)
+    }
+    for(let j=0;j<6;j++){
+      const x=s*(1.286+j*.363);
+      p.box(x,1.02,-1.81,.21,.68+.667*Math.sin(j*1.763),.126,lights[j%4],0,0,0,true)
+    }
+    strand(k,p.point(0,4.92,-1.8),p.point(u,4.41,2),.76,8,lights)
+  }
+  p.box(0,5.115,0,7.97,.271,4.76,0xa8203d);
+  p.box(0,4.786,2.197,7.92,.977,.29,0xd22b49);
+  p.sign('홍대   레드로드',0,4.804,2.355,6.22,.896,'#ba173e','#fff3d1',true);
+  for(let i=-4;i<=4;i++){
+    const tone=lights[(i+4)%4];
+    p.cyl(i*.788,4.1,1.56,.184,.338,iron,.134);
+    p.cyl(i*.788,3.92,1.56,.164,.046,tone,.164,true);p.glow(i*.788,3.859,1.61,1.82,tone);
+    p.ball(i*.899,5.247,2.37,.068,.068,.068,0xffc361,true)
+  }
+  // Place the singer upstage, clear of the beret in the portrait lens.
+  p.box(-1.37,.675,1.193,1.789,.291,1.328,ink);
+  p.box(-1.37,.758,1.863,1.791,.058,.041,0xffc151,0,0,0,true);
+  musician(k,...p.point(-1.37,.825,1.09),-.235,true);
+  p.cyl(-1.931,.858,1.526,.168,.075,ink);p.cyl(-1.931,1.493,1.526,.024,1.21,iron);
+  p.rod([-1.931,2.096,1.526],[-1.525,1.94,1.529],.033,brass);
+  p.ball(-1.525,1.94,1.529,.071,.075,.068,ink);
+  p.sign('오늘의 공연   •   어쿠스틱 기타',1.17,1.07,1.748,2.011,.717,'#25172d','#ffe3a2',true);
+  p.box(1.17,.95,1.68,2.091,.818,.122,iron);
+  k.pool(2340,3721.7,angle,14,9,0xff5457)
+}
+
+// Posters, vinyl, flower presses and independent zines under a line of bulbs.
+const titles=['거리 음반전','한 장의 서울','종이꽃 상점','오늘의 만화','골목 사진전','기타와 엽서'];
+const tints=[0xff7b64,0x6dd6cc,0xffcb61,0xed7299,0xa88fe1,0x78d0bd];
+export function artWalk(k,owns){
+  if(owns(...stage))redStage(k);
+  for(const [i,[x,z,angle,w,d]] of stands.entries()){
+    if(!owns(x,z))continue;
+    const p=face(k,x,z,angle),c=[0x913249,0x205163,0x9d4234][i%3];
+    p.wall(0,0,w,d,3.45);
+    p.box(0,1.421,-.811,w,2.853,.158,ink);
+    p.box(0,.587,.506,w,1.177,.733,c);
+    p.box(0,1.183,.504,w+.114,.109,.926,wood);
+    for(const s of [-1,1]){
+      p.box(s*2.149,1.703,.818,.137,3.42,.128,iron);
+      p.box(s*2.149,1.73,-.843,.137,3.46,.128,iron);
+      p.ball(s*2.149,3.487,.818,.099,.118,.099,cream,true);
+      p.glow(s*2.149,3.487,.818,1.333,0xff9356)
+    }
+    p.box(0,3.028,0,w+.194,.15,d+.28,c,0,.092);
+    p.sign(titles[i],0,2.875,1.149,3.341,.625,'#4e1a35','#ffda97',true);
+    for(let j=-2;j<=2;j++){
+      const u=j*.782,col=tints[(j+2+i)%6];
+      p.box(u,1.808,-.711,.723,1.289,.097,cream);
+      p.box(u,1.884,-.647,.612,.981,.062,col);
+      p.rod([u,1.871,-.607],[u,1.871,-.561],.277,ink);
+      p.rod([u,1.871,-.556],[u,1.871,-.531],.107,col);
+      if(i===2){
+        p.cyl(u,1.41,.526,.103,.379,0x59829b,.184);
+        for(let l=-1;l<=1;l++){
+          p.rod([u,1.46,.536],[u+l*.19,1.827,.556],.019,0x409658);
+          p.ball(u+l*.186,1.876,.556,.139,.141,.129,l?col:cream)
+        }
+      }else if(i===0||i===5){
+        p.box(u,1.369,.528,.672,.303,.616,0xc98649);
+        for(let j=0;j<3;j++)p.box(u,1.528+j*.051,.696-j*.135,.547,.52,.036,tints[(j+2+i)%6],0,-.109);
+        p.rod([u,1.625,.728],[u,1.625,.746],.13,ink)
+      }else for(let j=0;j<4;j++){
+        p.box(u,1.299+j*.098,.553,.545,.097,.683,tints[(j+2+i)%6],j*.098);
+        p.box(u,1.303+j*.098,.553,.519,.062,.69,cream,j*.098)
+      }
+    }
+    const end=stands[i+1];
+    if(end)strand(k,p.point(2.149,3.481,.818),face(k,...end).point(-2.149,3.481,.818),.482,9,[cream,0xffc057,0xff7493]);
+    k.pool(x,z+1.618,angle,7.88,5.64,tints[i])
+  }
+}
