@@ -19,6 +19,7 @@ export function makeSky() {
     uniforms: {
       panorama: { value: skyMap },
       loaded,
+      cycle:{value:new T.Vector4(.1,0,0,0)},
       sun: { value: new T.Vector3(0.037, 0.349, -1).normalize() }
     },
     vertexShader: `
@@ -33,6 +34,7 @@ export function makeSky() {
       uniform sampler2D panorama;
       uniform bool loaded;
       uniform vec3 sun;
+      uniform vec4 cycle;
       varying vec3 ray;
       void main() {
         vec3 dir = normalize(ray);
@@ -41,12 +43,25 @@ export function makeSky() {
         float v = (el + .18 - .133 * smoothstep(.0,.34,el)) / 1.75079632679;
         vec3 color = loaded ? texture2D(panorama, vec2(u,v)).rgb :
           mix(vec3(1.,.65,.28), vec3(.17,.20,.60), smoothstep(.0,.55,el));
+        // x = daylight, y = night, z = mist, w = storm cover
+        vec3 noon=mix(vec3(.95,.84,.65),vec3(.106,.46,.94),smoothstep(-.06,1.1,el));
+        float ink=dot(color,vec3(.25,.55,.2));
+        noon=mix(noon,vec3(1.,.97,.9),smoothstep(.43,.98,ink)*.74);
+        color=mix(color,noon,cycle.x);
+        vec3 midnight=mix(vec3(.11,.058,.14),vec3(.006,.011,.065),smoothstep(-.02,.59,el));
+        midnight+=vec3(.073,.049,.10)*ink*ink;
+        vec2 grid=vec2(u*1140.,el*174.);
+        float n=fract(sin(dot(floor(grid),vec2(93.31,57.19)))*42179.22);
+        midnight+=step(.993,n)*smoothstep(.19,.5,el)*(1.-smoothstep(.035,.21,length(fract(grid)-.5)));
+        color=mix(color,midnight,cycle.y);
         float d = length(dir - sun);
         float aa = max(.00035, .7 * fwidth(d));
         float disk = 1.0 - smoothstep(.0378-aa, .0378+aa, d);
         float glow = exp(-max(0., d-.0378) * 62.);
         color = mix(color, vec3(1.,.99,.69), .55*glow);
         color = mix(color, vec3(1.,1.,.91), disk);
+        color=mix(color,vec3(.32,.37,.47)*(1.-.84*cycle.y)+ink*.08,cycle.w*.79);
+        color=mix(color,vec3(.82,.72,.72)*(1.-.81*cycle.y),cycle.z*(1.-smoothstep(.0,1.,el))*.7);
         gl_FragColor = vec4(color, 1.);
         #include <colorspace_fragment>
       }
