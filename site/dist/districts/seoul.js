@@ -6,6 +6,7 @@ import {lakeSurface} from './waterfront.js';
 import {loadTransit} from './transit.js';
 import {furnish} from './roadside.js';
 import {eveningCruise} from './cruise.js';
+import {summitLights} from './summit.js';
 import {sogangArch} from './riverart.js';
 
 const {floor,ceil,hypot}=Math,lot=48;
@@ -42,6 +43,7 @@ export async function createSeoul(ctx,points,origin,saved){
   const gate=w.models.gate.clone(),tower=w.models.tower.clone();
   gate.position.set(6786,0,1562);gate.rotation.y=-.028;gate.scale.setScalar(1.38);
   tower.position.set(7792,0,4296);tower.scale.setScalar(2.44);scene.add(gate,tower);
+  const towerGlow=summitLights(tower);
   sogangArch(kit);kit.finish();
   const [sx,sz,angle]=saved?[saved.x,saved.z,saved.yaw]:points[origin];
   let disposed=false,dirty=true,prevX=-100,prevZ=-100,lastShadow=-1,current=origin,road='',nextStreet=0;
@@ -110,7 +112,7 @@ export async function createSeoul(ctx,points,origin,saved){
     disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
     for(const p of pools){p.geometry.dispose();p.material.dispose()}
     horizon.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
-    sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
+    towerGlow.dispose();sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
   }
   request(sx,sz);
   try{
@@ -186,10 +188,13 @@ export async function createSeoul(ctx,points,origin,saved){
       sun.target.position.copy(pos);sun.position.copy(pos).add(sunOffset);
       renderer.shadowMap.needsUpdate=true;dirty=false;lastShadow=step
     }
-    kit.update(t,night);arch.update(night,t);
+    towerGlow.update(night);kit.update(t,night);arch.update(night,t);
     for(const k of props.values()){
       k.group.visible=hypot(k.cx-x,k.cz-z)<78;
-      if(k.group.visible){k.update(t,night);for(const m of k.green)leaves(m)}
+      if(k.group.visible){
+        k.season=ctx.climate.season;k.precipitation=ctx.climate.weather;
+        k.update(t,night);for(const m of k.green)leaves(m)
+      }
     }
     for(const {floor} of land.values()){
       floor.material.color.setHex(ctx.climate.weather===1?0xb2b6c6:0xffffff);

@@ -125,7 +125,7 @@ export function streetPlan(canvas,active,here,yaw,destination){
       .find(([a,b])=>b>32&&b<H-32&&!occupied.some(([x,y,w,h])=>abs(x-a)<w+width/2&&abs(y-b)<h+29));
     if(!where)continue;
     const [x0,y0]=where;
-    photoLabel=' · '+text+' 지점';
+    photoLabel+=' · '+text+' 지점';
     g.beginPath();g.moveTo(u,v);g.lineTo(x0,y0);
     pen('#126465',5);
     g.beginPath();g.arc(u,v,12,0,Math.PI*2);g.fillStyle='#ffdb7d';g.fill();pen('#126465',5);

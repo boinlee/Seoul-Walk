@@ -3,6 +3,8 @@
 import * as T from 'three';
 import {paperHouse,eaves,roofMap} from './hanok.js';
 import {designPlaza} from './designplaza.js';
+import {forestFloor,isHill} from './forest.js';
+import {pavilion} from './summit.js';
 import {markings} from './transit.js';
 import {cell,segments} from './geography.js';
 
@@ -33,6 +35,13 @@ function ground(features,x,z,cache,transit){
   g.lineCap=g.lineJoin='round';
   for(const f of features)if(f.kind==='p'){
     path(f);g.fillStyle=['#a2af68','#a4ac68','#b4ad74','#94a06b'][f.id%4];g.fill('evenodd')
+  }
+  if(features.some(isHill)){
+    // Union of the visible park rings. Adjacent 128 m cells share a world
+    // origin for the fine trail texture.
+    for(const f of features)if(isHill(f)){
+      g.save();path(f);g.clip('evenodd');forestFloor(g,x,z,cell,cache);g.restore()
+    }
   }
   const roads=features.filter(f=>f.kind==='r').sort((a,b)=>a.type-b.type);
   function paint(bridge){
@@ -159,7 +168,8 @@ export function architecture(){
   function retain(scene,f){
     let item=shared.get(f.id);
     if(!item){
-      if(f.name==='동대문디자인플라자')item=designPlaza(f);
+      if(f.summit==='pavilion')item=pavilion();
+      else if(f.name==='동대문디자인플라자')item=designPlaza(f);
       else{
         const group=buildings([f],materials);
         item={group,dispose(){group.removeFromParent();group.traverse(o=>o.geometry?.dispose())}}
@@ -185,7 +195,7 @@ export function buildings(features,materials){
     for(let i=0;i<3;i++)batch.rgb.push(c.r,c.g,c.b)
   }
   for(const f of features){
-    if(f.kind!=='b'||f.name==='광화문'||f.name==='남산서울타워')continue;
+    if(f.kind!=='b'||f.summit||f.name==='광화문'||f.name==='남산서울타워')continue;
     const x=f.cx,z=f.cz,h=f.h;
     const old=h<8.5&&((x-7484)**2+(z-793)**2<470**2||(x-7908)**2+(z-1806)**2<156**2||x>6500&&x<7090&&z<1562);
     const style=old?3:h>28?1:x>13000&&x<14500&&h<24?2:f.style;
@@ -219,7 +229,7 @@ export function terrain(scene,features,x,z,cache,arch,transit=[]){
   const owned=[],release=[];
   for(const f of features){
     if(f.kind!=='b')continue;
-    if(Math.max(f.x2-f.x1,f.z2-f.z1)>=88)release.push(arch.retain(scene,f));
+    if(f.summit==='pavilion'||Math.max(f.x2-f.x1,f.z2-f.z1)>=88)release.push(arch.retain(scene,f));
     else if(f.cx>=x&&f.cx<x+cell&&f.cz>=z&&f.cz<z+cell)owned.push(f)
   }
   const blocks=buildings(owned,arch.materials);

@@ -4,6 +4,28 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 남산의 두 사진 지점과 숲길
+
+[남산에서 시작하기](https://seoul-walk-pink.vercel.app/?street=namsan) · [팔각정 세로 사진](summit-portrait.jpg) · [봉수대 사진](summit-beacon-frame.jpg) · [내 주변 지도](summit-map.jpg) · [산책 수첩](summit-journal.jpg) · [여행 앨범](summit-album.jpg)
+
+시작하자마자 조이스틱을 아래로 1초 정도 당겨 보세요. **팔각정 사진 찍기**를 누르면 처마 위로 서울타워가 들어옵니다. 그 뒤에는 지도를 보고 북쪽으로 약 21m 걸어가세요. 봉수대 앞에서 두 번째 사진을 찍을 수 있어요.
+
+![석양 속 팔각정과 서울타워](summit-sunset.jpg)
+
+| 장소 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 남산 출발점 22시 | ![네모난 건물과 가로등](summit-night-before.jpg) | ![단청과 등불, 서울타워 야간 조명](summit-night.jpg) |
+| 남산 출발점 18시 | ![상가로 보이던 팔각정](summit-sunset-before.jpg) | ![팔각정과 송신탑](summit-sunset.jpg) |
+| 순성길 사진인증점 | ![캐릭터를 가리던 벤치와 상가](summit-beacon-before.jpg) | ![남산 봉수대와 자물쇠 가게](summit-beacon.jpg) |
+| 을지로 → 남산 1,730m | ![필동 야간 길](summit-pildong-before.jpg) | ![꽃밭 사이 반딧불](summit-pildong.jpg) |
+| 을지로 → 남산 2,150m | ![북측순환로](summit-north-before.jpg) | ![표지와 꽃길](summit-north.jpg) |
+| 을지로 → 남산 2,450m | ![어두운 산책로](summit-moon-before.jpg) | ![달과 별 조명](summit-moon.jpg) |
+| 을지로 → 남산 4,350m | ![빈 벽](summit-wall-before.jpg) | ![성돌과 여장](summit-wall.jpg) |
+| 남산 → 한강 1,290m | ![잔디와 가로수](summit-trail-before.jpg) | ![은행잎이 떨어진 길](summit-trail.jpg) |
+| 남산 → 한강 1,470m | ![어두운 내리막 구간](summit-south-before.jpg) | ![길 가장자리를 비추는 낮은 등](summit-south.jpg) |
+
+수정 전은 `d6e972c`입니다. 출발점에서 봉수대까지는 조이스틱과 화면 드래그로 이동했습니다. 거리로 표시한 장면은 로컬 브라우저의 **따라 걷기**에서 이동 계산 횟수를 늘리고 같은 누적 거리에서 멈춰 촬영했습니다. 실제 지도의 길과 건물 위치를 사용하고 경사와 높이는 단순화했습니다.
+
 ## 청계천의 징검다리와 소원등
 
 [청계천에서 시작하기](https://seoul-walk-pink.vercel.app/?street=cheonggyecheon) · [소원 적기](stream-write.jpg) · [세로 화면](stream-portrait.jpg) · [내 주변 지도](stream-map.jpg) · [수첩](stream-journal.jpg) · [앨범](stream-album.jpg)

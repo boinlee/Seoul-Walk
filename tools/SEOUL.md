@@ -124,3 +124,11 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - 소원등은 가장 최근 한 개만 움직인다. 소원 문장은 이 브라우저의 산책 수첩에만 보관하며 사진이나 공유 주소에 포함하지 않는다. 수첩에서 한 건씩 삭제할 수 있다.
 - `node tests/stream-crossings.mjs`는 건넘길 14곳의 양끝과 중심선 5,289점, 돌 158개, 물에 들어가지 못해야 하는 4,372점 및 등불 배치 간격을 검사한다.
 - `node tests/stepping-stones.cjs`는 청계천 출발점에서 조이스틱으로 징검다리를 건너 재접속한 뒤 건너편 좌표와 주변 지도를 확인한다. `node tests/stream-wish.cjs`는 소원 작성, 색상, 사진과 앨범, 수첩 복원, 개별 삭제와 보행 재개를 검사한다. 두 테스트 모두 게임 코드를 바꾸지 않으며 `BASE_URL`에 공개 주소를 지정할 수 있다.
+
+## 남산 순환로와 정상
+
+같은 Geofabrik 원본에서 지물 태그를 대조했다. [팔각정](https://www.openstreetmap.org/way/1555991263), [봉수대](https://www.openstreetmap.org/way/378371654), [격자형 송신탑](https://www.openstreetmap.org/way/238866254)은 기존 건물 고리와 결합한다. [자물쇠 매장](https://www.openstreetmap.org/way/1554015589)의 유리 진열장과 [한양도성 순성길 사진인증점](https://www.openstreetmap.org/node/14153076930)의 좌표도 원본에서 확인했다. 실제 고도는 적용하지 않았다. 기와, 성곽의 돌 쌓기, 꽃과 반딧불, 야간 조명과 가게 외관은 게임 연출이다.
+
+- Blender 4.5에서 `blender --background --factory-startup --python blender/palgakjeong.py`로 편집용 원본과 웹 모델을 다시 만들 수 있다. 부재의 면 법선은 로더가 셰이더에서 계산한다. 팔각정이 포함된 구역에서만 736,608바이트의 GLB를 요청하고 이후 방문 시 원본을 재사용한다.
+- `node tests/summit.mjs`는 지도에 연결한 세 지물과 Blender 모델 크기, 사진 지점 접근로 440점을 확인한다. `node tests/namsan.cjs`는 휴대폰 브라우저를 에뮬레이션해 시간 변경, 조이스틱과 카메라 회전, 두 장소의 사진 촬영, 주변 지도, 재접속, 수첩과 앨범, 원래 월드 복귀를 검사한다. 공개판도 `BASE_URL`로 지정할 수 있다.
+- `NAMSAN=1 node tests/mobile-render.cjs`는 을지로에서 남산 방향 23곳과 남산에서 한강 방향 8곳을 촬영하고 캐릭터의 가슴과 얼굴 앞을 가린 물체가 있는지 검사한다. `MOBILE=1 COURSES='5-3 3-6' FAST_STEPS=15 node tests/streets.cjs`는 두 코스 4,771m와 8,543m의 도착까지 검사한다. 두 검사는 로컬에서 이동 계산을 가속한다.

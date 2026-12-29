@@ -1,6 +1,8 @@
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
 import {exhibition,pavingStones,creekBridge} from './cheonggye.js';
+import {woodland} from './forest.js';
+import {summit,summitClear,fortress} from './summit.js';
 import {deck,handrail,ordinaryRail,bridgeLamp} from './riverart.js';
 import {exhibit,stationBay} from './arcade.js';
 import {roadsideTransit} from './stops.js';
@@ -93,6 +95,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  summit(k,owns);
   promenade(k,features,owns,X,Z,width,rand);
   exhibition(k,features,X,Z,width,owns);
   for(const f of features)if(f.kind==='r'||f.kind==='w')for(const line of f.lines){
@@ -104,6 +107,9 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       for(let i=0;i<n;i++){
         const u=(i+.5)/n,a=x+dx*u,b=z+dz*u,r=atan2(-dz,dx);
         if(!owns(a,b))continue;
+        if(a>7460&&a<8840&&b>3970&&b<4680){
+          fortress(face(k,a,b,r),l/n,i);continue
+        }
         k.box(a,1.35,b,l/n+.1,2.7,1.14,0xc8b6a1,r);
         k.box(a,2.815,b,l/n+.18,.371,1.61,0x534855,r)
       }
@@ -177,12 +183,13 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     occupied.push([x,z])
   }
   roadsideTransit(k,transit,owns,features,roads,occupied);
+  woodland(k,features,roads,owns,occupied);
   const crossings=transit.filter(s=>s.parts),stops=transit.filter(s=>!s.parts);
   const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(f.length>16?2.89:f.length>9?2.41:2.08)));
   const fits=(x,z,gap=2.9)=>{
     // Keep the picture plane clear between the photo stop and the screen.
     if(z>1510&&z<1529&&x>7890&&x<7905)return false;
-    if(!owns(x,z)||onStripes(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
+    if(summitClear(x,z)||!owns(x,z)||onStripes(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
     // Keep the sightline to the narrow bus sign clear along the curb.
     if(stops.some(s=>hypot(x-s.x,z-s.z)<6.84&&
        Math.abs((x-s.x)*Math.sin(s.angle)+(z-s.z)*Math.cos(s.angle))<1.39))return false;
