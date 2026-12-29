@@ -1,3 +1,4 @@
+import {addSignSheets,dimensions} from './signatlas.js';
 // Coordinates are local to the district. Geometry is instanced once per material.
 // A kit owns its transient materials and text maps, never the shared GLB resources.
 import * as T from 'three';
@@ -13,7 +14,7 @@ function radial(){
   ctx.fillStyle=g;ctx.fillRect(0,0,96,96);
   return halo=new T.CanvasTexture(c);
 }
-export function makeKit(group,models={},cache=new Map(),signSize=512){
+export function makeKit(group,models={},cache=new Map(),signSize=512,street=false){
   const batches=new Map(),walls=[],updates=[],signs=new Map(),trees=[],own=new Set();
   const solid=new T.MeshLambertMaterial(),light=new T.MeshBasicMaterial();
   const object=new T.Object3D();
@@ -38,33 +39,57 @@ export function makeKit(group,models={},cache=new Map(),signSize=512){
     add(cylinder(),m.x,m.y,m.z,r,l,r,c,e.y,e.x,e.z,lit)
   }
   function sign(text,x,y,z,w,h,ry=0,bg='#633444',fg='#fff3d4',neon=false,paint=null){
-    const key=[text,bg,fg,w/h,neon].join('|');let material=signs.get(key);
-    if(!material){
-      const c=document.createElement('canvas'),wide=w>h;
-      c.width=wide?signSize:Math.max(64,Math.round(w/h*signSize));c.height=wide?Math.max(60,Math.round(h/w*signSize)):signSize;
-      const b=c.getContext('2d'),W=c.width,H=c.height;
-      const tint=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
-      if(bg&&bg!=='transparent'){
-        b.fillStyle=tint(bg);b.fillRect(0,0,W,H);b.strokeStyle=tint(fg);b.globalAlpha=.62;
-        b.lineWidth=Math.max(1,Math.min(W,H)*.014);b.strokeRect(5,5,W-10,H-10);b.globalAlpha=1
-      }
-      if(paint)paint(b,W,H);
-      else{
-        b.fillStyle=tint(fg);b.textAlign='center';b.textBaseline='middle';
-        if(neon){b.shadowBlur=10;b.shadowColor=tint(fg)}
-        const rows=String(text).split('\n'),step=H*.82/rows.length;
-        for(const [i,s] of rows.entries()){
-          b.font='bold '+Math.min(150,step*.81)+'px "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
-          b.fillText(s,W/2,H/2+step*(i-(rows.length-1)/2)-step*.025,W*.906);
+    const [W,H]=dimensions(w,h,signSize,street);
+    const key=[text,bg,fg,W,H,neon].join('|');
+    let entry=signs.get(key);
+    if(!entry){
+      const draw=(b,W,H)=>{
+        const tint=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
+        if(bg&&bg!=='transparent'){
+          b.fillStyle=tint(bg);b.fillRect(0,0,W,H);b.strokeStyle=tint(fg);b.globalAlpha=.62;
+          b.lineWidth=Math.max(1,Math.min(W,H)*.014);b.strokeRect(5,5,W-10,H-10);b.globalAlpha=1
         }
+        if(paint)paint(b,W,H);
+        else{
+          b.fillStyle=tint(fg);b.textAlign='center';b.textBaseline='middle';
+          if(neon){b.shadowBlur=10;b.shadowColor=tint(fg)}
+          const rows=String(text).split('\n'),step=H*.82/rows.length;
+          for(const [i,s] of rows.entries()){
+            b.font='bold '+Math.min(150,step*.81)+'px "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
+            b.fillText(s,W/2,H/2+step*(i-(rows.length-1)/2)-step*.025,W*.906);
+          }
+        }
+      };
+      if(street)entry={w:W,h:H,paint:draw,faces:[]};
+      else{
+        const c=document.createElement('canvas');c.width=W;c.height=H;
+        draw(c.getContext('2d'),W,H);
+        const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;own.add(map);
+        entry=new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.19})
       }
-      const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;own.add(map);
-      material=new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.19});signs.set(key,material);
+      signs.set(key,entry)
     }
-    add(geo.panel,x,y,z,w,h,1,0xffffff,ry,0,0,material)
+    if(street)entry.faces.push([x,y,z,w,h,ry]);
+    else add(geo.panel,x,y,z,w,h,1,0xffffff,ry,0,0,entry)
   }
+  // Static lights in a street block can share one billboard draw. Keep
+  // individually animated sprites in the original world and its interiors.
   const glowMats=new Map();
+  function billboard(shader){
+    shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
+      vec4 mvPosition=modelViewMatrix*instanceMatrix[3];
+      mvPosition.xy+=position.xy*vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
+      gl_Position=projectionMatrix*mvPosition;
+    `)
+  }
   function glow(x,y,z,r,c=0xffa344){
+    if(street){
+      if(!glowMats.size){
+        const mat=new T.MeshBasicMaterial({map:radial(),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+        mat.onBeforeCompile=billboard;glowMats.set('street',mat)
+      }
+      add(geo.panel,x,y,z,r,r,1,c,0,0,0,glowMats.get('street'));return
+    }
     if(!glowMats.has(c))glowMats.set(c,new T.SpriteMaterial({map:radial(),color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
     const s=new T.Sprite(glowMats.get(c));s.position.set(x,y,z);s.scale.setScalar(r);group.add(s);return s
   }
@@ -88,11 +113,7 @@ export function makeKit(group,models={},cache=new Map(),signSize=512){
       if(!m){
         m=trees[kind]=new T.MeshBasicMaterial({map:cache.get('leaves'+kind),alphaTest:.43,side:T.DoubleSide});
         m.userData.foliage=kind;
-        m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <project_vertex>',`
-          vec4 mvPosition=modelViewMatrix*instanceMatrix[3];
-          mvPosition.xy+=position.xy*vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
-          gl_Position=projectionMatrix*mvPosition;
-        `)}
+        m.onBeforeCompile=billboard
       }
       add(geo.panel,xx,Y,zz,3.24*size,2.86*size,1,0xffffff,a,0,0,m)
     }
@@ -111,6 +132,7 @@ export function makeKit(group,models={},cache=new Map(),signSize=512){
     return m
   }
   function finish(){
+    if(street)addSignSheets(T,group,signs,signSize);
     for(const {g,m,arr} of batches.values()){
       const mesh=new T.InstancedMesh(g,m,arr.length);
       arr.forEach(([mat,color],i)=>{mesh.setMatrixAt(i,mat);mesh.setColorAt(i,color)});

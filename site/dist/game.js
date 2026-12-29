@@ -340,7 +340,13 @@ function updateCamera(dt){
     aside=mix(aside,turn*.165,1-Math.exp(-5.6*dt))
   }else aside=0;
   const orbit=yaw+aside,dx=sin(orbit),dz=cos(orbit);
-  for(let s=.28;s<radius;s+=.145)if(roomKit?(abs(pos.x+s*dx)>5.85||pos.z+s*dz< -5.8):blocked(pos.x+s*dx,pos.z+s*dz,true)){d=s-.13;break}
+  for(let s=.28;s<radius;s+=.145){
+    const xx=pos.x+s*dx,zz=pos.z+s*dz;
+    const hit=roomKit?(abs(xx)>5.85||zz< -5.8):blocked(xx,zz,true);
+    // Keep the lens clear of a lantern or hanging sign. A shop fitting at
+    // shoulder height alone shouldn't force first person when passing a door.
+    if(hit||room==='real'&&s>1.82&&extra.underAwning(xx,zz)){d=s-.13;break}
+  }
   camDist=d<camDist?Math.max(.36,d):mix(camDist,d,1-Math.exp(-10*dt));
   const adj=1-camDist/radius;
   const closeView=1-T.MathUtils.smoothstep(camDist,1.25,2.18);

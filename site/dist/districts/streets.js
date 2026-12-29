@@ -15,6 +15,13 @@ export function face(k, x, z, angle=0) {
     },
     glow(u,y,v,...params){k.glow(...point(u,y,v),...params)},
     sign(t,u,y,v,w,h,bg,fg,lit=false,rotation=0){k.sign(t,...point(u,y,v),w,h,angle+rotation,bg,fg,lit)},
+    // Projecting decorations can intercept a camera orbit even though the
+    // wall itself is clear. Keep this envelope out of foot and NPC collision.
+    shade(u,width,reach){
+      if(!k.awnings)return;
+      const [a,,b]=point(u,0,0);
+      k.awnings.push({x:a,z:b,c,s,width:width/2+.072,reach})
+    },
     wall(u,v,w,d,h=3){
       const [a,,b]=point(u,0,v);
       k.wall(a,b,Math.abs(c)*w+Math.abs(s)*d,Math.abs(c)*d+Math.abs(s)*w,h)
@@ -43,6 +50,7 @@ export function canopy(p,u,y,v,width,color,depth=.94,n=11){
 // either direction along a lane.
 export function blade(p,t,u,y,width,height,bg,fg){
   const a=.21+width/2;
+  if(y-height/2<2.86)p.shade(u,.231,.29+width);
   for(const s of [-1,1])p.box(u,y+s*height*.35,a,.055,.066,width+.5,iron);
   p.box(u,y,a,.2,height+.123,width+.123,ink);
   for(const s of [-1,1])p.sign(t,u+.105*s,y,a,width,height,bg,fg,true,s*half);

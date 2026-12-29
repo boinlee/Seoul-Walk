@@ -1,4 +1,5 @@
 // Small-shop frontage in local coordinates, shared by illustrated and OSM streets.
+import {craftShop,craftWindow} from './northshops.js';
 import {eastShop,eastWindow} from './eastshops.js';
 import {westShop,windowStock} from './westshops.js';
 import {face,ink,iron,wood,cream,brass,canopy,blade,planter,display,storefront,strand,half} from './streets.js';
@@ -63,8 +64,9 @@ export function lantern(p,u,y,v,hue=0xff8a50){
 export function shop(k,x,z,angle,w,n,theme,full=true){
   const p=face(k,x,z,angle),[c,glass,bg,fg]=colorOf(theme,n);
   const local=eastShop(x,z,n)||westShop(x,z,n);
-  const name=local?.name||(n%12<6?rows:more)[theme][n%6];
   const trad=!local&&[0,1,4].includes(theme),neon=theme===5||theme===7||!!local;
+  const craft=trad&&k.awnings&&craftShop(x,z,n,angle,k.craftNames??=new Set());
+  const name=local?.name||craft?.name||(n%12<6?rows:more)[theme][n%6];
   k.pool(x+Math.sin(angle)*.75,z+Math.cos(angle)*.75,angle,w*1.78,6.13,neon?(n%2?0xff705e:0x76becc):0xffae52);
   const frame=trad?0x5e332a:theme===8?iron:c;
   p.box(0,1.652,-.042,w,3.304,.164,frame);
@@ -75,6 +77,7 @@ export function shop(k,x,z,angle,w,n,theme,full=true){
     display(p,a,width,frame,glass);
     if(local?.item)eastWindow(p,a,width,local,s);
     else if(local)windowStock(p,a,width,local,s);
+    else if(craft)craftWindow(p,a,width,craft.kind,s,n);
     else if(full&&width>1.26)rack(p,a,n+(s>0?2:0),(n+theme+(s>0?1:0))%3);
     p.box(s*(w*.5-.071),1.568,.151,.137,3.135,.223,trad?wood:iron);
     if(full&&s===-1)planter(p,s*(w/2-.31),.482,.288,palette[n%6])
@@ -82,7 +85,7 @@ export function shop(k,x,z,angle,w,n,theme,full=true){
   // The projecting canvas can hide the walker even when the wall is clear.
   // Store its exact orientation for the camera. Leave the pavement walkable.
   const reach=trad?1.13:local&&[0,2,6,7,9,11].includes(n)?1.03:n%3!==1?1.126:.862;
-  k.awnings?.push({x,z,c:Math.cos(angle),s:Math.sin(angle),width:w/2+.09,reach});
+  p.shade(0,w,reach);
   const signWidth=Math.min(w-.242,4.81);
   p.box(0,2.942,.142,w-.092,.915,.232,ink);
   p.sign(name,0,2.945,.274,signWidth,.801,bg,fg,neon);
@@ -110,12 +113,12 @@ export function shop(k,x,z,angle,w,n,theme,full=true){
   if(full&&n%4===2){
     const u=w*.317;
     p.box(u,.558,.605,.85,1.114,.082,wood);
-    p.sign(local?.caption||'새로 나온\n이야기',u,.661,.665,.749,.815,'#824444','#ffecb9')
+    p.sign(local?.caption||craft?.caption||'새로 나온\n이야기',u,.661,.665,.749,.815,'#824444','#ffecb9')
   }
   if(full&&n%3===0){
     const u=w*.338;
     p.box(u,.499,.68,.62,.944,.092,wood,0,-.126);
-    p.sign(local?.caption||['오늘의 메뉴\n커피  ·  차','문 열었어요','골목 전시\n무료 관람','오늘의 추천'][Math.floor(n/3)%4],u,.56,.82,.557,.726,'#263f3c','#fff4cf');
+    p.sign(local?.caption||craft?.caption||['오늘의 메뉴\n커피  ·  차','문 열었어요','골목 전시\n무료 관람','오늘의 추천'][Math.floor(n/3)%4],u,.56,.82,.557,.726,'#263f3c','#fff4cf');
     for(const s of [-1,1])p.rod([u+.26*s,.91,.648],[u+.26*s,.022,.322],.034,wood)
   }
 }

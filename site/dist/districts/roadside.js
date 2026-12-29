@@ -3,6 +3,7 @@ import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
 import {deck,handrail,ordinaryRail,bridgeLamp} from './riverart.js';
 import {exhibit,stationBay} from './arcade.js';
 import {roadsideTransit} from './stops.js';
+import {gallery} from './gallery.js';
 import {plazas} from './plazas.js';
 import {promenade} from './promenade.js';
 import {shop,cart,lightWalk,lantern} from './streetlife.js';
@@ -28,6 +29,7 @@ function board(p,name){
 // Small tea windows and book counters fit where a full awning would span the lane.
 function teaWindow(k,p,id,w,clearance){
   const names=['매듭','소반','한지','다과','필름','다실','꽃집','책방'];
+  p.shade(0,2.58,.46);
   const index=id%names.length,trim=[0x394f4b,0x752e37,0x634338,0x35465a][index%4];
   const cloth=['#265c53','#8c3736','#684133','#2d4658'][index%4];
   p.box(0,1.39,.066,2.46,2.69,.145,trim);
@@ -112,6 +114,12 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     for(const s of lines){
       if(s.l<4.12)continue;
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
+      // Broad north-facing wall at the elbow of Yulgok-ro 6-gil.
+      if(f.id===14525000&&nz<-.95&&s.l>12){
+        const x=s.x+s.dx/2,z=s.z+s.dz/2;
+        if(owns(x,z))gallery(k,x,z,angle,s.l);
+        continue
+      }
       if(f.name==='건대입구'){
         const n=ceil(s.l/7.15),w=s.l/n;
         for(let i=0;i<n;i++){
@@ -124,11 +132,16 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       for(let j=0;j<count;j++){
         const t=(j+.5)/count,x=s.x+t*s.dx+nx*.096,z=s.z+t*s.dz+nz*.096;
         if(!owns(x,z))continue;
+        if(f.id===14171500&&nz<-.95&&s.l>4.2){
+          teaWindow(k,face(k,x,z,angle),x>7877?5:2,w,1.2);continue
+        }
         const hit=nearestRoad(x,z,roads);
         if(hit&&hit.d<5.8&&nx*hit.dx+nz*hit.dz>hit.d*.35&&f.h<9&&
            ((theme===4&&districtDist<164)||(theme===0&&districtDist<460))){
           const p=face(k,x,z,angle),top=Math.min(3.59,f.h);
           if(hit.d<1.65){
+            p.shade(0,w,.227);
+            if(w>4.4)p.shade(w*.33,.452,.61);
             p.box(0,top-.32,.16,w,.17,.45,wood);
             p.box(0,top-.14,.175,w+.07,.179,.63,0x433a4b,0,.235);
             for(let m=-w/2;m<w/2;m+=.191)p.rod([m,top+.042,-.08],[m,top-.17,.52],.087,0x534953);
@@ -164,6 +177,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const crossings=transit.filter(s=>s.parts),stops=transit.filter(s=>!s.parts);
   const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(f.length>16?2.89:f.length>9?2.41:2.08)));
   const fits=(x,z,gap=2.9)=>{
+    // Keep the picture plane clear between the photo stop and the screen.
+    if(z>1510&&z<1529&&x>7890&&x<7905)return false;
     if(!owns(x,z)||onStripes(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
     // Keep the sightline to the narrow bus sign clear along the curb.
     if(stops.some(s=>hypot(x-s.x,z-s.z)<6.84&&

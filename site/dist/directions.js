@@ -86,7 +86,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(auto)toggle();
     if(view?.target){
       const [x,z]=view.target;
-      ctx.setLook(atan2(pos.x-x,pos.z-z),-.167)
+      ctx.setLook(atan2(pos.x-x,pos.z-z),view.pitch??-.167)
     }
     remember();ctx.photo(true)
   }
@@ -99,11 +99,11 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const photo=distance(spots[i])<8.5;
     if(photo&&!wasNear&&!diary.realPhotos.includes(i))toast('숨은 사진 지점  ·  카메라로 담아 보세요.',2600);
     wasNear=photo;
-    const scene=viewpoints.find(c=>distance(c.spot)<(c.target?13:17));
+    const scene=viewpoints.find(c=>distance(c.spot)<(c.radius??(c.target?13:17)));
     const fresh=scene&&!(scene.target?diary.landmarkPhotos:diary.riverPhotos).includes(scene.name);
     if(fresh&&view!==scene)toast(scene.name+(scene.target?'  ·  건축 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
-    space.viewpoint=fresh?{label:scene.target?'DDP 사진 찍기':'한강 사진 찍기',open:frameView}:null;
+    space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
     if(t>=record){record=t+4;remember()}
@@ -126,11 +126,14 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   space.steer=(dt,manual,sprint,drag)=>{
     if(!space.route)return;
     if(manual){auto=false;last=-1}
-    while(distance(next())<(auto?.03:1.65)){
+    // Pausing just before a corner is not a shortcut. Only widen the
+    // waypoint tolerance while the player is actively steering by hand.
+    while(distance(next())<(manual?1.65:.03)){
       if(step===route.legs[leg].end&&arrive())return
       step++;stall=0
     }
     if(!auto){
+      if(!manual)return;
       // When a walker cuts across a plaza, rejoin the next few waypoints.
       for(let n=step+1;n<Math.min(step+9,route.legs[leg].end+1);n++)
         if(distance(route.points[n])<2.1)step=n;

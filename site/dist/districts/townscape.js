@@ -1,6 +1,7 @@
 // Ground layers are drawn north-up in metres. Cut the river out of the paving
 // before drawing the bridges, so water animation and walking share one shore.
 import * as T from 'three';
+import {paperHouse,eaves,roofMap} from './hanok.js';
 import {designPlaza} from './designplaza.js';
 import {markings} from './transit.js';
 import {cell,segments} from './geography.js';
@@ -119,30 +120,27 @@ function facade(style){
   walls.width=walls.height=lights.width=lights.height=256;
   const g=walls.getContext('2d'),e=lights.getContext('2d');
   function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
-  const brick=style===2,hanok=style===3;
-  rect(0,0,256,256,brick?'#d98968':hanok?'#ffebcb':'#f8dfce');
+  const brick=style===2;
+  rect(0,0,256,256,brick?'#d98968':'#f8dfce');
   if(brick)for(let j=0;j<32;j++)for(let i=-1;i<10;i++)rect(i*28+14*(j%2),8*j,27,7,['#c56950','#bb6148','#cf7358','#c36953'][(i*3+j*7+4)%4]);
-  for(let j=0;j<2;j++){
+  if(style===3)paperHouse(walls,lights);
+  else for(let j=0;j<2;j++){
     const y=j*128;
-    rect(0,y,256,8,hanok?'#5d3732':'#927468');
+    rect(0,y,256,8,'#927468');
     rect(0,y+8,256,4,'#ffdfbf');
     for(let i=0;i<2;i++){
-      const x=i*128,lit=i!==j||hanok;
-      if(hanok)rect(x,y,9,128,'#623733');
-      const w=hanok?102:85,h=hanok?86:69,a=x+(128-w)/2,b=y+17;
+      const x=i*128,lit=i!==j;
+      const w=85,h=69,a=x+(128-w)/2,b=y+17;
       rect(a-4,b-4,w+8,h+10,'#4a3641');rect(a-1,b-1,w+2,h+2,'#a08980');
       const gradient=g.createLinearGradient(a,b,a,b+h);
       gradient.addColorStop(0,lit?'#bc7867':'#4a5067');gradient.addColorStop(1,lit?'#ffd89d':'#8ca3ae');
       rect(a,b,w,h,gradient);
       if(lit){e.fillStyle='#fdad5b';e.fillRect(a,b,w,h)}
-      for(let k=1;k<(hanok?6:2);k++){
-        const u=a+w*k/(hanok?6:2);rect(u-1.6,b,3.2,h,'#533941');e.clearRect(u-2,b,4,h)
-      }
-      for(const k of hanok?[.19,.5,.81]:[.26]){
-        rect(a,b+h*k,w,3.4,'#523e43');e.clearRect(a,b+h*k,w,3.4)
-      }
+      const u=a+w/2;
+      rect(u-1.6,b,3.2,h,'#533941');e.clearRect(u-2,b,4,h);
+      rect(a,b+h*.26,w,3.4,'#523e43');e.clearRect(a,b+h*.26,w,3.4);
       rect(a-5,b+h+4,w+10,3.6,'#ffdfbe');
-      if(!hanok&&i===j){
+      if(i===j){
         rect(a+w-29,b+h+11,30,18,'#827c83');rect(a+w-28,b+h+11,27,15,'#ddc8bb');
         for(let h1=0;h1<4;h1++)rect(a+w-23,b+h+14+3*h1,16,1.4,'#795e5b')
       }
@@ -153,6 +151,7 @@ function facade(style){
 export function architecture(){
   const materials=Array.from({length:4},(_,i)=>facade(i));
   materials.push(new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true}));
+  materials.push(new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true,map:texture(roofMap())}));
   // A large building can cover the walker while the cell containing its
   // centre is out of range. Give every intersecting cell a reference to the
   // same mesh. Release it only after the last such cell leaves the scene.
@@ -180,8 +179,7 @@ export function architecture(){
 export function buildings(features,materials){
   const group=new T.Group(),batches=materials.map(()=>({v:[],uv:[],rgb:[]}));
   const colors=[0xffdfc8,0xe4dacb,0xffede0,0xf7c5ad,0xccbdb5,0xd8cebd,0xebe3dc,0xe9c5b6];
-  const slate=new T.Color(0x494154),tile=new T.Color(0x665468);
-  const plain=[0,0];
+  const slate=new T.Color(0x494154);
   function tri(batch,c,a,b,d,u,v,w){
     batch.v.push(...a,...b,...d);batch.uv.push(...u,...v,...w);
     for(let i=0;i<3;i++)batch.rgb.push(c.r,c.g,c.b)
@@ -194,20 +192,17 @@ export function buildings(features,materials){
     const c=new T.Color(colors[Math.floor(f.id/100)%colors.length]),batch=batches[style],roof=batches[4];
     const repeat=style===1?8:2;
     const rings=[f.p,...f.holes],levels=Math.max(1,Math.round(h/3.48))/repeat;
-    for(const ring of rings)for(const s of segments(ring,true)){
-      const x=s.x,z=s.z,X=x+s.dx,Z=z+s.dz,w=Math.max(1,Math.round(s.l/3.18))/repeat;
-      const a=[x,0,z],b=[X,0,Z],d=[X,h,Z],e=[x,h,z];
-      tri(batch,c,a,b,d,[0,0],[w,0],[w,levels]);tri(batch,c,d,e,a,[w,levels],[0,levels],[0,0]);
-      if(style===3){
-        const dx=s.dx/s.l,dz=s.dz/s.l;
-        const A=[x+dz*.53,h-.18,z-dx*.53],B=[X+dz*.53,h-.18,Z-dx*.53],D=[X,h+.19,Z],E=[x,h+.19,z];
-        const C=[x-dz*.53,h-.18,z+dx*.53],F=[X-dz*.53,h-.18,Z+dx*.53];
-        tri(roof,tile,C,F,D,plain,plain,plain);tri(roof,tile,C,D,E,plain,plain,plain);
-        tri(roof,slate,A,B,D,[0,0],[0,0],[0,0]);tri(roof,slate,A,D,E,[0,0],[0,0],[0,0])
+    for(const [i,ring] of rings.entries()){
+      const lines=segments(ring,true);
+      if(style===3)eaves(lines,h,i>0,batches[5],tri);
+      for(const s of lines){
+        const x=s.x,z=s.z,X=x+s.dx,Z=z+s.dz,w=Math.max(1,Math.round(s.l/3.18))/repeat;
+        const a=[x,0,z],b=[X,0,Z],d=[X,h,Z],e=[x,h,z];
+        tri(batch,c,a,b,d,[0,0],[w,0],[w,levels]);tri(batch,c,d,e,a,[w,levels],[0,levels],[0,0])
       }
     }
     const [outer,...holes]=rings.map(p=>p.map(([x,z])=>new T.Vector2(x,z)));
-    const verts=[outer,...holes].flat().map(v=>[v.x,h,v.y]);
+    const verts=[outer,...holes].flat().map(v=>[v.x,style===3?h+.52:h,v.y]);
     for(const [i,j,k] of T.ShapeUtils.triangulateShape(outer,holes))tri(roof,slate,verts[i],verts[j],verts[k],[0,0],[0,0],[0,0])
   }
   batches.forEach(({v,uv,rgb},i)=>{
