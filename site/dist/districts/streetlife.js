@@ -149,7 +149,6 @@ function counter(p,kind){
 }
 export function cart(k,x,z,a,n=0){
   const kind=n%4,p=face(k,x,z,a),c=[0xd75c42,0x28706a,0xc25468,0xbe7829][kind];
-  k.stalls?.push({x,z,kind});
   p.box(0,.63,0,2.671,.766,1.326,c);
   for(const side of [-1,1]){
     p.box(0,1.057,side*.542,2.838,.104,.387,0xf0c58b);
@@ -166,7 +165,8 @@ export function cart(k,x,z,a,n=0){
     lantern(p,side*1.238,1.786,side*.744,kind%2?0xffc979:0xff8d42)
   }
   counter(p,kind);k.pool(x,z,a,5.58,5.58,0xffb861);
-  p.wall(0,0,2.77,1.41,2.4)
+  p.wall(0,0,2.77,1.41,2.4);
+  k.stalls?.push({x,z,kind,wall:k.walls.at(-1)})
 }
 
 export function lightWalk(k,x,z,dx,dz,width,n=0,flag=false){

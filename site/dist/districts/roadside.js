@@ -1,5 +1,6 @@
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
+import {plazas} from './plazas.js';
 import {promenade} from './promenade.js';
 import {shop,cart,lightWalk,lantern} from './streetlife.js';
 import {segments,lineDistance,contains,nearest,obstructed} from './geography.js';
@@ -127,7 +128,7 @@ export function furnish(k,features,X,Z,width,points){
   }
   const fits=(x,z,gap=2.9)=>{
     if(!owns(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
-    for(const r of roads)if(lineDistance(x,z,r.line)<Math.min(2.55,r.f.width*.42+.43))return false;
+    for(const r of roads)if(lineDistance(x,z,r.line)<(r.f.type===0?r.f.width*.5+.48:Math.min(2.55,r.f.width*.42+.43)))return false;
     occupied.push([x,z]);return true
   };
   // Sample by arc length along each way, not once per vertex. This prevents
@@ -225,4 +226,5 @@ export function furnish(k,features,X,Z,width,points){
       for(let j=-2;j<=2;j++)k.ball(x+.43*j,.265,z+rand(-.42,.42),.6,rand(.29,.67),.56,j%2?0x7e8946:0x9c9e51)
     }
   }
+  if(stores.length<5)plazas(k,features,roads,points,occupied,owns)
 }

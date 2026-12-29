@@ -15,7 +15,16 @@ const booths=[
     ['자두 에이드','얼음 사이로 붉은 물이 번져요. 컵을 돌리니 해 질 녘 하늘과 같은 색이에요.']],
   ['군밤','해솔','톡, 하고 껍질이 벌어졌네요. 한 봉지 담아 드릴까요?',
     ['따끈한 군밤','두 손으로 종이봉투를 쥐고 있으니 손끝부터 따뜻해졌어요.'],
-    ['꿀밤 꼬치','불에 살짝 그을린 밤에 꿀이 얇게 입혀졌어요. 한 알씩 빼 먹으며 걸어요.']]
+    ['꿀밤 꼬치','불에 살짝 그을린 밤에 꿀이 얇게 입혀졌어요. 한 알씩 빼 먹으며 걸어요.']],
+  ['책방','서진','가벼운 책 한 권 들고 가세요. 어느 쪽이 더 궁금해요?',
+    ['골목 시집','한 페이지마다 동네 이름이 하나씩 적혀 있어요. 오늘 걸어온 길을 먼저 펼쳤어요.'],
+    ['손바닥 지도책','모퉁이마다 연필로 그린 작은 고양이가 숨어 있어요.']],
+  ['사진전','우진','빛이 들어오는 시간마다 같은 골목도 달라지더라고요. 엽서 한 장 골라 보세요.',
+    ['해 질 녘 엽서','건물 사이로 길게 늘어진 그림자가 익숙해요.'],
+    ['푸른 밤 엽서','남색 하늘 아래 가게마다 다른 불빛이 켜졌어요.']],
+  ['도예','지운','방금 가마에서 꺼냈어요. 손에 편하게 잡히는 그릇이 있나요?',
+    ['비취색 찻잔','손가락 끝에 잔잔한 물결처럼 유약 자국이 느껴져요.'],
+    ['매화 종지','작은 꽃잎 다섯 장이 접시 가장자리를 감싸고 있어요.']]
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -24,8 +33,8 @@ export function streetMarket(ctx,space,pause){
   function greet(stall){
     pause();
     const [name,merchant,intro,...choices]=booths[stall.kind];
-    const place=space.road||name+' 노점';
-    const panel=ctx.modal(merchant,'dialog',place+' · '+name);
+    const place=stall.title||space.road||name+' 노점';
+    const panel=ctx.modal(merchant,'dialog',stall.title||place+' · '+name);
     panel.append(el('p',intro));
     const row=el('div','','reply');panel.append(row);
     choices.forEach(([item,line],i)=>btn(item,()=>{
@@ -50,7 +59,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7][s.kind]);
       actor.position.set(s.x,.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -60,7 +69,7 @@ export function streetMarket(ctx,space,pause){
     const {s}=nearest;
     // Ignore the cart's own footprint, but never talk through a shop wall.
     for(let j=.15;j<.86;j+=.15){
-      if(nearest.d*(1-j)>1.7&&space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true))return
+      if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
     }
     space.stall={label:booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
   }

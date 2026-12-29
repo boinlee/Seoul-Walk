@@ -73,14 +73,52 @@ function ground(features,x,z,cache){
   mesh.receiveShadow=true;return mesh
 }
 
+// Curtain walls use eight storeys per repeat. The evening offices are grouped
+// in suites, so distant towers do not turn into a bright checkerboard.
+function curtainWall(){
+  const c=document.createElement('canvas'),lit=document.createElement('canvas');
+  c.width=c.height=lit.width=lit.height=512;
+  const g=c.getContext('2d'),e=lit.getContext('2d');
+  g.fillStyle='#55495e';g.fillRect(0,0,512,512);
+  for(let j=0;j<8;j++){
+    const y=j*64;
+    for(let i=0;i<8;i++){
+      const x=i*64,q=(i*47+j*123+i*j*19)%29;
+      const occupied=((j*3+Math.floor((i+j%2)/2)*11+j*j*7)%17)<6;
+      const grad=g.createLinearGradient(x,y,x+12,y+56);
+      grad.addColorStop(0,['#738099','#94899e','#767c94','#6a708e'][q%4]);
+      grad.addColorStop(1,['#e9bcac','#cec2be','#e5b5a2','#b9adbb'][q%4]);
+      g.fillStyle=grad;g.fillRect(x+2,y+4,60,55);
+      if(occupied){
+        e.fillStyle=q%3?'#ffbb73':'#ffd7a0';e.fillRect(x+3,y+5,58,52);
+        e.clearRect(x+3,y+5,58,q%4*6);
+        e.clearRect(x+32,y+4,2,56)
+      }
+      g.fillStyle='rgba(255,232,207,.44)';g.fillRect(x+2,y+5,60,2);
+      g.fillStyle='#635b6b';g.fillRect(x+31,y+4,2,55);
+      if(q%3===1){
+        g.fillStyle='#8d8592';g.fillRect(x+2,y+13,60,2);
+        e.clearRect(x+2,y+13,60,2)
+      }
+      if(q%5===0){
+        g.fillStyle='#68596a';g.fillRect(x+2,y+51,60,8);e.clearRect(x+2,y+51,60,8)
+      }
+      if(i%4===0){g.fillStyle='#e5c4ac';g.fillRect(x,y,5,64)}
+    }
+    g.fillStyle=j%4===0?'#e2b697':'#84758a';g.fillRect(0,y+60,512,j%4===0?4:2)
+  }
+  return new T.MeshLambertMaterial({side:T.DoubleSide,map:texture(c),vertexColors:true,emissive:0xffffff,emissiveMap:texture(lit)})
+}
+
 // A repeating two-storey shop-house elevation. Only the amber panes emit light.
 function facade(style){
+  if(style===1)return curtainWall();
   const walls=document.createElement('canvas'),lights=document.createElement('canvas');
   walls.width=walls.height=lights.width=lights.height=256;
   const g=walls.getContext('2d'),e=lights.getContext('2d');
   function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
-  const brick=style===2,hanok=style===3,glass=style===1;
-  rect(0,0,256,256,brick?'#d98968':hanok?'#ffebcb':glass?'#9da8ba':'#f8dfce');
+  const brick=style===2,hanok=style===3;
+  rect(0,0,256,256,brick?'#d98968':hanok?'#ffebcb':'#f8dfce');
   if(brick)for(let j=0;j<32;j++)for(let i=-1;i<10;i++)rect(i*28+14*(j%2),8*j,27,7,['#c56950','#bb6148','#cf7358','#c36953'][(i*3+j*7+4)%4]);
   for(let j=0;j<2;j++){
     const y=j*128;
@@ -89,7 +127,7 @@ function facade(style){
     for(let i=0;i<2;i++){
       const x=i*128,lit=i!==j||hanok;
       if(hanok)rect(x,y,9,128,'#623733');
-      const w=glass?118:hanok?102:85,h=glass?106:hanok?86:69,a=x+(128-w)/2,b=y+17;
+      const w=hanok?102:85,h=hanok?86:69,a=x+(128-w)/2,b=y+17;
       rect(a-4,b-4,w+8,h+10,'#4a3641');rect(a-1,b-1,w+2,h+2,'#a08980');
       const gradient=g.createLinearGradient(a,b,a,b+h);
       gradient.addColorStop(0,lit?'#bc7867':'#4a5067');gradient.addColorStop(1,lit?'#ffd89d':'#8ca3ae');
@@ -102,7 +140,7 @@ function facade(style){
         rect(a,b+h*k,w,3.4,'#523e43');e.clearRect(a,b+h*k,w,3.4)
       }
       rect(a-5,b+h+4,w+10,3.6,'#ffdfbe');
-      if(!glass&&!hanok&&i===j){
+      if(!hanok&&i===j){
         rect(a+w-29,b+h+11,30,18,'#827c83');rect(a+w-28,b+h+11,27,15,'#ddc8bb');
         for(let h1=0;h1<4;h1++)rect(a+w-23,b+h+14+3*h1,16,1.4,'#795e5b')
       }
@@ -132,9 +170,10 @@ export function buildings(features,materials){
     const old=h<8.5&&((x-7484)**2+(z-793)**2<470**2||(x-7908)**2+(z-1806)**2<156**2||x>6500&&x<7090&&z<1562);
     const style=old?3:h>28?1:x>13000&&x<14500&&h<24?2:f.style;
     const c=new T.Color(colors[Math.floor(f.id/100)%colors.length]),batch=batches[style],roof=batches[4];
-    const rings=[f.p,...f.holes],levels=Math.max(1,Math.round(h/3.48))/2;
+    const repeat=style===1?8:2;
+    const rings=[f.p,...f.holes],levels=Math.max(1,Math.round(h/3.48))/repeat;
     for(const ring of rings)for(const s of segments(ring,true)){
-      const x=s.x,z=s.z,X=x+s.dx,Z=z+s.dz,w=Math.max(1,Math.round(s.l/3.18))/2;
+      const x=s.x,z=s.z,X=x+s.dx,Z=z+s.dz,w=Math.max(1,Math.round(s.l/3.18))/repeat;
       const a=[x,0,z],b=[X,0,Z],d=[X,h,Z],e=[x,h,z];
       tri(batch,c,a,b,d,[0,0],[w,0],[w,levels]);tri(batch,c,d,e,a,[w,levels],[0,levels],[0,0]);
       if(style===3){

@@ -35,6 +35,8 @@ node tests/real-network.mjs
 node tests/turns.mjs
 node tests/directions.cjs
 node tests/market.cjs
+node tests/plazas.cjs
+node tests/wangsimni.cjs
 node tests/courseplan.mjs
 node tests/through.cjs
 node tests/waypoint.cjs
@@ -61,3 +63,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `tests/through.cjs`는 터치 화면에서 목적지 선택, 반대 방향, 직접 보행, 저장과 안내 종료를 확인한다.
 - `tests/waypoint.cjs`는 청계천에서 성수로 출발해 을지로를 지난 뒤 새로고침하고 도장과 다음 구간을 확인한다. 시간 가속 없이 프레임 간격과 자바스크립트 힙 용량을 기록한다. 브라우저 에뮬레이션 수치는 실제 휴대폰 성능을 나타내지 않는다.
 - `LINKED=1`로 실행한 `tests/streets.cjs`는 전체 구간을 따라가며 각 도장과 최종 도착을 확인한다.
+
+## 도로변 가구와 장터
+
+`tests/plazas.cjs`는 게임 스크립트를 바꾸지 않고 청계천, 을지로, 홍대 출발점에서 각각 터치로 카메라를 돌리고 조이스틱으로 접근해 전시, 도예, 책방 기념품을 확인한다. `tests/wangsimni.cjs`는 로컬에서 을지로부터 성수 방향으로 이동하며 왕십리로의 세 지점을 촬영한다. 긴 접근 구간에 추가 보행 계산을 적용하고 관찰 지점 부근에서 속도를 낮춰 같은 좌표에 멈춘다. 캐릭터의 위치나 시야를 직접 설정하지 않는다.

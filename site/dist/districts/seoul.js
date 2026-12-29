@@ -104,13 +104,20 @@ export async function createSeoul(ctx,points,origin,saved){
     for(const q of wantLand)if(q.d<148)build(q,false);
     for(const q of wantProps)if(q.d<60)build(q,true)
   }catch(err){dispose();throw err}
-  function blocked(x,z,cam=false){
+  function blocked(x,z,cam=false,ignore=null){
     if(x<1||z<1||x>=extent[0]-1||z>=extent[1]-1)return !cam;
     const block=land.get(index(x,z,cell));
     if(!block)return !cam;
     if(obstructed(block.features,x,z,cam))return true;
-    const k=props.get(index(x,z,lot));
-    if(!k?.walls.some(([a,b,c,d,h])=>(!cam||h>=2)&&x>a-.19&&x<c+.19&&z>b-.19&&z<d+.19))return false;
+    // The centre of a stall may belong to a different 48 m cell from
+    // the counter edge. Test only cells within the biggest prop radius.
+    let hit=false;
+    for(let i=floor((x-4)/lot);i<=floor((x+4)/lot)&&!hit;i++)
+      for(let j=floor((z-4)/lot);j<=floor((z+4)/lot)&&!hit;j++){
+        const walls=props.get(i+'-'+j)?.walls;
+        if(walls)hit=walls.some(w=>w!==ignore&&(!cam||w[4]>=2)&&x>w[0]-.19&&x<w[2]+.19&&z>w[1]-.19&&z<w[3]+.19)
+      }
+    if(!hit)return false;
     if(cam)return true;
     // Oblique carts have conservative box bounds. Preserve the mapped path
     // and its approach even if the corner of one of these boxes overlaps it.
