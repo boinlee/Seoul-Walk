@@ -48,23 +48,23 @@ function draw(canvas,lines,points,selected,route,here,zoom,choose){
   }
 }
 export function realAtlas(ctx){
-  let loading=false;
+  let request=0;
   async function start(i,entry=null,button,saved){
-    if(loading)return;
-    loading=true;
+    const ticket=++request;
     if(button){button.disabled=true;button.textContent='골목을 불러오는 중…'}
     let space;
     try{
       const [{createSeoul},data]=await Promise.all([import('./districts/seoul.js'),routes()]);
       space=await createSeoul(ctx,data.points,i,saved);
-      if(button&&!button.isConnected){space.dispose();return}
+      if(ticket!==request||button&&!button.isConnected){space.dispose();return}
       navigation(ctx,space,data,i,entry,map,saved);
       await ctx.enter('real',space);
       if(ctx.extra()===space)space.activate();else space.dispose()
     }catch(e){
+      if(ticket!==request||button&&!button.isConnected)return;
       console.error(e);if(button?.isConnected){button.disabled=false;button.textContent='다시 시도하기'}
       ctx.toast('지도를 열지 못했어요. 연결을 확인하고 다시 시도해 주세요.',4000)
-    }finally{loading=false}
+    }
   }
   async function map(){
     const active=ctx.room()==='real'?ctx.extra():null;

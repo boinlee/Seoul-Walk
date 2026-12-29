@@ -1,0 +1,28 @@
+/* Simulate a dropped tile and a stale reply when a new street is selected. */
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+  try{
+    const p=await browser.newPage({viewport:{width:412,height:860},hasTouch:true,isMobile:true});
+    const errors=[];p.on('pageerror',e=>errors.push(e.message));
+    let attempts=0;
+    await p.route('**/assets/seoul/8-2.json',r=>++attempts===1?r.abort('connectionreset'):r.continue());
+    await p.goto((process.env.BASE_URL||'http://127.0.0.1:8945/')+'?map=seoul');
+    await p.waitForSelector('#loader',{state:'hidden',timeout:50000});
+    async function start(i){
+      await p.locator('.starts button').nth(i).tap();await p.locator('.courseList .main').tap()
+    }
+    await start(5);await p.waitForSelector('#osmCredit');assert.equal(attempts,2);
+    assert.match(await p.locator('#district').textContent(),/을지로/);
+    let release,arrived;
+    const hold=new Promise(r=>release=r),sent=new Promise(r=>arrived=r);
+    await p.route('**/assets/seoul/17-8.json',async r=>{arrived();await hold;await r.continue()});
+    await p.tap('#openMap');await start(9);
+    await Promise.race([sent,p.waitForTimeout(5000).then(()=>{throw Error('tile request missing')})]);
+    await start(4);await p.waitForSelector('#overlay',{state:'hidden'});release();
+    await p.waitForTimeout(1600);
+    assert.match(await p.locator('#district').textContent(),/익선동/);assert.deepEqual(errors,[]);
+    console.log('PASS · retried dropped tile and ignored stale start')
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

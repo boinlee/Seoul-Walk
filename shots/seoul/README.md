@@ -37,6 +37,14 @@ PC에서 각 코스를 선택하고 키보드로 출발한 뒤 게임의 **따�
 
 [을지로에서 성수로 걷는 길](east.jpg) · [을지로의 비](euljiro-rain.jpg) · [익선동 밤 산책](lanterns.jpg) · [광화문에 내리는 눈](snow.jpg)
 
+## 공개판에서 청계천부터 을지로까지
+
+휴대폰 가로 화면을 에뮬레이션한 Chromium에서 공개 주소로 들어가 **달리기**와 **따라 걷기**를 터치했습니다. 별도의 시간 가속 없이 741m를 약 68초에 통과했고 산책 수첩에서 완주 도장을 확인했습니다.
+
+| [청계천 출발](cheonggye-start.jpg) | [을지로 가게들](euljiro-stalls.jpg) | [도착 안내](euljiro-finish.jpg) |
+| --- | --- | --- |
+| ![남은 거리 688m](cheonggye-start.jpg) | ![남은 거리 202m](euljiro-stalls.jpg) | ![741m 완주](euljiro-finish.jpg) |
+
 ## 열 곳의 출발점
 
 [북촌](bukchon.jpg) · [광화문](gwanghwamun.jpg) · [청계천](stream.jpg) · [남산](namsan.jpg) · [익선동](ikseon.jpg) · [을지로](euljiro.jpg) · [한강](yeouido.jpg) · [홍대](hongdae.jpg) · [성수](seongsu.jpg) · [잠실](jamsil.jpg)

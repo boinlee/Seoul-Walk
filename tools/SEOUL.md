@@ -39,3 +39,5 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ```
 
 실제 배포 화면을 검사할 때는 `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/street-ui.cjs`를 사용한다. 이 검사는 내려받은 게임 스크립트를 변경하지 않고 터치로 골목 이동, 대화, 야간 비, 사진 촬영, 앨범과 마지막 위치 복원을 확인한다. 브라우저의 새 임시 프로필을 사용한다.
+
+연결이 불안정한 경우는 `node tests/map-recovery.cjs`로 확인한다. 을지로 타일 요청 한 번을 끊어 재시도를 검사한 뒤 잠실 응답을 보류한 상태에서 익선동을 선택한다. 늦게 들어온 잠실 응답이 현재 위치를 덮어쓰지 않아야 한다.

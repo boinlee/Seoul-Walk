@@ -7,9 +7,19 @@ export function unpack(flat){
   return out
 }
 export async function source(name){
-  const response=await fetch(new URL('../assets/seoul/'+name+'.json',import.meta.url));
-  if(!response.ok)throw Error('서울 지도 '+name+' '+response.status);
-  return response.json()
+  const url=new URL('../assets/seoul/'+name+'.json',import.meta.url);
+  // A dropped mobile request must not leave the start button disabled forever.
+  for(let attempt=0;attempt<2;attempt++){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(url,{signal:controller.signal,cache:attempt?'reload':'default'});
+      if(!response.ok)throw Error('서울 지도 '+name+' '+response.status);
+      return await response.json()
+    }catch(error){
+      if(attempt)throw error;
+      await new Promise(resolve=>setTimeout(resolve,350))
+    }finally{clearTimeout(timer)}
+  }
 }
 export function nearest(points,x,z){
   let area=0,d=Infinity;
