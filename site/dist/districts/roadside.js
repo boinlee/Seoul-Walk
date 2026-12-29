@@ -1,6 +1,7 @@
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
 import {deck,handrail,ordinaryRail,bridgeLamp} from './riverart.js';
+import {exhibit,stationBay} from './arcade.js';
 import {roadsideTransit} from './stops.js';
 import {plazas} from './plazas.js';
 import {promenade} from './promenade.js';
@@ -67,6 +68,25 @@ function nearestRoad(x,z,roads){
 }
 
 export function furnish(k,features,X,Z,width,points,transit=[]){
+  const plaza=features.find(f=>f.name==='동대문디자인플라자');
+  const eaves=plaza&&segments(plaza.p,true);
+  function tree(x,z,size,kind){
+    if(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25)){
+      k.tree(x,z,size,kind);return
+    }
+    // Tree crowns would pierce the swept metal canopy. Fit a low bed of
+    // flower lights here instead, keeping the glazed front and letters clear.
+    for(let i=0;i<19;i++){
+      const a=i*2.4,r=.304*Math.sqrt(i),u=x+r*Math.cos(a),v=z+r*Math.sin(a);
+      const h=.523+.167*Math.cos(i*4.32),light=i%3?0xffebd1:0xffb8aa;
+      k.cyl(u,h/2,v,.012,h,0x427562);
+      k.ball(u,h,v,.112,.077,.112,light,true);
+      if(i%6===0)k.glow(u,h+.063,v,.87,light)
+    }
+    k.pool(x,z,0,4.3,4.3,0xffb695)
+  }
+  const station=features.find(f=>f.kind==='b'&&f.name==='건대입구');
+  const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
   promenade(k,features,owns,X,Z,width,rand);
@@ -85,13 +105,21 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     }
   }
   for(const f of features){
-    if(f.kind!=='b'||f.h<3.1||['광화문','남산서울타워'].includes(f.name))continue;
+    if(f.kind!=='b'||f.h<3.1||['광화문','남산서울타워','동대문디자인플라자'].includes(f.name))continue;
     const theme=nearest(points,f.cx,f.cz),districtDist=hypot(f.cx-points[theme][0],f.cz-points[theme][1]);
     if(theme===1&&f.cx>6470&&f.cx<7110&&f.cz<1612||theme===3&&districtDist<152)continue;
     const lines=segments(f.p,true),sign=Math.sign(lines.reduce((a,s)=>a+s.x*s.dz-s.dx*s.z,0));
     for(const s of lines){
       if(s.l<4.12)continue;
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
+      if(f.name==='건대입구'){
+        const n=ceil(s.l/7.15),w=s.l/n;
+        for(let i=0;i<n;i++){
+          const u=(i+.5)/n,x=s.x+s.dx*u+nx*.093,z=s.z+s.dz*u+nz*.093;
+          if(owns(x,z))stationBay(k,x,z,angle,w,i)
+        }
+        continue
+      }
       const count=Math.min(13,Math.max(1,floor(s.l/5.13))),w=Math.min(7.18,s.l/count-.095);
       for(let j=0;j<count;j++){
         const t=(j+.5)/count,x=s.x+t*s.dx+nx*.096,z=s.z+t*s.dz+nz*.096;
@@ -109,6 +137,10 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
             if(w>4.4)lantern(p,w*.33,top-.75,.323,0xff9152);
             if(hit.d>.82&&hit.d<1.35&&seed%4!==1)teaWindow(k,p,seed,w,hit.d)
           }
+        }
+        if(x>7870&&x<18700&&z>2200&&hit&&hit.d>.39&&hit.d<1.35&&
+          nx*hit.dx+nz*hit.dz>hit.d*.63&&!obstructed(features,x+nx*.17,z+nz*.17)){
+          exhibit(k,x,z,angle,w,floor(f.id/100)+j)
         }
         if(!hit||hit.d<1.35||hit.d>hit.r.f.width/2+10.6||nx*hit.dx+nz*hit.dz<hit.d*.47)continue;
         if(obstructed(features,x+nx*1.19,z+nz*1.19))continue;
@@ -185,7 +217,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       else if(n%5===1||n%5===3)k.lamp(r,t);
       else if(n%9===0)bench(p);
       else if(n%8===4&&f.type!==0)cart(k,r,t,a+(side>0?Math.PI:0),(floor(n/8)+theme)%4);
-      else k.tree(r,t,.68+rand(0,.32),n%4);
+      else tree(r,t,.68+rand(0,.32),n%4);
       if(n%5===0&&f.type!==0&&f.type!==3&&[0,4,5,7,8].includes(theme)){
         const side=f.width/2+.92;
         if(!onStripes(x+dz*side,z-dx*side)&&!onStripes(x-dz*side,z+dx*side))
@@ -193,11 +225,11 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       }
       const b=x+side*dz*(offset+1.52),c=z-side*dx*(offset+1.52);
       if(n%4!==2&&fits(b,c,3.56)){
-        if(n%11===1&&f.type!==0)cafeSet(face(k,b,c,a),0,0,true);
+        if(n%11===1&&f.type!==0)cafeSet(face(k,b,c,a),0,0,shade(b,c));
         else if(n%6===5)cart(k,b,c,a+(side<0?Math.PI:0),floor(n/6));
         else if(n%7===0)bench(face(k,b,c,a));
         else if(n%4===1)planter(face(k,b,c),0,0,.43);
-        else k.tree(b,c,rand(.78,1.18),floor(n/2)%4)
+        else tree(b,c,rand(.78,1.18),floor(n/2)%4)
       }
     }
   }
@@ -224,7 +256,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(!fits(x,z,4.95))continue;
       const a=atan2(hit.dx,hit.dz),p=face(k,x,z,a);
       if(i%3===0&&!nearWater)cart(k,x,z,a,(floor(x/16)+floor(z/16))%4);
-      else if(i%3===1)cafeSet(p,0,0,true);
+      else if(i%3===1)cafeSet(p,0,0,shade(x,z));
       else{
         bench(p);planter(p,-1.56,0,.48);planter(p,1.56,0,.48)
       }
@@ -235,7 +267,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   for(let i=0;i<27;i++){
     const x=X+rand(0,width),z=Z+rand(0,width);
     if((i<5||parks.some(f=>contains(f,x,z)))&&fits(x,z,4.14)){
-      k.tree(x,z,rand(.83,1.37),floor(rand(0,4)));
+      tree(x,z,rand(.83,1.37),floor(rand(0,4)));
       for(let j=-2;j<=2;j++)k.ball(x+.43*j,.265,z+rand(-.42,.42),.6,rand(.29,.67),.56,j%2?0x7e8946:0x9c9e51)
     }
   }

@@ -37,7 +37,7 @@ export function makeKit(group,models={},cache=new Map(),signSize=512){
     const e=new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(up,d.normalize()),'YXZ');
     add(cylinder(),m.x,m.y,m.z,r,l,r,c,e.y,e.x,e.z,lit)
   }
-  function sign(text,x,y,z,w,h,ry=0,bg='#633444',fg='#fff3d4',neon=false){
+  function sign(text,x,y,z,w,h,ry=0,bg='#633444',fg='#fff3d4',neon=false,paint=null){
     const key=[text,bg,fg,w/h,neon].join('|');let material=signs.get(key);
     if(!material){
       const c=document.createElement('canvas'),wide=w>h;
@@ -48,12 +48,15 @@ export function makeKit(group,models={},cache=new Map(),signSize=512){
         b.fillStyle=tint(bg);b.fillRect(0,0,W,H);b.strokeStyle=tint(fg);b.globalAlpha=.62;
         b.lineWidth=Math.max(1,Math.min(W,H)*.014);b.strokeRect(5,5,W-10,H-10);b.globalAlpha=1
       }
-      b.fillStyle=tint(fg);b.textAlign='center';b.textBaseline='middle';
-      if(neon){b.shadowBlur=10;b.shadowColor=tint(fg)}
-      const rows=String(text).split('\n'),step=H*.82/rows.length;
-      for(const [i,s] of rows.entries()){
-        b.font='bold '+Math.min(150,step*.81)+'px "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
-        b.fillText(s,W/2,H/2+step*(i-(rows.length-1)/2)-step*.025,W*.906);
+      if(paint)paint(b,W,H);
+      else{
+        b.fillStyle=tint(fg);b.textAlign='center';b.textBaseline='middle';
+        if(neon){b.shadowBlur=10;b.shadowColor=tint(fg)}
+        const rows=String(text).split('\n'),step=H*.82/rows.length;
+        for(const [i,s] of rows.entries()){
+          b.font='bold '+Math.min(150,step*.81)+'px "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
+          b.fillText(s,W/2,H/2+step*(i-(rows.length-1)/2)-step*.025,W*.906);
+        }
       }
       const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;own.add(map);
       material=new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.19});signs.set(key,material);

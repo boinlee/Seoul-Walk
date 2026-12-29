@@ -1,4 +1,5 @@
 // Small-shop frontage in local coordinates, shared by illustrated and OSM streets.
+import {eastShop,eastWindow} from './eastshops.js';
 import {westShop,windowStock} from './westshops.js';
 import {face,ink,iron,wood,cream,brass,canopy,blade,planter,display,storefront,strand,half} from './streets.js';
 
@@ -61,7 +62,7 @@ export function lantern(p,u,y,v,hue=0xff8a50){
 }
 export function shop(k,x,z,angle,w,n,theme,full=true){
   const p=face(k,x,z,angle),[c,glass,bg,fg]=colorOf(theme,n);
-  const local=westShop(x,z,n);
+  const local=eastShop(x,z,n)||westShop(x,z,n);
   const name=local?.name||(n%12<6?rows:more)[theme][n%6];
   const trad=!local&&[0,1,4].includes(theme),neon=theme===5||theme===7||!!local;
   k.pool(x+Math.sin(angle)*.75,z+Math.cos(angle)*.75,angle,w*1.78,6.13,neon?(n%2?0xff705e:0x76becc):0xffae52);
@@ -72,11 +73,16 @@ export function shop(k,x,z,angle,w,n,theme,full=true){
   for(const s of [-1,1]){
     const a=s*(.829+width/2);
     display(p,a,width,frame,glass);
-    if(local)windowStock(p,a,width,local,s);
+    if(local?.item)eastWindow(p,a,width,local,s);
+    else if(local)windowStock(p,a,width,local,s);
     else if(full&&width>1.26)rack(p,a,n+(s>0?2:0),(n+theme+(s>0?1:0))%3);
     p.box(s*(w*.5-.071),1.568,.151,.137,3.135,.223,trad?wood:iron);
     if(full&&s===-1)planter(p,s*(w/2-.31),.482,.288,palette[n%6])
   }
+  // The projecting canvas can hide the walker even when the wall is clear.
+  // Store its exact orientation for the camera. Leave the pavement walkable.
+  const reach=trad?1.13:local&&[0,2,6,7,9,11].includes(n)?1.03:n%3!==1?1.126:.862;
+  k.awnings?.push({x,z,c:Math.cos(angle),s:Math.sin(angle),width:w/2+.09,reach});
   const signWidth=Math.min(w-.242,4.81);
   p.box(0,2.942,.142,w-.092,.915,.232,ink);
   p.sign(name,0,2.945,.274,signWidth,.801,bg,fg,neon);

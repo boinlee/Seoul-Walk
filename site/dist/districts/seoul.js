@@ -81,14 +81,14 @@ export async function createSeoul(ctx,points,origin,saved){
   function build(q,front){
     if(front){
       const k=makeKit(new T.Group(),w.models,w.cache,navigator.maxTouchPoints||ctx.state.quality==='low'?320:512);
-      k.stalls=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
+      k.stalls=[];k.awnings=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
       furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points,transit(q.x,q.z,lot));
       k.finish();k.green=[];
       k.group.traverse(o=>{if(o.material?.userData?.foliage!==undefined)k.green.push(o.material)});
       props.set(q.id,k);scene.add(k.group)
     }else{
       const rows=getFeatures(q.x,q.z,cell,2);
-      land.set(q.id,terrain(scene,rows,q.x,q.z,w.cache,arch.materials,transit(q.x,q.z,cell)))
+      land.set(q.id,terrain(scene,rows,q.x,q.z,w.cache,arch,transit(q.x,q.z,cell)))
     }
     dirty=true
   }
@@ -118,6 +118,20 @@ export async function createSeoul(ctx,points,origin,saved){
     for(const q of wantLand)if(q.d<148)build(q,false);
     for(const q of wantProps)if(q.d<60)build(q,true)
   }catch(err){dispose();throw err}
+  // Only test near the camera. A shop edge must not occlude a merchant or
+  // count as a solid wall for a walking route, a crossing or a transit stop.
+  function underAwning(x,z){
+    for(let i=floor((x-4)/lot);i<=floor((x+4)/lot);i++)
+      for(let j=floor((z-4)/lot);j<=floor((z+4)/lot);j++){
+        const kit=props.get(i+'-'+j);
+        if(!kit)continue;
+        for(const a of kit.awnings){
+          const dx=x-a.x,dz=z-a.z,v=dx*a.s+dz*a.c;
+          if(v>-.12&&v<a.reach&&Math.abs(dx*a.c-dz*a.s)<a.width)return true
+        }
+      }
+    return false
+  }
   function blocked(x,z,cam=false,ignore=null){
     if(x<1||z<1||x>=extent[0]-1||z>=extent[1]-1)return !cam;
     const block=land.get(index(x,z,cell));
@@ -172,7 +186,7 @@ export async function createSeoul(ctx,points,origin,saved){
       sun.target.position.copy(pos);sun.position.copy(pos).add(sunOffset);
       renderer.shadowMap.needsUpdate=true;dirty=false;lastShadow=step
     }
-    kit.update(t,night);arch.update(night);
+    kit.update(t,night);arch.update(night,t);
     for(const k of props.values()){
       k.group.visible=hypot(k.cx-x,k.cz-z)<78;
       if(k.group.visible){k.update(t,night);for(const m of k.green)leaves(m)}
@@ -183,7 +197,7 @@ export async function createSeoul(ctx,points,origin,saved){
       floor.material.emissiveIntensity=(ctx.climate.season===3?.52:ctx.climate.weather===2?.24:0)*(1-night*.87)
     }
   }
-  return {scene,spawn:[sx,sz,angle,origin===3?-.24:origin===1?-.115:.048],blocked,update,dispose,
+  return {scene,spawn:[sx,sz,angle,origin===3?-.24:origin===1?-.115:.048],blocked,underAwning,update,dispose,
     transit:(x,z,w)=>transit(x,z,w),
     stalls:()=>[...props.values()].flatMap(k=>k.stalls),
     mapFeatures:(x,z,r)=>getFeatures(x-r,z-r,2*r),

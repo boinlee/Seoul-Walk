@@ -1,3 +1,4 @@
+import {landmarks} from './districts/views.js';
 import {crossings} from './districts/crossings.js';
 import {places,spots} from './districts/city.js';
 import {clockText,seasons,weathers} from './climate.js';
@@ -12,7 +13,7 @@ export function textInput(parent,label,value='',max=100){
 export function read(key,fallback){
   try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
 }
-export const diary=Object.assign({realVisited:[],riverPhotos:[],realPhotos:[],realCourses:[],visited:[],found:[],friends:{},collection:[],letters:[],decor:{wall:0,rug:0,plant:0},style:'daily',climate:{season:2,weather:0,minutes:1062,mode:'walk'}},read('wander.v2',{}));
+export const diary=Object.assign({realVisited:[],riverPhotos:[],landmarkPhotos:[],realPhotos:[],realCourses:[],visited:[],found:[],friends:{},collection:[],letters:[],decor:{wall:0,rug:0,plant:0},style:'daily',climate:{season:2,weather:0,minutes:1062,mode:'walk'}},read('wander.v2',{}));
 export function save(){
   try{localStorage.setItem('wander.v2',JSON.stringify(diary));return true}catch{return false}
 }
@@ -116,6 +117,12 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     for(const c of crossings){
       const seen=diary.riverPhotos.includes(c.name);
       rivers.append(el('span',c.name+(seen?' ✓':''),seen?'earned':''))
+    }
+    const city=el('div','','tags');
+    b.append(el('h3','서울 건축 사진 '+diary.landmarkPhotos.length+'/'+landmarks.length),city);
+    for(const c of landmarks){
+      const seen=diary.landmarkPhotos.includes(c.name);
+      city.append(el('span',c.name+(seen?' ✓':''),seen?'earned':''))
     }
     b.append(el('h3','이웃과 가까워지기'));
     for(const p of people){

@@ -1,4 +1,4 @@
-import {crossings} from './districts/crossings.js';
+import {viewpoints} from './districts/views.js';
 // North-up detail map. All geometry comes from the same nearby tiles as the
 // scene, including the distinction between exposed water and bridge decks.
 const W=960,H=498,SCALE=4;
@@ -111,7 +111,7 @@ export function streetPlan(canvas,active,here,yaw,destination){
     g.font='bold 29px sans-serif';
     const w=badge(g,19,17,instruction,'#733c3b','#fff8db');occupied.push([19+w/2,44,w/2,30])
   }
-  for(const c of crossings){
+  for(const c of viewpoints){
     const [u,v]=xy(c.spot);
     if(u<36||u>W-36||v<42||v>H-40)continue;
     g.font='bold 27px sans-serif';

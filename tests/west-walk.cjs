@@ -1,4 +1,5 @@
-/* Pause after walking the same measured distance on Hongdae → Gwanghwamun.
+/* Pause after walking the same measured distance on a selected walk.
+   Default route Hongdae → Gwanghwamun. Set FROM and TO for other routes.
    More movement ticks per draw for the local approach, ordinary input during
    each stop. Don't assign world coordinates or change the route guide. */
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
@@ -31,14 +32,23 @@ fs.mkdirSync(dir,{recursive:true});
   const shoot=async name=>p.screenshot({path:dir+'/'+name+'.jpg',quality:93});
   await p.goto('http://127.0.0.1:8945/?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:55000});
   await p.evaluate(m=>window.clockAt(m),Number(process.env.MINUTES||1068));
-  await p.locator('.starts button').nth(7).click();await p.locator('.course').filter({hasText:'광화문'}).click();
+  await p.locator('.starts button').nth(Number(process.env.FROM||7)).click();
+  await p.locator('.course').filter({hasText:process.env.TO||'광화문'}).click();
   await p.waitForSelector('#trail');await p.click('#runBtn');await p.waitForTimeout(480);
   for(const mark of marks){
     await p.evaluate(m=>window.target=m,mark);await p.click('#trail');
     await p.waitForFunction(()=>!window.target,null,{timeout:140000});await p.waitForTimeout(590);
     const [distance,...sample]=await p.evaluate(()=>[window.walked,...window.sample()]);
-    assert(Math.abs(distance-mark)<.1);console.log(mark,...sample);await shoot(mark)
+    assert(Math.abs(distance-mark)<.1);console.log(mark,...sample);await shoot(mark);
+    if(process.env.NORTH==='1'){
+      const dx=Math.round(Math.atan2(Math.sin(-sample[2]),Math.cos(-sample[2]))/.0058);
+      const drag=async(d,h)=>{
+        await p.mouse.move(510,322);await p.mouse.down();
+        await p.mouse.move(510+d,322+h,{steps:11});await p.mouse.up();await p.waitForTimeout(420)
+      };
+      await drag(dx,46);await shoot(mark+'-north');await drag(-dx,-46)
+    }
   }
-  assert.deepEqual(errors,[]);console.log('PASS · west walk')
+  assert.deepEqual(errors,[]);console.log('PASS · measured walk')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

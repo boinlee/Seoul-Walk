@@ -332,8 +332,10 @@ function updateCamera(dt){
   // Leave narrow, two-sided alleys centred. Recheck the adjusted ray below.
   if(room==='real'){
     const sx=sin(yaw),sz=cos(yaw);
-    const tight=side=>[1.36,2.88,4.29,5.13].some(r=>
-      blocked(pos.x+r*sx+side*sz,pos.z+r*sz-side*sx,true));
+    const tight=side=>[1.36,2.88,4.29,5.13].some(r=>{
+      const x=pos.x+r*sx+side*sz,z=pos.z+r*sz-side*sx;
+      return blocked(x,z,true)||extra.underAwning?.(x,z)
+    });
     const turn=cameraDrag.size?0:Number(tight(-.94))-Number(tight(.94));
     aside=mix(aside,turn*.165,1-Math.exp(-5.6*dt))
   }else aside=0;
@@ -575,6 +577,7 @@ function menu(){
 }
 
 function photo(on){
+  if(on){clearTimeout(toastTimer);$('toast').hidden=true}
   resetControls();data.photo=on;$('photo').hidden=!on;$('hud').hidden=$('markers').hidden=on;
   data.hide=false;hero.visible=true;$('toggleHero').textContent='인물 숨기기';data.zoom=1;$('zoom').value=1;resize()
 }

@@ -1,6 +1,7 @@
 // Ground layers are drawn north-up in metres. Cut the river out of the paving
 // before drawing the bridges, so water animation and walking share one shore.
 import * as T from 'three';
+import {designPlaza} from './designplaza.js';
 import {markings} from './transit.js';
 import {cell,segments} from './geography.js';
 
@@ -152,7 +153,27 @@ function facade(style){
 export function architecture(){
   const materials=Array.from({length:4},(_,i)=>facade(i));
   materials.push(new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true}));
-  return {materials,update(night){
+  // A large building can cover the walker while the cell containing its
+  // centre is out of range. Give every intersecting cell a reference to the
+  // same mesh. Release it only after the last such cell leaves the scene.
+  const shared=new Map();
+  function retain(scene,f){
+    let item=shared.get(f.id);
+    if(!item){
+      if(f.name==='동대문디자인플라자')item=designPlaza(f);
+      else{
+        const group=buildings([f],materials);
+        item={group,dispose(){group.removeFromParent();group.traverse(o=>o.geometry?.dispose())}}
+      }
+      scene.add(item.group);item.refs=0;shared.set(f.id,item)
+    }
+    item.refs++;
+    return ()=>{
+      if(!--item.refs){item.dispose();shared.delete(f.id)}
+    }
+  }
+  return {materials,retain,update(night,t){
+    for(const item of shared.values())item.update?.(night,t)
     for(const mat of materials)mat.emissiveIntensity=.17+.96*night
   },dispose(){for(const m of materials){m.map?.dispose();m.emissiveMap?.dispose();m.dispose()}}}
 }
@@ -198,12 +219,18 @@ export function buildings(features,materials){
   });
   return group
 }
-export function terrain(scene,features,x,z,cache,materials,transit=[]){
+export function terrain(scene,features,x,z,cache,arch,transit=[]){
   const floor=ground(features,x,z,cache,transit);
-  const owned=features.filter(f=>f.cx>=x&&f.cx<x+cell&&f.cz>=z&&f.cz<z+cell);
-  const blocks=buildings(owned,materials);
+  const owned=[],release=[];
+  for(const f of features){
+    if(f.kind!=='b')continue;
+    if(Math.max(f.x2-f.x1,f.z2-f.z1)>=88)release.push(arch.retain(scene,f));
+    else if(f.cx>=x&&f.cx<x+cell&&f.cz>=z&&f.cz<z+cell)owned.push(f)
+  }
+  const blocks=buildings(owned,arch.materials);
   scene.add(floor,blocks);
   return {features,floor,dispose(){
+    for(const drop of release)drop();
     floor.material.map.dispose();floor.material.dispose();floor.geometry.dispose();floor.removeFromParent();
     blocks.traverse(m=>m.geometry?.dispose());blocks.removeFromParent()
   }}
