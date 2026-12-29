@@ -382,7 +382,7 @@ function limbs(body,id,shirt,pants,shoes,skin,accent){
   }
   return {arms,legs,feet};
 }
-export function person(index=0) {
+export function person(index=0,hanbok=false) {
   const id=((index%6)+6)%6;
   const [hair,mid,hi,shirt,pants,accent,shoes]=styles[id],skin=warm[id];
   const root=new T.Group(), body=node(root),neck=node(body,0,92,0),head=node(neck,0,-92,0);
@@ -390,11 +390,11 @@ export function person(index=0) {
   body.scale.setScalar(.01);
   const blink=node(head,0,113,0),eyes=node(blink,0,-113,0);
   const lockAnchor=node(head,0,131,0),locks=node(lockAnchor,0,-131,0);
-  makeFace(head,eyes,id,skin,hair);makeHair(head,locks,id,hair,mid,hi);hat(head,id,shirt,accent);
+  makeFace(head,eyes,id,skin,hair);makeHair(head,locks,id,hair,mid,hi);if(!hanbok)hat(head,id,shirt,accent);
   const tail=node(body,-16,82,-15),swing=node(body,17,69,-33.8);
-  clothing(body,tail,id,shirt,pants,accent,skin);
-  if(!id)backpack(body,swing);
-  const {arms,legs,feet}=limbs(body,id,shirt,pants,shoes,skin,accent);
+  clothing(body,tail,hanbok?5:id,hanbok?0xffc7ac:shirt,hanbok?0xc64b5b:pants,accent,skin);
+  if(!id&&!hanbok)backpack(body,swing);
+  const {arms,legs,feet}=limbs(body,hanbok?5:id,hanbok?0xffc7ac:shirt,hanbok?0xc64b5b:pants,shoes,skin,accent);
   root.traverse(pack);
   const phase=id*1.47;
   // Keep an independent stride clock so changes of speed never reset the gait.
@@ -403,7 +403,8 @@ export function person(index=0) {
     const k=T.MathUtils.clamp(strength,0,1),delta=Math.max(0,Math.min(.1,t-last));last=t;
     tick+=delta*(6.4+5.6*k);
     const a=t+phase,step=Math.sin(tick)*k,sway=Math.cos(tick)*k,breathe=Math.sin(a*2.6);
-    body.position.y=.001+.001*breathe+.014*k-.038*step*step;
+    body.position.z=root.userData.cycling?-.125:0;
+    body.position.y=(root.userData.cycling?.48:0)+.001+.001*breathe+.014*k-.038*step*step;
     body.rotation.z=.009*Math.sin(a*1.83)+.036*step;
     body.rotation.y=sway*.073;
     neck.rotation.y=.104*Math.sin(a*.93)*(1-k)-sway*.082;
@@ -423,6 +424,7 @@ export function person(index=0) {
       arms[j].rotation.x=-.07+s*(.54*step+.036*Math.sin(a*2.35));
       arms[j].rotation.z=s*(.16+.032*breathe+.06*k);
       legs[j].rotation.x=-s*(id===0?.64:.43)*step-.057*k;
+      if(root.userData.cycling){legs[j].rotation.x=-.53+s*.43*step;arms[j].rotation.x=-1.18}
       feet[j].rotation.x=.48*Math.max(0,-s*sway)+.059*k;
     }
   };
