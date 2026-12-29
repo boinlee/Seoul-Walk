@@ -4,6 +4,28 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 청계천의 징검다리와 소원등
+
+[청계천에서 시작하기](https://seoul-walk-pink.vercel.app/?street=cheonggyecheon) · [소원 적기](stream-write.jpg) · [세로 화면](stream-portrait.jpg) · [내 주변 지도](stream-map.jpg) · [수첩](stream-journal.jpg) · [앨범](stream-album.jpg)
+
+청계천 출발점에서 **소원등 띄우기**를 누르고 살구빛, 달빛, 옥빛 중 하나를 고르세요. 가장 최근에 띄운 등이 수면에 남습니다. 소원 문구는 사진에 넣지 않고 이 브라우저의 수첩에만 기록합니다.
+
+![청계천의 옥빛 연꽃등과 물결](stream-night.jpg)
+
+서쪽으로 걸어가다 물가를 보면 지도에는 길이 있지만 막혀 있던 곳에 징검다리가 놓여 있습니다. [돌을 밟고 건너는 중](stream-middle.jpg) · [반대편에 도착한 모습](stream-across.jpg)
+
+| 걸어 본 자리 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 청계천 출발점 서쪽 약 23m | ![수면에 막힌 길](stream-stones-before.jpg) | ![맞은편까지 이어지는 징검다리](stream-stones.jpg) |
+| 청계천 남쪽 물가에서 동쪽을 본 모습 | ![시야를 가리는 나무](stream-bridge-before.jpg) | ![등불과 물결](stream-bridge.jpg) |
+| 익선동 → 청계천 851m | ![비슷한 불빛의 창문](stream-shop-before.jpg) | ![관철동 사진실과 구둣가게](stream-shop.jpg) |
+| 익선동 → 청계천 962m | ![이름 없는 보행교](stream-jangtong-before.jpg) | ![장통교와 한지등](stream-jangtong.jpg) |
+| 익선동 → 을지로 954m | ![금속 난간뿐인 다리](stream-supyo-before.jpg) | ![나무 바닥과 수표교 표지](stream-supyo.jpg) |
+| 광화문 → 청계천 1,096m | ![어두운 수변 보도](stream-water-before.jpg) | ![한지 물고기와 등불](stream-water.jpg) |
+| 청계천 → 을지로 472m | ![기존 거리](stream-avenue-before.jpg) | ![을지로입구 조명과 상점 진열](stream-avenue.jpg) |
+
+물가와 징검다리에서는 Chromium 터치 에뮬레이션으로 시점을 돌리고 조이스틱을 움직였습니다. 거리별 비교 사진은 내장 코스에서 이동 계산을 추가해 접근한 뒤 같은 누적 거리에 서서 찍었습니다. 지도에서 건너는 위치를 가져왔고, 조명 전시와 상호, 난간 디자인은 게임용으로 만들었습니다.
+
 ## 북촌에서 익선동까지, 율곡로6길의 작은 전시
 
 북촌에서 **익선동**을 골라 1.23km쯤 걸으면 왼쪽 담장에 해와 달이 뜹니다. **병풍 사진 찍기**를 누르면 캐릭터가 멈추고 카메라가 여덟 폭의 그림을 향합니다. 건물 윤곽과 길은 지도 자료를 따릅니다. 전시와 상호, 공방 진열품은 이 게임을 위해 만들었습니다.

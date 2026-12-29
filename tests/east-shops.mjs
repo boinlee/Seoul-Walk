@@ -1,7 +1,7 @@
 // Cover every product type at the two extremes of generated shop width.
 import {eastShop,eastWindow} from '../site/dist/districts/eastshops.js';
 import assert from 'node:assert/strict';
-const points=[[8202,2666],[9336,2569],[10813,2719],[11490,2840],[11999,3214],
+const points=[[7721,2183],[7567,2310],[7118,2402],[7601,2611],[8202,2666],[9336,2569],[10813,2719],[11490,2840],[11999,3214],
   [12603,3541],[13610,4988],[14958,5527],[16217,5984],[17750,8670]];
 const seen=new Set(),items=new Set();
 let objects=0;
@@ -20,6 +20,6 @@ for(const [x,z] of points){
     }
   }
 }
-assert.equal(seen.size,points.length);assert.equal(items.size,13);
+assert.equal(seen.size,points.length);assert.equal(items.size,15);
 for(const [x,z] of [[110,48],[6700,1562],[3298,3820],[7421,801]])assert(!eastShop(x,z,0));
 console.log('PASS ·',seen.size,'areas,',items.size,'types,',points.length*12*4,'display windows')

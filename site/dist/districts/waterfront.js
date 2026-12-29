@@ -57,7 +57,7 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
   geometry.rotateX(-Math.PI/2);
   const material=new T.ShaderMaterial({
     defines:river?{HAN_RIVER:1}:{},
-    uniforms:{ferry:{value:new T.Vector4(-1000,-1000,1,0)},time:{value:0},dusk:{value:0},farEdge:{value:depth/2*(round?-1:1)},mw:{value:width},md:{value:depth}},
+    uniforms:{lantern:{value:new T.Vector4()},rippleTint:{value:new T.Color()},ferry:{value:new T.Vector4(-1000,-1000,1,0)},time:{value:0},dusk:{value:0},farEdge:{value:depth/2*(round?-1:1)},mw:{value:width},md:{value:depth}},
     vertexShader:`
       varying vec3 worldPoint;
       varying vec2 local;
@@ -71,7 +71,8 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
       varying vec3 worldPoint;
       varying vec2 local;
       uniform float time,dusk,farEdge,mw,md;
-      uniform vec4 ferry;
+      uniform vec4 ferry,lantern;
+      uniform vec3 rippleTint;
       float hash(vec2 a){
         vec3 q=fract(vec3(a.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);
         return fract((q.x+q.y)*q.z);
@@ -117,6 +118,17 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
         water+=vec3(.15,.22,.22)*smoothstep(.92,.997,glint);
         water=mix(water,mix(vec3(.722,.416,.353),vec3(.051,.045,.109),dusk),smoothstep(35.,145.,dis)*.57);
         #ifdef HAN_RIVER
+          if(lantern.z>.5){
+            vec2 d=worldPoint.xz-lantern.xy;
+            float r=length(d);
+            if(r<6.){
+              float crest=sin(14.5*r-lantern.w*4.9+longWave)*.5+.5;
+              float spread=1.-smoothstep(.54,5.68,r);
+              float ray=abs(dot(d,normalize(vec2(toEye.z,-toEye.x)+.00001))+turbulence*.48);
+              float flicker=smoothstep(.31,.86,glint*.6+ripple*.4);
+              water+=rippleTint*spread*(.13+.248*pow(crest,6.)+1.45*flicker*(1.-smoothstep(.08,1.29,ray)));
+            }
+          }
           vec2 offset=worldPoint.xz-ferry.xy;
           if(dot(offset,offset)<2200.){
             float aft=-dot(offset,ferry.zw);

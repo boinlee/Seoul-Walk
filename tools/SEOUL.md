@@ -15,6 +15,7 @@ python tools/pack_seoul.py /tmp/seoul.jsonl
 python tools/route_seoul.py /tmp/seoul.jsonl
 python tools/barriers.py
 python tools/transit.py /tmp/korea.osm.pbf
+python tools/stream.py /tmp/korea.osm.pbf
 node tests/real-network.mjs
 node tests/transit-net.mjs
 ```
@@ -114,3 +115,12 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/signatlas.mjs`로 여백과 중첩, 세로 글씨 방향, 중복 재사용, 공방 매대와 이름을 검사합니다.
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
+
+## 청계천 건넘길과 소원등
+
+기존 지도는 도로의 `bridge`만 남겨 `ford=stepping_stones`로 표시된 길이 물에서 끊어졌다. `tools/stream.py`는 동일한 OpenStreetMap 추출본의 두 끝점을 10cm 단위로 맞추고 원본 길 번호와 다리 이름, 표면 정보를 보존한다. 징검다리 9곳과 광통교·장통교·수표교·새벽다리·나래교를 원래 길에 연결한다. [서울시설공단의 청계천 다리 안내](https://www.sisul.or.kr/open_content/cheonggye/intro/sculpture.jsp)에서 다리 이름과 순서를 대조했다. 한지등과 가게, 다리 장식은 게임 연출이고 실제 방문을 위한 길 안내 자료로 사용할 수 없다.
+
+- 징검다리는 보행 중심선 양쪽 58cm까지만 물 위에서 걸을 수 있다. 시각적인 돌 틈은 걸음으로 넘어가며 점프할 필요가 없다. 보행교 난간은 물을 가로지르는 구간에만 붙여 산책로와 만나는 곳을 열어 둔다.
+- 소원등은 가장 최근 한 개만 움직인다. 소원 문장은 이 브라우저의 산책 수첩에만 보관하며 사진이나 공유 주소에 포함하지 않는다. 수첩에서 한 건씩 삭제할 수 있다.
+- `node tests/stream-crossings.mjs`는 건넘길 14곳의 양끝과 중심선 5,289점, 돌 158개, 물에 들어가지 못해야 하는 4,372점 및 등불 배치 간격을 검사한다.
+- `node tests/stepping-stones.cjs`는 청계천 출발점에서 조이스틱으로 징검다리를 건너 재접속한 뒤 건너편 좌표와 주변 지도를 확인한다. `node tests/stream-wish.cjs`는 소원 작성, 색상, 사진과 앨범, 수첩 복원, 개별 삭제와 보행 재개를 검사한다. 두 테스트 모두 게임 코드를 바꾸지 않으며 `BASE_URL`에 공개 주소를 지정할 수 있다.

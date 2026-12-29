@@ -13,7 +13,11 @@ const quarters=[
   [12500,14400,4310,5730,'성수','유리 조명|성수 커피|종이 실험실|공간 사진전|벽돌 로스터리|가죽 공방|연무장 가방|성수 수제화|구두 수선|창고 사진관|슈즈 작업실|차고 갤러리'],
   [14400,15480,4920,6230,'화양','개강 문고|화양 커피|청춘 사진관|대학가 옷장|캠퍼스 인쇄|화양 양과점|골목 가방|화양 갤러리|밤샘 서점|소극장 조명|학기말 사진전|가을 꽃방'],
   [15480,16870,5240,6900,'자양','자양 꽃집|한강 제과|나루 사진실|강변 커피|자양 서점|강가 화실|산책 운동화|자양 수선|나루 가방|강변 필름|동네 전파사|노을 조명'],
-  [16900,18670,7680,9440,'잠실','호수 꽃집|석촌 양과점|달빛 서점|호수 제과|잠실 사진관|송파 커피|소풍 가방|석촌 미술관|달빛 조명|잠실 옷장|호반 사진전|송파 문고']
+  [16900,18670,7680,9440,'잠실','호수 꽃집|석촌 양과점|달빛 서점|호수 제과|잠실 사진관|송파 커피|소풍 가방|석촌 미술관|달빛 조명|잠실 옷장|호반 사진전|송파 문고'],
+  [6930,8400,2040,2225,'종로','종로 시계|낙원 사진실|종로 서림|탑골 양과점|인사 화랑|모퉁이 꽃|낙원 전파사|종각 원두|수표 장식등|종로 양장|명함 인쇄|보신각 시계'],
+  [6930,8400,2225,2340,'관철동','관철 시계|오전 다방|은빛 필름|야간 조명|꽃의 시간|관철 구두|청계 밤등|청계 제과|장통교 서점|골목 양장|관철 사진전|종각 라디오'],
+  [6930,7870,2340,2510,'청계천','물빛 다방|장통 시계|하천 사진전|청계천 조명|계절 꽃집|물결 필름|광교 베이커리|청계 전파사|청계 등공방|수변 사진실|흐르는 책방|종이와 활자'],
+  [6930,7870,2510,2875,'을지로입구','다동 인쇄소|을지 다방|남대문 시계|을지 가방|새벽 전기|을지 사진실|을지 양장|문턱 조명|다동 꽃집|골목 제과|활자 서림|을지 구두']
 ];
 const names=[
   'radio paper light camera book light paper radio camera light paper camera',
@@ -25,10 +29,15 @@ const names=[
   'light coffee paper print coffee bag bag shoe shoe camera shoe print',
   'book coffee camera dress paper bread bag print book light print flower',
   'flower bread camera coffee book print shoe dress bag camera radio light',
-  'flower bread book bread camera coffee bag print light dress print book'
+  'flower bread book bread camera coffee bag print light dress print book',
+  'clock camera book bread print flower radio coffee light dress paper clock',
+  'clock coffee camera light flower shoe silk bread book dress print radio',
+  'coffee clock print light flower camera bread radio silk camera book paper',
+  'paper coffee clock bag radio camera dress light flower bread book shoe'
 ];
 const stores=quarters.map(([l,r,t,b,place,line],i)=>({l,r,t,b,place,signs:line.split('|'),items:names[i].split(' ')}));
 const goods={
+  clock:['시계','시계 수리'],silk:['등공방','한지등 수업'],
   radio:['전파사','라디오 수리'],paper:['인쇄','활판 인쇄'],light:['조명','불빛 전시'],camera:['필름','당일 인화'],
   roll:['원단','새 원단'],coffee:['커피','오늘의 원두'],bag:['가방','가죽 소품'],shoe:['구두','맞춤 제작'],
   print:['전시','그림 전시',10],dress:['양장점','맞춤 수선',7],book:['책방','이달의 책',4],
@@ -36,7 +45,7 @@ const goods={
 };
 const prefixes=['유월','느티나무','두 손','산책길','초승달','오후 네 시','초록문','소나기','오래된','새벽빛','가을날','은하수'];
 export function eastShop(x,z,n){
-  if(x<7870)return null;
+  if(x<6930)return null;
   const q=stores.find(q=>q.l<=x&&x<q.r&&q.t<=z&&z<q.b);
   if(!q)return null;
   const seed=(Math.floor(x/23)*7+Math.floor(z/29)*11+n*17)%37;
@@ -87,6 +96,33 @@ export function eastWindow(p,u,w,shop,side){
   p.box(u,1.273,.194,w-.117,1.405,.05,item==='coffee'?0x683e37:seed%2?0x3f4a59:0x434344);
   p.box(u,1.955,.255,w-.13,.046,.137,0xffcf8a,0,0,0,true);
   p.box(u,.602,.311,w-.039,.078,.34,wood);
+  if(item==='silk'){
+    for(let j=-1;j<=1;j++){
+      const a=u+j*w*.283,y=1.22+.14*j;
+      p.box(a,(y+1.96)/2,.341,.021,1.96-y,.025,brass);
+      p.cyl(a,y,.346,.15,.336,[0xff8074,0xffdc7d,0x71e1d0][j+1],.15,true);
+      for(const t of [-1,1])p.cyl(a,y+t*.173,.346,.124,.039,wood);
+      p.cyl(a,y-.285,.347,.026,.192,0xe1493a);
+      p.glow(a,y,.44,.71,0xffb170)
+    }
+    return
+  }
+  if(item==='clock'){
+    const r=Math.min(w*.283,.401);
+    wheel(p,u,1.42,.257,r,brass);wheel(p,u,1.42,.295,r-.047,cream);
+    for(let j=0;j<12;j++){
+      const a=j*Math.PI/6,d=r-.086;
+      p.box(u+Math.sin(a)*d,1.42+Math.cos(a)*d,.34,.017,j%3?.033:.063,.016,ink,0,0,-a)
+    }
+    for(const a of [-1.04,.87])p.rod([u,1.42,.356],[u+Math.sin(a)*r*.68,1.42+Math.cos(a)*r*.68,.356],.019,ink);
+    wheel(p,u,1.42,.363,.036,0xbf5636);
+    for(let j=-1;j<=1;j++){
+      const x=u+w*.267*j;
+      p.box(x,.781,.311,.265,.266,.18,color(j));
+      wheel(p,x,.803,.402,.11,cream);wheel(p,x,.802,.441,.029,ink)
+    }
+    return
+  }
   if(item==='light'){
     for(const d of [-1,0,1]){
       const x=u+d*w*.283,y=(d?.991:1.415)+.09*((seed+d)%3);

@@ -177,3 +177,11 @@
   .boarding #content .stops{grid-template-columns:repeat(5,minmax(0,1fr))}
   .boarding #content .hint{padding:6px 8px;margin:7px 0 0;line-height:1.38}
 }
+#content .lanterns{margin:5px 0;gap:6px;flex-wrap:nowrap}
+#content .lanterns button{font-size:14px;padding:9px 4px;gap:6px;flex:1;border:2px solid transparent}
+#content .lanterns button::before{content:"";height:14px;width:14px;border-radius:60% 10% 60% 10%;transform:rotate(-45deg);background:var(--paper);box-shadow:inset 0 0 0 1px #65322e40}
+#content .lanterns [aria-pressed=true]{background:#fff9ec;border-color:#87474b}
+#content .wishEntry{padding:10px 14px;background:#fff9ef;border-radius:14px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px}
+#content .wishEntry .note{margin:0;grid-column:1/-1}
+#content .wishEntry .mini{grid-area:1/2;margin:0;min-height:32px;font-size:13px;padding:6px 10px}
+@media(max-height:470px){.wish #content{padding:13px 22px}.wish #content .option{margin-top:5px;min-height:39px;padding-block:7px}.wish #content input[type=text]{margin-top:8px;padding:10px}}

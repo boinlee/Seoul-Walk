@@ -124,6 +124,22 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
       const seen=diary.landmarkPhotos.includes(c.name);
       city.append(el('span',c.name+(seen?' ✓':''),seen?'earned':''))
     }
+    if(diary.wishes?.length){
+      b.append(el('h3','청계천 소원등'));
+      for(const record of diary.wishes){
+        const note=el('div','','wishEntry');b.append(note);
+        note.append(el('small',record.date+' · '+['살구빛','달빛','옥빛'][record.color]),el('p',record.body,'note'));
+        btn('삭제',e=>{
+          const button=e.currentTarget;button.textContent='정말 삭제할까요?';
+          button.onclick=()=>{
+            const i=diary.wishes.indexOf(record);if(i<0)return;
+            diary.wishes.splice(i,1);
+            if(!save()){diary.wishes.splice(i,0,record);toast('삭제할 수 없어요.');return}
+            note.remove()
+          }
+        },note,'mini')
+      }
+    }
     b.append(el('h3','이웃과 가까워지기'));
     for(const p of people){
       const i=p.area??(p.id===5?0:p.id-1),n=diary.friends[p.id]||0;

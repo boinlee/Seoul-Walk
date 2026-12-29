@@ -50,7 +50,7 @@ export function sogangArch(k){
 
 // Fade just the portion in front of the avatar during a side-on camera orbit.
 // The other rails and the physical edge stay in place.
-function railMaterial(k){
+export function railMaterial(k){
   if(k.riverRail)return k.riverRail;
   const mat=new T.MeshLambertMaterial({transparent:true,depthWrite:false});
   mat.onBeforeCompile=s=>{

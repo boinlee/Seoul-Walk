@@ -1,5 +1,6 @@
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
+import {exhibition,pavingStones,creekBridge} from './cheonggye.js';
 import {deck,handrail,ordinaryRail,bridgeLamp} from './riverart.js';
 import {exhibit,stationBay} from './arcade.js';
 import {roadsideTransit} from './stops.js';
@@ -73,6 +74,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const plaza=features.find(f=>f.name==='동대문디자인플라자');
   const eaves=plaza&&segments(plaza.p,true);
   function tree(x,z,size,kind){
+    if(x>7544&&x<7551&&z>2399&&z<2410)return;
     if(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25)){
       k.tree(x,z,size,kind);return
     }
@@ -92,6 +94,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
   promenade(k,features,owns,X,Z,width,rand);
+  exhibition(k,features,X,Z,width,owns);
   for(const f of features)if(f.kind==='r'||f.kind==='w')for(const line of f.lines){
     const {x,z,dx,dz,l}=line;
     if(Math.min(x,x+dx)>X+width+18||Math.min(z,z+dz)>Z+width+18||Math.max(x,x+dx)<X-18||Math.max(z,z+dz)<Z-18)continue;
@@ -189,6 +192,13 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   // Sample by arc length along each way, not once per vertex. This prevents
   // short segments at bends from filling up with lamps and repeated signs.
   for(const {line:s,f} of roads){
+    if(f.stream){
+      if(s===f.lines[0]){
+        if(f.stones)pavingStones(k,f,owns);
+        else creekBridge(k,f,owns,features)
+      }
+      continue
+    }
     const dx=s.dx/s.l,dz=s.dz/s.l,a=atan2(-dz,dx),w=f.width/2;
     const step=f.crossing?16.4:f.bridge?10.4:f.type===0?12.7:8.37;
     const start=((f.id%7+.69-s.offset)%step+step)%step;
@@ -243,7 +253,9 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         if(n%11===1&&f.type!==0)cafeSet(face(k,b,c,a),0,0,shade(b,c));
         else if(n%6===5)cart(k,b,c,a+(side<0?Math.PI:0),floor(n/6));
         else if(n%7===0)bench(face(k,b,c,a));
-        else if(n%4===1)planter(face(k,b,c),0,0,.43);
+        else if(n%4===1){
+          if(Math.hypot(b-7547.58,c-2409.52)>3.1)planter(face(k,b,c),0,0,.43)
+        }
         else tree(b,c,rand(.78,1.18),floor(n/2)%4)
       }
     }

@@ -1,4 +1,6 @@
+import {streamWays} from './stream-data.js';
 import {identifyCrossing} from './crossings.js';
+const banks=new Map(streamWays.map(([a,b,id,name,material])=>[a+':'+b,{id,name,material}]));
 // Every layer uses the same local tangent plane, metres east and south.
 // Paths and rings in the ODbL pack are delta-coded in decimetres.
 export const size=1024, extent=[20480,10240], cell=128;
@@ -61,6 +63,15 @@ export function decode(tile){
     if(area)f.holes=fields.at(-1).map(unpack).filter(h=>h.length>2);
     if(b)Object.assign(f,{h:fields[0]/10,style:fields[1],name:fields[2]});
     if(!area)Object.assign(f,{type:fields[0],name:fields[1],width:fields[2]/10,bridge:fields[3],lines:segments(p)});
+    if(kind==='r'&&p[0][0]>6900&&p[0][0]<9620&&p[0][1]>2210&&p[0][1]<2460){
+      const deck=banks.get(p[0]+':'+p.at(-1));
+      if(deck){
+        f.stream=deck;f.name=deck.name;
+        // Leave the water mask open between the stones. Only the narrow
+        // walking strip across the tops grants passage through the water.
+        if(deck.material==='steps'){f.stones=true;f.width=1.16}
+      }
+    }
     if(f.bridge)f.crossing=identifyCrossing(f);
     let x1=Infinity,z1=Infinity,x2=-Infinity,z2=-Infinity;
     for(const [x,z] of p){x1=Math.min(x1,x);x2=Math.max(x2,x);z1=Math.min(z1,z);z2=Math.max(z2,z)}
@@ -98,9 +109,10 @@ export function obstructed(features,x,z,cam=false){
       }else if(contains(f,x,z))return true
     }else if(f.kind==='w'&&f.lines.some(s=>lineDistance(x,z,s)<.68))return true;
     else if(!cam&&f.kind==='a'&&contains(f,x,z))water=true;
-    else if(!cam&&f.bridge){
+    else if(!cam&&(f.bridge||f.stones)){
       if(f.crossing&&rail(f,x,z,features))return true;
-      if(f.lines.some(s=>lineDistance(x,z,s)<=f.width/2))bridge=true
+      const half=f.width/2-(f.stream&&f.bridge ? .136 : 0);
+      if(f.lines.some(s=>lineDistance(x,z,s)<=half))bridge=true
     }
   }
   return water&&!bridge

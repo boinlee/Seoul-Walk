@@ -1,4 +1,4 @@
-import {viewpoints} from './districts/views.js';
+import {launch,viewpoints} from './districts/views.js';
 // North-up detail map. All geometry comes from the same nearby tiles as the
 // scene, including the distinction between exposed water and bridge decks.
 const W=960,H=498,SCALE=4;
@@ -34,7 +34,7 @@ function badge(g,x,y,text,bg,fg){
 function labelRoads(g,features,xy,occupied){
   const candidates=new Map();
   for(const f of features){
-    if(!f.name||f.name.length>13)continue;
+    if(!f.name||f.name.length>13||f.stream)continue;
     for(const s of f.lines){
       const name=f.name;
       // Restrict label anchors to the part of each road actually in view.
@@ -90,6 +90,10 @@ export function streetPlan(canvas,active,here,yaw,destination){
     for(const f of ways){path(f);pen(bridge?'#96735b':'#d5b99a',f.width*SCALE+4)}
     for(const f of ways){path(f);pen(['#fffefa','#fffbeb','#ffedca','#e69b7f','#f0d1a4'][f.type],f.width*SCALE)}
   }
+  for(const f of roads)if(f.stones){
+    g.save();g.lineCap='butt';path(f);pen('#246369',8);
+    g.setLineDash([4.4,2.3]);pen('#fff4d6',6.1);g.restore()
+  }
   area('b','#d5b79f','#bf9e88');
   for(const f of features)if(f.kind==='w'){path(f);pen('#805d4b',6)}
   const occupied=[[W/2,H/2,71,58],[W-56,62,48,54],[77,H-37,80,42]];
@@ -129,6 +133,25 @@ export function streetPlan(canvas,active,here,yaw,destination){
   }
   // One short label per stop. Anchor the dot to the source node. Above
   // the player, tuck the label to one side so the direction arrow stays clear.
+  const creek=[];
+  const featuresAlongWater=roads.filter(f=>f.stream).map(f=>[f.name,[f.cx,f.cz]]);
+  featuresAlongWater.unshift(['소원등',launch]);
+  for(const [title,pt] of featuresAlongWater){
+    const [u,v]=xy(pt);
+    if(u<20||u>W-20||v<20||v>H-20)continue;
+    const hue=title==='소원등'?'#944156':'#21595e',side=u<W/2?-1:1;
+    g.font='bold 25px sans-serif';
+    const width=g.measureText(title).width+36;
+    const offsets=[[0,-78],[side*84,-53],[0,83],[side*90,63],[side*84,-108],[-side*84,99]];
+    const at=offsets.map(([dx,dy])=>[min(W-15-width/2,max(15+width/2,u+dx)),v+dy])
+      .find(([a,b])=>b>34&&b<H-34&&!occupied.some(([x,y,w,h])=>abs(x-a)<w+width/2+6&&abs(b-y)<h+31));
+    if(!at)continue;
+    const [a,b]=at;
+    g.beginPath();g.moveTo(u,v);g.lineTo(a,b);pen(hue,3);
+    g.beginPath();g.arc(u,v,7,0,Math.PI*2);g.fillStyle=hue;g.fill();pen('#fff9e6',2);
+    badge(g,a-width/2,b-26,title,hue,'#fff8e9');
+    occupied.push([a,b,width/2,27]);creek.push(title)
+  }
   const stops=active.transit(x-W/(2*SCALE),z-W/(2*SCALE),W/SCALE)
     .filter(s=>!s.parts).sort((a,b)=>hypot(a.x-x,a.z-z)-hypot(b.x-x,b.z-z));
   const labels=[];
@@ -158,6 +181,6 @@ export function streetPlan(canvas,active,here,yaw,destination){
   g.beginPath();g.moveTo(32,H-36);g.lineTo(32,H-27);g.lineTo(132,H-27);g.lineTo(132,H-36);pen('#644137',4);
   g.beginPath();g.arc(W/2,H/2,41,0,7);g.fillStyle='#13758d42';g.fill();
   arrow(g,W/2,H/2,-yaw,'#096684',29);
-  canvas.setAttribute('aria-label','내 주변 240m 골목 지도 · 위쪽은 북쪽 · 파란 화살표는 보는 방향'+(instruction?' · '+instruction:'')+photoLabel+(labels.length?' · '+labels.join(' · '):''));
+  canvas.setAttribute('aria-label','내 주변 240m 골목 지도 · 위쪽은 북쪽 · 파란 화살표는 보는 방향'+(instruction?' · '+instruction:'')+photoLabel+(creek.length?' · '+creek.join(' · '):'')+(labels.length?' · '+labels.join(' · '):''));
   canvas.onclick=null
 }

@@ -119,7 +119,13 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
     }
     wall(x,z,size*.45,size*.45,3.2)
   }
+  const lampPoints=[];
   function lamp(x,z){
+    if(street){
+      // Waterfront and pavement sampling can nominate the same lamppost.
+      if(lampPoints.some(([a,b])=>(a-x)**2+(b-z)**2<2.6**2))return;
+      lampPoints.push([x,z])
+    }
     cyl(x,1.52,z,.077,3,0x3d3342);cyl(x,.163,z,.224,.33,0x443038,.17);
     cyl(x,3.18,z,.25,.614,0xffe9a6,.28,true);
     cyl(x,3.615,z,.421,.26,0x443242,.05);cyl(x,2.86,z,.333,.11,0x43373a);
@@ -152,6 +158,6 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
     });
     own.forEach(a=>a.dispose());group.clear()
   }
-  return {group,box,cyl,ball,rod,sign,glow,pool,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
+  return {group,shape:add,box,cyl,ball,rod,sign,glow,pool,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
     update(t,night){for(const m of glowMats.values())m.opacity=.64+night*.36;for(const f of updates)f(t,night)}}
 }

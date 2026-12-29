@@ -198,6 +198,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   return {scene,spawn:[sx,sz,angle,origin===3?-.24:origin===1?-.115:.048],blocked,underAwning,update,dispose,
+    ripple:water.material.uniforms.lantern,rippleTint:water.material.uniforms.rippleTint,
     transit:(x,z,w)=>transit(x,z,w),
     stalls:()=>[...props.values()].flatMap(k=>k.stalls),
     mapFeatures:(x,z,r)=>getFeatures(x-r,z-r,2*r),

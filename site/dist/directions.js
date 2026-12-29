@@ -1,5 +1,6 @@
 import {diary,save,collect,$} from './journey.js';
 import {viewpoints} from './districts/views.js';
+import {wishLight} from './districts/wish.js';
 import {streetMarket} from './districts/market.js';
 import {cueAt} from './streetplan.js';
 import {itinerary} from './courseplan.js';
@@ -61,7 +62,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     save()
   }
   function pause(){if(auto)toggle();remember()}
-  const market=streetMarket(ctx,space,pause);
+  const market=streetMarket(ctx,space,pause),wish=wishLight(ctx,space,pause);
   let offered=null;
   function findStop(){
     // At a running pace 5 metres gives less than half a second to tap.
@@ -104,6 +105,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(fresh&&view!==scene)toast(scene.name+(scene.target?'  ·  건축 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
+    if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
     if(t>=record){record=t+4;remember()}
@@ -157,6 +159,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       }
       return view.name+' · '+view.view
     }
+    if(wish.caption())return wish.caption();
     if(wasNear){
       const i=space.current;
       if(!diary.realPhotos.includes(i)){diary.realPhotos.push(i);collect(compositions[i]+' 사진')}
@@ -165,9 +168,9 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     return (space.road||names[space.current])+' · 실제 서울'
   };
   const update=space.update,dispose=space.dispose;
-  space.update=(t,...args)=>{update(t,...args);market(t);refresh(t)};
+  space.update=(t,...args)=>{update(t,...args);market(t);wish.update(t);refresh(t)};
   space.dispose=()=>{
-    remember();window.removeEventListener('pagehide',remember);
+    wish.dispose();remember();window.removeEventListener('pagehide',remember);
     hud.hidden=true;hud.onclick=null;dispose()
   };
   space.reset=()=>view?frameView():wasNear?ctx.photo(true):open();
