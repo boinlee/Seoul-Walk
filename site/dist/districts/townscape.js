@@ -1,6 +1,7 @@
 // Ground layers are drawn north-up in metres. Cut the river out of the paving
 // before drawing the bridges, so water animation and walking share one shore.
 import * as T from 'three';
+import {markings} from './transit.js';
 import {cell,segments} from './geography.js';
 
 function texture(canvas){
@@ -9,7 +10,7 @@ function texture(canvas){
   t.wrapS=t.wrapT=T.RepeatWrapping;
   return t
 }
-function ground(features,x,z,cache){
+function ground(features,x,z,cache,transit){
   const c=document.createElement('canvas');c.width=c.height=768;
   const g=c.getContext('2d'),r=c.width/cell;
   g.setTransform(r,0,0,r,-x*r,-z*r);
@@ -56,7 +57,7 @@ function ground(features,x,z,cache){
     path(f);stroke(1.16,'#b18a74');stroke(.58,'#f2d9ae');
     g.globalCompositeOperation='destination-out';g.fill('evenodd');g.globalCompositeOperation='source-over'
   }
-  paint(1);
+  paint(1);markings(g,transit);
   const map=texture(c);map.wrapS=map.wrapT=T.ClampToEdgeWrapping;
   const mesh=new T.Mesh(new T.PlaneGeometry(cell,cell),new T.MeshLambertMaterial({map,alphaTest:.47}));
   mesh.rotation.x=-Math.PI/2;mesh.position.set(x+cell/2,-.018,z+cell/2);
@@ -197,8 +198,8 @@ export function buildings(features,materials){
   });
   return group
 }
-export function terrain(scene,features,x,z,cache,materials){
-  const floor=ground(features,x,z,cache);
+export function terrain(scene,features,x,z,cache,materials,transit=[]){
+  const floor=ground(features,x,z,cache,transit);
   const owned=features.filter(f=>f.cx>=x&&f.cx<x+cell&&f.cz>=z&&f.cz<z+cell);
   const blocks=buildings(owned,materials);
   scene.add(floor,blocks);

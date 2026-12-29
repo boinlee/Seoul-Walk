@@ -1,5 +1,5 @@
 import {streetPlan} from './streetplan.js';
-import {btn,el,diary} from './journey.js';
+import {btn,el,diary,collect} from './journey.js';
 import {names,metres,navigation} from './directions.js';
 import {source,unpack} from './districts/geography.js';
 import {connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
@@ -104,14 +104,43 @@ export function realAtlas(ctx){
       const [{createSeoul},data]=await Promise.all([import('./districts/seoul.js'),routes()]);
       space=await createSeoul(ctx,data.points,i,saved);
       if(ticket!==request||button&&!button.isConnected){space.dispose();return}
-      navigation(ctx,space,data,i,entry,map,saved);
+      navigation(ctx,space,data,i,entry,map,saved,boarding);
       await ctx.enter('real',space);
-      if(ctx.extra()===space)space.activate();else space.dispose()
+      if(ctx.extra()===space){space.activate();return true}
+      space.dispose()
     }catch(e){
       if(ticket!==request||button&&!button.isConnected)return;
       console.error(e);if(button?.isConnected){button.disabled=false;button.textContent='다시 시도하기'}
       ctx.toast('지도를 열지 못했어요. 연결을 확인하고 다시 시도해 주세요.',4000)
     }
+  }
+  function boarding(stop){
+    const space=ctx.extra(),metro=stop.type===2,mode=metro?'지하철':'버스';
+    const title=metro?'지하철 '+stop.name+'번 출구':stop.name.replaceAll('.',' · ');
+    const panel=ctx.modal(title,'boarding',mode+'  ·  서울 산책 급행');
+    const list=el('div','','stops'),ticket=el('div','','ticket');
+    const origin=el('span',names[space.current]+' 일대'),to=el('strong','도착지 선택');
+    ticket.append(origin,el('span','→'),to);panel.append(ticket,list);
+    const notice=space.route?'이동하면 걷기 안내가 끝나요. 완주한 구간의 도장은 남아요.':'게임 속 이동편이에요. 실제 노선과 다를 수 있어요.';
+    panel.append(el('p',notice,'hint'));
+    let dest=null;
+    const buttons=names.map((label,i)=>btn(label,()=>{
+      dest=i;to.textContent=label;
+      buttons.forEach((b,j)=>{b.classList.toggle('selected',j===i);b.setAttribute('aria-pressed',String(j===i))});
+      go.disabled=false;go.textContent=label+'에서 내리기'
+    },list,'mini'));
+    const row=el('div','','row');panel.append(row);
+    btn('계속 걷기',ctx.close,row);
+    const go=btn('도착지 선택',async e=>{
+      if(dest===null)return;
+      const i=dest;
+      buttons.forEach(b=>b.disabled=true);
+      if(await start(i,null,e.currentTarget)){
+        collect(names[i]+'행 '+mode+' 승차권');
+        ctx.toast(names[i]+'에 도착했어요. 수첩에 승차권을 담았어요.',2300)
+      }else if(panel.contains(go))buttons.forEach(b=>b.disabled=false)
+    },row,'main boardNow');
+    go.disabled=true
   }
   async function map(){
     const active=ctx.room()==='real'?ctx.extra():null;
@@ -170,7 +199,7 @@ export function realAtlas(ctx){
         })
       }
       if(view==='near'){
-        streetPlan(canvas,active,here,ctx.yaw(),names[active.route?.to]);
+        streetPlan(canvas,active,here,ctx.viewYaw(),names[active.route?.to]);
         return
       }
       // A slow city overview must not hold up the nearby street plan or stop

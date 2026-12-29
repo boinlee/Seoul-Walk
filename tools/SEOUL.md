@@ -14,7 +14,9 @@ python tools/extract_seoul.py /tmp/korea.osm.pbf /tmp/seoul.jsonl
 python tools/pack_seoul.py /tmp/seoul.jsonl
 python tools/route_seoul.py /tmp/seoul.jsonl
 python tools/barriers.py
+python tools/transit.py /tmp/korea.osm.pbf
 node tests/real-network.mjs
+node tests/transit-net.mjs
 ```
 
 ## 지도 단위와 연결
@@ -76,3 +78,13 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/riverwalk.cjs`는 로컬 출발점에서 세 다리까지 보행 계산을 가속한다. 카메라를 돌리고 난간으로 달린 뒤 다리별 지도 표식과 사진, 수첩, 앨범을 확인한다. `ONLY=7`은 홍대에서 서강대교까지, `ONLY=8`은 성수에서 잠실대교까지, `ONLY=3`은 남산에서 원효대교까지 검사한다.
 - `node tests/bridge-photo.cjs`는 브라우저의 터치 환경에서 홍대부터 서강대교까지 가속 없이 따라 걷는다. 사진을 찍고 새로고침한 뒤 안내 복원과 수첩, 앨범을 확인한다. `BASE_URL`과 `SHOTS`로 주소와 촬영 폴더를 바꿀 수 있다.
 - `LANDSCAPE=1 node tests/riverwalk.cjs`는 가로 화면에서 서강대교 진입 시점의 등주와 표지판, 저장 화면을 재현한다. `node tests/landscape-photo.cjs`는 가속 없이 홍대에서 셔터를 누른 뒤 844×390, 667×375, 568×320, 390×844로 화면을 돌려 저장 버튼과 사진이 대화창 안에 들어오는지 확인한다.
+
+## 횡단보도와 승차 지점
+
+같은 Geofabrik 원본에서 지상 횡단보도 보행선과 버스 정류장, 번호가 있는 지하철 출입구를 읽는다. 표시가 없다고 명시된 건널목, 비공개 통로와 너무 짧은 선을 제외한다. 원본은 2026년 12월 28일 판이므로 현재 운영 여부나 출구 폐쇄 여부는 알 수 없다. 실시간 운행 정보는 포함하지 않는다.
+
+- `transit.json`에 횡단보도 선 3,258개와 버스 표지 2,787개, 버스 승강장 418개, 지하철 출구 표지 964개를 담았다. 표지판과 유리 지붕은 보행 폭이 충분한 곳에만 배치한다. 지도의 점은 원래 위치를 쓰고 3D 모델은 도로, 건물, 물, 코스와 겹치지 않도록 최대 6.5m 안에서 옮겼다. 승강장을 놓기 좁은 곳에는 표지판만 세웠다. 신호등과 정류장 노선도는 게임 장식이다.
+- 311KiB의 보조 데이터를 실제 거리에서만 로드한다. 데이터가 늦게 도착하면 플레이 중인 블록을 한 프레임에 하나씩 교체한다. 교통 데이터가 없어도 지면과 충돌, 기존 산책 코스를 사용할 수 있다.
+- `node tests/transit-net.mjs`는 표지와 승강장의 배치, 12개 코스와의 간격, 경계를 걸치는 횡단보도가 양쪽에서 조회되는지 확인한다. `node tests/transit-load.cjs`는 걸어가는 중 늦게 로드하거나 두 번 끊은 후 다시 입장해 복구를 확인한다.
+- `node tests/transit.cjs`는 북촌에서 조이스틱으로 정류장까지 이동해 취소, 성수행 승차, 새로고침 후 승차권을 확인한다. `node tests/transit-ride.cjs`는 잠실과 청계천에서 각각 지하철 표지, 유리 승강장까지 시간 가속 없이 따라 걷는다. 두 테스트 모두 `BASE_URL`과 `SHOTS`를 받는다.
+- `MARKS="1157 1310 1595 2193 2207 4130 4707 4715 4805" node tests/west-walk.cjs`는 홍대→광화문 코스에서 이동 거리를 미터로 누적해 그 위치마다 멈춘다. 화면을 그리는 사이에 이동 계산을 추가한다. 노을과 밤을 비교하려면 `MINUTES=1260`을 붙인다.

@@ -1,4 +1,5 @@
 // Small-shop frontage in local coordinates, shared by illustrated and OSM streets.
+import {westShop,windowStock} from './westshops.js';
 import {face,ink,iron,wood,cream,brass,canopy,blade,planter,display,storefront,strand,half} from './streets.js';
 
 export const rows=[
@@ -60,7 +61,9 @@ export function lantern(p,u,y,v,hue=0xff8a50){
 }
 export function shop(k,x,z,angle,w,n,theme,full=true){
   const p=face(k,x,z,angle),[c,glass,bg,fg]=colorOf(theme,n);
-  const name=(n%12<6?rows:more)[theme][n%6],trad=[0,1,4].includes(theme),neon=theme===5||theme===7;
+  const local=westShop(x,z,n);
+  const name=local?.name||(n%12<6?rows:more)[theme][n%6];
+  const trad=!local&&[0,1,4].includes(theme),neon=theme===5||theme===7||!!local;
   k.pool(x+Math.sin(angle)*.75,z+Math.cos(angle)*.75,angle,w*1.78,6.13,neon?(n%2?0xff705e:0x76becc):0xffae52);
   const frame=trad?0x5e332a:theme===8?iron:c;
   p.box(0,1.652,-.042,w,3.304,.164,frame);
@@ -69,7 +72,8 @@ export function shop(k,x,z,angle,w,n,theme,full=true){
   for(const s of [-1,1]){
     const a=s*(.829+width/2);
     display(p,a,width,frame,glass);
-    if(full&&width>1.26)rack(p,a,n+(s>0?2:0),(n+theme+(s>0?1:0))%3);
+    if(local)windowStock(p,a,width,local,s);
+    else if(full&&width>1.26)rack(p,a,n+(s>0?2:0),(n+theme+(s>0?1:0))%3);
     p.box(s*(w*.5-.071),1.568,.151,.137,3.135,.223,trad?wood:iron);
     if(full&&s===-1)planter(p,s*(w/2-.31),.482,.288,palette[n%6])
   }
@@ -86,22 +90,26 @@ export function shop(k,x,z,angle,w,n,theme,full=true){
     }
     p.box(0,3.348,.579,w+.1,.147,.61,wood);
     lantern(p,w*.408,2.789,.844,n%2?0xff8a46:0xffc65d)
+  }else if(local&&[0,2,6,7,9,11].includes(n)){
+    p.box(0,2.463,.512,w+.056,.156,.897,frame);
+    p.box(0,2.379,.958,w-.048,.073,.076,0xffc379,0,0,0,true);
+    for(const s of [-1,1])p.rod([s*(w/2-.142),2.386,.861],[s*(w/2-.142),2.032,.137],.026,brass)
   }else if(n%3!==1){
     canopy(p,0,2.53,.21,w-.136,c,.854,Math.floor(w/.383)|1)
   }else{
     p.box(0,2.472,.394,w+.08,.118,.861,iron);
     p.box(0,2.416,.789,w-.12,.052,.086,0xffdf9c,0,0,0,true)
   }
-  if(full&&neon)blade(p,name.split(' ').at(-1).slice(-3).split('').join('\n'),w*.411,3.92,.749,2.22,'#362640',n%2?'#ff7398':'#66eae4');
+  if(full&&neon)blade(p,(local?.blade||name.split(' ').at(-1).slice(-3)).split('').join('\n'),w*.411,3.92,.749,2.22,'#362640',n%2?'#ff7398':'#66eae4');
   if(full&&n%4===2){
     const u=w*.317;
     p.box(u,.558,.605,.85,1.114,.082,wood);
-    p.sign('새로 나온\n이야기',u,.661,.665,.749,.815,'#824444','#ffecb9')
+    p.sign(local?.caption||'새로 나온\n이야기',u,.661,.665,.749,.815,'#824444','#ffecb9')
   }
   if(full&&n%3===0){
     const u=w*.338;
     p.box(u,.499,.68,.62,.944,.092,wood,0,-.126);
-    p.sign(['오늘의 메뉴\n커피  ·  차','문 열었어요','골목 전시\n무료 관람','오늘의 추천'][Math.floor(n/3)%4],u,.56,.82,.557,.726,'#263f3c','#fff4cf');
+    p.sign(local?.caption||['오늘의 메뉴\n커피  ·  차','문 열었어요','골목 전시\n무료 관람','오늘의 추천'][Math.floor(n/3)%4],u,.56,.82,.557,.726,'#263f3c','#fff4cf');
     for(const s of [-1,1])p.rod([u+.26*s,.91,.648],[u+.26*s,.022,.322],.034,wood)
   }
 }

@@ -45,7 +45,7 @@ const indoors=()=>!!roomScene;
 function setLook(a,b){yaw=a;pitch=b}
 function invalidate(){lastShadow.x=1000}
 
-let scene,camera,renderer,w,hero,keyLight,aim,point,camDist=5.24,walk=0,yaw=0,pitch=.09,elapsed=0,clock=0,steady=0,scaleFactor=1;
+let scene,camera,renderer,w,hero,keyLight,aim,point,camDist=5.24,aside=0,walk=0,yaw=0,pitch=.09,elapsed=0,clock=0,steady=0,scaleFactor=1;
 const pos=V(),feet=V(),keys=new Set(),stick=new T.Vector2(),cameraDrag=new Map();
 const nearMobile=navigator.maxTouchPoints>0||innerWidth<720;
 let padID=null,padOrigin,toastTimer,lastShadow=V(1000,1,1);
@@ -76,7 +76,7 @@ function floor(x,z){
 }
 function travel(x,z,a=0,b=.04){
   yaw=a;pitch=b;pos.set(x,floor(x,z),z);feet.copy(pos);hero.position.copy(pos);hero.rotation.y=yaw+PI;
-  camDist=5.24;invalidate();close();updateCamera(1);prompts()
+  camDist=5.24;aside=0;invalidate();close();updateCamera(1);prompts()
 }
 function safePoint(x,z,min=.4,max=4.2){
   for(let r=min;r<max;r+=.21)for(let j=0;j<20;j++){
@@ -286,6 +286,7 @@ function prompts(){
     }
   }
   if(roomKit)nearDoor=[room,exp.names[room]];
+  if(room==='real'&&extra.board)nearDoor=['transit',extra.board.label,extra.board.open];
   if(room==='real'&&extra.stall)nearDoor=['market',extra.stall.label,extra.stall.open];
   if(room==='real'&&extra.viewpoint)nearDoor=['bridgeView',extra.viewpoint.label,extra.viewpoint.open];
   if(!room&&!exp?.ride){
@@ -297,6 +298,7 @@ function prompts(){
     }
   }
   const b=$('nearby');b.hidden=!nearDoor;
+  b.classList.toggle('transit',nearDoor?.[0]==='transit');
   b.classList.toggle('market',nearDoor?.[0]==='market');
   b.classList.toggle('bridgeView',nearDoor?.[0]==='bridgeView');
   if(nearDoor){
@@ -325,7 +327,17 @@ function updateCamera(dt){
   let radius=(camera.aspect<.79?5.28:5.65),d=radius;
   if(roomKit)radius=d=4.05;
   if(room==='roof')radius=d=4.21;
-  const dx=sin(yaw),dz=cos(yaw);
+  // At a corner the centre ray can be clear while a wall fills half the
+  // frame. Orbit a few degrees to the open side without steering the walker.
+  // Leave narrow, two-sided alleys centred. Recheck the adjusted ray below.
+  if(room==='real'){
+    const sx=sin(yaw),sz=cos(yaw);
+    const tight=side=>[1.36,2.88,4.29,5.13].some(r=>
+      blocked(pos.x+r*sx+side*sz,pos.z+r*sz-side*sx,true));
+    const turn=cameraDrag.size?0:Number(tight(-.94))-Number(tight(.94));
+    aside=mix(aside,turn*.165,1-Math.exp(-5.6*dt))
+  }else aside=0;
+  const orbit=yaw+aside,dx=sin(orbit),dz=cos(orbit);
   for(let s=.28;s<radius;s+=.145)if(roomKit?(abs(pos.x+s*dx)>5.85||pos.z+s*dz< -5.8):blocked(pos.x+s*dx,pos.z+s*dz,true)){d=s-.13;break}
   camDist=d<camDist?Math.max(.36,d):mix(camDist,d,1-Math.exp(-10*dt));
   const adj=1-camDist/radius;
@@ -341,7 +353,7 @@ function updateCamera(dt){
   if(!room&&Math.abs(x)<14.3&&Math.abs(z+27)<3.15)y=Math.min(y,3.36);
   camera.position.set(x,y,z);camera.rotation.order='YXZ';
   const tilt=Math.atan2(y-pos.y-.922,r)-Math.atan(.439*Math.tan(fov*PI/360))*(1-adj);
-  camera.rotation.set(-mix(tilt,pitch,closeView),yaw,0);
+  camera.rotation.set(-mix(tilt,pitch,closeView),orbit,0);
   camera.updateMatrixWorld()
 }
 
@@ -606,7 +618,7 @@ async function start(){
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);
   const context={modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
-    yaw:()=>yaw,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
+    viewYaw:()=>yaw+aside,yaw:()=>yaw,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
   ({environment,network,xr}=extensions(context));
   window.addEventListener('pagehide',save);
   frame(performance.now());renderer.setAnimationLoop(frame);

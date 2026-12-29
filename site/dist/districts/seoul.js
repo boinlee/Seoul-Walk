@@ -3,6 +3,7 @@ import {makeKit} from './kit.js';
 import {size,extent,cell,decode,source,nearest,slice,obstructed,lineDistance} from './geography.js';
 import {architecture,terrain} from './townscape.js';
 import {lakeSurface} from './waterfront.js';
+import {loadTransit} from './transit.js';
 import {furnish} from './roadside.js';
 import {eveningCruise} from './cruise.js';
 import {sogangArch} from './riverart.js';
@@ -45,6 +46,14 @@ export async function createSeoul(ctx,points,origin,saved){
   const [sx,sz,angle]=saved?[saved.x,saved.z,saved.yaw]:points[origin];
   let disposed=false,dirty=true,prevX=-100,prevZ=-100,lastShadow=-1,current=origin,road='',nextStreet=0;
   let wantLand=[],wantProps=[],wantTiles=new Set();
+  // The optional layer never delays the first playable frame. If it arrives
+  // late, refresh each existing block in place without dropping collisions.
+  let transit=()=>[];
+  loadTransit().then(indexed=>{
+    if(disposed||!indexed)return;
+    transit=indexed;
+    for(const k of [...land.values(),...props.values()])k.refresh=true
+  });
   function fetchTile(id){
     if(tiles.has(id))return Promise.resolve();
     if(pending.has(id))return pending.get(id);
@@ -73,13 +82,13 @@ export async function createSeoul(ctx,points,origin,saved){
     if(front){
       const k=makeKit(new T.Group(),w.models,w.cache,navigator.maxTouchPoints||ctx.state.quality==='low'?320:512);
       k.stalls=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
-      furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points);
+      furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points,transit(q.x,q.z,lot));
       k.finish();k.green=[];
       k.group.traverse(o=>{if(o.material?.userData?.foliage!==undefined)k.green.push(o.material)});
       props.set(q.id,k);scene.add(k.group)
     }else{
       const rows=getFeatures(q.x,q.z,cell,2);
-      land.set(q.id,terrain(scene,rows,q.x,q.z,w.cache,arch.materials))
+      land.set(q.id,terrain(scene,rows,q.x,q.z,w.cache,arch.materials,transit(q.x,q.z,cell)))
     }
     dirty=true
   }
@@ -91,7 +100,11 @@ export async function createSeoul(ctx,points,origin,saved){
       return
     }
     const a=wantLand.find(q=>!land.has(q.id)),b=wantProps.find(q=>!props.has(q.id));
-    if(a&&(!b||a.d<104))build(a,false);else if(b)build(b,true)
+    if(a&&(!b||a.d<104))build(a,false);else if(b)build(b,true);
+    else for(const [list,items,front] of [[wantLand,land,false],[wantProps,props,true]]){
+      const q=list.find(q=>items.get(q.id)?.refresh);
+      if(q){const old=items.get(q.id);build(q,front);old.dispose();break}
+    }
   }
   function dispose(){
     disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
@@ -171,6 +184,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   return {scene,spawn:[sx,sz,angle,origin===3?-.24:origin===1?-.115:.048],blocked,update,dispose,
+    transit:(x,z,w)=>transit(x,z,w),
     stalls:()=>[...props.values()].flatMap(k=>k.stalls),
     mapFeatures:(x,z,r)=>getFeatures(x-r,z-r,2*r),
     get current(){return current},get road(){return road},get counts(){return [tiles.size,land.size,props.size,pending.size]}}

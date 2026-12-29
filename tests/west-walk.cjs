@@ -1,0 +1,44 @@
+/* Pause after walking the same measured distance on Hongdae → Gwanghwamun.
+   More movement ticks per draw for the local approach, ordinary input during
+   each stop. Don't assign world coordinates or change the route guide. */
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const dir=process.env.SHOTS||'/tmp/west-street';
+const marks=(process.env.MARKS||Array.from({length:31},(_,i)=>80+225*i).join(' ')).split(' ').map(Number);
+fs.mkdirSync(dir,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+ try{
+  const p=await browser.newPage({viewport:{width:1120,height:684}}),errors=[];
+  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(25000);
+  p.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,180))});
+  await p.route('**/game.js',async req=>{
+   const file=await req.fetch();
+   const body=(await file.text()).replace('move(dt);updateCamera(dt)',`
+    if(window.target&&extra?.following&&!data.tab){
+      for(let j=0;j<12;j++){
+        if(window.walked>=window.target){
+          window.target=0;document.getElementById('trail').click();break
+        }
+        const {x,z}=pos;
+        move(window.target-window.walked<2?.008:.08);
+        window.walked+=Math.hypot(pos.x-x,pos.z-z)
+      }
+    }else move(dt);
+    updateCamera(dt)`);
+   await req.fulfill({response:file,body:body+'\nwindow.walked=0;window.clockAt=m=>Object.assign(time,{mode:"fixed",minutes:m,weather:0,season:2});window.sample=()=>[pos.x,pos.z,yaw,extra.road,renderer.info.render.calls,renderer.info.render.triangles,renderer.info.memory.geometries,renderer.info.memory.textures]' })
+  });
+  const shoot=async name=>p.screenshot({path:dir+'/'+name+'.jpg',quality:93});
+  await p.goto('http://127.0.0.1:8945/?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:55000});
+  await p.evaluate(m=>window.clockAt(m),Number(process.env.MINUTES||1068));
+  await p.locator('.starts button').nth(7).click();await p.locator('.course').filter({hasText:'광화문'}).click();
+  await p.waitForSelector('#trail');await p.click('#runBtn');await p.waitForTimeout(480);
+  for(const mark of marks){
+    await p.evaluate(m=>window.target=m,mark);await p.click('#trail');
+    await p.waitForFunction(()=>!window.target,null,{timeout:140000});await p.waitForTimeout(590);
+    const [distance,...sample]=await p.evaluate(()=>[window.walked,...window.sample()]);
+    assert(Math.abs(distance-mark)<.1);console.log(mark,...sample);await shoot(mark)
+  }
+  assert.deepEqual(errors,[]);console.log('PASS · west walk')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

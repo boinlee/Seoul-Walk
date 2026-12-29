@@ -17,7 +17,7 @@ function photoPoint(courses,from){
     d-=l
   }
 }
-export function navigation(ctx,space,data,from,course,open,saved){
+export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const {pos,toast}=ctx,route=space.route=itinerary(course,from);
   space.points=data.points;
   const spots=data.points.map((_,i)=>photoPoint(data.courses,i));
@@ -60,7 +60,28 @@ export function navigation(ctx,space,data,from,course,open,saved){
     diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),step,id:space.route?.id};
     save()
   }
-  const market=streetMarket(ctx,space,()=>{if(auto)toggle();remember()});
+  function pause(){if(auto)toggle();remember()}
+  const market=streetMarket(ctx,space,pause);
+  let offered=null;
+  function findStop(){
+    // At a running pace 5 metres gives less than half a second to tap.
+    // Show the stop on approach and keep it when a walker pauses to read.
+    let stop=null,best=15;
+    for(const item of space.transit(pos.x-15,pos.z-15,30)){
+      if(item.parts)continue;
+      const dx=item.x-pos.x,dz=item.z-pos.z,d=hypot(dx,dz);
+      if(d>=best||d>(offered===item?15:auto?13.8:5.7))continue;
+      // Don't offer a ride through a building. The last metre can contain
+      // a shelter's own glazed panel, so stop the sight test just before it.
+      let blocked=false;
+      for(let along=.32;along<d-(item.type===1?1.14:.36);along+=.33){
+        if(space.blocked(pos.x+dx*along/d,pos.z+dz*along/d,true)){blocked=true;break}
+      }
+      if(!blocked){stop=item;best=d}
+    }
+    offered=stop;
+    space.board=stop?{label:stop.type===2?'지하철 타기':'버스 타기',open:()=>{pause();boarding(stop)}}:null
+  }
   function frameView(){
     if(auto)toggle();
     remember();ctx.photo(true)
@@ -70,6 +91,7 @@ export function navigation(ctx,space,data,from,course,open,saved){
     last=t;
     const i=space.current;
     if(distance(data.points[i])<22&&!diary.realVisited.includes(i)){diary.realVisited.push(i);save()}
+    findStop();
     const photo=distance(spots[i])<8.5;
     if(photo&&!wasNear&&!diary.realPhotos.includes(i))toast('숨은 사진 지점  ·  카메라로 담아 보세요.',2600);
     wasNear=photo;
@@ -84,7 +106,7 @@ export function navigation(ctx,space,data,from,course,open,saved){
     if(!space.route)return;
     const remaining=route.remaining[step]+distance(next());
     const [x,z]=next();
-    arrow.style.transform='rotate('+(ctx.yaw()-atan2(pos.x-x,pos.z-z))+'rad)';
+    arrow.style.transform='rotate('+(ctx.viewYaw()-atan2(pos.x-x,pos.z-z))+'rad)';
     label.textContent=names[route.to]+'  '+metres(remaining);
     const nextLeg=route.legs[leg];
     const nextDistance=remaining-route.remaining[nextLeg.end];

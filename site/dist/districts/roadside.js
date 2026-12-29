@@ -1,6 +1,7 @@
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
 import {deck,handrail,ordinaryRail,bridgeLamp} from './riverart.js';
+import {roadsideTransit} from './stops.js';
 import {plazas} from './plazas.js';
 import {promenade} from './promenade.js';
 import {shop,cart,lightWalk,lantern} from './streetlife.js';
@@ -65,7 +66,7 @@ function nearestRoad(x,z,roads){
   return hit
 }
 
-export function furnish(k,features,X,Z,width,points){
+export function furnish(k,features,X,Z,width,points,transit=[]){
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
   promenade(k,features,owns,X,Z,width,rand);
@@ -127,8 +128,14 @@ export function furnish(k,features,X,Z,width,points){
     shop(k,x,z,angle,w,n,theme,occupied.length<8);
     occupied.push([x,z])
   }
+  roadsideTransit(k,transit,owns,features,roads,occupied);
+  const crossings=transit.filter(s=>s.parts),stops=transit.filter(s=>!s.parts);
+  const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(f.length>16?2.89:f.length>9?2.41:2.08)));
   const fits=(x,z,gap=2.9)=>{
-    if(!owns(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
+    if(!owns(x,z)||onStripes(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
+    // Keep the sightline to the narrow bus sign clear along the curb.
+    if(stops.some(s=>hypot(x-s.x,z-s.z)<6.84&&
+       Math.abs((x-s.x)*Math.sin(s.angle)+(z-s.z)*Math.cos(s.angle))<1.39))return false;
     for(const r of roads)if(lineDistance(x,z,r.line)<(r.f.type===0?r.f.width*.5+.48:Math.min(2.55,r.f.width*.42+.43)))return false;
     occupied.push([x,z]);return true
   };
@@ -180,7 +187,9 @@ export function furnish(k,features,X,Z,width,points){
       else if(n%8===4&&f.type!==0)cart(k,r,t,a+(side>0?Math.PI:0),(floor(n/8)+theme)%4);
       else k.tree(r,t,.68+rand(0,.32),n%4);
       if(n%5===0&&f.type!==0&&f.type!==3&&[0,4,5,7,8].includes(theme)){
-        lightWalk(k,x,z,dx,dz,f.width+1.84,n,n%2===0)
+        const side=f.width/2+.92;
+        if(!onStripes(x+dz*side,z-dx*side)&&!onStripes(x-dz*side,z+dx*side))
+          lightWalk(k,x,z,dx,dz,f.width+1.84,n,n%2===0)
       }
       const b=x+side*dz*(offset+1.52),c=z-side*dx*(offset+1.52);
       if(n%4!==2&&fits(b,c,3.56)){

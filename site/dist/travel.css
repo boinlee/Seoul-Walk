@@ -118,13 +118,13 @@
 #turnHint{font-size:12px;color:#ffe2a8}
 
 /* Keep the stall prompt beside the walker and clear of the map attribution. */
-#nearby:is(.market,.bridgeView){bottom:calc(var(--b) + 45px)}
-@media(min-width:761px) and (min-height:541px){#nearby.bridgeView{left:calc(50% + 137px)}}
+#nearby:is(.market,.bridgeView,.transit){bottom:calc(var(--b) + 45px)}
+@media(min-width:761px) and (min-height:541px){#nearby:is(.bridgeView,.transit){left:calc(50% + 137px)}}
 @media(max-width:760px),(max-height:540px){
-  #nearby:is(.market,.bridgeView){left:auto;right:var(--r);transform:none;bottom:calc(var(--b) + 105px);padding:8px 12px;font-size:13px}
+  #nearby:is(.market,.bridgeView,.transit){left:auto;right:var(--r);transform:none;bottom:calc(var(--b) + 105px);padding:8px 12px;font-size:13px}
 }
 @media(max-width:370px){
-  #nearby:is(.market,.bridgeView){max-width:83px;white-space:normal;word-break:keep-all;line-height:1.3}
+  #nearby:is(.market,.bridgeView,.transit){max-width:83px;white-space:normal;word-break:keep-all;line-height:1.3}
 }
 
 #content .tripHeading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -160,4 +160,20 @@
   .save #content .row{gap:6px;align-self:stretch;flex-wrap:nowrap}
   .save #content .option,.save #content a{margin:0;font-size:14px;padding:9px 6px;min-height:44px}
   .save #content .row>*{height:100%;white-space:nowrap}
+}
+
+#nearby.transit{background:#215863f5;border-color:#a5e1d9}
+.boarding #content h2{word-break:keep-all;font-size:21px}
+.boarding #content .ticket{display:flex;align-items:center;justify-content:space-between;gap:8px;border-block:1px dashed #b68068;margin:13px 0;padding:12px 5px;color:#743c38;font-weight:600}
+.boarding #content .stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.boarding #content .stops button{margin:0;padding:5px 2px;min-height:43px}
+.boarding #content .stops .selected,.boarding #content .boardNow{background:#1d615f;color:#fffae6}
+.boarding #content .hint{font-size:13px;margin:10px 0 0}
+.boarding #content .row button{padding:8px 5px;font-size:14px}
+@media(max-height:535px) and (min-width:540px){
+  .boarding #modal{width:min(692px,99%)}
+  .boarding #content{padding:14px 20px}
+  .boarding #content .ticket{padding:6px 3px;margin:8px 0}
+  .boarding #content .stops{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .boarding #content .hint{padding:6px 8px;margin:7px 0 0;line-height:1.38}
 }

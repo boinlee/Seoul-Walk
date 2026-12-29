@@ -127,6 +127,28 @@ export function streetPlan(canvas,active,here,yaw,destination){
     g.beginPath();g.arc(u,v,12,0,Math.PI*2);g.fillStyle='#ffdb7d';g.fill();pen('#126465',5);
     badge(g,x0-width/2,y0-26,text,'#145e5f','#fff8d2');occupied.push([x0,y0,width/2,30])
   }
+  // One short label per stop. Anchor the dot to the source node. Above
+  // the player, tuck the label to one side so the direction arrow stays clear.
+  const stops=active.transit(x-W/(2*SCALE),z-W/(2*SCALE),W/SCALE)
+    .filter(s=>!s.parts).sort((a,b)=>hypot(a.x-x,a.z-z)-hypot(b.x-x,b.z-z));
+  const labels=[];
+  for(const s of stops){
+    const [u,v]=xy(s.pin);
+    if(u<16||v<16||u>W-16||v>H-16||labels.length>=5)continue;
+    const metro=s.type===2,ink=metro?'#126459':'#295796';
+    const name=metro?'지하철 '+s.name+'번':s.name.split(/[.·(]/)[0].slice(0,9);
+    const text=metro?name:'버스 · '+name;
+    g.font='bold 25px sans-serif';
+    const w=g.measureText(text).width+36;
+    const offsets=[[0,-46],[0,46],[0,-106],[0,106],[w/2+78,-40],[-w/2-78,-40]];
+    const at=offsets.map(([dx,dy])=>[min(W-w/2-8,max(w/2+8,u+dx)),v+dy])
+      .find(([a,b])=>b>32&&b<H-32&&!occupied.some(([tx,ty,tw,th])=>abs(a-tx)<tw+w/2+7&&abs(b-ty)<th+30));
+    if(!at)continue;
+    const [a,b]=at;
+    g.beginPath();g.moveTo(u,v);g.lineTo(a,b);pen(ink,4);
+    g.beginPath();g.arc(u,v,9,0,7);g.fillStyle=ink;g.fill();pen('#fff9e6',3);
+    badge(g,a-w/2,b-26,text,ink,'#fffae5');occupied.push([a,b,w/2,29]);labels.push(text)
+  }
   labelRoads(g,roads,xy,occupied);
   g.font='bold 25px sans-serif';
   g.beginPath();g.arc(W-53,53,36,0,7);g.fillStyle='#fff8e8';g.fill();
@@ -136,6 +158,6 @@ export function streetPlan(canvas,active,here,yaw,destination){
   g.beginPath();g.moveTo(32,H-36);g.lineTo(32,H-27);g.lineTo(132,H-27);g.lineTo(132,H-36);pen('#644137',4);
   g.beginPath();g.arc(W/2,H/2,41,0,7);g.fillStyle='#13758d42';g.fill();
   arrow(g,W/2,H/2,-yaw,'#096684',29);
-  canvas.setAttribute('aria-label','내 주변 240m 골목 지도 · 위쪽은 북쪽 · 파란 화살표는 보는 방향'+(instruction?' · '+instruction:'')+photoLabel);
+  canvas.setAttribute('aria-label','내 주변 240m 골목 지도 · 위쪽은 북쪽 · 파란 화살표는 보는 방향'+(instruction?' · '+instruction:'')+photoLabel+(labels.length?' · '+labels.join(' · '):''));
   canvas.onclick=null
 }
