@@ -1,0 +1,51 @@
+name: Update project identity
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-title.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    if: github.repository == 'boinlee/Seoul-Walk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Align the README, app title and launcher labels
+        shell: python
+        run: |
+          from pathlib import Path
+          import ast, re
+          name = 'Seoul Wander'
+          intro = """# Seoul Wander
+
+          서울의 가을을 내 속도로 걸으며 사진과 이야기를 모으는 3D 산책 게임입니다.
+
+          북촌의 달빛다방에서 출발해 청계천을 건너고 광화문을 지나 남산서울타워에 올라 보세요. 산책길에서 만난 다섯 이웃과 나눈 이야기는 산책 수첩에 남습니다. 마음에 드는 풍경을 만나면 카메라를 꺼내 나만의 서울을 사진에 담아 보세요.
+
+          [**Seoul Wander 플레이하기**](https://seoul-walk-pink.vercel.app)
+
+          WebGL 2를 지원하는 휴대폰과 PC에서 플레이할 수 있습니다."""
+          for path in ["README.md","site/dist/index.html","site/dist/game.js","play.py"]:
+              p = Path(path)
+              text = p.read_text()
+              if path == 'README.md':
+                  assert 'https://seoul-walk-pink.vercel.app' in text and '## 조작법' in text
+                  text = intro + '\n\n' + text[text.index('## 조작법'):]
+              text = text.replace("노을 산책 · 서울", name).replace("노을 산책", name).replace("Seoul walk. Python", name + ". Python")
+              text = text.replace('aria-label="서울 산책 3D 게임"', 'aria-label="Seoul Wander 3D 산책 게임"')
+              text = text.replace("은행잎 흩날리는 서울의 가을. 북촌 골목부터 청계천, 광화문, 남산까지 걸으면서 다섯 이웃을 만나 보세요.", "서울의 가을을 내 속도로 걸으며 사진과 이야기를 모으는 3D 산책 게임. 북촌에서 청계천과 광화문을 지나 남산까지 걸어 보세요.")
+              if path.endswith('index.html'):
+                  assert '<title>'+name+'</title>' in text and '<h1>'+name+'</h1>' in text
+              if path.endswith('.py'):
+                  ast.parse(text)
+              if path == 'README.md':
+                  assert text.startswith('# '+name+'\n') and 'https://seoul-walk-pink.vercel.app' in text
+              p.write_text(text)
+      - name: Publish Seoul Wander titles
+        run: |
+          git add -- README.md site/dist/index.html site/dist/game.js play.py
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Introduce Seoul Wander and refresh the project description"
+          git push origin HEAD:main
