@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {makeKit} from './kit.js';
-import {size,extent,cell,decode,source,nearest,slice,obstructed,lineDistance} from './geography.js';
+import {namyeong} from './namyeong.js';
+import {marketLayer,shopExit} from './yongsan.js';
+import {contains,size,extent,cell,decode,source,nearest,slice,obstructed,lineDistance} from './geography.js';
 import {architecture,terrain} from './townscape.js';
 import {lakeSurface} from './waterfront.js';
 import {loadTransit} from './transit.js';
@@ -45,12 +47,24 @@ export async function createSeoul(ctx,points,origin,saved){
   tower.position.set(7792,0,4296);tower.scale.setScalar(2.44);scene.add(gate,tower);
   const towerGlow=summitLights(tower);
   sogangArch(kit);kit.finish();
-  const [sx,sz,angle]=saved?[saved.x,saved.z,saved.yaw]:points[origin];
+  let [sx,sz,angle]=saved?[saved.x,saved.z,saved.yaw]:points[origin];
   let disposed=false,dirty=true,prevX=-100,prevZ=-100,lastShadow=-1,current=origin,road='',nextStreet=0;
   let wantLand=[],wantProps=[],wantTiles=new Set();
   // The optional layer never delays the first playable frame. If it arrives
   // late, refresh each existing block in place without dropping collisions.
   let transit=()=>[];
+  // The rail viaduct is longer than a single prop cell. Keep the whole
+  // structure alive only near the station, including its two approaches.
+  let rail;
+  function updateRail(x,z){
+    const distance=hypot(x-6291,z-5354);
+    if(!rail&&distance<156){
+      rail=makeKit(new T.Group(),w.models,w.cache,512,true);
+      namyeong(rail);rail.finish();scene.add(rail.group);dirty=true
+    }else if(rail&&distance>179){
+      rail.dispose();rail=null;dirty=true
+    }
+  }
   loadTransit().then(indexed=>{
     if(disposed||!indexed)return;
     transit=indexed;
@@ -60,12 +74,12 @@ export async function createSeoul(ctx,points,origin,saved){
     if(tiles.has(id))return Promise.resolve();
     if(pending.has(id))return pending.get(id);
     const promise=source(id).then(rows=>{
-      if(!disposed&&wantTiles.has(id)){tiles.set(id,decode(rows));dirty=true;retry.delete(id)}
+      if(!disposed&&wantTiles.has(id)){tiles.set(id,[...decode(rows),...marketLayer(id)]);dirty=true;retry.delete(id)}
     }).finally(()=>pending.delete(id));
     pending.set(id,promise);return promise
   }
   function request(x,z){
-    prevX=x;prevZ=z;
+    prevX=x;prevZ=z;updateRail(x,z);
     wantTiles=new Set(around(x,z,size,264).map(q=>q.id));
     wantLand=around(x,z,cell,132);wantProps=around(x,z,lot,54);
     for(const id of tiles.keys())if(!wantTiles.has(id))tiles.delete(id);
@@ -109,7 +123,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   function dispose(){
-    disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
+    rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
     for(const p of pools){p.geometry.dispose();p.material.dispose()}
     horizon.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
     towerGlow.dispose();sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
@@ -117,6 +131,12 @@ export async function createSeoul(ctx,points,origin,saved){
   request(sx,sz);
   try{
     await Promise.all([...wantTiles].map(fetchTile));
+    if(saved){
+      const over=getFeatures(sx-1,sz-1,2).find(f=>f.booth&&contains(f,sx,sz));
+      if(over)[sx,sz]=shopExit(over);
+      const pier=rail?.walls.find(w=>sx>w[0]-.19&&sx<w[2]+.19&&sz>w[1]-.19&&sz<w[3]+.19);
+      if(pier)sx=pier[2]+.52
+    }
     for(const q of wantLand)if(q.d<148)build(q,false);
     for(const q of wantProps)if(q.d<60)build(q,true)
   }catch(err){dispose();throw err}
@@ -139,6 +159,7 @@ export async function createSeoul(ctx,points,origin,saved){
     const block=land.get(index(x,z,cell));
     if(!block)return !cam;
     if(obstructed(block.features,x,z,cam))return true;
+    if(rail?.walls.some(w=>x>w[0]-.19&&x<w[2]+.19&&z>w[1]-.19&&z<w[3]+.19))return true;
     // The centre of a stall may belong to a different 48 m cell from
     // the counter edge. Test only cells within the biggest prop radius.
     let hit=false;
@@ -188,7 +209,7 @@ export async function createSeoul(ctx,points,origin,saved){
       sun.target.position.copy(pos);sun.position.copy(pos).add(sunOffset);
       renderer.shadowMap.needsUpdate=true;dirty=false;lastShadow=step
     }
-    towerGlow.update(night);kit.update(t,night);arch.update(night,t);
+    rail?.update(t,night);towerGlow.update(night);kit.update(t,night);arch.update(night,t);
     for(const k of props.values()){
       k.group.visible=hypot(k.cx-x,k.cz-z)<78;
       if(k.group.visible){
@@ -202,7 +223,7 @@ export async function createSeoul(ctx,points,origin,saved){
       floor.material.emissiveIntensity=(ctx.climate.season===3?.52:ctx.climate.weather===2?.24:0)*(1-night*.87)
     }
   }
-  return {scene,spawn:[sx,sz,angle,origin===3?-.24:origin===1?-.115:.048],blocked,underAwning,update,dispose,
+  return {scene,spawn:[sx,sz,angle,saved?.pitch??(origin===3&&sz<4500?-.24:origin===1?-.115:.048)],blocked,underAwning,update,dispose,
     ripple:water.material.uniforms.lantern,rippleTint:water.material.uniforms.rippleTint,
     transit:(x,z,w)=>transit(x,z,w),
     stalls:()=>[...props.values()].flatMap(k=>k.stalls),

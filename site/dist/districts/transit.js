@@ -23,6 +23,8 @@ export function indexTransit({walks,stops}){
   }
   for(const [type,u,v,x,z,yaw,name] of stops){
     const pt={type,name,pin:[u/10,v/10],x:x/10,z:z/10,angle:yaw/1000};
+    // Entrance node 3404991268 belongs to the station building.
+    if(type===2&&u===63008&&v===53654)pt.station='남영역';
     record(pt,pt.x-7,pt.z-7,pt.x+7,pt.z+7)
   }
   return (x,z,width)=>{

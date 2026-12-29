@@ -1,4 +1,6 @@
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
+import {underpass} from './namyeong.js';
+import {roofTrim} from './yongsan.js';
 import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
 import {exhibition,pavingStones,creekBridge} from './cheonggye.js';
 import {woodland} from './forest.js';
@@ -116,6 +118,16 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     }
   }
   for(const f of features){
+    if(f.id===6127600&&f.p[0].join(',')==='6297.3,5365.4')continue;
+    if(f.booth){
+      const {x,z,angle,width,index}=f.booth;
+      if(owns(x,z)){
+        const n=(index*7+floor(index/13))%12;
+        shop(k,x,z,angle,width,n,5,index%3!==0);
+        roofTrim(k,f);occupied.push([x,z])
+      }
+      continue
+    }
     if(f.kind!=='b'||f.h<3.1||['광화문','남산서울타워','동대문디자인플라자'].includes(f.name))continue;
     const theme=nearest(points,f.cx,f.cz),districtDist=hypot(f.cx-points[theme][0],f.cz-points[theme][1]);
     if(theme===1&&f.cx>6470&&f.cx<7110&&f.cz<1612||theme===3&&districtDist<152)continue;
@@ -189,7 +201,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const fits=(x,z,gap=2.9)=>{
     // Keep the picture plane clear between the photo stop and the screen.
     if(z>1510&&z<1529&&x>7890&&x<7905)return false;
-    if(summitClear(x,z)||!owns(x,z)||onStripes(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
+    if(underpass(x,z)||summitClear(x,z)||!owns(x,z)||onStripes(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
     // Keep the sightline to the narrow bus sign clear along the curb.
     if(stops.some(s=>hypot(x-s.x,z-s.z)<6.84&&
        Math.abs((x-s.x)*Math.sin(s.angle)+(z-s.z)*Math.cos(s.angle))<1.39))return false;

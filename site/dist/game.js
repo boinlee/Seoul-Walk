@@ -636,6 +636,7 @@ async function start(){
   const startId=['bukchon','gwanghwamun','cheonggyecheon','namsan','ikseon','euljiro','hangang','hongdae','seongsu','jamsil'].indexOf(link.searchParams.get('street'));
   if(startId>=0)await environment.start(startId);
   else if(link.searchParams.get('map')==='seoul')await environment.map();
+  else if(link.searchParams.has('street'))await environment.byway(link.searchParams.get('street'));
   track.style.width='100%';
   requestAnimationFrame(()=>{document.body.dataset.ready='true';$('loader').style.opacity=0;setTimeout(()=>$('loader').hidden=true,465)});
 }

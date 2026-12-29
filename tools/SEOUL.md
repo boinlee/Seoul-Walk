@@ -16,6 +16,8 @@ python tools/route_seoul.py /tmp/seoul.jsonl
 python tools/barriers.py
 python tools/transit.py /tmp/korea.osm.pbf
 python tools/stream.py /tmp/korea.osm.pbf
+python tools/yongsan.py /tmp/korea.osm.pbf
+node tests/yongsan.mjs
 node tests/real-network.mjs
 node tests/transit-net.mjs
 ```
@@ -132,3 +134,14 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - Blender 4.5에서 `blender --background --factory-startup --python blender/palgakjeong.py`로 편집용 원본과 웹 모델을 다시 만들 수 있다. 부재의 면 법선은 로더가 셰이더에서 계산한다. 팔각정이 포함된 구역에서만 736,608바이트의 GLB를 요청하고 이후 방문 시 원본을 재사용한다.
 - `node tests/summit.mjs`는 지도에 연결한 세 지물과 Blender 모델 크기, 사진 지점 접근로 440점을 확인한다. `node tests/namsan.cjs`는 휴대폰 브라우저를 에뮬레이션해 시간 변경, 조이스틱과 카메라 회전, 두 장소의 사진 촬영, 주변 지도, 재접속, 수첩과 앨범, 원래 월드 복귀를 검사한다. 공개판도 `BASE_URL`로 지정할 수 있다.
 - `NAMSAN=1 node tests/mobile-render.cjs`는 을지로에서 남산 방향 23곳과 남산에서 한강 방향 8곳을 촬영하고 캐릭터의 가슴과 얼굴 앞을 가린 물체가 있는지 검사한다. `MOBILE=1 COURSES='5-3 3-6' FAST_STEPS=15 node tests/streets.cjs`는 두 코스 4,771m와 8,543m의 도착까지 검사한다. 두 검사는 로컬에서 이동 계산을 가속한다.
+
+## 남산에서 한강으로 내려가는 용산 구간
+
+[생성 도구](yongsan.py)가 남산에서 한강으로 가는 코스 양옆 62m 안의 OSM 점 95개에서 좌표와 가게 종류만 남긴다. [파생 데이터](../site/dist/districts/yongsan-data.js)에는 ODbL 1.0이 적용된다. 상호, 진열품과 외관은 창작했다. 원본 건물은 그대로 두고 도로 폭, 횡단보도, 승강장, 공원, 물과 기존 건물에 겹치지 않는 빈 땅에 게임용 상가 477채를 배치했다. 주변 지도에서 붉은 건물로 구별한다.
+
+남영역 철길은 OSM 선로 교량 380059561, 380059558, 380059556, 380059533, 380059540, 380059541과 출입구 3404991268을 기준으로 만들었다. 교량 높이, 연결부, 전동차 운행 시각은 게임 연출이다. 실제 출입구의 위치와 게임 안 승차 버튼을 표시하는 위치를 따로 관리한다.
+
+- `node tests/yongsan.mjs`로 상가 모서리와 출입구, 진열품, 동네별 구색, 코스 겹침과 지하철 출구 중복을 검사한다.
+- `node tests/yongsan.cjs`는 지도의 자유 산책 네 곳을 키보드로 걷고 남영역에서 한강행 승차권을 받는다. 완주 도장이 생기지 않는지도 확인한다.
+- `node tests/namyeong.cjs`는 모바일 터치로 전동차 사진을 찍고 재접속 뒤 수첩, 앨범, 원래 산책으로 복귀를 확인한다.
+- `MOBILE=1 FAST_STEPS=15 COURSES=3-6 node tests/streets.cjs`는 로컬에서 보행 계산을 가속해 8,543m 전체 코스를 검사한다. 실제 소요 시간이나 성능 측정에는 사용하지 않는다.

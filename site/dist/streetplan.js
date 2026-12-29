@@ -95,6 +95,8 @@ export function streetPlan(canvas,active,here,yaw,destination){
     g.setLineDash([4.4,2.3]);pen('#fff4d6',6.1);g.restore()
   }
   area('b','#d5b79f','#bf9e88');
+  g.fillStyle='#cf856a';
+  for(const f of features)if(f.booth){path(f);g.fill()}
   for(const f of features)if(f.kind==='w'){path(f);pen('#805d4b',6)}
   const occupied=[[W/2,H/2,71,58],[W-56,62,48,54],[77,H-37,80,42]];
   let instruction='',photoLabel='';
@@ -159,7 +161,7 @@ export function streetPlan(canvas,active,here,yaw,destination){
     const [u,v]=xy(s.pin);
     if(u<16||v<16||u>W-16||v>H-16||labels.length>=5)continue;
     const metro=s.type===2,ink=metro?'#126459':'#295796';
-    const name=metro?'지하철 '+s.name+'번':s.name.split(/[.·(]/)[0].slice(0,9);
+    const name=s.station?s.station+' '+s.name+'번':metro?'지하철 '+s.name+'번':s.name.split(/[.·(]/)[0].slice(0,9);
     const text=metro?name:'버스 · '+name;
     g.font='bold 25px sans-serif';
     const w=g.measureText(text).width+36;

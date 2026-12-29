@@ -3,6 +3,8 @@
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
+  {name:'남영역 철길',spot:[6328.6,5345.8],target:[6305,5354],view:'불 켜진 전동차',
+    button:'전동차 사진 찍기',radius:7,pitch:-.116},
   {name:'남산 봉수대',spot:[7731.9,4220.3],target:[7732.73,4210.98],view:'다섯 연기 굴뚝',
     button:'봉수대 사진 찍기',radius:4.25,pitch:-.052},
   {name:'남산팔각정',spot:[7734.9,4241.3],target:[7785.8,4296],view:'처마 위 서울타워',

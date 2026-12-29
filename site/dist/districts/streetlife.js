@@ -1,5 +1,6 @@
 // Small-shop frontage in local coordinates, shared by illustrated and OSM streets.
 import {craftShop,craftWindow} from './northshops.js';
+import {localTrade,tradeWindow} from './yongsan.js';
 import {eastShop,eastWindow} from './eastshops.js';
 import {westShop,windowStock} from './westshops.js';
 import {face,ink,iron,wood,cream,brass,canopy,blade,planter,display,storefront,strand,half} from './streets.js';
@@ -63,7 +64,7 @@ export function lantern(p,u,y,v,hue=0xff8a50){
 }
 export function shop(k,x,z,angle,w,n,theme,full=true){
   const p=face(k,x,z,angle),[c,glass,bg,fg]=colorOf(theme,n);
-  const local=eastShop(x,z,n)||westShop(x,z,n);
+  const local=localTrade(x,z,n)||eastShop(x,z,n)||westShop(x,z,n);
   const trad=!local&&[0,1,4].includes(theme),neon=theme===5||theme===7||!!local;
   const craft=trad&&k.awnings&&craftShop(x,z,n,angle,k.craftNames??=new Set());
   const name=local?.name||craft?.name||(n%12<6?rows:more)[theme][n%6];
@@ -75,7 +76,8 @@ export function shop(k,x,z,angle,w,n,theme,full=true){
   for(const s of [-1,1]){
     const a=s*(.829+width/2);
     display(p,a,width,frame,glass);
-    if(local?.item)eastWindow(p,a,width,local,s);
+    if(local?.yongsan)tradeWindow(p,a,width,local,s);
+    else if(local?.item)eastWindow(p,a,width,local,s);
     else if(local)windowStock(p,a,width,local,s);
     else if(craft)craftWindow(p,a,width,craft.kind,s,n);
     else if(full&&width>1.26)rack(p,a,n+(s>0?2:0),(n+theme+(s>0?1:0))%3);

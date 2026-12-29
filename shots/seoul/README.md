@@ -4,6 +4,27 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 남영역 철길과 용산 골목
+
+[해방촌](https://seoul-walk-pink.vercel.app/?street=haebangchon) · [후암동](https://seoul-walk-pink.vercel.app/?street=huam) · [남영역](https://seoul-walk-pink.vercel.app/?street=namyeong) · [원효로](https://seoul-walk-pink.vercel.app/?street=wonhyo)
+
+![남영역으로 들어오는 전동차와 열차 다방](yongsan-frame.jpg)
+
+실제 서울 지도에서 **남산 → 용산 골목에서 자유 산책**을 골라 보세요. [해방촌 뜨개 골목](yongsan-haebangchon.jpg)과 [전자 골목](yongsan-wonhyo.jpg)은 키보드로 걸으며 찍었어요. 남영역은 휴대폰 조이스틱으로 다가가 [세로 사진](yongsan-portrait.jpg)을 찍고 [내 주변 지도](yongsan-map.jpg)와 [밤 풍경](yongsan-night.jpg)을 확인했어요. [1번 출구](yongsan-entrance.jpg)에서 [지하철로 한강에 이동](yongsan-ticket.jpg)해도 완주 도장은 주지 않아요.
+
+아래는 남산에서 한강으로 가는 8,543m 코스의 같은 지점입니다. 로컬에서 따라 걷기 계산을 가속하고 같은 시각과 방향으로 멈춰 촬영했습니다. 도로, 역과 선로는 OpenStreetMap을 따르고 상호와 붉은색으로 표시되는 상가 건물은 게임을 위해 만들었습니다.
+
+| 남산에서 걸은 거리 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 1,850m · 해방촌 밤거리 | ![이전 해방촌 밤거리](yongsan-1850-before.jpg) | ![현재 해방촌 밤거리](yongsan-1850.jpg) |
+| 2,012m · 신흥로 | ![이전 신흥로](yongsan-2012-before.jpg) | ![현재 신흥로](yongsan-2012.jpg) |
+| 2,275m · 후암동 | ![이전 후암동](yongsan-2275-before.jpg) | ![현재 후암동](yongsan-2275.jpg) |
+| 4,050m · 원효로89길 | ![이전 원효로89길](yongsan-4050-before.jpg) | ![현재 원효로89길](yongsan-4050.jpg) |
+| 4,340m · 백범로77길 | ![이전 백범로77길](yongsan-4340-before.jpg) | ![현재 백범로77길](yongsan-4340.jpg) |
+| 4,820m · 원효로53길 | ![이전 원효로53길](yongsan-4820-before.jpg) | ![현재 원효로53길](yongsan-4820.jpg) |
+| 5,350m · 원효로41길 | ![이전 원효로41길](yongsan-5350-before.jpg) | ![현재 원효로41길](yongsan-5350.jpg) |
+| 5,650m · 원효로19길 | ![이전 원효로19길](yongsan-5650-before.jpg) | ![현재 원효로19길](yongsan-5650.jpg) |
+
 ## 남산의 두 사진 지점과 숲길
 
 [남산에서 시작하기](https://seoul-walk-pink.vercel.app/?street=namsan) · [팔각정 세로 사진](summit-portrait.jpg) · [봉수대 사진](summit-beacon-frame.jpg) · [내 주변 지도](summit-map.jpg) · [산책 수첩](summit-journal.jpg) · [여행 앨범](summit-album.jpg)

@@ -1,5 +1,6 @@
 // Temporary bookstalls, print tables and gardens on open paving. They stand
 // well back from the mapped walking lanes and never replace a footprint.
+import {underpass} from './namyeong.js';
 import {face,wood,cream,cafeSet,planter,strand} from './streets.js';
 import {nearest,obstructed,lineDistance,contains} from './geography.js';
 
@@ -110,7 +111,7 @@ export function plazas(k,features,roads,points,occupied,owns){
   const patches=[];
   const parks=features.filter(f=>f.kind==='p');
   const clear=(x,z)=>{
-    if(!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
+    if(underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
     if(patches.some(([u,v])=>Math.hypot(x-u,z-v)<12.2))return false;
     if(roads.some(r=>lineDistance(x,z,r.line)<r.f.width/2+3.96))return false;
     if(parks.some(f=>contains(f,x,z)))return false;

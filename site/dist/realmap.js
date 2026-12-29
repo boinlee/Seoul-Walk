@@ -4,6 +4,14 @@ import {names,metres,navigation} from './directions.js';
 import {source,unpack} from './districts/geography.js';
 import {connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
 
+// Free walks along the mapped Namsan–Hangang route. Starting here
+// never sets a course leg or awards a long-distance completion stamp.
+const byways=[
+  ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
+  ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
+  ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
+  ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
+];
 let network,overview;
 const routes=async()=>network??=await source('courses');
 async function basemap(){
@@ -114,12 +122,18 @@ export function realAtlas(ctx){
       ctx.toast('지도를 열지 못했어요. 연결을 확인하고 다시 시도해 주세요.',4000)
     }
   }
+  const byway=(key,button)=>{
+    const place=byways.find(q=>q[0]===key);
+    if(!place)return;
+    const [,,x,z,yaw,pitch]=place;
+    return start(3,null,button,{from:3,x,z,yaw,pitch,step:1})
+  };
   function boarding(stop){
     const space=ctx.extra(),metro=stop.type===2,mode=metro?'지하철':'버스';
-    const title=metro?'지하철 '+stop.name+'번 출구':stop.name.replaceAll('.',' · ');
+    const title=stop.station?stop.station+' '+stop.name+'번 출구':metro?'지하철 '+stop.name+'번 출구':stop.name.replaceAll('.',' · ');
     const panel=ctx.modal(title,'boarding',mode+'  ·  서울 산책 급행');
     const list=el('div','','stops'),ticket=el('div','','ticket');
-    const origin=el('span',names[space.current]+' 일대'),to=el('strong','도착지 선택');
+    const origin=el('span',stop.station||names[space.current]+' 일대'),to=el('strong','도착지 선택');
     ticket.append(origin,el('span','→'),to);panel.append(ticket,list);
     const notice=space.route?'이동하면 걷기 안내가 끝나요. 완주한 구간의 도장은 남아요.':'게임 속 이동편이에요. 실제 노선과 다를 수 있어요.';
     panel.append(el('p',notice,'hint'));
@@ -225,6 +239,10 @@ export function realAtlas(ctx){
       setTabs();paint();
       detail.replaceChildren();
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
+      if(!draft&&i===3){
+        detail.append(el('h3','용산 골목에서 자유 산책'));
+        for(const [key,title] of byways)btn(title,e=>byway(key,e.currentTarget),detail,'mini')
+      }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');
       destination.setAttribute('aria-label',names[i]+'에서 걸어갈 목적지');
       const first=el('option',draft?'코스 목록으로':'목적지 선택');first.value='';destination.append(first);
@@ -263,8 +281,8 @@ export function realAtlas(ctx){
       const route=restoreRoute(data.courses,saved);
       btn('마지막 위치에서 이어 걷기'+(route?'  ·  '+names[route.to]+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
     }
-    body.append(el('p','도로와 건물 윤곽은 실제 지도에서 가져왔어요. 상점과 외관, 일부 높이는 창작했어요. 게임용 산책 코스입니다.','note'));
+    body.append(el('p','실제 지도에 게임 속 상가와 노점을 더했어요. 붉은 건물은 용산의 창작 상가예요. 게임용 산책 코스입니다.','note'));
     render()
   }
-  return {map,start}
+  return {map,start,byway}
 }
