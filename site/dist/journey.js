@@ -11,7 +11,7 @@ export function textInput(parent,label,value='',max=100){
 export function read(key,fallback){
   try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
 }
-export const diary=Object.assign({visited:[],found:[],friends:{},collection:[],letters:[],decor:{wall:0,rug:0,plant:0},style:'daily',climate:{season:2,weather:0,minutes:1062,mode:'walk'}},read('wander.v2',{}));
+export const diary=Object.assign({realVisited:[],realPhotos:[],realCourses:[],visited:[],found:[],friends:{},collection:[],letters:[],decor:{wall:0,rug:0,plant:0},style:'daily',climate:{season:2,weather:0,minutes:1062,mode:'walk'}},read('wander.v2',{}));
 export function save(){
   try{localStorage.setItem('wander.v2',JSON.stringify(diary));return true}catch{return false}
 }
@@ -107,6 +107,9 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
   function journal(people){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
+    b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    const memories=el('div','','tags');b.append(memories);
+    diary.realVisited.forEach(i=>memories.append(el('span',places[i]+(diary.realPhotos.includes(i)?' · 사진':''),'earned')));
     b.append(el('h3','이웃과 가까워지기'));
     for(const p of people){
       const i=p.area??(p.id===5?0:p.id-1),n=diary.friends[p.id]||0;

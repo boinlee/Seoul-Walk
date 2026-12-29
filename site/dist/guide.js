@@ -2,10 +2,11 @@ import {diary,save,btn,el} from './journey.js';
 import {places,doors,stations,district} from './districts/city.js';
 import {clockText,seasons,weathers} from './climate.js';
 
-export function guide({modal,close,go,loc,approach,weatherChange}){
+export function guide({modal,close,go,loc,approach,openReal,weatherChange}){
   function atlas(rail=false){
     const here=loc();
     const b=modal(rail?'지하철 노선도':'산책 지도','journeyMap',rail?'내릴 역을 선택하세요.':'가고 싶은 동네를 고르세요.   ·   도장 '+diary.visited.length+'/10');
+    if(!rail)btn('실제 서울 지도  ·  열 동네 이어 걷기',openReal,b,'realLink');
     const c=el('canvas','','stampmap'),g=c.getContext('2d');c.width=940;c.height=400;b.append(c);
     g.scale(2,2);g.fillStyle='#f2dfc0';g.fillRect(0,0,470,200);
     function path(pts,w,col){

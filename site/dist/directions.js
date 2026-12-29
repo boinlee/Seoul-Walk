@@ -1,0 +1,118 @@
+import {diary,save,collect,$} from './journey.js';
+import {unpack} from './districts/geography.js';
+export const names=['북촌','광화문','청계천','남산','익선동','을지로','한강','홍대','성수','잠실'];
+const compositions=['북촌 돌담과 처마','궁 앞의 저녁','물길의 반짝임','남산 숲의 빛','익선동 작은 가게','인쇄 골목의 불빛','강변 산책로','홍대의 색','연무장길의 창','석촌호수 물결'];
+const {hypot,atan2,sin,cos}=Math;
+export const metres=n=>n<1000?Math.ceil(n)+' m':(n/1000).toFixed(2)+' km';
+export function itinerary(entry,from){
+  if(!entry)return null;
+  const [a,b,length,line]=entry,points=unpack(line);
+  if(from===b)points.reverse();
+  const remaining=Array(points.length).fill(0);
+  for(let i=points.length-2;i>=0;i--)remaining[i]=remaining[i+1]+hypot(points[i][0]-points[i+1][0],points[i][1]-points[i+1][1]);
+  return {from,to:from===a?b:a,length,points,remaining,id:a+'-'+b}
+}
+// Find a photo composition a short walk away along a connected lane.
+function photoPoint(courses,from){
+  const route=itinerary(courses.find(([a,b])=>a===from||b===from),from);
+  let d=36+from*2;
+  for(let i=1;i<route.points.length;i++){
+    const [a,b]=route.points[i-1],[x,z]=route.points[i],l=hypot(x-a,z-b);
+    if(d<=l)return [a+(x-a)*d/l,b+(z-b)*d/l];
+    d-=l
+  }
+}
+export function navigation(ctx,space,data,from,course,open,saved){
+  const {pos,toast}=ctx,route=space.route=itinerary(course,from);
+  space.points=data.points;
+  const spots=data.points.map((_,i)=>photoPoint(data.courses,i));
+  const hud=$('trail'),arrow=$('bearing'),label=$('routeName'),follow=$('follow');
+  let step=route&&Number.isInteger(saved?.step)&&saved.step>0&&saved.step<route.points.length?saved.step:1,auto=false,last=-2,record=-1,wasNear=false;
+  let anchorX,anchorZ,stall=0;
+  const next=()=>route?.points[step],lastStep=()=>step===route.points.length-1;
+  const distance=([x,z])=>hypot(pos.x-x,pos.z-z);
+  function focus(){
+    if(!next())return;
+    const [x,z]=next();
+    ctx.setLook(atan2(pos.x-x,pos.z-z),.056)
+  }
+  function toggle(){
+    if(!space.route)return;
+    auto=!auto;stall=0;
+    if(auto)focus();last=-1;refresh(ctx.now())
+  }
+  function finish(){
+    if(!diary.realCourses.includes(route.id))diary.realCourses.push(route.id);
+    collect(names[route.from]+' ↔ '+names[route.to]+' 산책 도장');
+    toast(names[route.to]+' 도착  ·  '+metres(route.length)+' 완주',3100);
+    space.route=null;hud.hidden=true;auto=false;record=-1
+  }
+  function remember(){
+    diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),step,id:space.route?.id};
+    save()
+  }
+  function refresh(t){
+    if(t<last+.12)return;
+    last=t;
+    const i=space.current;
+    if(distance(data.points[i])<22&&!diary.realVisited.includes(i)){diary.realVisited.push(i);save()}
+    const photo=distance(spots[i])<8.5;
+    if(photo&&!wasNear&&!diary.realPhotos.includes(i))toast('숨은 사진 지점  ·  카메라로 담아 보세요.',2600);
+    wasNear=photo;
+    const near=distance(data.points[i])<210;
+    space.label=photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(t>=record){record=t+4;remember()}
+    if(!space.route)return;
+    const remaining=route.remaining[step]+distance(next());
+    const [x,z]=next();
+    arrow.style.transform='rotate('+(ctx.yaw()-atan2(pos.x-x,pos.z-z))+'rad)';
+    label.textContent=names[route.to]+'  '+metres(remaining);
+    follow.textContent=auto?'Ⅱ 멈춤':'▶ 따라 걷기';
+    space.remaining=remaining;space.step=step;space.following=auto
+  }
+  // Move toward a waypoint through game.js's ordinary collision substeps.
+  // Direct joystick or keyboard input always hands steering back to the player.
+  space.steer=(dt,manual,sprint,drag)=>{
+    if(!space.route)return;
+    if(manual){auto=false;last=-1}
+    while(distance(next())<(auto?.03:1.65)){
+      if(lastStep()){finish();return}
+      step++;stall=0
+    }
+    if(!auto){
+      // When a walker cuts across a plaza, rejoin the next few waypoints.
+      for(let n=step+1;n<Math.min(step+9,route.points.length);n++)
+        if(distance(route.points[n])<2.1)step=n;
+      return
+    }
+    const [a,b]=next(),dx=a-pos.x,dz=b-pos.z,d=hypot(dx,dz);
+    const fraction=Math.min(1,dt*(sprint?11.2:4.28)/Math.max(.001,d));
+    if(!drag){
+      const turn=atan2(-dx,-dz)-ctx.yaw();ctx.rotate(atan2(sin(turn),cos(turn))*(1-Math.exp(-5*dt)))
+    }
+    if(hypot(pos.x-anchorX,pos.z-anchorZ)<.005)stall+=dt;
+    else{anchorX=pos.x;anchorZ=pos.z;stall=0}
+    if(stall>1.4){auto=false;toast('길이 막혔어요. 화살표 쪽으로 조금 이동해 보세요.');return}
+    return {x:dx*fraction,z:dz*fraction}
+  };
+  space.snapshot=()=>{
+    if(wasNear){
+      const i=space.current;
+      if(!diary.realPhotos.includes(i)){diary.realPhotos.push(i);collect(compositions[i]+' 사진')}
+      return compositions[i]
+    }
+    return (space.road||names[space.current])+' · 실제 서울'
+  };
+  const update=space.update,dispose=space.dispose;
+  space.update=(t,...args)=>{update(t,...args);refresh(t)};
+  space.dispose=()=>{
+    remember();window.removeEventListener('pagehide',remember);
+    hud.hidden=true;hud.onclick=null;dispose()
+  };
+  space.reset=()=>wasNear?ctx.photo(true):open();
+  space.activate=()=>{
+    hud.hidden=!route;hud.onclick=toggle;
+    if(route&&!saved)focus();
+    refresh(ctx.now());window.addEventListener('pagehide',remember)
+  }
+}

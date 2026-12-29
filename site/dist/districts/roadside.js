@@ -1,0 +1,228 @@
+// Furnish mapped street edges, keeping the centre line and bridge deck clear.
+import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
+import {promenade} from './promenade.js';
+import {shop,cart,lightWalk,lantern} from './streetlife.js';
+import {segments,lineDistance,contains,nearest,obstructed} from './geography.js';
+import {rng} from './waterfront.js';
+
+const {hypot,atan2,floor,ceil}=Math;
+function bench(p){
+  for(let i=-2;i<=2;i++)p.box(0,.48,i*.108,1.88,.081,.09,wood);
+  for(let i=0;i<3;i++)p.box(0,.689+.14*i,-.213,1.88,.119,.071,wood);
+  for(const s of [-1,1]){
+    p.box(s*.71,.53,-.276,.075,1.015,.073,iron);
+    p.box(s*.71,.23,.212,.076,.46,.074,iron);
+    p.box(s*.71,.401,0,.073,.073,.57,iron)
+  }
+}
+function board(p,name){
+  p.cyl(0,1.578,0,.067,3.15,iron);
+  const w=Math.max(1.62,Math.min(3.82,name.length*.29+.6));
+  p.box(0,2.741,0,w,.607,.147,iron);p.ball(0,3.213,0,.086,.091,.086,brass);
+  for(const s of [-1,1])p.sign(name,0,2.741,s*.087,w-.07,.545,'#245960','#fff3d5',false,s>0?0:Math.PI)
+}
+// Small tea windows and book counters fit where a full awning would span the lane.
+function teaWindow(k,p,id,w,clearance){
+  const names=['매듭','소반','한지','다과','필름','다실','꽃집','책방'];
+  const index=id%names.length,trim=[0x394f4b,0x752e37,0x634338,0x35465a][index%4];
+  const cloth=['#265c53','#8c3736','#684133','#2d4658'][index%4];
+  p.box(0,1.39,.066,2.46,2.69,.145,trim);
+  p.box(0,1.54,.151,2.2,1.56,.096,0xffc575,0,0,0,true);
+  for(const x of [-1.09,-.57,0,.57,1.09])p.box(x,1.55,.21,.044,1.63,.034,wood);
+  for(const y of [.81,1.88,2.09,2.33])p.box(0,y,.232,2.25,.045,.046,wood);
+  p.box(0,.683,.207,2.54,.12,.38,wood);
+  p.box(0,2.583,.197,2.51,.466,.212,trim);
+  p.sign(['오후의','모퉁이','달빛','느린'][id%4]+' '+names[index],0,2.583,.311,2.321,.404,cloth,'#fff3c4');
+  if(clearance>1.01)blade(p,names[index].split('').join('\n'),-1.08,2.385,.335,.777,cloth,'#ffe7a8');
+  if(id%2===0){
+    for(let i=-5;i<=5;i++){
+      const h=.327+.21*Math.abs(Math.sin(id+i));
+      p.box(.171*i,.744+h/2,.293,.143,h,.152,[0xb65a42,0x427672,0xf6c875,0xe8ac92][(i+5)%4]);
+      p.box(.171*i,.788+h*.38,.38,.114,.039,.02,0xffebc7)
+    }
+  }else for(let j=-3;j<=3;j++){
+    p.cyl(j*.292,.867,.267,.101,.237,j%2?0xfce5b0:0x55857f,.132);
+    p.cyl(j*.292,.994,.267,.118,.048,wood,.077)
+  }
+  if(clearance>1.03){
+    const u=Math.min(w/2-.33,1.47);
+    const [a,,b]=p.point(u,0,.24);
+    if(Math.hypot(a-7908.11,b-1806.34)>4.8)planter(p,u,.24,.253,0xff9684)
+  }
+  const [x,,z]=p.point(0,0,.72);
+  k.pool(x,z,0,3.71,3.71)
+}
+function nearestRoad(x,z,roads){
+  let d=Infinity,hit=null;
+  for(const r of roads){
+    const a=r.line;
+    const t=Math.min(1,Math.max(0,((x-a.x)*a.dx+(z-a.z)*a.dz)/a.len));
+    const dx=a.x+t*a.dx-x,dz=a.z+t*a.dz-z,l=hypot(dx,dz);
+    if(l<d){d=l;hit={r,d,dx,dz}}
+  }
+  return hit
+}
+
+export function furnish(k,features,X,Z,width,points){
+  const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
+  const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  promenade(k,features,owns,X,Z,width,rand);
+  for(const f of features)if(f.kind==='r'||f.kind==='w')for(const line of f.lines){
+    const {x,z,dx,dz,l}=line;
+    if(Math.min(x,x+dx)>X+width+18||Math.min(z,z+dz)>Z+width+18||Math.max(x,x+dx)<X-18||Math.max(z,z+dz)<Z-18)continue;
+    if(f.kind==='r')roads.push({line,f});
+    else{
+      const n=ceil(l/3.95);
+      for(let i=0;i<n;i++){
+        const u=(i+.5)/n,a=x+dx*u,b=z+dz*u,r=atan2(-dz,dx);
+        if(!owns(a,b))continue;
+        k.box(a,1.35,b,l/n+.1,2.7,1.14,0xc8b6a1,r);
+        k.box(a,2.815,b,l/n+.18,.371,1.61,0x534855,r)
+      }
+    }
+  }
+  for(const f of features){
+    if(f.kind!=='b'||f.h<3.1||['광화문','남산서울타워'].includes(f.name))continue;
+    const theme=nearest(points,f.cx,f.cz),districtDist=hypot(f.cx-points[theme][0],f.cz-points[theme][1]);
+    if(theme===1&&f.cx>6470&&f.cx<7110&&f.cz<1612||theme===3&&districtDist<152)continue;
+    const lines=segments(f.p,true),sign=Math.sign(lines.reduce((a,s)=>a+s.x*s.dz-s.dx*s.z,0));
+    for(const s of lines){
+      if(s.l<4.12)continue;
+      const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
+      const count=Math.min(13,Math.max(1,floor(s.l/5.13))),w=Math.min(7.18,s.l/count-.095);
+      for(let j=0;j<count;j++){
+        const t=(j+.5)/count,x=s.x+t*s.dx+nx*.096,z=s.z+t*s.dz+nz*.096;
+        if(!owns(x,z))continue;
+        const hit=nearestRoad(x,z,roads);
+        if(hit&&hit.d<5.8&&nx*hit.dx+nz*hit.dz>hit.d*.35&&f.h<9&&
+           ((theme===4&&districtDist<164)||(theme===0&&districtDist<460))){
+          const p=face(k,x,z,angle),top=Math.min(3.59,f.h);
+          if(hit.d<1.65){
+            p.box(0,top-.32,.16,w,.17,.45,wood);
+            p.box(0,top-.14,.175,w+.07,.179,.63,0x433a4b,0,.235);
+            for(let m=-w/2;m<w/2;m+=.191)p.rod([m,top+.042,-.08],[m,top-.17,.52],.087,0x534953);
+            for(const side of [-1,1])p.box(side*(w/2-.093),top*.48,.069,.139,top-.24,.148,wood);
+            const seed=floor(f.id/100)+j+floor(s.x+s.z);
+            if(w>4.4)lantern(p,w*.33,top-.75,.323,0xff9152);
+            if(hit.d>.82&&hit.d<1.35&&seed%4!==1)teaWindow(k,p,seed,w,hit.d)
+          }
+        }
+        if(!hit||hit.d<1.35||hit.d>hit.r.f.width/2+10.6||nx*hit.dx+nz*hit.dz<hit.d*.47)continue;
+        if(obstructed(features,x+nx*1.19,z+nz*1.19))continue;
+        const id=floor(f.id/100)+j*5+floor(s.x*.4);
+        stores.push({x,z,angle,w,id,theme,d:hit.d})
+      }
+    }
+  }
+  stores.sort((a,b)=>a.d-b.d);
+  const used=new Set();
+  for(const {x,z,angle,w,id,theme} of stores){
+    if(occupied.length>=14)break;
+    if(occupied.some(([a,b])=>hypot(x-a,z-b)<4.35))continue;
+    let n=id%12;
+    for(let j=0;j<12&&used.has(n);j++)n=(n+1)%12;
+    used.add(n);if(used.size===12)used.clear();
+    shop(k,x,z,angle,w,n,theme,occupied.length<8);
+    occupied.push([x,z])
+  }
+  const fits=(x,z,gap=2.9)=>{
+    if(!owns(x,z)||obstructed(features,x,z)||occupied.some(([a,b])=>hypot(a-x,b-z)<gap))return false;
+    for(const r of roads)if(lineDistance(x,z,r.line)<Math.min(2.55,r.f.width*.42+.43))return false;
+    occupied.push([x,z]);return true
+  };
+  // Sample by arc length along each way, not once per vertex. This prevents
+  // short segments at bends from filling up with lamps and repeated signs.
+  for(const {line:s,f} of roads){
+    const dx=s.dx/s.l,dz=s.dz/s.l,a=atan2(-dz,dx),w=f.width/2;
+    const step=f.bridge?10.4:f.type===0?12.7:8.37;
+    const start=((f.id%7+.69-s.offset)%step+step)%step;
+    let u=start;
+    if(f.bridge&&s.l>1){
+      const n=ceil(s.l/3.5);
+      for(let i=0;i<n;i++){
+        const x=s.x+dx*(i+.5)*s.l/n,z=s.z+dz*(i+.5)*s.l/n;
+        if(!owns(x,z))continue;
+        for(const sign of [-1,1]){
+          // The source includes separate footways on both sides of some
+          // bridges. A rail from a crossing way must not span another deck.
+          const edgeX=x-sign*dz*w,edgeZ=z+sign*dx*w;
+          if(roads.some(r=>r.f.id!==f.id&&Math.abs(dx*r.line.dz-dz*r.line.dx)>.32*r.line.l&&
+            lineDistance(edgeX,edgeZ,r.line)<r.f.width/2+1.67))continue;
+          const p=face(k,edgeX,edgeZ,a);
+          p.box(0,.14,0,s.l/n+.12,.27,.24,0x8d7977);
+          p.box(0,.57,0,.102,1.15,.106,iron);
+          for(const y of [.43,.73,1.098])p.box(0,y,0,s.l/n+.15,.072,.093,y===1.098?0xf6bd77:iron,0,0,0,y===1.098)
+        }
+      }
+    }
+    for(;u<s.l;u+=step){
+      const x=s.x+u*dx,z=s.z+u*dz,n=(floor(x*.193)+floor(z*.379)+f.id)%43;
+      const side=n%2===0?1:-1,offset=w+(f.bridge?.33:1.13),r=x-side*dz*offset,t=z+side*dx*offset;
+      if(!owns(r,t))continue;
+      if(f.bridge){
+        if(n%2||f.type>=2){
+          k.lamp(r,t);
+          if(f.name&&n%5===1)board(face(k,r+dx*1.34,t+dz*1.34,atan2(dx,dz)),f.name)
+        }
+        continue
+      }
+      const theme=nearest(points,x,z);
+      if(!fits(r,t))continue;
+      const p=face(k,r,t,a+(side>0?Math.PI:0));
+      if(f.name&&!markers.has(f.name)&&n%4===0){board(p,f.name.slice(0,14));markers.add(f.name)}
+      else if(n%5===1||n%5===3)k.lamp(r,t);
+      else if(n%9===0)bench(p);
+      else if(n%8===4&&f.type!==0)cart(k,r,t,a+(side>0?Math.PI:0),n%4);
+      else k.tree(r,t,.68+rand(0,.32),n%4);
+      if(n%5===0&&f.type!==0&&f.type!==3&&[0,4,5,7,8].includes(theme)){
+        lightWalk(k,x,z,dx,dz,f.width+1.84,n,n%2===0)
+      }
+      const b=x+side*dz*(offset+1.52),c=z-side*dx*(offset+1.52);
+      if(n%4!==2&&fits(b,c,3.56)){
+        if(n%11===1&&f.type!==0)cafeSet(face(k,b,c,a),0,0,true);
+        else if(n%6===5)cart(k,b,c,a+(side<0?Math.PI:0),floor(n/6));
+        else if(n%7===0)bench(face(k,b,c,a));
+        else if(n%4===1)planter(face(k,b,c),0,0,.43);
+        else k.tree(b,c,rand(.78,1.18),floor(n/2)%4)
+      }
+    }
+  }
+  // Street festivals in the narrowest quarters. The lantern lines are
+  // attached to the eaves so no poles impede the narrow pedestrian streets.
+  if(owns(7908.11,1806.34)){
+    for(let i=0;i<6;i++){
+      const x=7908.11+i*.057,z=1808.48+4.97*i;
+      lightWalk(k,x,z,.015,1,2.89,i,false);
+      for(const side of [-1,1]){
+        const p=face(k,x+side*1.193,z,side*Math.PI/2);
+        lantern(p,0,2.956,0,i%2?0xff6541:0xffcf6a)
+      }
+    }
+  }
+  // An unmapped frontage stays open. Set a short row of picnic tables or a
+  // flower kiosk back from the road instead of inventing a building footprint.
+  const parks=features.filter(f=>f.kind==='p');
+  if(stores.length<3&&!parks.length&&roads.length){
+    const nearWater=features.some(f=>f.kind==='a');
+    for(let i=0;i<12;i++){
+      const x=X+rand(3,width-3),z=Z+rand(3,width-3),hit=nearestRoad(x,z,roads);
+      if(!hit||hit.r.f.bridge||hit.d<hit.r.f.width/2+3||hit.d>hit.r.f.width/2+11)continue;
+      if(!fits(x,z,4.95))continue;
+      const a=atan2(hit.dx,hit.dz),p=face(k,x,z,a);
+      if(i%3===0&&!nearWater)cart(k,x,z,a,1);
+      else if(i%3===1)cafeSet(p,0,0,true);
+      else{
+        bench(p);planter(p,-1.56,0,.48);planter(p,1.56,0,.48)
+      }
+      k.lamp(x+2.08*Math.cos(a),z-2.08*Math.sin(a));
+      break
+    }
+  }
+  for(let i=0;i<27;i++){
+    const x=X+rand(0,width),z=Z+rand(0,width);
+    if((i<5||parks.some(f=>contains(f,x,z)))&&fits(x,z,4.14)){
+      k.tree(x,z,rand(.83,1.37),floor(rand(0,4)));
+      for(let j=-2;j<=2;j++)k.ball(x+.43*j,.265,z+rand(-.42,.42),.6,rand(.29,.67),.56,j%2?0x7e8946:0x9c9e51)
+    }
+  }
+}

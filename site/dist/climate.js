@@ -31,7 +31,9 @@ function precipitation(scene,mode,count){
   const options={color:rain?0xb6e1ff:mode==='snow'?0xffffff:0xffaec9,transparent:true,depthWrite:false,opacity:rain?.6:.96};
   const m=rain?new T.LineSegments(geo,new T.LineBasicMaterial(options)):new T.Points(geo,new T.PointsMaterial({...options,map:brush,size:mode==='snow'?.076:.118}));
   m.frustumCulled=false;scene.add(m);m.visible=false;
-  return (enabled,t,p)=>{
+  return (enabled,t,p,root,season)=>{
+    if(mode==='petals')m.material.color.setHex(season===2?0xffc839:0xffbfcb);
+    if(root!==m.parent)root.add(m);
     m.visible=enabled;if(!enabled)return;
     let offset=0;
     for(const [x,y,z,k] of particles){
@@ -72,7 +74,7 @@ export function climate(scene,w,city,hemi,sun,fill,options){
     if(o.material?.userData?.foliage!==undefined)greens.push(o.material);
     if(o.material?.name?.includes('hanji'))windows.add(o.material)
   });
-  function update(t,dt,pos,inside=false){
+  function update(t,dt,pos,inside=false,root=scene){
     const date=new Date();
     if(options.mode==='live')options.minutes=(date.getUTCHours()*60+540+date.getUTCMinutes()+date.getUTCSeconds()/60)%1440;
     else if(options.mode==='walk')options.minutes=(options.minutes+dt*1.1)%1440;
@@ -112,8 +114,8 @@ export function climate(scene,w,city,hemi,sun,fill,options){
       m.color.setHex(wet?0xa3abb9:0xffffff);
       m.emissive.setHex(0xd3ecff);m.emissiveIntensity=(season===3?.42:flurry?.23:0)*(1-night*.85)
     }
-    rain(!inside&&wet,t,pos);snow(!inside&&flurry,t,pos);petals(!inside&&!wet&&!flurry&&season===0,t,pos);
-    return {night,sunOffset:new T.Vector3(22-44*dawn,31+day*22-10*ss(h,17.75,18.8)+night*18,-28)}
+    rain(!inside&&wet,t,pos,root);snow(!inside&&flurry,t,pos,root);petals(!inside&&!wet&&!flurry&&(season===0||season===2&&root!==scene),t,pos,root,season);
+    return {night,leaves,sunOffset:new T.Vector3(22-44*dawn,31+day*22-10*ss(h,17.75,18.8)+night*18,-28)}
   }
   return {update}
 }

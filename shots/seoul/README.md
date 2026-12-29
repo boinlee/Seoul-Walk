@@ -1,0 +1,44 @@
+# 서울 거리 산책 기록
+
+[게임 열기](https://seoul-walk-pink.vercel.app/?map=seoul) · [지도와 코스 재현 방법](../../tools/SEOUL.md)
+
+모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
+
+## 터치로 걸어 본 익선동
+
+| 수표로28길 첫 화면 | 골목의 등불과 작은 책방 | 비 오는 을지로 |
+| --- | --- | --- |
+| ![다희와 대화](mobile-chat.jpg) | ![조이스틱으로 골목을 걷는 중](touch-walk.jpg) | ![여름 저녁 인쇄 골목](mobile-rain.jpg) |
+
+[출발지 선택 화면](mobile-map.jpg) · [가로 화면](landscape.jpg) · [숨은 사진 지점](photo-point.jpg) · [여행 앨범](album.jpg) · [새로고침 후 이어 걷기](resume.jpg) · [산책 수첩](journal.jpg) · [역 도착 안내](station-notice.jpg)
+
+## 같은 구간을 수정 전후로 비교
+
+실제 거리의 두 출발점은 첫 렌더링과 개선 후에 같은 카메라로 촬영했습니다. 익선동에는 낮은 기와 처마와 간판, 매달린 전구를 더했고 잠실은 수면 경계에 난간과 조명을 배치했습니다. 기존 산책 월드에서는 골목의 시야와 연결 상가를 바꿨습니다.
+
+| 구간 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 익선동 | ![단순한 창살 벽](ikseon-before.jpg) | ![처마와 초롱](ikseon.jpg) |
+| 석촌호수 | ![비어 있는 호안](jamsil-before.jpg) | ![난간과 가로등](jamsil.jpg) |
+| 북촌 샛길 | ![나무에 가린 길](lane-before.jpg) | ![차양과 가게](lane.jpg) |
+| 을지로에서 잠실 방향 | ![가게 뒷벽](shops-before.jpg) | ![거리로 열린 상점](shops.jpg) |
+
+[익선동 작은 가게를 더하기 전](touch-before.jpg) · [같은 조이스틱 입력으로 다시 걷기](touch-walk.jpg) · [을지로 차양 아래](arcade.jpg)
+
+## 이어 걷는 길
+
+PC에서 각 코스를 선택하고 키보드로 출발한 뒤 게임의 **따라 걷기**로 도착까지 확인했습니다. 긴 구간에서는 렌더링 사이에 보행 계산을 추가해 시간을 단축했습니다. 열 출발점과 12개 코스가 연결되며, 중복 경로를 포함한 코스 길이의 합은 약 47.1km입니다.
+
+| [북촌에서 익선동](route.jpg) | [홍대에서 여의도](bridge.jpg) |
+| --- | --- |
+| ![길 안내와 북촌 골목](route.jpg) | ![서강대교를 따라 한강 위 걷기](bridge.jpg) |
+| [강변 산책로](riverside.jpg) | [성수에서 잠실](east-bridge.jpg) |
+| ![여의도 가로수](riverside.jpg) | ![다리 너머 노을](east-bridge.jpg) |
+
+[을지로에서 성수로 걷는 길](east.jpg) · [을지로의 비](euljiro-rain.jpg) · [익선동 밤 산책](lanterns.jpg) · [광화문에 내리는 눈](snow.jpg)
+
+## 열 곳의 출발점
+
+[북촌](bukchon.jpg) · [광화문](gwanghwamun.jpg) · [청계천](stream.jpg) · [남산](namsan.jpg) · [익선동](ikseon.jpg) · [을지로](euljiro.jpg) · [한강](yeouido.jpg) · [홍대](hongdae.jpg) · [성수](seongsu.jpg) · [잠실](jamsil.jpg)
+
+실제 거리의 지도 데이터는 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)입니다. 건물 외관, 나무, 가게와 가로시설은 창작했습니다.

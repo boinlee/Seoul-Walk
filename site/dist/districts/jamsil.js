@@ -272,7 +272,7 @@ export function build(k){
   const buildings=[];
   for(let i=0;i<18;i++){
     const u=-27+i*3.173;
-    if(Math.abs(u-5.85)<4.35)continue;
+    if(Math.abs(u-5.85)<4.35||Math.abs(u)<3.7)continue;
     buildings.push([u,-25.65,r(2.4,3.371),r(4.2,8.26),1.824]);
     k.wall(u,-25.65,3.03,1.86,7);
   }

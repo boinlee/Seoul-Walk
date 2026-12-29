@@ -371,10 +371,10 @@ export async function world(root,progress){
     tree(x,z,rand(.65,1.39),pick([0,2,2,1,3,2]),false)
   }
   for(let s of [-1,1])for(let j=0;j<16;j++){
-    tree(s*rand(12,35),rand(5,37),rand(.77,1.38),pick([0,1,2,3]),false);
+    tree(s*rand(12,35),rand(5,33.52),rand(.77,1.38),pick([0,1,2,3]),false);
     tree(s*rand(41,46),rand(-20,41),rand(1,1.53),pick([1,2,3,0]),false)
   }
-  for(let s of [-1,1])for(let j=0;j<5;j++)tree(s*(6+8*j),36.68,rand(.84,1.11),pick([0,3,1]),false)
+  for(let s of [-1,1])for(let j=0;j<5;j++)tree(s*(6+8*j),39.43,rand(.84,1.11),pick([0,3,1]),false)
   // Small fan-shaped leaves, collected around the curbs and drifting in air.
   const fan=new T.Shape();fan.moveTo(0,-.52);fan.lineTo(-.036,-.29);
   fan.quadraticCurveTo(-.32,-.098,-.55,.26);fan.quadraticCurveTo(-.29,.513,-.06,.48);

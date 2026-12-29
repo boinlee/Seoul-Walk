@@ -1,0 +1,167 @@
+import * as T from 'three';
+import {makeKit} from './kit.js';
+import {size,extent,cell,decode,source,nearest,slice,obstructed,lineDistance} from './geography.js';
+import {architecture,terrain} from './townscape.js';
+import {lakeSurface} from './waterfront.js';
+import {furnish} from './roadside.js';
+
+const {floor,ceil,hypot}=Math,lot=48;
+const index=(x,z,s)=>floor(x/s)+'-'+floor(z/s);
+function around(x,z,s,r){
+  const out=[];
+  for(let i=Math.max(0,floor((x-r)/s));i<=Math.min(ceil(extent[0]/s)-1,floor((x+r)/s));i++)
+    for(let j=Math.max(0,floor((z-r)/s));j<=Math.min(ceil(extent[1]/s)-1,floor((z+r)/s));j++){
+      out.push({x:i*s,z:j*s,id:i+'-'+j,d:hypot((i+.5)*s-x,(j+.5)*s-z)})
+    }
+  return out.sort((a,b)=>a.d-b.d)
+}
+
+export async function createSeoul(ctx,points,origin,saved){
+  const {world:w,scene:outdoor,pos,renderer}=ctx;
+  const scene=new T.Scene(),sky=w.sky.clone(),horizon=w.horizon.clone();
+  scene.fog=outdoor.fog.clone();
+  horizon.traverse(m=>{if(m.material?.userData?.skyline)m.scale.set(1.84,.855,1.84)});
+  const light=new T.HemisphereLight(0xffeadf,0xe5bcaf,1.68),sun=new T.DirectionalLight(0xffdfac,2.53);
+  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:1,far:140});
+  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.045;sun.shadow.bias=-.00022;
+  scene.add(sky,horizon,light,sun,sun.target);
+  const tiles=new Map(),pending=new Map(),land=new Map(),props=new Map(),retry=new Map();
+  const arch=architecture(),kit=makeKit(new T.Group(),w.models,w.cache);
+  scene.add(kit.group);
+  const water=lakeSurface(kit,0,0,560,560);water.position.y=-.09;
+  const pools=[];
+  for(let i=0;i<2;i++){
+    const mark=new T.Mesh(new T.PlaneGeometry(1.1,1.98),w.contact.clone());
+    mark.rotation.x=-Math.PI/2;mark.visible=false;scene.add(mark);pools.push(mark)
+  }
+  water.material.fragmentShader=water.material.fragmentShader.replace('vec2 p=local;', 'vec2 p=worldPoint.xz;')
+    .replace('abs(farEdge-p.y)','abs(local.y)').replace('float x=p.x-', 'float x=local.x-');
+  const gate=w.models.gate.clone(),tower=w.models.tower.clone();
+  gate.position.set(6786,0,1562);gate.rotation.y=-.028;gate.scale.setScalar(1.38);
+  tower.position.set(7792,0,4296);tower.scale.setScalar(2.44);scene.add(gate,tower);
+  kit.finish();
+  const [sx,sz,angle]=saved?[saved.x,saved.z,saved.yaw]:points[origin];
+  let disposed=false,dirty=true,prevX=-100,prevZ=-100,lastShadow=-1,current=origin,road='',nextStreet=0;
+  let wantLand=[],wantProps=[],wantTiles=new Set();
+  function fetchTile(id){
+    if(tiles.has(id))return Promise.resolve();
+    if(pending.has(id))return pending.get(id);
+    const promise=source(id).then(rows=>{
+      if(!disposed&&wantTiles.has(id)){tiles.set(id,decode(rows));dirty=true;retry.delete(id)}
+    }).finally(()=>pending.delete(id));
+    pending.set(id,promise);return promise
+  }
+  function request(x,z){
+    prevX=x;prevZ=z;
+    wantTiles=new Set(around(x,z,size,264).map(q=>q.id));
+    wantLand=around(x,z,cell,132);wantProps=around(x,z,lot,54);
+    for(const id of tiles.keys())if(!wantTiles.has(id))tiles.delete(id);
+    for(const [active,needed] of [[land,wantLand],[props,wantProps]]){
+      for(const [id,item] of active)if(!needed.some(q=>q.id===id)){
+        item.dispose();active.delete(id);dirty=true
+      }
+    }
+  }
+  function getFeatures(x,z,width,margin=0){
+    const found=new Map();
+    for(const features of tiles.values())for(const f of slice(features,x-margin,z-margin,width+2*margin))found.set(f.kind+f.id,f);
+    return [...found.values()]
+  }
+  function build(q,front){
+    if(front){
+      const k=makeKit(new T.Group(),w.models,w.cache,navigator.maxTouchPoints||ctx.state.quality==='low'?320:512);
+      k.cx=q.x+lot/2;k.cz=q.z+lot/2;
+      furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points);
+      k.finish();k.green=[];
+      k.group.traverse(o=>{if(o.material?.userData?.foliage!==undefined)k.green.push(o.material)});
+      props.set(q.id,k);scene.add(k.group)
+    }else{
+      const rows=getFeatures(q.x,q.z,cell,2);
+      land.set(q.id,terrain(scene,rows,q.x,q.z,w.cache,arch.materials))
+    }
+    dirty=true
+  }
+  function fill(){
+    // A slow neighbour must not prevent available streets from being drawn.
+    if([...wantTiles].some(id=>!tiles.has(id))){
+      const q=wantLand.find(q=>!land.has(q.id)&&tiles.has(index(q.x,q.z,size)));
+      if(q)build(q,false);
+      return
+    }
+    const a=wantLand.find(q=>!land.has(q.id)),b=wantProps.find(q=>!props.has(q.id));
+    if(a&&(!b||a.d<104))build(a,false);else if(b)build(b,true)
+  }
+  function dispose(){
+    disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
+    for(const p of pools){p.geometry.dispose();p.material.dispose()}
+    horizon.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
+    sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
+  }
+  request(sx,sz);
+  try{
+    await Promise.all([...wantTiles].map(fetchTile));
+    for(const q of wantLand)if(q.d<148)build(q,false);
+    for(const q of wantProps)if(q.d<60)build(q,true)
+  }catch(err){dispose();throw err}
+  function blocked(x,z,cam=false){
+    if(x<1||z<1||x>=extent[0]-1||z>=extent[1]-1)return !cam;
+    const block=land.get(index(x,z,cell));
+    if(!block)return !cam;
+    if(obstructed(block.features,x,z,cam))return true;
+    const k=props.get(index(x,z,lot));
+    if(!k?.walls.some(([a,b,c,d,h])=>(!cam||h>=2)&&x>a-.19&&x<c+.19&&z>b-.19&&z<d+.19))return false;
+    if(cam)return true;
+    // Oblique carts have conservative box bounds. Preserve the mapped path
+    // and its approach even if the corner of one of these boxes overlaps it.
+    return !block.features.some(f=>f.kind==='r'&&f.lines.some(s=>lineDistance(x,z,s)<.85))
+  }
+  function update(t,cam,night,leaves,sunOffset){
+    const {x,z}=pos;
+    if(hypot(x-prevX,z-prevZ)>5)request(x,z);
+    for(const id of wantTiles)if(!tiles.has(id)&&!pending.has(id)&&!(retry.get(id)>t)){
+      fetchTile(id).catch(()=>{
+        if(!retry.has(id))ctx.toast('다음 지도를 다시 불러오고 있어요.');
+        retry.set(id,t+3)
+      })
+    }
+    fill();
+    if(t>nextStreet){
+      current=nearest(points,x,z);nextStreet=t+.3;
+      let best=15;road='';
+      for(const f of land.get(index(x,z,cell))?.features||[])if(f.kind==='r'&&f.name){
+        for(const s of f.lines){const d=lineDistance(x,z,s);if(d<best){best=d;road=f.name}}
+      }
+    }
+    sky.position.copy(cam.position);horizon.position.set(x,0,z);water.position.set(x,-.09,z);
+    scene.fog.color.copy(outdoor.fog.color);scene.fog.density=outdoor.fog.density*.73;
+    const actors=[ctx.hero(),ctx.extra()?.host?.obj];
+    pools.forEach((m,i)=>{
+      const actor=actors[i];m.visible=!!actor?.visible;
+      if(!m.visible)return;
+      const s=27/sunOffset.y;
+      m.position.copy(actor.position);m.position.y=.036;m.position.x-=sunOffset.x*.021*s;m.position.z+=.54*s;
+      m.scale.y=1.31*s;m.rotation.set(-Math.PI/2,Math.atan2(-sunOffset.x,28),0,'YXZ');m.material.opacity=.38-night*.16
+    });
+    light.intensity=1.76-night*.72;light.color.setHex(0xffe5ec).lerp(new T.Color(0x90b4ff),night);
+    sun.intensity=(2.63-night*2.21)*(ctx.climate.weather===1?.57:1);
+    sun.color.setHex(night>.7?0x95bafa:0xffdfaf);
+    const step=floor(ctx.climate.minutes/4);
+    if(dirty||sun.target.position.distanceTo(pos)>5.2||lastShadow!==step){
+      sun.target.position.copy(pos);sun.position.copy(pos).add(sunOffset);
+      renderer.shadowMap.needsUpdate=true;dirty=false;lastShadow=step
+    }
+    kit.update(t,night);arch.update(night);
+    for(const k of props.values()){
+      k.group.visible=hypot(k.cx-x,k.cz-z)<78;
+      if(k.group.visible){k.update(t,night);for(const m of k.green)leaves(m)}
+    }
+    for(const {floor} of land.values()){
+      floor.material.color.setHex(ctx.climate.weather===1?0xb2b6c6:0xffffff);
+      floor.material.emissive.setHex(0xd3ecff);
+      floor.material.emissiveIntensity=(ctx.climate.season===3?.52:ctx.climate.weather===2?.24:0)*(1-night*.87)
+    }
+  }
+  return {scene,spawn:[sx,sz,angle,origin===3?-.24:origin===1?-.115:.048],blocked,update,dispose,
+    get current(){return current},get road(){return road},get counts(){return [tiles.size,land.size,props.size,pending.size]}}
+}

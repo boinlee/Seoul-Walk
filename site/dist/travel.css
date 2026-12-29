@@ -58,3 +58,45 @@
 }
 #dismount{position:absolute;top:calc(var(--t) + 80px);left:var(--l);padding:10px 15px;border-radius:30px}
 #osmCredit{position:absolute;left:50%;transform:translateX(-50%);bottom:5px;font-size:12px;padding:4px;background:#fff7dfdf;border-radius:4px;white-space:nowrap;color:#44313c;pointer-events:auto}
+/* Keep status messages off the avatar, shutter and activity prompt. */
+#toast{bottom:auto;top:calc(var(--t) + 104px);font-size:14px;line-height:1.45}
+@media(max-width:760px){#toast{top:calc(var(--t) + 106px);padding:8px 16px;font-size:13px}}
+@media(max-height:540px) and (min-width:570px){#toast{top:var(--t);font-size:13px;max-width:40%;padding:7px 13px}}
+#content .realLink{background:#286660;color:#fff4d2;margin:12px 0 0;grid-column:1/-1}
+#content .starts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+#content .starts button{margin:0;padding:6px 0;font-size:13px;min-height:40px;letter-spacing:-.04em}
+.realMap #modal{width:min(502px,100%)}
+#content .mapTools{display:flex;align-items:center;justify-content:space-between}
+#content .mapTools a{font-size:11px;margin:0;background:none;width:auto}
+#content .mapTools button{width:auto;margin:0;min-height:32px;font-size:12px}
+#content .courseList{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+#content .courseList h3,#content .courseList .main{grid-column:1/-1;margin:2px 0}
+#content .courseList h3{font-size:14px;margin-top:6px}
+#content .course{font-size:13px;min-height:41px;margin:0;padding:8px 3px}
+#content .course:hover{background:#eac8a9}
+#content .note{line-height:1.65}
+#trail{position:absolute;left:50%;transform:translateX(-50%);top:var(--t);padding:8px 12px;gap:9px;min-height:44px;border-radius:34px;font-size:14px;white-space:nowrap}
+#bearing{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#ffd389;color:#48242d;align-items:center;justify-content:center;font:700 22px sans-serif}
+#follow{color:#ffd187;font-size:13px}
+@media(max-width:760px){
+  #trail{top:calc(var(--t) + 111px)}
+  #hud:has(#trail:not([hidden])) ~ #toast{top:calc(var(--t) + 163px)}
+}
+@media(max-width:410px){
+  #content .starts{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  #content .starts button{font-size:12px;letter-spacing:-.06em}
+}
+@media(max-height:540px) and (min-width:570px){
+  .journeyMap #content:has(.realLink) .stampmap{grid-row:4/6}
+  .realMap #modal{width:min(796px,97vw)}
+  .realMap #content{display:grid;grid-template-columns:45% 1fr;gap:5px 16px}
+  .realMap #content>h2,.realMap #content>small,.realMap .row{grid-column:1/-1}
+  .realMap #content .stampmap{grid-column:1;grid-row:auto;align-self:start}
+  .realMap .mapTools{grid-column:1}
+  .realMap #content .starts{grid-column:2;grid-row:3}
+  .realMap #content .courseList{grid-column:2;grid-row:4/7;margin-top:0;align-self:start}
+  .realMap #content:has(.row) .starts{grid-row:4}
+  .realMap #content:has(.row) .courseList{grid-row:5/8}
+  #trail{top:var(--t);padding:5px 10px;font-size:13px}
+  #hud:has(#trail:not([hidden])) ~ #toast{top:calc(var(--t) + 52px)}
+}

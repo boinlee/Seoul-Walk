@@ -1,0 +1,41 @@
+# 실제 거리 데이터 재현
+
+[Geofabrik 대한민국 추출본](https://download.geofabrik.de/asia/south-korea.html)의 2026-12-28 판을 사용했다. 지도 데이터는 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)이며 저장소에 배포하는 [가공 데이터베이스](../site/dist/assets/seoul)에도 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)이 적용된다. 원본 PBF와 중간 JSONL은 배포할 필요가 없다.
+
+저장소 최상위에서 다음 순서로 실행한다. Geofabrik에서 과거 판을 더 이상 제공하지 않으면 보관한 같은 PBF로 재현할 수 있다. 최신 판으로 교체할 때는 코스와 충돌 검사를 다시 실행한다.
+
+```bash
+python3 -m venv /tmp/walk-data
+source /tmp/walk-data/bin/activate
+python -m pip install osmium==4.4.0 shapely==2.2.0 networkx==3.7
+curl --fail --location -o /tmp/korea.osm.pbf https://download.geofabrik.de/asia/south-korea/south-korea-261228.osm.pbf
+echo '66ab71f61defa572404733dd0b108143  /tmp/korea.osm.pbf' | md5sum -c -
+python tools/extract_seoul.py /tmp/korea.osm.pbf /tmp/seoul.jsonl
+python tools/pack_seoul.py /tmp/seoul.jsonl
+python tools/route_seoul.py /tmp/seoul.jsonl
+python tools/barriers.py
+node tests/real-network.mjs
+```
+
+## 지도 단위와 연결
+
+- 원점은 동경 126.9도, 북위 37.59도다. 경도 1도에 88,340m, 위도 1도에 110,990m를 곱해 동쪽을 +X, 남쪽을 +Z로 표현한다. 지형 높이와 도로의 수직 교차는 평면으로 단순화했다.
+- 1,024m 정사각형 200개에 지물을 나눴다. 타일마다 필요할 때만 요청하고 주변의 지면과 건물은 128m 단위, 상점과 나무는 48m 단위로 만들고 해제한다. 선과 고리는 첫 절대 좌표 이후 10cm 단위 차이를 담는다. 시작점은 미터 단위다. 경계를 넘는 건물과 길은 중복 수록하고 화면에서 ID로 합친다.
+- 보행이 금지된 길, 지하 구간과 자동차 전용 간선 등을 코스 탐색에서 제외한다. 가장 큰 연결 성분에 있는 열 출발점 사이에서 보행로를 우대하고, 양자화된 건물·성벽·수면에 걸리는 간선을 제외하며 경로를 다시 찾는다. 교량 아래 물은 다리 폭 안에서만 건널 수 있다.
+- 실제 상호, 현장 교통, 보도 폭, 도로 접근성, 건축 외관을 검증한 지도가 아니다. 실제 길 찾기에는 사용할 수 없다. 상점과 가로시설, 나무, 일부 층수는 게임용으로 생성한다.
+
+## 자동 검증
+
+`tests/real-network.mjs`는 화면과 같은 자바스크립트 충돌 함수를 쓰며, 출발점 연결과 코스 위 16cm 이하 간격의 표본, 물과 교량, 건물 내부를 검사한다. `tests/streets.cjs`는 Chromium에서 지도를 열고 코스를 선택한 다음 키보드 또는 터치와 내장 따라 걷기를 이용한다. 캐릭터 좌표를 바꾸지 않는다. `FAST_STEPS`를 높이면 렌더 사이에 보행 프레임을 추가하므로 이 설정으로 프레임 속도를 평가하지 않는다.
+
+```bash
+python3 play.py --no-browser --port 8945
+# 다른 터미널에서 Playwright와 Chromium을 사용할 수 있을 때
+node tests/real-network.mjs
+FAST_STEPS=12 node tests/streets.cjs
+FAST_STEPS=12 COURSES='0-1 1-2 5-3 7-1 5-8 3-6 4-5' node tests/streets.cjs
+MOBILE=1 FAST_STEPS=6 COURSES=2-5 node tests/streets.cjs
+BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
+```
+
+실제 배포 화면을 검사할 때는 `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/street-ui.cjs`를 사용한다. 이 검사는 내려받은 게임 스크립트를 변경하지 않고 터치로 골목 이동, 대화, 야간 비, 사진 촬영, 앨범과 마지막 위치 복원을 확인한다. 브라우저의 새 임시 프로필을 사용한다.

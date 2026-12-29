@@ -39,7 +39,7 @@ for(const id of data.progress)diary.friends[id]??=1;
 let town,weather,exp,book,plan,cycleModel,room='',roomKit,roomScene,entry,nearDoor,extra,buildRoom;
 let busy=false,cycling=false,environment,network,xr,shadowStep=-1;
 const time=diary.climate;
-const locationId=()=>room?entry.place:district(pos.x,pos.z);
+const locationId=()=>room==='real'?extra.current:room?entry.place:district(pos.x,pos.z);
 const activeScene=()=>roomScene||scene;
 const indoors=()=>!!roomScene;
 function setLook(a,b){yaw=a;pitch=b}
@@ -111,6 +111,7 @@ function approach(d){
 function leave(){
   if(exp?.ride)exp.off();
   if(!room)return;
+  if(extra?.host)extra.host.tag.hidden=true;
   scene.add(hero);roomKit?.dispose();extra?.dispose();roomKit=extra=roomScene=null;room='';
   $('return').hidden=true;$('osmCredit').hidden=true;
   travel(entry.x,entry.z,entry.yaw,entry.pitch);entry=null
@@ -127,7 +128,7 @@ function enter(id,newSpace){
     leave();if(cycling)cycle(false);
     entry={x:pos.x,z:pos.z,yaw,pitch,place:district(pos.x,pos.z)};
     room=id;$('return').hidden=false;
-    $('return').textContent=terrace?'아래로 내려가기':newSpace?'서울로 돌아가기':'밖으로 나가기';
+    $('return').textContent=terrace?'아래로 내려가기':id==='real'?'원래 산책으로':newSpace?'서울로 돌아가기':'밖으로 나가기';
     if(terrace){travel(...(id==='roof'?[152.46,25.35,-.115,-.047]:[25.62,-53.47,PI-.127,.162]));return}
     extra=newSpace;roomScene=newSpace?.scene||new T.Scene();
     if(!extra){
@@ -204,6 +205,49 @@ function refreshBadges(){
   }
 }
 function turn(obj,angle,speed){obj.rotation.y+=atan2(sin(angle-obj.rotation.y),cos(angle-obj.rotation.y))*speed}
+// The same residents greet the walker on both maps. A separate avatar keeps
+// the original path, shop position and daily routine intact on return.
+const hosts=new Map();
+function visitHost(dt){
+  const i=extra.current,[x,z,angle]=extra.points[i],p=people.find(p=>(p.area??(p.id===5?0:p.id-1))===i);
+  if(extra.host&&extra.host.id!==p.id){
+    extra.host.obj.removeFromParent();extra.host.tag.hidden=true;extra.host=null
+  }
+  if(hypot(x-pos.x,z-pos.z)>30){
+    if(extra.host){extra.host.obj.visible=false;extra.host.tag.hidden=true}
+    return
+  }
+  if(!extra.host){
+    if(!hosts.has(p.id)){
+      const obj=person(p.id),tag=el('button','','bubble');
+      const resident={...p,obj,tag};
+      tag.setAttribute('aria-label',p.name+'와 대화하기');tag.onclick=()=>talk(resident);
+      $('markers').append(tag);hosts.set(p.id,resident)
+    }
+    const host=extra.host=hosts.get(p.id);
+    host.obj.position.set(x,0,z);
+    for(const side of [-1.59,1.59,-1.08,1.08,-.71,.71]){
+      const a=x-2.86*sin(angle)+side*cos(angle),b=z-2.86*cos(angle)-side*sin(angle);
+      if([[0,0],[.38,0],[-.38,0],[0,.38],[0,-.38]].every(([dx,dz])=>
+        !extra.blocked(a+dx,b+dz,true)&&!extra.blocked(a+dx,b+dz))){
+        host.obj.position.set(a,0,b);break
+      }
+    }
+    host.obj.rotation.y=angle;extra.scene.add(host.obj)
+  }
+  const {obj,tag}=extra.host,v=obj.position,d=pos.distanceTo(v);
+  obj.visible=camera.position.distanceToSquared(v)>.9;
+  turn(obj,atan2(pos.x-v.x,pos.z-v.z),1-Math.exp(-4*dt));obj.userData.animate(elapsed,0);
+  const a=V(v.x,1.98+.04*sin(elapsed*2.4),v.z).project(camera);
+  tag.hidden=!obj.visible||d>8||a.z>1||a.z<0||abs(a.x)>.94||abs(a.y)>.79;
+  if(!tag.hidden){
+    if(!tag.firstChild||tag.classList.contains('done')!==data.progress.includes(p.id)){
+      const done=data.progress.includes(p.id);tag.classList.toggle('done',done);tag.innerHTML=done?icon('leaf'):'<b></b><b></b><b></b>'
+    }
+    tag.style.transform='translate3d('+((a.x+1)*innerWidth/2-21.5)+'px,'+((1-a.y)*innerHeight/2-17)+'px,0)'
+  }
+  if(d<4.17)data.near=extra.host
+}
 function updatePeople(dt){
   let nearest=4.17;data.near=null;
   for(let p of people){
@@ -226,12 +270,13 @@ function updatePeople(dt){
       p.tag.style.transform='translate3d('+((a.x+1)*innerWidth/2-21.5)+'px,'+((1-a.y)*innerHeight/2-17)+'px,0) scale('+sc+')'
     }
   }
+  if(room==='real')visitHost(dt);
   $('talkBtn').classList.toggle('far',!data.near&&!nearDoor)
 }
 
 function prompts(){
   const i=locationId();nearDoor=null;
-  const label=roomNames[room]||places[i];
+  const label=room==='real'?extra.label||places[i]:roomNames[room]||places[i];
   if($('district').textContent!==label)$('district').textContent=label;
   if(!room&&!diary.visited.includes(i)){diary.visited.push(i);save();if(diary.visited.length>1)toast(places[i]+' 도장  ·  '+diary.visited.length+'/10',1500)}
   if(!indoors()&&!exp?.ride){
@@ -295,10 +340,12 @@ function updateCamera(dt){
 function move(dt){
   let dx=stick.x+Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft')),
     dz=stick.y+Number(keys.has('KeyS')||keys.has('ArrowDown'))-Number(keys.has('KeyW')||keys.has('ArrowUp'));
-  const n=hypot(dx,dz),speed=cycling?9.45:extra?.speed??((data.sprint||keys.has('ShiftLeft')||keys.has('ShiftRight'))?5.75:3.29);
-  if(!busy&&!data.tab&&!data.photo&&n>.085){
+  const n=hypot(dx,dz),sprint=data.sprint||keys.has('ShiftLeft')||keys.has('ShiftRight');
+  const guided=!busy&&!data.tab&&!data.photo&&extra?.steer?.(dt,n>.085,sprint,cameraDrag.size);
+  const speed=cycling?9.45:extra?.speed??(room==='real'?(sprint?11.2:4.28):sprint?5.75:3.29);
+  if(!busy&&!data.tab&&!data.photo&&(n>.085||guided)){
     if(!cameraDrag.size&&pitch<-.13)pitch=mix(pitch,.08,1-Math.exp(-.66*dt));
-    const d=dt*speed/Math.max(1,n),x=(cos(yaw)*dx+sin(yaw)*dz)*d,z=(-sin(yaw)*dx+cos(yaw)*dz)*d;
+    const d=dt*speed/Math.max(1,n),x=guided?guided.x:(cos(yaw)*dx+sin(yaw)*dz)*d,z=guided?guided.z:(-sin(yaw)*dx+cos(yaw)*dz)*d;
     turn(hero,atan2(x,z),1-Math.exp(-15*dt));
     const free=(xx,zz)=>!blocked(xx,zz)&&(room||!people.some(p=>{
       if(!p.obj)return false;
@@ -307,6 +354,9 @@ function move(dt){
     }));
     const steps=Math.ceil(Math.max(abs(x),abs(z))/.18)||1;
     for(let k=0;k<steps;k++){
+      if(guided&&free(pos.x+x/steps,pos.z+z/steps)){
+        pos.x+=x/steps;pos.z+=z/steps;continue
+      }
       if(free(pos.x+x/steps,pos.z))pos.x+=x/steps;
       if(free(pos.x,pos.z+z/steps))pos.z+=z/steps
     }
@@ -340,13 +390,13 @@ function frame(stamp){
   }
   if(xr?.active)xr.update();
   prompts();updatePeople(dt);
-  const {night,sunOffset}=weather.update(elapsed,dt,pos,indoors());
+  const {night,sunOffset,leaves}=weather.update(elapsed,dt,pos,indoors()&&room!=='real',room==='real'?roomScene:scene);
   const step=Math.floor(time.minutes/4);
   const clockLabel=clockText(time.minutes),weatherLabel=seasons[time.season]+(time.weather?' '+weathers[time.weather]:'');
   if($('time').textContent!==clockLabel)$('time').textContent=clockLabel;
   if($('season').textContent!==weatherLabel)$('season').textContent=weatherLabel;
   if(indoors()){
-    roomKit?.update(elapsed,night);extra?.update?.(elapsed,camera,night)
+    roomKit?.update(elapsed,night);extra?.update?.(elapsed,camera,night,leaves,sunOffset)
   }else{
     if(pos.distanceTo(lastShadow)>5.5||step!==shadowStep){
       shadowStep=step;lastShadow.copy(pos);aim.position.copy(pos);keyLight.position.copy(pos).add(sunOffset);
@@ -393,7 +443,7 @@ function controls(){
   $('climateBtn').onclick=plan.climateMenu;$('return').onclick=leave;
   $('dismount').onclick=()=>cycle(false);$('rideExit').onclick=()=>exp.off();
   $('runBtn').onclick=()=>{$('runBtn').setAttribute('aria-pressed',String(data.sprint=!data.sprint));toast(data.sprint?'달리기':'걷기',950)};
-  $('where').onclick=$('openMap').onclick=()=>plan.atlas();$('openMenu').onclick=menu;
+  $('where').onclick=$('openMap').onclick=()=>room==='real'?environment.map():plan.atlas();$('openMenu').onclick=menu;
   $('exit').onclick=close;$('overlay').onclick=e=>{if(e.target===$('overlay'))close()};
   $('openPhoto').onclick=()=>photo(true);$('exitPhoto').onclick=()=>photo(false);
   $('zoom').oninput=()=>{data.zoom=Number($('zoom').value);resize()};
@@ -409,7 +459,7 @@ function controls(){
     if(data.photo){if(e.code==='Space'){e.preventDefault();book.snap()}return}
     if(e.code==='KeyE'){interact();return}
     if(exp.ride)return
-    if(e.code==='KeyM'){plan.atlas();return}
+    if(e.code==='KeyM'){$('openMap').click();return}
     keys.add(e.code)
   });
   window.addEventListener('keyup',e=>keys.delete(e.code));
@@ -456,6 +506,7 @@ function menu(){
   btn('산책 수첩',()=>book.journal(people),row,'main');btn('여행 앨범',book.album,row);
   btn('동네별 즐길 거리',()=>plan.activities(),b);
   btn('시간과 날씨',plan.climateMenu,b);
+  btn('실제 서울 지도',()=>environment.map(),b);
   btn('실제 서울과 나의 3D 공간',()=>environment.open(),b);
   btn('친구와 걷기',()=>network.menu(),b);
   btn('VR 산책',()=>xr.menu(),b);
@@ -475,7 +526,15 @@ function photo(on){
 
 function capture(){
   renderer.render(activeScene(),camera);
-  return {src:$('game').toDataURL('image/jpeg',.965),place:$('district').textContent}
+  let image=$('game');
+  if(room==='real'){
+    const c=document.createElement('canvas'),g=c.getContext('2d');
+    c.width=image.width;c.height=image.height;g.drawImage(image,0,0);
+    g.font=Math.max(11,Math.round(Math.min(c.width,c.height)/58))+'px sans-serif';
+    g.textAlign='right';g.fillStyle='white';g.shadowColor='#160c19';g.shadowBlur=4;
+    g.fillText('© OpenStreetMap contributors · ODbL',c.width-11,c.height-10);image=c
+  }
+  return {src:image.toDataURL('image/jpeg',.965),place:extra?.snapshot?.()||$('district').textContent}
 }
 function rideUI(on){
   for(const id of ['joystick','actions','openMap','where','openMenu','climateBtn'])$(id).hidden=on;
@@ -498,16 +557,21 @@ async function start(){
   w=await world(scene,f=>track.style.width=(5+89*f)+'%');
   town=city(scene,w,invalidate,e=>{console.error(e);toast('동네를 불러올 수 없어요. 지도로 다시 시도해 주세요.')});
   weather=climate(scene,w,town,hemi,keyLight,fill,time);
-  plan=guide({modal,close,go,loc:locationId,approach,weatherChange:invalidate});
-  book=makeDiary({modal,toast,close,go,showMap:()=>plan.atlas(),capture});
+  plan=guide({modal,close,go,loc:locationId,approach,openReal:()=>environment.map(),weatherChange:invalidate});
+  book=makeDiary({modal,toast,close,go,showMap:()=>room==='real'?environment.map():plan.atlas(),capture});
   exp=experiences({scene,modal,toast,close,travel,enter,rebuild,setLook,photo,subway:()=>plan.atlas(true),write:book.write,room:()=>room,
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);
   const context={modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
-    yaw:()=>yaw,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed};
+    yaw:()=>yaw,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
   ({environment,network,xr}=extensions(context));
   window.addEventListener('pagehide',save);
   frame(performance.now());renderer.setAnimationLoop(frame);
+  // Share a trailhead without serialising a player's diary or current location.
+  const link=new URL(location.href);
+  const startId=['bukchon','gwanghwamun','cheonggyecheon','namsan','ikseon','euljiro','hangang','hongdae','seongsu','jamsil'].indexOf(link.searchParams.get('street'));
+  if(startId>=0)await environment.start(startId);
+  else if(link.searchParams.get('map')==='seoul')await environment.map();
   track.style.width='100%';
   requestAnimationFrame(()=>{document.body.dataset.ready='true';$('loader').style.opacity=0;setTimeout(()=>$('loader').hidden=true,465)});
 }

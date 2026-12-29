@@ -1,5 +1,6 @@
+import {realAtlas} from './realmap.js';
 import * as T from 'three';
-import {btn,el,collect} from './journey.js';
+import {btn,el} from './journey.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 
 // The library is private to this browser origin. Blobs never leave the device.
@@ -70,18 +71,12 @@ async function openScene(data,renderer){
   return frame
 }
 export function memories(ctx){
+  const atlas=realAtlas(ctx);
   const {modal,toast,enter,renderer,travel}=ctx;
   async function open(){
     const b=modal('내가 기억하는 서울','memory','실제 거리의 배치를 살펴보거나 직접 만든 3D 장면으로 걸어 들어가세요.');
-    btn('광화문 실제 거리 걷기',async e=>{
-      e.currentTarget.disabled=true;
-      try{
-        const {gwanghwamun}=await import('./districts/gwanghwamun.js');
-        const r=await gwanghwamun(ctx);
-        if(!b.contains(e.target)){r.dispose();return}
-        r.reset=()=>travel(...r.spawn);await enter('real',r);collect('광화문 거리 지도')
-      }catch(err){console.error(err);open();toast('광화문 지도를 열 수 없어요.')}
-    },b,'main');
+    btn('실제 서울 지도',()=>atlas.map(),b,'main');
+    btn('광화문 실제 거리 걷기',e=>atlas.start(1,null,e.currentTarget),b);
     b.append(el('small','OpenStreetMap 기반 도로·건물  ·  외관과 일부 높이는 상상해서 그렸어요.'));
     b.append(el('h3','나의 3D 공간'),el('p','직조공의 계곡이나 SHARP에서 내보낸 장면 폴더 또는 3D 파일을 선택하세요. 내 기기에서만 열립니다.'));
     const keep=el('input');keep.type='checkbox';
@@ -134,5 +129,5 @@ export function memories(ctx){
       }
     }catch{b.append(el('small','이 브라우저에서는 장면을 저장할 수 없어요.'))}
   }
-  return {open}
+  return {open,...atlas}
 }

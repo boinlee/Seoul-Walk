@@ -1,6 +1,6 @@
 # Seoul Wander · 내가 기억하고 싶은 서울
 
-[**서울 산책 시작하기**](https://seoul-walk-pink.vercel.app)　·　[실제 게임 화면](shots/wander)
+[**서울 산책 시작하기**](https://seoul-walk-pink.vercel.app)　·　[실제 서울 지도](https://seoul-walk-pink.vercel.app/?map=seoul)　·　[익선동에서 바로 걷기](https://seoul-walk-pink.vercel.app/?street=ikseon)　·　[동네 산책](shots/wander)　·　[실제 거리 화면](shots/seoul)
 
 북촌에서 첫차를 타고 잠실로 가도 좋고, 해 질 무렵 익선동 골목에서 출발해 걸어서 한강까지 내려가도 좋아요. 열 동네와 열한 명의 이웃을 만나고 사진에 편지를 곁들여 엽서를 만들어 보세요.
 
@@ -58,7 +58,18 @@
 
 기본 산책 월드의 지형과 동네 간 거리는 걸어서 둘러보기 좋게 재구성했습니다. 기본 지도의 전체 경계는 가로 287, 세로 175 게임 단위이며 강과 건물 등은 통과할 수 없습니다.
 
-**광화문 실제 거리 걷기**는 게임 메뉴에서 여는 별도 공간입니다. 광화문을 기준으로 약 573 × 316m 범위에서 실제 도로와 보행로 136개, 건물 윤곽 64개를 사용합니다. 건물 외관과 식재는 게임용으로 만들었고 층수나 높이 정보가 없는 건물은 높이를 추정했습니다. 경로 안내용 지도가 아닙니다.
+**산책 지도 → 실제 서울 지도**에서 북촌, 광화문, 청계천, 남산, 익선동, 을지로, 한강, 홍대, 성수, 잠실을 한 지도에서 걸을 수 있어요. 20.48 × 10.24km 범위의 도로·보행로 58,304개와 건물 윤곽 96,694개를 담았어요. 길의 위치와 건물 윤곽은 OpenStreetMap을 바탕으로 했고, 가게 이름과 진열창, 조경, 일부 높이는 게임에 맞게 만들었어요. 지면은 평면이고 실제 길 안내용으로는 사용할 수 없어요.
+
+| [익선동 수표로28길](shots/seoul/ikseon.jpg) | [비 내리는 을지로](shots/seoul/euljiro-rain.jpg) |
+| --- | --- |
+| ![처마와 등불 아래에서 만난 다희](shots/seoul/ikseon.jpg) | ![을지로11길 밤 산책](shots/seoul/euljiro-rain.jpg) |
+| [여의도 가는 길](shots/seoul/bridge.jpg) | [잠실 석촌호수](shots/seoul/jamsil.jpg) |
+| ![교량과 강변 도로](shots/seoul/bridge.jpg) | ![호숫가 난간과 나무 그늘](shots/seoul/jamsil.jpg) |
+
+- **출발지** 번호를 누른 뒤 자유 산책이나 12개 연결 코스 중 하나를 고르세요. 북촌에서 익선동을 지나 청계천과 을지로까지, 홍대에서 한강까지, 성수에서 석촌호수까지 걸을 수 있어요. 코스 선택 시 해당 출발지로 이동합니다.
+- **따라 걷기**를 누르면 방향과 남은 거리를 보며 길을 따라가요. 달리기로 속도를 높이거나 조이스틱, 방향키로 직접 걸을 수 있어요. 걷다가 지도를 열면 내 위치와 목적지를 확인할 수 있어요.
+- **사진 지점** 알림이 뜰 때 카메라로 담아 보세요. 방문 기록, 완주 도장, 사진 지점과 이웃의 친밀도가 산책 수첩에 남아요. 사진 파일을 보관하려면 **앨범에 담기**를 누르세요.
+- **원래 산책으로**를 누르면 들어오기 전 위치로 돌아가요. 실내와 가게 체험, 지하철과 자전거는 기존 산책 월드에서 이용합니다. 다음 방문에는 실제 서울 지도에서 **마지막 위치에서 이어 걷기**를 누르세요.
 
 **나의 3D 공간**에서 외부 파일 참조가 없는 GLB, Gaussian Splatting PLY·SPLAT·SPZ, 또는 직조공의 계곡에서 만든 장면 폴더를 열 수 있습니다. 폴더에서 `world.json`, `scene/scene.ply`, `scene/camera.json`을 찾아 배경과 시점 설정을 읽습니다. 개별 파일 선택 시 카메라 JSON도 같이 선택할 수 있습니다. 원본 작업의 배우·애니메이션 트랙은 가져오지 않습니다.
 
@@ -106,6 +117,6 @@ NUI="/path/to/NUI-Spatial-Studio"
 
 ## 데이터와 라이선스
 
-- 지도 데이터 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). 가공된 [광화문 데이터](site/dist/assets/gwanghwamun.json)는 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)으로 제공합니다. [원본 영역](https://api.openstreetmap.org/api/0.6/map?bbox=126.9742,37.57475,126.9807,37.5776)의 OSM XML을 저장한 뒤 `python3 tools/osm.py gwanghwamun.osm`으로 다시 만들 수 있습니다.
+- 지도 데이터 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Geofabrik 대한민국 추출본](https://download.geofabrik.de/asia/south-korea.html)을 가공한 [서울 지도와 코스](site/dist/assets/seoul)는 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)으로 제공합니다. [데이터 재현 방법과 보행 검사](tools/SEOUL.md)를 참고하세요.
 - [Three.js r180과 예제 모듈](site/dist/vendor/THREE-LICENSE.txt), [Spark](site/dist/vendor/LICENSE-spark.txt)는 MIT 라이선스입니다.
 - 홍대 거리 공연에는 이 게임을 위해 Sound로 만든 짧은 오리지널 연주를 사용했습니다.

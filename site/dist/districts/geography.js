@@ -1,0 +1,78 @@
+// Every layer uses the same local tangent plane, metres east and south.
+// Paths and rings in the ODbL pack are delta-coded in decimetres.
+export const size=1024, extent=[20480,10240], cell=128;
+export function unpack(flat){
+  let x=0,z=0;const out=[];
+  for(let i=0;i<flat.length;i+=2)out.push([(x+=flat[i])/10,(z+=flat[i+1])/10]);
+  return out
+}
+export async function source(name){
+  const response=await fetch(new URL('../assets/seoul/'+name+'.json',import.meta.url));
+  if(!response.ok)throw Error('서울 지도 '+name+' '+response.status);
+  return response.json()
+}
+export function nearest(points,x,z){
+  let area=0,d=Infinity;
+  points.forEach(([a,b],i)=>{const r=(x-a)**2+(z-b)**2;if(r<d){area=i;d=r}});
+  return area
+}
+export function lineDistance(x,z,s){
+  const f=Math.min(1,Math.max(0,((x-s.x)*s.dx+(z-s.z)*s.dz)/s.len));
+  return Math.hypot(x-s.x-f*s.dx,z-s.z-f*s.dz)
+}
+export function segments(path,closed=false){
+  const out=[];let offset=0;
+  for(let i=0;i<path.length-(closed?0:1);i++){
+    const [x,z]=path[i],[a,b]=path[(i+1)%path.length],l=Math.hypot(a-x,b-z);
+    if(l>.01)out.push({x,z,dx:a-x,dz:b-z,len:l*l,l,offset});
+    offset+=l
+  }
+  return out
+}
+export function inRing(x,z,poly){
+  let yes=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const [a,b]=poly[i],[c,d]=poly[j];
+    if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)yes=!yes
+  }
+  return yes
+}
+export function contains(f,x,z){
+  return f.x1<=x&&x<=f.x2&&f.z1<=z&&z<=f.z2&&inRing(x,z,f.p)&&!f.holes.some(p=>inRing(x,z,p))
+}
+export function decode(tile){
+  const result=[];
+  for(const [kind,id,...fields] of tile){
+    const b=kind==='b',area=b||kind==='a'||kind==='p';
+    const p=unpack(fields.at(area?-2:-1));
+    if(p.length<(area?3:2))continue;
+    const f={kind,id,p};
+    if(area)f.holes=fields.at(-1).map(unpack).filter(h=>h.length>2);
+    if(b)Object.assign(f,{h:fields[0]/10,style:fields[1],name:fields[2]});
+    if(!area)Object.assign(f,{type:fields[0],name:fields[1],width:fields[2]/10,bridge:fields[3],lines:segments(p)});
+    let x1=Infinity,z1=Infinity,x2=-Infinity,z2=-Infinity;
+    for(const [x,z] of p){x1=Math.min(x1,x);x2=Math.max(x2,x);z1=Math.min(z1,z);z2=Math.max(z2,z)}
+    const pad=f.width?f.width/2+.81:0;
+    result.push(Object.assign(f,{x1:x1-pad,z1:z1-pad,x2:x2+pad,z2:z2+pad,cx:(x1+x2)/2,cz:(z1+z2)/2}))
+  }
+  return result
+}
+export function slice(features,x,z,w){
+  return features.filter(f=>f.x1<=x+w&&f.x2>=x&&f.z1<=z+w&&f.z2>=z)
+}
+export function obstructed(features,x,z,cam=false){
+  let water=false,bridge=false;
+  for(const f of features){
+    if(x<f.x1||x>f.x2||z<f.z1||z>f.z2)continue;
+    if(f.kind==='b'){
+      if(f.name==='광화문'){
+        const d=Math.abs(x-6786);if((d>2.85&&d<8.15||d>14.05&&d<21.35)&&Math.abs(z-1562)<5)return true
+      }else if(f.name==='남산서울타워'){
+        if(Math.hypot(x-7792,z-4296)<6.4)return true
+      }else if(contains(f,x,z))return true
+    }else if(f.kind==='w'&&f.lines.some(s=>lineDistance(x,z,s)<.68))return true;
+    else if(!cam&&f.kind==='a'&&contains(f,x,z))water=true;
+    else if(!cam&&f.bridge&&f.lines.some(s=>lineDistance(x,z,s)<=f.width/2))bridge=true
+  }
+  return water&&!bridge
+}

@@ -1,0 +1,170 @@
+// Ground layers are drawn north-up in metres. Cut the river out of the paving
+// before drawing the bridges, so water animation and walking share one shore.
+import * as T from 'three';
+import {cell,segments} from './geography.js';
+
+function texture(canvas){
+  const t=new T.CanvasTexture(canvas);
+  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
+  t.wrapS=t.wrapT=T.RepeatWrapping;
+  return t
+}
+function ground(features,x,z,cache){
+  const c=document.createElement('canvas');c.width=c.height=768;
+  const g=c.getContext('2d'),r=c.width/cell;
+  g.setTransform(r,0,0,r,-x*r,-z*r);
+  const pattern=g.createPattern(cache.get('paving').image,'repeat');
+  const unit=8/cache.get('paving').image.width;
+  pattern.setTransform(new DOMMatrix().scale(unit));
+  g.fillStyle=pattern;g.fillRect(x,z,cell,cell);
+  function path(f){
+    g.beginPath();
+    for(const ring of [f.p,...(f.holes||[])]){
+      g.moveTo(...ring[0]);for(let i=1;i<ring.length;i++)g.lineTo(...ring[i]);
+      if(f.holes)g.closePath()
+    }
+  }
+  function stroke(w,col,dash=[]){
+    g.lineWidth=w;g.strokeStyle=col;g.setLineDash(dash);g.stroke()
+  }
+  g.lineCap=g.lineJoin='round';
+  for(const f of features)if(f.kind==='p'){
+    path(f);g.fillStyle=['#a2af68','#a4ac68','#b4ad74','#94a06b'][f.id%4];g.fill('evenodd')
+  }
+  const roads=features.filter(f=>f.kind==='r').sort((a,b)=>a.type-b.type);
+  function paint(bridge){
+    for(const f of roads)if(f.bridge===bridge){
+      path(f);stroke(f.width+.72,bridge?'#665262':'#c7ae99');
+      stroke(f.width+.36,bridge?'#efc586':'#f0d2a6')
+    }
+    for(const f of roads)if(f.bridge===bridge){
+      path(f);const w=f.width,t=f.type;
+      stroke(w,['#716976','#a38b87','#e4c197','#b46856','#baa296'][t]);
+      if(t===1||t===2){g.globalAlpha=t===2?.55:.25;stroke(w,pattern);g.globalAlpha=1}
+      g.lineCap='butt';
+      if(t===0){
+        stroke(.146,'#ffce83');
+        if(w>8)stroke(.083,'#ffedbe',[3,4])
+      }else if(t===1&&w>=5)stroke(.1,'#f2d7a6',[1.96,3.54]);
+      else if(t===3)stroke(.094,'#ffedbf',[1.3,1.9]);
+      else if(t===4)stroke(w,'#efd5ad',[.122,.27]);
+      g.lineCap='round'
+    }
+  }
+  paint(0);
+  for(const f of features)if(f.kind==='a'){
+    path(f);stroke(1.16,'#b18a74');stroke(.58,'#f2d9ae');
+    g.globalCompositeOperation='destination-out';g.fill('evenodd');g.globalCompositeOperation='source-over'
+  }
+  paint(1);
+  const map=texture(c);map.wrapS=map.wrapT=T.ClampToEdgeWrapping;
+  const mesh=new T.Mesh(new T.PlaneGeometry(cell,cell),new T.MeshLambertMaterial({map,alphaTest:.47}));
+  mesh.rotation.x=-Math.PI/2;mesh.position.set(x+cell/2,-.018,z+cell/2);
+  // A second, high-frequency material supplies paving joints and aggregate
+  // even on a phone where the whole 128 m road mask is only 768 pixels wide.
+  mesh.material.onBeforeCompile=shader=>{
+    shader.uniforms.stone={value:cache.get('paving')};
+    shader.fragmentShader='uniform sampler2D stone;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      #include <map_fragment>
+      vec3 grit=texture2D(stone,fract(vMapUv*16.)).rgb;
+      diffuseColor.rgb*=clamp(.65+grit*.79,.66,1.26);
+    `)
+  };
+  mesh.receiveShadow=true;return mesh
+}
+
+// A repeating two-storey shop-house elevation. Only the amber panes emit light.
+function facade(style){
+  const walls=document.createElement('canvas'),lights=document.createElement('canvas');
+  walls.width=walls.height=lights.width=lights.height=256;
+  const g=walls.getContext('2d'),e=lights.getContext('2d');
+  function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+  const brick=style===2,hanok=style===3,glass=style===1;
+  rect(0,0,256,256,brick?'#d98968':hanok?'#ffebcb':glass?'#9da8ba':'#f8dfce');
+  if(brick)for(let j=0;j<32;j++)for(let i=-1;i<10;i++)rect(i*28+14*(j%2),8*j,27,7,['#c56950','#bb6148','#cf7358','#c36953'][(i*3+j*7+4)%4]);
+  for(let j=0;j<2;j++){
+    const y=j*128;
+    rect(0,y,256,8,hanok?'#5d3732':'#927468');
+    rect(0,y+8,256,4,'#ffdfbf');
+    for(let i=0;i<2;i++){
+      const x=i*128,lit=i!==j||hanok;
+      if(hanok)rect(x,y,9,128,'#623733');
+      const w=glass?118:hanok?102:85,h=glass?106:hanok?86:69,a=x+(128-w)/2,b=y+17;
+      rect(a-4,b-4,w+8,h+10,'#4a3641');rect(a-1,b-1,w+2,h+2,'#a08980');
+      const gradient=g.createLinearGradient(a,b,a,b+h);
+      gradient.addColorStop(0,lit?'#bc7867':'#4a5067');gradient.addColorStop(1,lit?'#ffd89d':'#8ca3ae');
+      rect(a,b,w,h,gradient);
+      if(lit){e.fillStyle='#fdad5b';e.fillRect(a,b,w,h)}
+      for(let k=1;k<(hanok?6:2);k++){
+        const u=a+w*k/(hanok?6:2);rect(u-1.6,b,3.2,h,'#533941');e.clearRect(u-2,b,4,h)
+      }
+      for(const k of hanok?[.19,.5,.81]:[.26]){
+        rect(a,b+h*k,w,3.4,'#523e43');e.clearRect(a,b+h*k,w,3.4)
+      }
+      rect(a-5,b+h+4,w+10,3.6,'#ffdfbe');
+      if(!glass&&!hanok&&i===j){
+        rect(a+w-29,b+h+11,30,18,'#827c83');rect(a+w-28,b+h+11,27,15,'#ddc8bb');
+        for(let h1=0;h1<4;h1++)rect(a+w-23,b+h+14+3*h1,16,1.4,'#795e5b')
+      }
+    }
+  }
+  return new T.MeshLambertMaterial({side:T.DoubleSide,map:texture(walls),vertexColors:true,emissive:0xffffff,emissiveMap:texture(lights)})
+}
+export function architecture(){
+  const materials=Array.from({length:4},(_,i)=>facade(i));
+  materials.push(new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true}));
+  return {materials,update(night){
+    for(const mat of materials)mat.emissiveIntensity=.17+.96*night
+  },dispose(){for(const m of materials){m.map?.dispose();m.emissiveMap?.dispose();m.dispose()}}}
+}
+export function buildings(features,materials){
+  const group=new T.Group(),batches=materials.map(()=>({v:[],uv:[],rgb:[]}));
+  const colors=[0xffdfc8,0xe4dacb,0xffede0,0xf7c5ad,0xccbdb5,0xd8cebd,0xebe3dc,0xe9c5b6];
+  const slate=new T.Color(0x494154),tile=new T.Color(0x665468);
+  const plain=[0,0];
+  function tri(batch,c,a,b,d,u,v,w){
+    batch.v.push(...a,...b,...d);batch.uv.push(...u,...v,...w);
+    for(let i=0;i<3;i++)batch.rgb.push(c.r,c.g,c.b)
+  }
+  for(const f of features){
+    if(f.kind!=='b'||f.name==='광화문'||f.name==='남산서울타워')continue;
+    const x=f.cx,z=f.cz,h=f.h;
+    const old=h<8.5&&((x-7484)**2+(z-793)**2<470**2||(x-7908)**2+(z-1806)**2<156**2||x>6500&&x<7090&&z<1562);
+    const style=old?3:h>28?1:x>13000&&x<14500&&h<24?2:f.style;
+    const c=new T.Color(colors[Math.floor(f.id/100)%colors.length]),batch=batches[style],roof=batches[4];
+    const rings=[f.p,...f.holes],levels=Math.max(1,Math.round(h/3.48))/2;
+    for(const ring of rings)for(const s of segments(ring,true)){
+      const x=s.x,z=s.z,X=x+s.dx,Z=z+s.dz,w=Math.max(1,Math.round(s.l/3.18))/2;
+      const a=[x,0,z],b=[X,0,Z],d=[X,h,Z],e=[x,h,z];
+      tri(batch,c,a,b,d,[0,0],[w,0],[w,levels]);tri(batch,c,d,e,a,[w,levels],[0,levels],[0,0]);
+      if(style===3){
+        const dx=s.dx/s.l,dz=s.dz/s.l;
+        const A=[x+dz*.53,h-.18,z-dx*.53],B=[X+dz*.53,h-.18,Z-dx*.53],D=[X,h+.19,Z],E=[x,h+.19,z];
+        const C=[x-dz*.53,h-.18,z+dx*.53],F=[X-dz*.53,h-.18,Z+dx*.53];
+        tri(roof,tile,C,F,D,plain,plain,plain);tri(roof,tile,C,D,E,plain,plain,plain);
+        tri(roof,slate,A,B,D,[0,0],[0,0],[0,0]);tri(roof,slate,A,D,E,[0,0],[0,0],[0,0])
+      }
+    }
+    const [outer,...holes]=rings.map(p=>p.map(([x,z])=>new T.Vector2(x,z)));
+    const verts=[outer,...holes].flat().map(v=>[v.x,h,v.y]);
+    for(const [i,j,k] of T.ShapeUtils.triangulateShape(outer,holes))tri(roof,slate,verts[i],verts[j],verts[k],[0,0],[0,0],[0,0])
+  }
+  batches.forEach(({v,uv,rgb},i)=>{
+    if(!v.length)return;
+    const g=new T.BufferGeometry();
+    for(const [name,arr,n] of [['position',v,3],['uv',uv,2],['color',rgb,3]])g.setAttribute(name,new T.Float32BufferAttribute(arr,n));
+    g.computeVertexNormals();
+    const m=new T.Mesh(g,materials[i]);m.castShadow=m.receiveShadow=true;group.add(m)
+  });
+  return group
+}
+export function terrain(scene,features,x,z,cache,materials){
+  const floor=ground(features,x,z,cache);
+  const owned=features.filter(f=>f.cx>=x&&f.cx<x+cell&&f.cz>=z&&f.cz<z+cell);
+  const blocks=buildings(owned,materials);
+  scene.add(floor,blocks);
+  return {features,floor,dispose(){
+    floor.material.map.dispose();floor.material.dispose();floor.geometry.dispose();floor.removeFromParent();
+    blocks.traverse(m=>m.geometry?.dispose());blocks.removeFromParent()
+  }}
+}

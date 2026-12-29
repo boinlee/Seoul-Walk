@@ -13,7 +13,7 @@ function radial(){
   ctx.fillStyle=g;ctx.fillRect(0,0,96,96);
   return halo=new T.CanvasTexture(c);
 }
-export function makeKit(group,models={},cache=new Map()){
+export function makeKit(group,models={},cache=new Map(),signSize=512){
   const batches=new Map(),walls=[],updates=[],signs=new Map(),trees=[],own=new Set();
   const solid=new T.MeshLambertMaterial(),light=new T.MeshBasicMaterial();
   const object=new T.Object3D();
@@ -41,7 +41,7 @@ export function makeKit(group,models={},cache=new Map()){
     const key=[text,bg,fg,w/h,neon].join('|');let material=signs.get(key);
     if(!material){
       const c=document.createElement('canvas'),wide=w>h;
-      c.width=wide?512:Math.max(64,Math.round(w/h*512));c.height=wide?Math.max(60,Math.round(h/w*512)):512;
+      c.width=wide?signSize:Math.max(64,Math.round(w/h*signSize));c.height=wide?Math.max(60,Math.round(h/w*signSize)):signSize;
       const b=c.getContext('2d'),W=c.width,H=c.height;
       const tint=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
       if(bg&&bg!=='transparent'){
@@ -64,6 +64,14 @@ export function makeKit(group,models={},cache=new Map()){
   function glow(x,y,z,r,c=0xffa344){
     if(!glowMats.has(c))glowMats.set(c,new T.SpriteMaterial({map:radial(),color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
     const s=new T.Sprite(glowMats.get(c));s.position.set(x,y,z);s.scale.setScalar(r);group.add(s);return s
+  }
+  let spill;
+  function pool(x,z,angle,w,d,color=0xffac4f){
+    if(!spill){
+      spill=new T.MeshBasicMaterial({map:radial(),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+      updates.push((t,night)=>{spill.opacity=.073+night*.48})
+    }
+    add(geo.panel,x,.021,z,w,d,1,color,angle,-Math.PI/2,0,spill)
   }
   function wall(x,z,w,d,h=3){walls.push([x-w/2,z-d/2,x+w/2,z+d/2,h])}
   function tree(x,z,size=1,kind=0){
@@ -92,7 +100,7 @@ export function makeKit(group,models={},cache=new Map()){
     cyl(x,3.18,z,.25,.614,0xffe9a6,.28,true);
     cyl(x,3.615,z,.421,.26,0x443242,.05);cyl(x,2.86,z,.333,.11,0x43373a);
     for(let s of [-1,1])for(let f of [-1,1])box(x+s*.182,3.16,z+f*.182,.036,.631,.036,0x543a32);
-    glow(x,3.18,z+.245,3.64);wall(x,z,.38,.38,1.5)
+    pool(x,z,0,7.91,7.91);glow(x,3.18,z+.245,3.64);wall(x,z,.38,.38,1.5)
   }
   function hanok(x,z,ry=0,scale=1){
     const m=models.village.clone();m.position.set(x,0,z);m.rotation.y=ry;m.scale.setScalar(scale);group.add(m);
@@ -119,6 +127,6 @@ export function makeKit(group,models={},cache=new Map()){
     });
     own.forEach(a=>a.dispose());group.clear()
   }
-  return {group,box,cyl,ball,rod,sign,glow,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
+  return {group,box,cyl,ball,rod,sign,glow,pool,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
     update(t,night){for(const m of glowMats.values())m.opacity=.64+night*.36;for(const f of updates)f(t,night)}}
 }
