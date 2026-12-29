@@ -1,0 +1,50 @@
+name: Import verified project files
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'boinlee/Seoul-Walk' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify the original archive
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for i in $(seq 0 0); do
+            part=$(printf 'seoul-%02d.bin' "$i")
+            curl -fsSL --proto '=https' --retry 3 --max-time 90 "https://boinlee-source-transfer-29d7.kindshortbread6.chatgpt.site/$part" -o "$part"
+          done
+          cat seoul-??.bin > source.zip
+          echo 'ce533b44463ee47ab9e834cc2c34fa2fd5d814463b4f5078e65906e0eb8f1ec7  source.zip' | sha256sum -c -
+      - name: Add missing source files and preserve the current README
+        shell: python
+        run: |
+          import os, pathlib, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'source.zip') as archive:
+              files = [f for f in archive.infolist() if not f.is_dir()]
+              assert len(files) == 58
+              for f in files:
+                  p = Path(f.filename).relative_to('Seoul-Walk')
+                  assert not p.is_absolute() and '..' not in p.parts
+                  assert p.parts[0] not in ('.git', '.github')
+                  if p == Path('README.md'):
+                      continue
+                  data = archive.read(f)
+                  assert not p.exists() or p.read_bytes() == data
+                  p.parent.mkdir(parents=True, exist_ok=True)
+                  p.write_bytes(data)
+              print('Verified 57 source files and retained README.md.')
+      - name: Commit to main
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Import Seoul-Walk source and assets"
+          git push origin HEAD:main
