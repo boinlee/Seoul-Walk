@@ -414,7 +414,42 @@ function frame(stamp){
 }
 
 function resetControls(){keys.clear();cameraDrag.clear();stick.set(0,0);padID=null;$('thumb').style.transform=''}
+// Chromium sometimes skips the first click after a two-finger gesture. Give
+// native clicks priority. A stationary touch still over its original button
+// gets a fallback, never a swipe, cancelled touch or ordinary mouse event.
+function touchButtons(){
+  let held,pending,replayed;
+  function clear(){held=pending=replayed=null}
+  document.addEventListener('pointerdown',e=>{
+    clear();
+    if(e.pointerType!=='touch'||!e.isPrimary)return;
+    const button=e.target.closest('#hud button,.realMap button,.journeyMap button');
+    if(button&&!button.disabled)held={button,x:e.clientX,y:e.clientY,id:e.pointerId}
+  },true);
+  document.addEventListener('pointercancel',clear,true);
+  document.addEventListener('pointerup',e=>{
+    if(!held||held.id!==e.pointerId)return;
+    const press=held,{button,x,y}=press;held=null;
+    if(hypot(e.clientX-x,e.clientY-y)>10)return;
+    pending=press;
+    setTimeout(()=>{
+      if(pending!==press)return;
+      pending=null;
+      if(button.disabled||!button.isConnected||!button.contains(document.elementFromPoint(x,y)))return;
+      replayed={x,y,time:performance.now()};button.click()
+    },140)
+  },true);
+  document.addEventListener('click',e=>{
+    pending=null;
+    if(e.isTrusted&&e.detail&&replayed&&performance.now()-replayed.time<500&&
+       hypot(e.clientX-replayed.x,e.clientY-replayed.y)<12){
+      replayed=null;e.preventDefault();e.stopImmediatePropagation()
+    }
+  },true);
+  window.addEventListener('blur',clear)
+}
 function controls(){
+  touchButtons();
   const js=$('joystick'),c=$('game');
   const padMove=e=>{
     if(padID!==e.pointerId)return;

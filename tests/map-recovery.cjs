@@ -22,7 +22,19 @@ const assert=require('node:assert/strict');
     await Promise.race([sent,p.waitForTimeout(5000).then(()=>{throw Error('tile request missing')})]);
     await start(4);await p.waitForSelector('#overlay',{state:'hidden'});release();
     await p.waitForTimeout(1600);
-    assert.match(await p.locator('#district').textContent(),/익선동/);assert.deepEqual(errors,[]);
-    console.log('PASS · retried dropped tile and ignored stale start')
+    assert.match(await p.locator('#district').textContent(),/익선동/);
+    // Reproduce a missing native click after a joystick + camera gesture.
+    await p.evaluate(()=>{
+      window.addEventListener('click',e=>{
+        if(e.isTrusted&&e.target.closest('#openMap'))e.stopImmediatePropagation()
+      },true)
+    });
+    await p.tap('#openMap');await p.waitForSelector('.starts button');
+    await p.tap('#exit');
+    // An ordinary tap still toggles the running control exactly once.
+    await p.tap('#runBtn');await p.waitForTimeout(380);
+    assert.equal(await p.locator('#runBtn').getAttribute('aria-pressed'),'true');
+    assert.deepEqual(errors,[]);
+    console.log('PASS · dropped tile, stale start, missing click, single activation')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
