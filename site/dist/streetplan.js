@@ -1,3 +1,4 @@
+import {crossings} from './districts/crossings.js';
 // North-up detail map. All geometry comes from the same nearby tiles as the
 // scene, including the distinction between exposed water and bridge decks.
 const W=960,H=498,SCALE=4;
@@ -92,7 +93,7 @@ export function streetPlan(canvas,active,here,yaw,destination){
   area('b','#d5b79f','#bf9e88');
   for(const f of features)if(f.kind==='w'){path(f);pen('#805d4b',6)}
   const occupied=[[W/2,H/2,71,58],[W-56,62,48,54],[77,H-37,80,42]];
-  let instruction='';
+  let instruction='',photoLabel='';
   if(active.route){
     const {route,step}=active,pts=route.points;
     const {onLine,i,message,offCourse}=cueAt(route,step,x,z);
@@ -110,6 +111,22 @@ export function streetPlan(canvas,active,here,yaw,destination){
     g.font='bold 29px sans-serif';
     const w=badge(g,19,17,instruction,'#733c3b','#fff8db');occupied.push([19+w/2,44,w/2,30])
   }
+  for(const c of crossings){
+    const [u,v]=xy(c.spot);
+    if(u<36||u>W-36||v<42||v>H-40)continue;
+    g.font='bold 27px sans-serif';
+    const text=c.name+' 사진',width=g.measureText(text).width+36;
+    const where=[[-206,-78],[206,-78],[-206,78],[206,78],[0,-107],[0,107]]
+      .map(([dx,dy])=>[min(W-width/2-8,max(width/2+8,u+dx)),v+dy])
+      .find(([a,b])=>b>32&&b<H-32&&!occupied.some(([x,y,w,h])=>abs(x-a)<w+width/2&&abs(y-b)<h+29));
+    if(!where)continue;
+    const [x0,y0]=where;
+    photoLabel=' · '+text+' 지점';
+    g.beginPath();g.moveTo(u,v);g.lineTo(x0,y0);
+    pen('#126465',5);
+    g.beginPath();g.arc(u,v,12,0,Math.PI*2);g.fillStyle='#ffdb7d';g.fill();pen('#126465',5);
+    badge(g,x0-width/2,y0-26,text,'#145e5f','#fff8d2');occupied.push([x0,y0,width/2,30])
+  }
   labelRoads(g,roads,xy,occupied);
   g.font='bold 25px sans-serif';
   g.beginPath();g.arc(W-53,53,36,0,7);g.fillStyle='#fff8e8';g.fill();
@@ -119,6 +136,6 @@ export function streetPlan(canvas,active,here,yaw,destination){
   g.beginPath();g.moveTo(32,H-36);g.lineTo(32,H-27);g.lineTo(132,H-27);g.lineTo(132,H-36);pen('#644137',4);
   g.beginPath();g.arc(W/2,H/2,41,0,7);g.fillStyle='#13758d42';g.fill();
   arrow(g,W/2,H/2,-yaw,'#096684',29);
-  canvas.setAttribute('aria-label','내 주변 240m 골목 지도 · 위쪽은 북쪽 · 파란 화살표는 보는 방향'+(instruction?' · '+instruction:''));
+  canvas.setAttribute('aria-label','내 주변 240m 골목 지도 · 위쪽은 북쪽 · 파란 화살표는 보는 방향'+(instruction?' · '+instruction:'')+photoLabel);
   canvas.onclick=null
 }

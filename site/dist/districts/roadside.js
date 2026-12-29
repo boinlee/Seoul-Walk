@@ -1,5 +1,6 @@
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {face,wood,iron,brass,planter,cafeSet,blade} from './streets.js';
+import {deck,handrail,ordinaryRail,bridgeLamp} from './riverart.js';
 import {plazas} from './plazas.js';
 import {promenade} from './promenade.js';
 import {shop,cart,lightWalk,lantern} from './streetlife.js';
@@ -135,7 +136,7 @@ export function furnish(k,features,X,Z,width,points){
   // short segments at bends from filling up with lamps and repeated signs.
   for(const {line:s,f} of roads){
     const dx=s.dx/s.l,dz=s.dz/s.l,a=atan2(-dz,dx),w=f.width/2;
-    const step=f.bridge?10.4:f.type===0?12.7:8.37;
+    const step=f.crossing?16.4:f.bridge?10.4:f.type===0?12.7:8.37;
     const start=((f.id%7+.69-s.offset)%step+step)%step;
     let u=start;
     if(f.bridge&&s.l>1){
@@ -143,6 +144,7 @@ export function furnish(k,features,X,Z,width,points){
       for(let i=0;i<n;i++){
         const x=s.x+dx*(i+.5)*s.l/n,z=s.z+dz*(i+.5)*s.l/n;
         if(!owns(x,z))continue;
+        if(f.crossing)deck(k,x,z,a,s.l/n);
         for(const sign of [-1,1]){
           // The source includes separate footways on both sides of some
           // bridges. A rail from a crossing way must not span another deck.
@@ -150,9 +152,8 @@ export function furnish(k,features,X,Z,width,points){
           if(roads.some(r=>r.f.id!==f.id&&Math.abs(dx*r.line.dz-dz*r.line.dx)>.32*r.line.l&&
             lineDistance(edgeX,edgeZ,r.line)<r.f.width/2+1.67))continue;
           const p=face(k,edgeX,edgeZ,a);
-          p.box(0,.14,0,s.l/n+.12,.27,.24,0x8d7977);
-          p.box(0,.57,0,.102,1.15,.106,iron);
-          for(const y of [.43,.73,1.098])p.box(0,y,0,s.l/n+.15,.072,.093,y===1.098?0xf6bd77:iron,0,0,0,y===1.098)
+          if(f.crossing){handrail(k,p,f.crossing,s.l/n,i);continue}
+          ordinaryRail(k,p,s.l/n)
         }
       }
     }
@@ -160,6 +161,9 @@ export function furnish(k,features,X,Z,width,points){
       const x=s.x+u*dx,z=s.z+u*dz,n=(floor(x*.193)+floor(z*.379)+f.id)%43;
       const side=n%2===0?1:-1,offset=w+(f.bridge?.33:1.13),r=x-side*dz*offset,t=z+side*dx*offset;
       if(!owns(r,t))continue;
+      if(f.crossing){
+        bridgeLamp(k,r,t,atan2(dx,dz),f.crossing,floor((s.offset+u)/step));continue
+      }
       if(f.bridge){
         if(n%2||f.type>=2){
           k.lamp(r,t);

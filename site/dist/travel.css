@@ -118,12 +118,13 @@
 #turnHint{font-size:12px;color:#ffe2a8}
 
 /* Keep the stall prompt beside the walker and clear of the map attribution. */
-#nearby.market{bottom:calc(var(--b) + 45px)}
+#nearby:is(.market,.bridgeView){bottom:calc(var(--b) + 45px)}
+@media(min-width:761px) and (min-height:541px){#nearby.bridgeView{left:calc(50% + 137px)}}
 @media(max-width:760px),(max-height:540px){
-  #nearby.market{left:auto;right:var(--r);transform:none;bottom:calc(var(--b) + 105px);padding:8px 12px;font-size:13px}
+  #nearby:is(.market,.bridgeView){left:auto;right:var(--r);transform:none;bottom:calc(var(--b) + 105px);padding:8px 12px;font-size:13px}
 }
 @media(max-width:370px){
-  #nearby.market{max-width:83px;white-space:normal;word-break:keep-all;line-height:1.3}
+  #nearby:is(.market,.bridgeView){max-width:83px;white-space:normal;word-break:keep-all;line-height:1.3}
 }
 
 #content .tripHeading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}

@@ -287,6 +287,7 @@ function prompts(){
   }
   if(roomKit)nearDoor=[room,exp.names[room]];
   if(room==='real'&&extra.stall)nearDoor=['market',extra.stall.label,extra.stall.open];
+  if(room==='real'&&extra.viewpoint)nearDoor=['bridgeView',extra.viewpoint.label,extra.viewpoint.open];
   if(!room&&!exp?.ride){
     let d=2.94;
     for(const door of doors){
@@ -297,6 +298,7 @@ function prompts(){
   }
   const b=$('nearby');b.hidden=!nearDoor;
   b.classList.toggle('market',nearDoor?.[0]==='market');
+  b.classList.toggle('bridgeView',nearDoor?.[0]==='bridgeView');
   if(nearDoor){
     const action=nearDoor[1]+(!room&&exp.names[nearDoor[0]]?' 들어가기':'');
     if(b.textContent!==action)b.textContent=action
@@ -304,7 +306,7 @@ function prompts(){
 }
 function visitNearby(){
   if(!nearDoor)return;
-  if(nearDoor[0]==='market')nearDoor[2]();else exp.activity(nearDoor[0])
+  if(typeof nearDoor[2]==='function')nearDoor[2]();else exp.activity(nearDoor[0])
 }
 function interact(){
   if(exp.ride){exp.off();return}

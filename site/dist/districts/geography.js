@@ -1,3 +1,4 @@
+import {identifyCrossing} from './crossings.js';
 // Every layer uses the same local tangent plane, metres east and south.
 // Paths and rings in the ODbL pack are delta-coded in decimetres.
 export const size=1024, extent=[20480,10240], cell=128;
@@ -60,6 +61,7 @@ export function decode(tile){
     if(area)f.holes=fields.at(-1).map(unpack).filter(h=>h.length>2);
     if(b)Object.assign(f,{h:fields[0]/10,style:fields[1],name:fields[2]});
     if(!area)Object.assign(f,{type:fields[0],name:fields[1],width:fields[2]/10,bridge:fields[3],lines:segments(p)});
+    if(f.bridge)f.crossing=identifyCrossing(f);
     let x1=Infinity,z1=Infinity,x2=-Infinity,z2=-Infinity;
     for(const [x,z] of p){x1=Math.min(x1,x);x2=Math.max(x2,x);z1=Math.min(z1,z);z2=Math.max(z2,z)}
     const pad=f.width?f.width/2+.81:0;
@@ -69,6 +71,20 @@ export function decode(tile){
 }
 export function slice(features,x,z,w){
   return features.filter(f=>f.x1<=x+w&&f.x2>=x&&f.z1<=z+w&&f.z2>=z)
+}
+// On a dry island the water polygon ends, but the deck and its rails do not.
+// Leave the approaches and transverse junctions open in both directions.
+function rail(f,x,z,features){
+  const a=f.p[0],b=f.p.at(-1);
+  if(Math.hypot(x-a[0],z-a[1])<3||Math.hypot(x-b[0],z-b[1])<3)return false;
+  let segment,dist=Infinity;
+  for(const s of f.lines){
+    const d=lineDistance(x,z,s);
+    if(d<dist){dist=d;segment=s}
+  }
+  if(Math.abs(dist-f.width/2)>.202)return false;
+  return !features.some(g=>g.kind==='r'&&g.id!==f.id&&x>=g.x1-1&&x<=g.x2+1&&z>=g.z1-1&&z<=g.z2+1&&
+    g.lines.some(r=>Math.abs(segment.dx*r.dz-segment.dz*r.dx)>.32*segment.l*r.l&&lineDistance(x,z,r)<g.width/2+1.67))
 }
 export function obstructed(features,x,z,cam=false){
   let water=false,bridge=false;
@@ -82,7 +98,10 @@ export function obstructed(features,x,z,cam=false){
       }else if(contains(f,x,z))return true
     }else if(f.kind==='w'&&f.lines.some(s=>lineDistance(x,z,s)<.68))return true;
     else if(!cam&&f.kind==='a'&&contains(f,x,z))water=true;
-    else if(!cam&&f.bridge&&f.lines.some(s=>lineDistance(x,z,s)<=f.width/2))bridge=true
+    else if(!cam&&f.bridge){
+      if(f.crossing&&rail(f,x,z,features))return true;
+      if(f.lines.some(s=>lineDistance(x,z,s)<=f.width/2))bridge=true
+    }
   }
   return water&&!bridge
 }

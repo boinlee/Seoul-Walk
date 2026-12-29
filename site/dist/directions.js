@@ -1,4 +1,5 @@
 import {diary,save,collect,$} from './journey.js';
+import {crossings} from './districts/crossings.js';
 import {streetMarket} from './districts/market.js';
 import {cueAt} from './streetplan.js';
 import {itinerary} from './courseplan.js';
@@ -22,7 +23,7 @@ export function navigation(ctx,space,data,from,course,open,saved){
   const spots=data.points.map((_,i)=>photoPoint(data.courses,i));
   const hint=$('turnHint'),hud=$('trail'),arrow=$('bearing'),label=$('routeName'),follow=$('follow');
   let step=route&&Number.isInteger(saved?.step)&&saved.step>0&&saved.step<route.points.length?saved.step:1,auto=false,last=-2,record=-1,wasNear=false;
-  let leg=route?.legs.findIndex(l=>step<=l.end);
+  let leg=route?.legs.findIndex(l=>step<=l.end),view=null;
   let anchorX,anchorZ,stall=0;
   const next=()=>route?.points[step];
   const distance=([x,z])=>hypot(pos.x-x,pos.z-z);
@@ -60,6 +61,10 @@ export function navigation(ctx,space,data,from,course,open,saved){
     save()
   }
   const market=streetMarket(ctx,space,()=>{if(auto)toggle();remember()});
+  function frameView(){
+    if(auto)toggle();
+    remember();ctx.photo(true)
+  }
   function refresh(t){
     if(t<last+.12)return;
     last=t;
@@ -68,8 +73,13 @@ export function navigation(ctx,space,data,from,course,open,saved){
     const photo=distance(spots[i])<8.5;
     if(photo&&!wasNear&&!diary.realPhotos.includes(i))toast('숨은 사진 지점  ·  카메라로 담아 보세요.',2600);
     wasNear=photo;
+    const scene=crossings.find(c=>distance(c.spot)<17);
+    const fresh=scene&&!diary.riverPhotos.includes(scene.name);
+    if(fresh&&view!==scene)toast(scene.name+'  ·  한강 사진 지점',2100);
+    view=scene;
+    space.viewpoint=fresh?{label:'한강 사진 찍기',open:frameView}:null;
     const near=distance(data.points[i])<210;
-    space.label=photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
     if(t>=record){record=t+4;remember()}
     if(!space.route)return;
     const remaining=route.remaining[step]+distance(next());
@@ -111,6 +121,12 @@ export function navigation(ctx,space,data,from,course,open,saved){
     return {x:dx*fraction,z:dz*fraction}
   };
   space.snapshot=()=>{
+    if(view){
+      if(!diary.riverPhotos.includes(view.name)){
+        diary.riverPhotos.push(view.name);collect(view.name+' · '+view.view)
+      }
+      return view.name+' · '+view.view
+    }
     if(wasNear){
       const i=space.current;
       if(!diary.realPhotos.includes(i)){diary.realPhotos.push(i);collect(compositions[i]+' 사진')}
@@ -124,7 +140,7 @@ export function navigation(ctx,space,data,from,course,open,saved){
     remember();window.removeEventListener('pagehide',remember);
     hud.hidden=true;hud.onclick=null;dispose()
   };
-  space.reset=()=>wasNear?ctx.photo(true):open();
+  space.reset=()=>view?frameView():wasNear?ctx.photo(true):open();
   space.activate=()=>{
     hud.hidden=!route;hud.onclick=toggle;
     if(route&&!saved)focus();

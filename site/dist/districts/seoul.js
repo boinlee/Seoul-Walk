@@ -4,6 +4,8 @@ import {size,extent,cell,decode,source,nearest,slice,obstructed,lineDistance} fr
 import {architecture,terrain} from './townscape.js';
 import {lakeSurface} from './waterfront.js';
 import {furnish} from './roadside.js';
+import {eveningCruise} from './cruise.js';
+import {sogangArch} from './riverart.js';
 
 const {floor,ceil,hypot}=Math,lot=48;
 const index=(x,z,s)=>floor(x/s)+'-'+floor(z/s);
@@ -29,18 +31,17 @@ export async function createSeoul(ctx,points,origin,saved){
   const tiles=new Map(),pending=new Map(),land=new Map(),props=new Map(),retry=new Map();
   const arch=architecture(),kit=makeKit(new T.Group(),w.models,w.cache);
   scene.add(kit.group);
-  const water=lakeSurface(kit,0,0,560,560);water.position.y=-.09;
+  const water=lakeSurface(kit,0,0,560,560,false,true);water.position.y=-.09;
   const pools=[];
   for(let i=0;i<2;i++){
     const mark=new T.Mesh(new T.PlaneGeometry(1.1,1.98),w.contact.clone());
     mark.rotation.x=-Math.PI/2;mark.visible=false;scene.add(mark);pools.push(mark)
   }
-  water.material.fragmentShader=water.material.fragmentShader.replace('vec2 p=local;', 'vec2 p=worldPoint.xz;')
-    .replace('abs(farEdge-p.y)','abs(local.y)').replace('float x=p.x-', 'float x=local.x-');
+  eveningCruise(kit,water,pos);
   const gate=w.models.gate.clone(),tower=w.models.tower.clone();
   gate.position.set(6786,0,1562);gate.rotation.y=-.028;gate.scale.setScalar(1.38);
   tower.position.set(7792,0,4296);tower.scale.setScalar(2.44);scene.add(gate,tower);
-  kit.finish();
+  sogangArch(kit);kit.finish();
   const [sx,sz,angle]=saved?[saved.x,saved.z,saved.yaw]:points[origin];
   let disposed=false,dirty=true,prevX=-100,prevZ=-100,lastShadow=-1,current=origin,road='',nextStreet=0;
   let wantLand=[],wantProps=[],wantTiles=new Set();
@@ -136,8 +137,8 @@ export async function createSeoul(ctx,points,origin,saved){
     if(t>nextStreet){
       current=nearest(points,x,z);nextStreet=t+.3;
       let best=15;road='';
-      for(const f of land.get(index(x,z,cell))?.features||[])if(f.kind==='r'&&f.name){
-        for(const s of f.lines){const d=lineDistance(x,z,s);if(d<best){best=d;road=f.name}}
+      for(const f of land.get(index(x,z,cell))?.features||[])if(f.kind==='r'&&(f.name||f.crossing)){
+        for(const s of f.lines){const d=lineDistance(x,z,s);if(d<best){best=d;road=f.crossing?.name||f.name}}
       }
     }
     sky.position.copy(cam.position);horizon.position.set(x,0,z);water.position.set(x,-.09,z);

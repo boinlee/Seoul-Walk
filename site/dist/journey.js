@@ -1,3 +1,4 @@
+import {crossings} from './districts/crossings.js';
 import {places,spots} from './districts/city.js';
 import {clockText,seasons,weathers} from './climate.js';
 export const $=id=>document.getElementById(id);
@@ -11,7 +12,7 @@ export function textInput(parent,label,value='',max=100){
 export function read(key,fallback){
   try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
 }
-export const diary=Object.assign({realVisited:[],realPhotos:[],realCourses:[],visited:[],found:[],friends:{},collection:[],letters:[],decor:{wall:0,rug:0,plant:0},style:'daily',climate:{season:2,weather:0,minutes:1062,mode:'walk'}},read('wander.v2',{}));
+export const diary=Object.assign({realVisited:[],riverPhotos:[],realPhotos:[],realCourses:[],visited:[],found:[],friends:{},collection:[],letters:[],decor:{wall:0,rug:0,plant:0},style:'daily',climate:{season:2,weather:0,minutes:1062,mode:'walk'}},read('wander.v2',{}));
 export function save(){
   try{localStorage.setItem('wander.v2',JSON.stringify(diary));return true}catch{return false}
 }
@@ -110,6 +111,12 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
     const memories=el('div','','tags');b.append(memories);
     diary.realVisited.forEach(i=>memories.append(el('span',places[i]+(diary.realPhotos.includes(i)?' · 사진':''),'earned')));
+    const rivers=el('div','','tags');
+    b.append(el('h3','한강 다리 사진 '+diary.riverPhotos.length+'/'+crossings.length),rivers);
+    for(const c of crossings){
+      const seen=diary.riverPhotos.includes(c.name);
+      rivers.append(el('span',c.name+(seen?' ✓':''),seen?'earned':''))
+    }
     b.append(el('h3','이웃과 가까워지기'));
     for(const p of people){
       const i=p.area??(p.id===5?0:p.id-1),n=diary.friends[p.id]||0;

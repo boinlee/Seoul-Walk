@@ -50,13 +50,14 @@ export function paintedModel(draw){
   return root;
 }
 
-export function lakeSurface(k,x,z,width,depth,round=false){
+export function lakeSurface(k,x,z,width,depth,round=false,river=false){
   // Analytic streaks change with view direction. This avoids recursively
   // rendering the game's other reflection surface on the mobile GPU.
   const geometry=round?new T.CircleGeometry(1,96).scale(width/2,depth/2,1):new T.PlaneGeometry(width,depth);
   geometry.rotateX(-Math.PI/2);
   const material=new T.ShaderMaterial({
-    uniforms:{time:{value:0},dusk:{value:0},farEdge:{value:depth/2*(round?-1:1)},mw:{value:width},md:{value:depth}},
+    defines:river?{HAN_RIVER:1}:{},
+    uniforms:{ferry:{value:new T.Vector4(-1000,-1000,1,0)},time:{value:0},dusk:{value:0},farEdge:{value:depth/2*(round?-1:1)},mw:{value:width},md:{value:depth}},
     vertexShader:`
       varying vec3 worldPoint;
       varying vec2 local;
@@ -70,6 +71,7 @@ export function lakeSurface(k,x,z,width,depth,round=false){
       varying vec3 worldPoint;
       varying vec2 local;
       uniform float time,dusk,farEdge,mw,md;
+      uniform vec4 ferry;
       float hash(vec2 a){
         vec3 q=fract(vec3(a.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);
         return fract((q.x+q.y)*q.z);
@@ -83,18 +85,26 @@ export function lakeSurface(k,x,z,width,depth,round=false){
       void main(){
         vec3 toEye=normalize(cameraPosition-worldPoint);
         float t=time*.62;
-        vec2 p=local;
+        #ifdef HAN_RIVER
+          vec2 p=worldPoint.xz;
+        #else
+          vec2 p=local;
+        #endif
         float dis=length(worldPoint-cameraPosition);
         float longWave=noise(vec2(p.x*.8+t*.45,p.y*3.3+t*.9));
         float ripple=noise(vec2(p.x*1.3-t*.61,p.y*7.9+t*.91)+longWave*.65);
         float glint=noise(vec2(p.x*2.46+t*.57,p.y*19.-t*1.36)+longWave);
         float turbulence=(ripple-.5)*.79+(longWave-.5)*.88+(glint-.5)*.38;
-        float dist=abs(farEdge-p.y);
+        #ifdef HAN_RIVER
+          float dist=abs(local.y);
+        #else
+          float dist=abs(farEdge-p.y);
+        #endif
         float hz=1.-smoothstep(0.,md,dist);
         vec3 water=mix(vec3(.039,.199,.245),vec3(.492,.351,.401),.26+hz*.61+turbulence*.42);
         float slope=1.-clamp(abs(toEye.y),0.,1.);
         water+=vec3(.115,.107,.056)*slope*hz;
-        float x=p.x-toEye.x*dist/max(.29,abs(toEye.z))+turbulence*(.68+dist*.17);
+        float x=local.x-toEye.x*dist/max(.29,abs(toEye.z))+turbulence*(.68+dist*.17);
         float band=exp(-abs(x-2.2)*.21);
         water=mix(water,vec3(.005,.028,.085)+vec3(.019,.042,.059)*(.5+turbulence),dusk);
         water+=mix(vec3(.86,.354,.109),vec3(.27,.12,.277),dusk)*band*(.38+smoothstep(-.13,.5,turbulence));
@@ -106,6 +116,19 @@ export function lakeSurface(k,x,z,width,depth,round=false){
         water+=vec3(1.,.79,.47)*smoothstep(.72,.95,glint)*smoothstep(.57,.86,longWave)*(.67+band)*(.96-.44*dusk);
         water+=vec3(.15,.22,.22)*smoothstep(.92,.997,glint);
         water=mix(water,mix(vec3(.722,.416,.353),vec3(.051,.045,.109),dusk),smoothstep(35.,145.,dis)*.57);
+        #ifdef HAN_RIVER
+          vec2 offset=worldPoint.xz-ferry.xy;
+          if(dot(offset,offset)<2200.){
+            float aft=-dot(offset,ferry.zw);
+            float side=abs(dot(offset,vec2(-ferry.w,ferry.z)))+turbulence*.63;
+            float foam=(1.-smoothstep(.15,1.42,abs(side-(3.4+.18*aft))))
+              *smoothstep(-11.,2.,aft)*(1.-smoothstep(8.,41.,aft));
+            float churn=(1.-smoothstep(.3,3.4,side))*smoothstep(8.,12.,aft)*(1.-smoothstep(13.,33.,aft));
+            water+=vec3(.61,.752,.697)*(foam+churn)*(.28+.58*ripple)*(1.-dusk*.65);
+            float shine=(1.-smoothstep(4.,12.,abs(aft+turbulence*4.)))*(1.-smoothstep(2.,14.,side));
+            water+=vec3(1.,.51,.11)*shine*glint*(.09+.87*dusk);
+          }
+        #endif
         gl_FragColor=vec4(water,1.);
         #include <colorspace_fragment>
       }`
