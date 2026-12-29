@@ -162,7 +162,7 @@ export function furnish(k,features,X,Z,width,points){
       const side=n%2===0?1:-1,offset=w+(f.bridge?.33:1.13),r=x-side*dz*offset,t=z+side*dx*offset;
       if(!owns(r,t))continue;
       if(f.crossing){
-        bridgeLamp(k,r,t,atan2(dx,dz),f.crossing,floor((s.offset+u)/step));continue
+        bridgeLamp(k,r,t,atan2(dx,dz),f.crossing,floor((s.offset+u)/step),side);continue
       }
       if(f.bridge){
         if(n%2||f.type>=2){

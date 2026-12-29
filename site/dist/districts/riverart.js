@@ -87,16 +87,17 @@ export function handrail(k,p,crossing,length,phase){
     p.glow(0,.764,0,1.451,color)
   }
 }
-export function bridgeLamp(k,x,z,angle,profile,no){
+export function bridgeLamp(k,x,z,angle,profile,no,side){
   const p=face(k,x,z,angle);
   k.lamp(x,z);
   if(no%3!==1)return;
   // Banner hangs on the outside of the walkway, above eye level.
-  for(const y of [2.769,1.343])p.box(0,y,0,.886,.044,.064,iron);
+  const u=-side*.535;
+  for(const y of [2.769,1.343])p.box(-side*.427,y,0,.984,.044,.064,iron);
   const color=profile.color===0x72dfdb?'#1f666f':profile.color===0xff924f?'#963e39':'#49486e';
-  p.box(0,2.053,0,.712,1.413,.066,color);
+  p.box(u,2.053,0,.612,1.413,.066,color);
   for(const d of [-1,1]){
-    p.sign(profile.name.split('').join('\n'),0,2.053,d*.039,.67,1.39,color,'#fff2bf',false,d<0?Math.PI:0)
+    p.sign(profile.name.split('').join('\n'),u,2.053,d*.041,.586,1.39,color,'#fff2bf',false,d<0?Math.PI:0)
   }
-  p.ball(0,1.238,0,.105,.101,.105,cream,true)
+  p.ball(u,1.238,0,.105,.101,.105,cream,true)
 }

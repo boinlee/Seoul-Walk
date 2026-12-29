@@ -144,3 +144,20 @@
 @media(max-width:390px){
   #content .tripPath{letter-spacing:-.025em;padding-inline:6px;font-size:13px}
 }
+
+#photo:has(~ #overlay:not([hidden])){visibility:hidden}
+/* The shutter and saved-photo dialogs share the image but have different
+   actions. Keep all touch targets beside the image on short screens. */
+@media(max-height:560px) and (min-width:540px){
+  .save #modal{width:min(770px,100%)}
+  .save #content{display:grid;grid-template-columns:minmax(0,1fr) clamp(223px,34vw,280px);gap:8px 15px;padding:16px 18px}
+  .save #content h2,.save #content>small{grid-column:1/-1;margin:0}
+  .save #content h2{font-size:20px;line-height:1.27}
+  .save #content>small{margin-top:-5px}
+  .save #shot{grid-area:3/1/6/2;align-self:center;margin:0;max-height:calc(100dvh - 124px)}
+  .save #shot:has(~ .row + .row){grid-row-end:5}
+  .save #content .row,.save #content>.option{grid-column:2}
+  .save #content .row{gap:6px;align-self:stretch;flex-wrap:nowrap}
+  .save #content .option,.save #content a{margin:0;font-size:14px;padding:9px 6px;min-height:44px}
+  .save #content .row>*{height:100%;white-space:nowrap}
+}

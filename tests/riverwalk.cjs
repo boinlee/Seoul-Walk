@@ -8,7 +8,8 @@ fs.mkdirSync(dir,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
  try{
- const p=await browser.newPage({viewport:{width:1120,height:684}});
+ const landscape=process.env.LANDSCAPE==='1';
+ const p=await browser.newPage(landscape?{viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1.35}:{viewport:{width:1120,height:684}});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(24000);
  p.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,220))});
  await p.route('**/game.js',async req=>{
@@ -31,10 +32,10 @@ fs.mkdirSync(dir,{recursive:true});
  const turn=async dx=>{await p.mouse.move(590,332);await p.mouse.down();await p.mouse.move(590+dx,332,{steps:5});await p.mouse.up();await p.waitForTimeout(400)};
  await p.goto('http://127.0.0.1:8945/?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:55000});
  const visits=[];
- for(const [from,to,marks] of [[7,'한강',[5231,5318,5570,5975]],[8,'잠실',[7040,7198,7446]],[3,'한강',[7000]]]){
+ for(const [from,to,marks] of landscape?[[7,'한강',[5217]]]:[[7,'한강',[5231,5318,5570,5975]],[8,'잠실',[7040,7198,7446]],[3,'한강',[7000]]]){
    if(process.env.ONLY&&+process.env.ONLY!==from)continue;
    if(!await p.locator('.starts').isVisible())await p.click('#openMap');
-   await hour(1068);
+   await hour(landscape?1251:1068);
    await p.locator('.starts button').nth(from).click();await p.locator('.course').filter({hasText:to}).click();
    await p.waitForSelector('#trail');if(await p.locator('#runBtn').getAttribute('aria-pressed')!=='true')await p.click('#runBtn');
    await p.waitForTimeout(490);
@@ -50,11 +51,12 @@ fs.mkdirSync(dir,{recursive:true});
      if([5975,7198,7000].includes(z)){
        await turn(-208);await shot(z+'-river');await turn(208)
      }
-     if(!process.env.BASELINE&&[5231,7198,7000].includes(z)){
-       const bridge={5231:'서강대교',7198:'잠실대교',7000:'원효대교'}[z];
+     if(!process.env.BASELINE&&[5217,5231,7198,7000].includes(z)){
+       const bridge={5217:'서강대교',5231:'서강대교',7198:'잠실대교',7000:'원효대교'}[z];
        await p.click('#openMap');await p.waitForSelector('canvas[aria-label*="'+bridge+' 사진 지점"]');await shot(z+'-map');await p.click('#exit');
        await p.click('#nearby.bridgeView');await p.click('#shutter');
        await p.waitForSelector('#shot');assert((await p.locator('#overlay').innerText()).includes(bridge));
+       if(landscape)assert(await p.locator('#modal').evaluate(el=>el.clientHeight>=el.scrollHeight));
        await shot(z+'-photo');await p.getByText('앨범에 담기',{exact:true}).click();
        await p.waitForSelector('#overlay',{state:'hidden'});await p.click('#exitPhoto');
        await p.waitForSelector('#nearby.bridgeView',{state:'hidden'});visits.push(bridge)
