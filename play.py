@@ -1,11 +1,11 @@
-"""Seoul walk. Python 3.9+ local static server, optional Wi-Fi mode."""
+"""Seoul Wander. Python 3.9+ local static server, optional Wi-Fi mode."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 from pathlib import Path
 import argparse, socket, webbrowser
 
 def main():
-    ap=argparse.ArgumentParser(description="노을 산책 · 서울")
+    ap=argparse.ArgumentParser(description="Seoul Wander")
     ap.add_argument('--lan',action='store_true',help='같은 네트워크에서도 접속할 수 있도록 허용')
     ap.add_argument('--port',type=int,default=8917)
     ap.add_argument('--no-browser',action='store_true')

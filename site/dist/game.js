@@ -261,7 +261,7 @@ function atlas(){
   }
 }
 function menu(){
-  const b=modal('노을 산책','help','서울에서 만나는 다섯 이웃');
+  const b=modal('Seoul Wander','help','서울에서 만나는 다섯 이웃');
   b.append(el('p','왼쪽 조이스틱으로 걷고 화면을 드래그해 주변을 둘러보세요. 말풍선이 있는 이웃 가까이에서 대화 버튼을 누르면 추억을 모을 수 있어요.'));
   b.append(el('small','PC  ·  WASD 이동  /  Shift 달리기  /  E 대화  /  M 지도  /  P 사진'));
   btn('산책 수첩  ·  '+data.progress.length+' / 5',journal,b,'main');
