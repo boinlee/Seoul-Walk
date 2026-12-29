@@ -172,7 +172,7 @@ export function furnish(k,features,X,Z,width,points){
       if(f.name&&!markers.has(f.name)&&n%4===0){board(p,f.name.slice(0,14));markers.add(f.name)}
       else if(n%5===1||n%5===3)k.lamp(r,t);
       else if(n%9===0)bench(p);
-      else if(n%8===4&&f.type!==0)cart(k,r,t,a+(side>0?Math.PI:0),n%4);
+      else if(n%8===4&&f.type!==0)cart(k,r,t,a+(side>0?Math.PI:0),(floor(n/8)+theme)%4);
       else k.tree(r,t,.68+rand(0,.32),n%4);
       if(n%5===0&&f.type!==0&&f.type!==3&&[0,4,5,7,8].includes(theme)){
         lightWalk(k,x,z,dx,dz,f.width+1.84,n,n%2===0)
@@ -209,7 +209,7 @@ export function furnish(k,features,X,Z,width,points){
       if(!hit||hit.r.f.bridge||hit.d<hit.r.f.width/2+3||hit.d>hit.r.f.width/2+11)continue;
       if(!fits(x,z,4.95))continue;
       const a=atan2(hit.dx,hit.dz),p=face(k,x,z,a);
-      if(i%3===0&&!nearWater)cart(k,x,z,a,1);
+      if(i%3===0&&!nearWater)cart(k,x,z,a,(floor(x/16)+floor(z/16))%4);
       else if(i%3===1)cafeSet(p,0,0,true);
       else{
         bench(p);planter(p,-1.56,0,.48);planter(p,1.56,0,.48)

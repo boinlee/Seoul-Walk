@@ -1,4 +1,5 @@
 import {diary,save,collect,$} from './journey.js';
+import {streetMarket} from './districts/market.js';
 import {cueAt} from './streetplan.js';
 import {unpack} from './districts/geography.js';
 export const names=['북촌','광화문','청계천','남산','익선동','을지로','한강','홍대','성수','잠실'];
@@ -56,6 +57,7 @@ export function navigation(ctx,space,data,from,course,open,saved){
     diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),step,id:space.route?.id};
     save()
   }
+  const market=streetMarket(ctx,space,()=>{if(auto)toggle();remember()});
   function refresh(t){
     if(t<last+.12)return;
     last=t;
@@ -112,7 +114,7 @@ export function navigation(ctx,space,data,from,course,open,saved){
     return (space.road||names[space.current])+' · 실제 서울'
   };
   const update=space.update,dispose=space.dispose;
-  space.update=(t,...args)=>{update(t,...args);refresh(t)};
+  space.update=(t,...args)=>{update(t,...args);market(t);refresh(t)};
   space.dispose=()=>{
     remember();window.removeEventListener('pagehide',remember);
     hud.hidden=true;hud.onclick=null;dispose()

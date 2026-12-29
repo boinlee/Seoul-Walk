@@ -34,6 +34,7 @@ python3 play.py --no-browser --port 8945
 node tests/real-network.mjs
 node tests/turns.mjs
 node tests/directions.cjs
+node tests/market.cjs
 FAST_STEPS=12 node tests/streets.cjs
 FAST_STEPS=12 COURSES='0-1 1-2 5-3 7-1 5-8 3-6 4-5' node tests/streets.cjs
 MOBILE=1 FAST_STEPS=6 COURSES=2-5 node tests/streets.cjs
@@ -45,3 +46,5 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 연결이 불안정한 경우는 `node tests/map-recovery.cjs`로 확인한다. 을지로 타일 요청 한 번을 끊어 재시도를 검사한 뒤 잠실 응답을 보류한 상태에서 익선동을 선택한다. 늦게 들어온 잠실 응답이 현재 위치를 덮어쓰지 않아야 한다.
 
 `tests/turns.mjs`는 12개 코스를 양방향으로 펼쳐 각 구간의 출발점과 안내 좌표가 일치하는지 확인한다. `tests/directions.cjs`는 Chromium에서 터치로 북촌을 걷고, 가로·세로 지도와 역방향 코스, 안내 종료와 재접속 후 위치를 확인한다. `SHOTS`로 촬영 폴더를 지정할 수 있다. `tests/map-recovery.cjs`는 익선동에 바로 입장한 뒤 서울 전체 지도 요청을 지연시켜 주변 지도를 계속 쓸 수 있는지도 검사한다.
+
+`tests/market.cjs`는 실제 거리에서 청계천을 출발해 조이스틱으로 노점까지 걸어간다. 화면 방향을 바꾸면서 조작 버튼이 겹치지 않는지 확인하고 터치와 E 키로 같은 기념품을 골라 중복 저장, 새로고침 후 수첩 복원, 노점을 지나갈 때 버튼이 사라지는지 검사한다. 시간 가속이나 좌표 변경을 사용하지 않는다.

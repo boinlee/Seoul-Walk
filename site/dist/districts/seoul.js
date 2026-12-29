@@ -71,7 +71,7 @@ export async function createSeoul(ctx,points,origin,saved){
   function build(q,front){
     if(front){
       const k=makeKit(new T.Group(),w.models,w.cache,navigator.maxTouchPoints||ctx.state.quality==='low'?320:512);
-      k.cx=q.x+lot/2;k.cz=q.z+lot/2;
+      k.stalls=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
       furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points);
       k.finish();k.green=[];
       k.group.traverse(o=>{if(o.material?.userData?.foliage!==undefined)k.green.push(o.material)});
@@ -163,6 +163,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   return {scene,spawn:[sx,sz,angle,origin===3?-.24:origin===1?-.115:.048],blocked,update,dispose,
+    stalls:()=>[...props.values()].flatMap(k=>k.stalls),
     mapFeatures:(x,z,r)=>getFeatures(x-r,z-r,2*r),
     get current(){return current},get road(){return road},get counts(){return [tiles.size,land.size,props.size,pending.size]}}
 }

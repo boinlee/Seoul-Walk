@@ -286,6 +286,7 @@ function prompts(){
     }
   }
   if(roomKit)nearDoor=[room,exp.names[room]];
+  if(room==='real'&&extra.stall)nearDoor=['market',extra.stall.label,extra.stall.open];
   if(!room&&!exp?.ride){
     let d=2.94;
     for(const door of doors){
@@ -295,14 +296,19 @@ function prompts(){
     }
   }
   const b=$('nearby');b.hidden=!nearDoor;
+  b.classList.toggle('market',nearDoor?.[0]==='market');
   if(nearDoor){
     const action=nearDoor[1]+(!room&&exp.names[nearDoor[0]]?' 들어가기':'');
     if(b.textContent!==action)b.textContent=action
   }
 }
+function visitNearby(){
+  if(!nearDoor)return;
+  if(nearDoor[0]==='market')nearDoor[2]();else exp.activity(nearDoor[0])
+}
 function interact(){
   if(exp.ride){exp.off();return}
-  if(data.near)talk(data.near);else if(nearDoor)exp.activity(nearDoor[0]);else if(extra)extra.reset?.();else plan.activities()
+  if(data.near)talk(data.near);else if(nearDoor)visitNearby();else if(extra)extra.reset?.();else plan.activities()
 }
 
 function updateCamera(dt){
@@ -474,7 +480,7 @@ function controls(){
   c.onlostpointercapture=c.onpointerup=c.onpointercancel=e=>cameraDrag.delete(e.pointerId);
   c.oncontextmenu=e=>e.preventDefault();
   $('talkBtn').onclick=interact;
-  $('nearby').onclick=()=>{if(nearDoor)exp.activity(nearDoor[0])};
+  $('nearby').onclick=visitNearby;
   $('climateBtn').onclick=plan.climateMenu;$('return').onclick=leave;
   $('dismount').onclick=()=>cycle(false);$('rideExit').onclick=()=>exp.off();
   $('runBtn').onclick=()=>{$('runBtn').setAttribute('aria-pressed',String(data.sprint=!data.sprint));toast(data.sprint?'달리기':'걷기',950)};
