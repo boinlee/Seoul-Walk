@@ -1,0 +1,124 @@
+// Coordinates are local to the district. Geometry is instanced once per material.
+// A kit owns its transient materials and text maps, never the shared GLB resources.
+import * as T from 'three';
+const V=(...p)=>new T.Vector3(...p);
+const geo={box:new T.BoxGeometry(),ball:new T.SphereGeometry(1,12,8),panel:new T.PlaneGeometry()};
+const up=V(0,1,0);
+let halo;
+function radial(){
+  if(halo)return halo;
+  const c=document.createElement('canvas');c.width=c.height=96;
+  const ctx=c.getContext('2d'),g=ctx.createRadialGradient(48,48,0,48,48,48);
+  for(const [f,a] of [[0,1],[.1,.72],[.22,.32],[.44,.12],[1,0]])g.addColorStop(f,'rgba(255,255,255,'+a+')');
+  ctx.fillStyle=g;ctx.fillRect(0,0,96,96);
+  return halo=new T.CanvasTexture(c);
+}
+export function makeKit(group,models={},cache=new Map()){
+  const batches=new Map(),walls=[],updates=[],signs=new Map(),trees=[],own=new Set();
+  const solid=new T.MeshLambertMaterial(),light=new T.MeshBasicMaterial();
+  const object=new T.Object3D();
+  function add(g,x,y,z,w,h,d,color,ry=0,rx=0,rz=0,lit=false){
+    const m=lit?.isMaterial?lit:lit?light:solid;
+    const key=g.id+'/'+m.id;
+    if(!batches.has(key))batches.set(key,{g,m,arr:[]});
+    object.position.set(x,y,z);object.rotation.set(rx,ry,rz,'YXZ');object.scale.set(w,h,d);object.updateMatrix();
+    batches.get(key).arr.push([object.matrix.clone(),new T.Color(color)]);
+  }
+  function box(...a){add(geo.box,...a)}
+  function ball(x,y,z,w,h,d,c,lit=false){add(geo.ball,x,y,z,w,h,d,c,0,0,0,lit)}
+  function cylinder(rt=1){
+    const k='c'+Math.round(rt*20);
+    return geo[k]??=new T.CylinderGeometry(Math.round(rt*20)/20,1,1,12)
+  }
+  function cyl(x,y,z,r,h,c,rt=r,lit=false){add(cylinder(rt/r),x,y,z,r,h,r,c,0,0,0,lit)}
+  function rod(a,b,r,c,lit=false){
+    const p=V(...a),q=V(...b),m=p.clone().lerp(q,.5),d=q.sub(p),l=d.length();
+    if(!l)return;
+    const e=new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(up,d.normalize()),'YXZ');
+    add(cylinder(),m.x,m.y,m.z,r,l,r,c,e.y,e.x,e.z,lit)
+  }
+  function sign(text,x,y,z,w,h,ry=0,bg='#633444',fg='#fff3d4',neon=false){
+    const key=[text,bg,fg,w/h,neon].join('|');let material=signs.get(key);
+    if(!material){
+      const c=document.createElement('canvas'),wide=w>h;
+      c.width=wide?512:Math.max(64,Math.round(w/h*512));c.height=wide?Math.max(60,Math.round(h/w*512)):512;
+      const b=c.getContext('2d'),W=c.width,H=c.height;
+      const tint=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
+      if(bg&&bg!=='transparent'){
+        b.fillStyle=tint(bg);b.fillRect(0,0,W,H);b.strokeStyle=tint(fg);b.globalAlpha=.62;
+        b.lineWidth=Math.max(1,Math.min(W,H)*.014);b.strokeRect(5,5,W-10,H-10);b.globalAlpha=1
+      }
+      b.fillStyle=tint(fg);b.textAlign='center';b.textBaseline='middle';
+      if(neon){b.shadowBlur=10;b.shadowColor=tint(fg)}
+      const rows=String(text).split('\n'),step=H*.82/rows.length;
+      for(const [i,s] of rows.entries()){
+        b.font='bold '+Math.min(150,step*.81)+'px "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
+        b.fillText(s,W/2,H/2+step*(i-(rows.length-1)/2)-step*.025,W*.906);
+      }
+      const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;own.add(map);
+      material=new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.19});signs.set(key,material);
+    }
+    add(geo.panel,x,y,z,w,h,1,0xffffff,ry,0,0,material)
+  }
+  const glowMats=new Map();
+  function glow(x,y,z,r,c=0xffa344){
+    if(!glowMats.has(c))glowMats.set(c,new T.SpriteMaterial({map:radial(),color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+    const s=new T.Sprite(glowMats.get(c));s.position.set(x,y,z);s.scale.setScalar(r);group.add(s);return s
+  }
+  function wall(x,z,w,d,h=3){walls.push([x-w/2,z-d/2,x+w/2,z+d/2,h])}
+  function tree(x,z,size=1,kind=0){
+    const v=V(x,2.16*size,z);
+    cyl(x,size*1.28,z,.24*size,2.56*size,0x593a38,.13*size);
+    for(let i=0;i<7;i++){
+      const a=2.4*i+x*2.97,r=i===0?0:size*(1+.47*Math.cos(i*1.287)),Y=size*(i===0?5.85:4.39+.7*Math.sin(i*6.8));
+      const xx=x+r*Math.cos(a),zz=z+r*Math.sin(a);
+      rod(v.toArray(),[xx,Y-.41*size,zz],.084*size,0x66433e);
+      let m=trees[kind];
+      if(!m){
+        m=trees[kind]=new T.MeshBasicMaterial({map:cache.get('leaves'+kind),alphaTest:.43,side:T.DoubleSide});
+        m.userData.foliage=kind;
+        m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <project_vertex>',`
+          vec4 mvPosition=modelViewMatrix*instanceMatrix[3];
+          mvPosition.xy+=position.xy*vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
+          gl_Position=projectionMatrix*mvPosition;
+        `)}
+      }
+      add(geo.panel,xx,Y,zz,3.24*size,2.86*size,1,0xffffff,a,0,0,m)
+    }
+    wall(x,z,size*.45,size*.45,3.2)
+  }
+  function lamp(x,z){
+    cyl(x,1.52,z,.077,3,0x3d3342);cyl(x,.163,z,.224,.33,0x443038,.17);
+    cyl(x,3.18,z,.25,.614,0xffe9a6,.28,true);
+    cyl(x,3.615,z,.421,.26,0x443242,.05);cyl(x,2.86,z,.333,.11,0x43373a);
+    for(let s of [-1,1])for(let f of [-1,1])box(x+s*.182,3.16,z+f*.182,.036,.631,.036,0x543a32);
+    glow(x,3.18,z+.245,3.64);wall(x,z,.38,.38,1.5)
+  }
+  function hanok(x,z,ry=0,scale=1){
+    const m=models.village.clone();m.position.set(x,0,z);m.rotation.y=ry;m.scale.setScalar(scale);group.add(m);
+    const w=Math.abs(Math.cos(ry)),d=Math.abs(Math.sin(ry));wall(x,z,(8.28*w+5.55*d)*scale,(8.28*d+5.55*w)*scale,4.2);
+    return m
+  }
+  function finish(){
+    for(const {g,m,arr} of batches.values()){
+      const mesh=new T.InstancedMesh(g,m,arr.length);
+      arr.forEach(([mat,color],i)=>{mesh.setMatrixAt(i,mat);mesh.setColorAt(i,color)});
+      mesh.castShadow=mesh.receiveShadow=m===solid||m.userData.foliage!==undefined;group.add(mesh)
+    }
+    batches.clear()
+  }
+  const shared=new Set();
+  for(const m of Object.values(models))m.traverse?.(o=>{if(o.geometry)shared.add(o.geometry);if(o.material)shared.add(o.material)});
+  function dispose(){
+    group.removeFromParent();
+    const keep=new Set([...shared,...Object.values(geo),...cache.values(),halo]);
+    group.traverse(o=>{
+      if(o.isInstancedMesh)o.dispose();
+      if(o.geometry&&!o.isSprite&&!keep.has(o.geometry))own.add(o.geometry);
+      for(const m of [o.material].flat())if(m&&!keep.has(m)){own.add(m);if(m.map&&!keep.has(m.map))own.add(m.map)}
+    });
+    own.forEach(a=>a.dispose());group.clear()
+  }
+  return {group,box,cyl,ball,rod,sign,glow,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
+    update(t,night){for(const m of glowMats.values())m.opacity=.64+night*.36;for(const f of updates)f(t,night)}}
+}
