@@ -1,0 +1,71 @@
+// Link verified walking courses only. Never cut across a building or a river
+// to join two streets that happen to be near one another on the map.
+import {unpack} from './districts/geography.js';
+
+export const keyOf=row=>row[0]+'-'+row[1];
+export const ends=(row,i)=>row[0]===i||row[1]===i;
+export const other=(row,i)=>row[0]===i?row[1]:row[0];
+
+function assemble(rows,from){
+  const legs=[],points=[],stops=[from];
+  let length=0;
+  for(const row of rows){
+    const start=stops.at(-1);
+    if(!ends(row,start))return null;
+    const path=unpack(row[3]),to=other(row,start);
+    if(start===row[1])path.reverse();
+    if(points.length){
+      // The packer snaps every course end to the same 10 cm grid.
+      if(path[0][0]!==points.at(-1)[0]||path[0][1]!==points.at(-1)[1])return null;
+      path.shift()
+    }
+    points.push(...path);length+=row[2];stops.push(to);
+    legs.push({from:start,to,id:keyOf(row),end:points.length-1})
+  }
+  const remaining=Array(points.length).fill(0);
+  for(let i=points.length-2;i>=0;i--)remaining[i]=remaining[i+1]+Math.hypot(points[i][0]-points[i+1][0],points[i][1]-points[i+1][1]);
+  const id=legs.length===1?legs[0].id:'via/'+stops.join('/');
+  return {from,to:stops.at(-1),stops,legs,points,remaining,length,id}
+}
+export function itinerary(entry,from){
+  if(!entry)return null;
+  return entry.legs?entry:assemble([entry],from)
+}
+
+export function connect(courses,from,to){
+  if(from===to)return null;
+  const best=new Map([[from,0]]),visited=new Set(),prev=new Map();
+  for(;;){
+    let current,d=Infinity;
+    for(const [i,cost] of best)if(!visited.has(i)&&cost<d){current=i;d=cost}
+    if(current===undefined)return null;
+    if(current===to)break;
+    visited.add(current);
+    for(const row of courses){
+      if(!ends(row,current))continue;
+      const j=other(row,current),cost=d+row[2];
+      if(cost<(best.get(j)??Infinity)){
+        best.set(j,cost);prev.set(j,row)
+      }
+    }
+  }
+  const rows=[];
+  for(let i=to;i!==from;){
+    const row=prev.get(i);rows.unshift(row);i=other(row,i)
+  }
+  return assemble(rows,from)
+}
+export function restoreRoute(courses,saved){
+  if(typeof saved?.id!=='string')return null;
+  if(!saved.id.startsWith('via/')){
+    const entry=courses.find(row=>keyOf(row)===saved.id&&ends(row,saved.from));
+    return itinerary(entry,saved.from)
+  }
+  // Preserve the actual sequence previously walked, even if the cost of a
+  // different path changes later. Waypoint indices are relative to this trip.
+  if(!/^via\/(?:\d+\/){2,9}\d+$/.test(saved.id))return null;
+  const stops=saved.id.slice(4).split('/').map(Number);
+  if(stops[0]!==saved.from||new Set(stops).size!==stops.length)return null;
+  const rows=stops.slice(1).map((j,i)=>courses.find(row=>ends(row,j)&&ends(row,stops[i])));
+  return rows.every(Boolean)?assemble(rows,saved.from):null
+}

@@ -125,3 +125,21 @@
 @media(max-width:370px){
   #nearby.market{max-width:83px;white-space:normal;word-break:keep-all;line-height:1.3}
 }
+
+#content .tripHeading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#content .tripHeading h3{margin:0}
+#content .destination{max-width:55%;min-width:122px;padding:8px 9px;border:1px solid #c59973;border-radius:12px;background:#fff8ea;color:#68353a;line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;min-height:39px;cursor:pointer}
+#content .destination:focus-visible{outline:3px solid #2d706d;outline-offset:2px}
+#content .tripPath,#content .tripProgress{grid-column:1/-1;line-height:1.65;font-size:14px;font-weight:600;color:#5a3634;word-break:keep-all;text-align:center}
+#content .tripPath{padding:8px 10px;border-radius:11px;background:#f1dfc8}
+#content .tripProgress{color:#795e56;font-size:13px;margin-top:4px}
+.tripProgress .visited{color:#26716a}
+.tripProgress .upcoming{color:#97382d;text-decoration:underline;text-underline-offset:3px}
+@media(max-height:540px) and (min-width:570px){
+  .realMap #content .destination{min-height:34px;padding-block:5px}
+  .realMap #content .tripPath{padding:4px 7px;font-size:13px}
+  .realMap #content .courseList{gap:4px}
+}
+@media(max-width:390px){
+  #content .tripPath{letter-spacing:-.025em;padding-inline:6px;font-size:13px}
+}

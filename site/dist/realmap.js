@@ -2,6 +2,7 @@ import {streetPlan} from './streetplan.js';
 import {btn,el,diary} from './journey.js';
 import {names,metres,navigation} from './directions.js';
 import {source,unpack} from './districts/geography.js';
+import {connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
 
 let network,overview;
 const routes=async()=>network??=await source('courses');
@@ -12,20 +13,52 @@ async function basemap(){
   }
   return overview
 }
-const ends=(row,i)=>row[0]===i||row[1]===i;
-const other=(row,i)=>row[0]===i?row[1]:row[0];
-function draw(canvas,lines,points,selected,route,here,view,choose){
+// Anchor every stop at its true location. Place its text separately so the
+// short Cheonggyecheon–Euljiro section still reads on a 24 km overview.
+function stopLabels(g,route,points,xy,targets,here){
+  g.font='bold 28px sans-serif';
+  const pins=route.stops.map(i=>[...xy(points[i]),i]);
+  const dots=here?[...pins,xy(here)]:pins,labels=[];
+  const path=route.points.map(xy);
+  for(const [u,v,i] of pins){
+    const w=g.measureText(names[i]).width/2+16;
+    let best=Infinity,label;
+    for(let y=33;y<=465;y+=8)for(let x=Math.max(w+7,u-165);x<=Math.min(953-w,u+165);x+=10){
+      const cost=(x-u)**2+(y-v)**2;
+      if(cost>=best||Math.abs(y-v)<39)continue;
+      if(dots.some(([a,b])=>Math.abs(x-a)<w+18&&Math.abs(y-b)<44))continue;
+      if(labels.some(l=>Math.abs(x-l.x)<w+l.w+9&&Math.abs(y-l.y)<57))continue;
+      const overPath=path.some(([a,b])=>Math.abs(x-a)<w+5&&Math.abs(y-b)<29);
+      const score=cost+(overPath?7100:0);
+      if(score<best){
+        best=score;label={i,u,v,x,y,w,color:i===route.from?'#226c67':i===route.to?'#a74134':'#704546'}
+      }
+    }
+    if(label)labels.push(label)
+  }
+  for(const {u,v,x,y,color} of labels){
+    g.beginPath();g.moveTo(u,v);g.lineTo(x,y);g.strokeStyle=color;g.lineWidth=3;g.stroke()
+  }
+  for(const {i,u,v,x,y,w,color} of labels){
+    targets[i]=[x,y];
+    g.fillStyle=color;g.strokeStyle='#fff9e8';g.lineWidth=4;
+    g.beginPath();g.arc(u,v,10,0,Math.PI*2);g.fill();g.stroke();
+    g.beginPath();g.roundRect(x-w,y-23,w*2,46,17);g.fill();g.stroke();
+    g.fillStyle='#fffbe8';g.fillText(names[i],x,y+1)
+  }
+}
+function draw(canvas,lines,points,selected,route,here,view,choose,step){
   const g=canvas.getContext('2d'),W=canvas.width=960,H=canvas.height=498;
   const zoom=view!=='city';
   let center=zoom?(here||points[selected]):[10240,5120],scale=zoom?.229:.0462;
-  const routePath=route&&unpack(route[3]);
+  const routePath=route?.points;
   if(view==='course'&&routePath){
     const bounds=here?[...routePath,here]:routePath;
     const xs=bounds.map(p=>p[0]),zs=bounds.map(p=>p[1]);
     const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...zs),b=Math.max(...zs);
     center=[(l+r)/2,(t+b)/2];scale=Math.min((W-165)/(r-l),(H-134)/(b-t))
   }
-  canvas.setAttribute('aria-label',view==='course'?'선택한 코스와 현재 위치':'서울 도로와 열 곳의 출발지');
+  canvas.setAttribute('aria-label',view==='course'&&route?route.stops.map(i=>names[i]).join(' → ')+' · '+metres(route.length):'서울 도로와 열 곳의 출발지');
   const xy=([x,z])=>[W/2+(x-center[0])*scale,H/2+(z-center[1])*scale];
   g.fillStyle='#f1e0c3';g.fillRect(0,0,W,H);g.lineCap=g.lineJoin='round';
   function line(path,col,w){
@@ -35,22 +68,21 @@ function draw(canvas,lines,points,selected,route,here,view,choose){
   for(const pass of [2,1,0])for(const [kind,p] of lines)if(kind===pass)
     line(p,['#fffcf1','#77b5bd','#b6c89b'][pass],pass===0?(zoom?3.1:1.65):0);
   if(route){
-    line(routePath,'#fffbe7',12);line(routePath,'#bc5138',6)
+    line(routePath,'#fffbe7',12);line(routePath,'#bc5138',6);
+    if(here&&step)line([...routePath.slice(0,step),here],'#2b746d',6)
   }
   const offsets=[[-6,0],[-51,0],[-63,47],[0,20],[56,-5],[72,53],[0,0],[0,0],[0,0],[0,0]],targets=[];
   g.textAlign='center';g.textBaseline='middle';g.font='bold 24px sans-serif';
-  points.forEach((p,i)=>{
-    if(view==='course'&&!ends(route,i)){targets.push([Infinity,Infinity]);return}
+  if(view==='course'){
+    points.forEach(()=>targets.push([Infinity,Infinity]));
+    stopLabels(g,route,points,xy,targets,here)
+  }else points.forEach((p,i)=>{
     const [x,z]=xy(p),[a,b]=zoom?[0,0]:offsets[i],u=x+a,v=z+b;
     const col=i===selected?'#a44132':diary.realVisited.includes(i)?'#216561':'#674443';
     targets.push([u,v]);
     g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(x,z);g.lineTo(u,v);g.stroke();
     g.beginPath();g.arc(u,v,i===selected?23:20,0,7);g.fillStyle=col;g.fill();g.lineWidth=3;g.strokeStyle='#fffae8';g.stroke();
     g.fillStyle='#fffbe8';g.fillText(i+1,u,v+1);
-    if(view==='course'){
-      const y=v+(v<H/2?-40:40);
-      g.lineWidth=7;g.strokeStyle='#fff8df';g.strokeText(names[i],u,y);g.fillStyle='#693b35';g.fillText(names[i],u,y)
-    }
   });
   if(here){
     g.beginPath();g.arc(...xy(here),11,0,7);g.fillStyle='#1383b1';g.strokeStyle='white';g.lineWidth=4;g.fill();g.stroke()
@@ -84,7 +116,9 @@ export function realAtlas(ctx){
   async function map(){
     const active=ctx.room()==='real'?ctx.extra():null;
     const here=active?[ctx.pos.x,ctx.pos.z]:null;
-    const body=ctx.modal('실제 서울 지도','realMap',active?'● 내 위치  ·  '+(active.road||names[active.current])+(active.route?'   →   '+names[active.route.to]+' '+metres(active.remaining):''):'출발지를 고른 뒤 자유롭게 걷거나 코스를 따라가세요.');
+    const summary=active?'● 내 위치  ·  '+(active.road||names[active.current])+(active.route?'   →   '+names[active.route.to]+' '+metres(active.remaining):''):'출발지를 누른 뒤 목적지를 고르거나 자유롭게 걸어 보세요.';
+    const body=ctx.modal('실제 서울 지도','realMap',summary);
+    const subtitle=body.querySelector('small');
     const status=el('p','한강과 골목길을 그리는 중…');body.append(status);
     let data,lines=overview,loadingOverview=false;
     try{
@@ -98,28 +132,50 @@ export function realAtlas(ctx){
     const tools=el('div','','mapTools'),info=el('a','© OpenStreetMap contributors · ODbL','credit');
     info.href='https://www.openstreetmap.org/copyright';info.target='_blank';info.rel='noopener';tools.append(info);
     const modes=el('div','','mapModes');
-    const tabs=active?[['near','내 주변'],...(active.route?[['course','코스 전체']]:[]),['city','서울 전체']]:[['city','서울 전체'],['area','출발지 확대']];
-    const switches=tabs.map(([id,title])=>btn(title,()=>{view=id;paint()},modes,'mini'));
+    const current=active?.route;
+    let draft=null,tabs,switches;
+    function setTabs(){
+      const trip=(current||draft)?[['course','코스 전체']]:[];
+      tabs=active?[['near','내 주변'],...trip,['city','서울 전체']]:[['city','서울 전체'],['area','출발지 확대'],...trip];
+      modes.replaceChildren();
+      switches=tabs.map(([id,title])=>btn(title,()=>{
+        view=id;
+        if(draft&&id==='near'){draft=null;selected=active.current;render()}else paint()
+      },modes,'mini'))
+    }
     const list=el('div','','starts'),detail=el('div','','courseList');
     const plan=el('section','','atlasView'),actions=el('section','','atlasStarts');
     status.hidden=true;status.setAttribute('role','status');
-    plan.append(modes,canvas,tools,status);actions.append(list,detail);body.append(plan,actions);
-    function choose(i){selected=i;if(view!=='area')view='city';render()}
+    const progress=el('div','','tripProgress');progress.hidden=true;
+    plan.append(modes,canvas,tools,progress,status);actions.append(list,detail);body.append(plan,actions);
+    function choose(i){selected=i;draft=null;if(view!=='area')view='city';render()}
     const items=names.map((name,i)=>btn((i+1)+' '+name,()=>choose(i),list,'mini'));
-    const current=active?.route?data.courses.find(c=>c[0]+'-'+c[1]===active.route.id):null;
-    function paint(preview=current){
+    function paint(preview=draft||current){
       switches.forEach((b,j)=>{
         const on=tabs[j][0]===view;
         b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on)
       });
       status.hidden=true;
+      subtitle.textContent=draft?names[draft.from]+'에서 출발  ·  '+draft.legs.length+'개 구간  ·  '+metres(draft.length):summary;
+      progress.hidden=!current||current.legs.length<2||!!draft;
+      if(!progress.hidden){
+        progress.replaceChildren();
+        const next=current.legs[active.leg];
+        if(next)subtitle.textContent=names[current.to]+'까지 '+metres(active.remaining)+'  ·  다음 '+names[next.to]+'  ·  '+(active.leg+1)+'/'+current.legs.length+' 구간';
+        current.stops.forEach((id,index)=>{
+          if(index)progress.append(' › ');
+          const tag=el('span',names[id],index<=active.leg?'visited':index===active.leg+1?'upcoming':'');
+          if(index===active.leg+1)tag.setAttribute('aria-current','step');
+          progress.append(tag)
+        })
+      }
       if(view==='near'){
         streetPlan(canvas,active,here,ctx.yaw(),names[active.route?.to]);
         return
       }
       // A slow city overview must not hold up the nearby street plan or stop
       // the walker from ending a course. Both use the already resident tiles.
-      draw(canvas,lines||[],data.points,selected,preview,here,view,choose);
+      draw(canvas,lines||[],data.points,selected,preview,draft?null:here,view,choose,preview===current?active?.step:null);
       if(lines)return;
       status.hidden=false;status.textContent='서울 전체 지도를 불러오고 있어요.';
       if(loadingOverview)return;
@@ -137,14 +193,34 @@ export function realAtlas(ctx){
       const i=selected;
       items.forEach((item,j)=>{item.classList.toggle('selected',i===j);item.setAttribute('aria-pressed',String(i===j))});
       const options=data.courses.filter(c=>ends(c,i));
-      paint();
+      setTabs();paint();
       detail.replaceChildren();
-      btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
-      detail.append(el('h3',names[i]+' 출발 코스'));
+      if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
+      const heading=el('div','','tripHeading'),destination=el('select','','destination');
+      destination.setAttribute('aria-label',names[i]+'에서 걸어갈 목적지');
+      const first=el('option',draft?'코스 목록으로':'목적지 선택');first.value='';destination.append(first);
+      names.forEach((name,j)=>{
+        if(j===i)return;
+        const option=el('option',name);option.value=String(j);option.selected=j===draft?.to;destination.append(option)
+      });
+      heading.append(el('h3',names[i]+' 출발 코스'),destination);detail.append(heading);
+      destination.onchange=()=>{
+        if(destination.value===''){choose(i);return}
+        draft=connect(data.courses,i,Number(destination.value));
+        if(!draft){ctx.toast('이 동네까지 연결되는 코스가 없어요.');return}
+        view='course';render();detail.querySelector('.destination').focus({preventScroll:true})
+      };
+      if(draft){
+        const path=draft.stops.map(j=>names[j]).join(' → ');
+        detail.append(el('div',path,'tripPath'));
+        const go=draft;
+        btn(names[go.to]+'까지 걷기  ·  '+metres(go.length),e=>start(i,go,e.currentTarget),detail,'main depart');
+        return
+      }
       for(const entry of options){
-        const id=entry[0]+'-'+entry[1];
+        const id=keyOf(entry);
         const button=btn('→  '+names[other(entry,i)]+'  ·  '+metres(entry[2])+(diary.realCourses.includes(id)?'   ✓':''),e=>start(i,entry,e.currentTarget),detail,'course');
-        button.onmouseenter=button.onfocus=()=>{if(view==='city'||view==='area')paint(entry)};
+        button.onmouseenter=button.onfocus=()=>{if(view==='city'||view==='area')paint(itinerary(entry,i))};
         button.onmouseleave=button.onblur=()=>{if(view==='city'||view==='area')paint()}
       }
     }
@@ -155,8 +231,8 @@ export function realAtlas(ctx){
       if(active.route)btn('안내 종료',()=>{active.stopRoute();ctx.close()},row,'mini');
       btn('원래 산책으로',ctx.leave,row,'mini')
     }else if(saved&&data.points[saved.from]&&Number.isFinite(saved.x)&&Number.isFinite(saved.z)){
-      const route=data.courses.find(c=>c[0]+'-'+c[1]===saved.id);
-      btn('마지막 위치에서 이어 걷기'+(route?'  ·  '+names[other(route,saved.from)]+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
+      const route=restoreRoute(data.courses,saved);
+      btn('마지막 위치에서 이어 걷기'+(route?'  ·  '+names[route.to]+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
     }
     body.append(el('p','도로와 건물 윤곽은 실제 지도에서 가져왔어요. 상점과 외관, 일부 높이는 창작했어요. 게임용 산책 코스입니다.','note'));
     render()

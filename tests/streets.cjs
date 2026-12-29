@@ -6,7 +6,7 @@ const dir=process.env.SHOTS||'/tmp/seoul-streets',url=process.env.BASE_URL||'htt
 fs.mkdirSync(dir,{recursive:true});
 const errors=[];
 const fast=Number(process.env.FAST_STEPS||1);
-const touch=process.env.MOBILE==='1';
+const touch=process.env.MOBILE==='1',linked=process.env.LINKED==='1';
 const courses=process.env.COURSES||'0-4 4-2 2-5 7-6 8-9';
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
@@ -63,7 +63,11 @@ const courses=process.env.COURSES||'0-4 4-2 2-5 7-6 8-9';
  for(const pair of courses.split(' ')){
    const [from,to]=pair.split('-').map(Number);
    await open();await click(p.locator('.starts button').nth(from));
-   await click(p.locator('.course').filter({hasText:names[to]}));await p.waitForSelector('#trail');
+   if(linked){
+     await p.selectOption('.destination',String(to));await shot(pair+'-plan');
+     await hit('.depart')
+   }else await click(p.locator('.course').filter({hasText:names[to]}));
+   await p.waitForSelector('#trail');
    await p.waitForFunction(()=>qa.space()?.route?.to!==undefined);
    if(!(await p.evaluate(()=>document.getElementById('runBtn').getAttribute('aria-pressed')==='true')))await hit('#runBtn');
    await p.waitForTimeout(520);await shot(pair+'-start');
@@ -77,13 +81,25 @@ const courses=process.env.COURSES||'0-4 4-2 2-5 7-6 8-9';
      await p.setViewportSize({width:412,height:860});await shot('portrait-route')
    }
    await p.evaluate(n=>{window.extraSteps=n},fast);
-   const length=await p.evaluate(()=>qa.space().route.length);
+   const {length,legs,stops}=await p.evaluate(()=>qa.space().route);
+   console.log('stops',pair,stops.join(' → '),length);
+   let stage=0;
    let checkpoint=0,stuck=0,previous=Infinity,peak=[0,0,0,0,0,0,0,0];
    while(true){
      await p.waitForTimeout(330);
      const [remaining,following,done,stats,x,z]=await p.evaluate(()=>[qa.space().remaining,qa.space().following,!qa.space().route,qa.stats(),qa.pos.x,qa.pos.z]);
      peak=peak.map((q,i)=>Math.max(q,stats[i]));
      if(done)break;
+     if(linked){
+       const leg=await p.evaluate(()=>qa.space().leg);
+       if(leg>stage){
+         stage=leg;
+         console.log('via',pair,stage,names[stops[leg]],Math.round(remaining),stats.join('/'));
+         const earned=await p.evaluate(()=>qa.diary.realCourses);
+         assert(legs.slice(0,leg).every(l=>earned.includes(l.id)));
+         await shot(pair+'-via'+leg)
+       }
+     }
      if(Math.abs(remaining-previous)<.015)stuck++;else stuck=0;
      if(!following||stuck>25){await shot(pair+'-stuck');throw Error('stalled '+JSON.stringify([pair,x,z,remaining,following,stats]))}
      if(1-remaining/length>checkpoint/6){
@@ -94,6 +110,12 @@ const courses=process.env.COURSES||'0-4 4-2 2-5 7-6 8-9';
    await p.evaluate(()=>window.extraSteps=1);
    await shot(pair+'-arrival');console.log('complete',pair,length,peak.join('/'));
    assert(await p.evaluate(()=>document.getElementById('trail').hidden));
+   if(linked){
+     const {realCourses,realVisited,realLast,collection}=await p.evaluate(()=>qa.diary);
+     assert(!realLast.id);assert(legs.every(l=>realCourses.includes(l.id)));
+     assert(stops.every(i=>realVisited.includes(i)));
+     if(legs.length>1)assert(collection.some(item=>item.startsWith(names[from]+' → '+names[to]+' · ')))
+   }
  }
  await hit('#return');assert.deepEqual(await coords(),origin);assert.deepEqual(errors,[]);
  console.log('OK',await p.evaluate(()=>[qa.diary.realCourses,qa.diary.realVisited]));

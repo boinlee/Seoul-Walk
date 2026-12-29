@@ -1,19 +1,11 @@
 import {diary,save,collect,$} from './journey.js';
 import {streetMarket} from './districts/market.js';
 import {cueAt} from './streetplan.js';
-import {unpack} from './districts/geography.js';
+import {itinerary} from './courseplan.js';
 export const names=['북촌','광화문','청계천','남산','익선동','을지로','한강','홍대','성수','잠실'];
 const compositions=['북촌 돌담과 처마','궁 앞의 저녁','물길의 반짝임','남산 숲의 빛','익선동 작은 가게','인쇄 골목의 불빛','강변 산책로','홍대의 색','연무장길의 창','석촌호수 물결'];
 const {hypot,atan2,sin,cos}=Math;
 export const metres=n=>n<1000?Math.ceil(n)+' m':(n/1000).toFixed(2)+' km';
-export function itinerary(entry,from){
-  if(!entry)return null;
-  const [a,b,length,line]=entry,points=unpack(line);
-  if(from===b)points.reverse();
-  const remaining=Array(points.length).fill(0);
-  for(let i=points.length-2;i>=0;i--)remaining[i]=remaining[i+1]+hypot(points[i][0]-points[i+1][0],points[i][1]-points[i+1][1]);
-  return {from,to:from===a?b:a,length,points,remaining,id:a+'-'+b}
-}
 // Find a photo composition a short walk away along a connected lane.
 function photoPoint(courses,from){
   const route=itinerary(courses.find(([a,b])=>a===from||b===from),from);
@@ -30,8 +22,9 @@ export function navigation(ctx,space,data,from,course,open,saved){
   const spots=data.points.map((_,i)=>photoPoint(data.courses,i));
   const hint=$('turnHint'),hud=$('trail'),arrow=$('bearing'),label=$('routeName'),follow=$('follow');
   let step=route&&Number.isInteger(saved?.step)&&saved.step>0&&saved.step<route.points.length?saved.step:1,auto=false,last=-2,record=-1,wasNear=false;
+  let leg=route?.legs.findIndex(l=>step<=l.end);
   let anchorX,anchorZ,stall=0;
-  const next=()=>route?.points[step],lastStep=()=>step===route.points.length-1;
+  const next=()=>route?.points[step];
   const distance=([x,z])=>hypot(pos.x-x,pos.z-z);
   function focus(){
     if(!next())return;
@@ -47,11 +40,20 @@ export function navigation(ctx,space,data,from,course,open,saved){
     space.route=null;space.following=auto=false;hud.hidden=true;
     remember()
   };
-  function finish(){
-    if(!diary.realCourses.includes(route.id))diary.realCourses.push(route.id);
-    collect(names[route.from]+' ↔ '+names[route.to]+' 산책 도장');
-    toast(names[route.to]+' 도착  ·  '+metres(route.length)+' 완주',3100);
-    space.stopRoute()
+  function arrive(){
+    const {from,to,id}=route.legs[leg];
+    if(!diary.realVisited.includes(to))diary.realVisited.push(to);
+    if(!diary.realCourses.includes(id)){
+      diary.realCourses.push(id);
+      collect(names[from]+' ↔ '+names[to]+' 산책 도장')
+    }
+    if(++leg===route.legs.length){
+      if(leg>1)collect(names[route.from]+' → '+names[to]+' · '+metres(route.length));
+      toast(names[to]+' 도착  ·  '+metres(route.length)+' 완주',3100);
+      space.stopRoute();return true
+    }
+    toast(names[to]+' 도착  ·  다음은 '+names[route.legs[leg].to],2400);
+    last=-1;record=-1;return false
   }
   function remember(){
     diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),step,id:space.route?.id};
@@ -74,11 +76,14 @@ export function navigation(ctx,space,data,from,course,open,saved){
     const [x,z]=next();
     arrow.style.transform='rotate('+(ctx.yaw()-atan2(pos.x-x,pos.z-z))+'rad)';
     label.textContent=names[route.to]+'  '+metres(remaining);
-    const {message}=cueAt(route,step,pos.x,pos.z);
+    const nextLeg=route.legs[leg];
+    const nextDistance=remaining-route.remaining[nextLeg.end];
+    const cue=cueAt(route,step,pos.x,pos.z);
+    const message=cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
     follow.textContent=auto?'Ⅱ 멈춤':'▶ 따라 걷기';
-    space.remaining=remaining;space.step=step;space.following=auto
+    space.remaining=remaining;space.step=step;space.following=auto;space.leg=leg
   }
   // Move toward a waypoint through game.js's ordinary collision substeps.
   // Direct joystick or keyboard input always hands steering back to the player.
@@ -86,12 +91,12 @@ export function navigation(ctx,space,data,from,course,open,saved){
     if(!space.route)return;
     if(manual){auto=false;last=-1}
     while(distance(next())<(auto?.03:1.65)){
-      if(lastStep()){finish();return}
+      if(step===route.legs[leg].end&&arrive())return
       step++;stall=0
     }
     if(!auto){
       // When a walker cuts across a plaza, rejoin the next few waypoints.
-      for(let n=step+1;n<Math.min(step+9,route.points.length);n++)
+      for(let n=step+1;n<Math.min(step+9,route.legs[leg].end+1);n++)
         if(distance(route.points[n])<2.1)step=n;
       return
     }

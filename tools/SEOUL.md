@@ -35,6 +35,10 @@ node tests/real-network.mjs
 node tests/turns.mjs
 node tests/directions.cjs
 node tests/market.cjs
+node tests/courseplan.mjs
+node tests/through.cjs
+node tests/waypoint.cjs
+LINKED=1 COURSES=7-9 FAST_STEPS=12 node tests/streets.cjs
 FAST_STEPS=12 node tests/streets.cjs
 FAST_STEPS=12 COURSES='0-1 1-2 5-3 7-1 5-8 3-6 4-5' node tests/streets.cjs
 MOBILE=1 FAST_STEPS=6 COURSES=2-5 node tests/streets.cjs
@@ -48,3 +52,12 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 `tests/turns.mjs`는 12개 코스를 양방향으로 펼쳐 각 구간의 출발점과 안내 좌표가 일치하는지 확인한다. `tests/directions.cjs`는 Chromium에서 터치로 북촌을 걷고, 가로·세로 지도와 역방향 코스, 안내 종료와 재접속 후 위치를 확인한다. `SHOTS`로 촬영 폴더를 지정할 수 있다. `tests/map-recovery.cjs`는 익선동에 바로 입장한 뒤 서울 전체 지도 요청을 지연시켜 주변 지도를 계속 쓸 수 있는지도 검사한다.
 
 `tests/market.cjs`는 실제 거리에서 청계천을 출발해 조이스틱으로 노점까지 걸어간다. 화면 방향을 바꾸면서 조작 버튼이 겹치지 않는지 확인하고 터치와 E 키로 같은 기념품을 골라 중복 저장, 새로고침 후 수첩 복원, 노점을 지나갈 때 버튼이 사라지는지 검사한다. 시간 가속이나 좌표 변경을 사용하지 않는다.
+
+## 경유지 안내
+
+`site/dist/courseplan.js`는 열 출발점을 정점으로, 기존 12개 도보 코스를 양방향 간선으로 사용한다. 최단 거리 계산의 가중치는 각 코스에 기록된 미터 단위 길이다. 지점들이 같은 좌표에서 만나는지 검사하고 중복된 연결점 한 개만 뺀다. 구간별 끝점에서 도장을 기록하며 경유지 순서를 저장해 재접속해도 같은 코스를 복원한다. 새 코스가 생겨도 기존 단일 코스 저장 형식은 그대로 읽는다.
+
+- `tests/courseplan.mjs`는 90개 방향별 조합을 별도 최단 거리 계산과 비교하고 각 구간이 원본 점열을 그대로 따르는지 확인한다.
+- `tests/through.cjs`는 터치 화면에서 목적지 선택, 반대 방향, 직접 보행, 저장과 안내 종료를 확인한다.
+- `tests/waypoint.cjs`는 청계천에서 성수로 출발해 을지로를 지난 뒤 새로고침하고 도장과 다음 구간을 확인한다. 시간 가속 없이 프레임 간격과 자바스크립트 힙 용량을 기록한다. 브라우저 에뮬레이션 수치는 실제 휴대폰 성능을 나타내지 않는다.
+- `LINKED=1`로 실행한 `tests/streets.cjs`는 전체 구간을 따라가며 각 도장과 최종 도착을 확인한다.
