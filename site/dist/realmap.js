@@ -1,3 +1,4 @@
+import {hillStarts,nextTrails} from './districts/hillpath.js';
 import {exhibitStarts} from './districts/transfer.js';
 import {marketWalkStarts} from './districts/bangsan.js';
 import {studioStarts} from './districts/songpa.js';
@@ -40,7 +41,7 @@ const byways={1:districtStarts,3:[
   ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
   ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[
-  ...yeonStarts,...catStarts,...sinchonStarts,...muralStarts,
+  ...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...muralStarts,
   ['sangsu','상수 음반 골목',2317.82,4688.22,-1.617,.011],
   ['dokmak','독막로 찻집 거리',2713.8,4856.75,2.774,.018],
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],
@@ -389,7 +390,7 @@ export function realAtlas(ctx){
       if(!draft)actions.insertBefore(along,list);
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로·방산시장·동대문과 신당·행당동 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌 산책 코스':i===8?'성수·건대·일감호·자양과 서울숲·중랑천 산책':'잠실대교와 석촌호수 산책 코스'));
+        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로·방산시장·동대문과 신당·행당동 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌·북아현 산책 코스':i===8?'성수·건대·일감호·자양과 서울숲·중랑천 산책':'잠실대교와 석촌호수 산책 코스'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');
@@ -425,7 +426,19 @@ export function realAtlas(ctx){
       const row=el('div','','row mapActions');body.insertBefore(row,plan);
       btn(active.route?.bike?'계속 타기':'계속 걷기',ctx.close,row,'mini');
       if(active.route)btn(active.route.bike?'자전거 반납':'안내 종료',()=>{active.stopRoute(true);ctx.close()},row,'mini');
-      btn('원래 산책으로',ctx.leave,row,'mini')
+      btn('원래 산책으로',ctx.leave,row,'mini');
+      if(!active.route){
+        const links=nextTrails(...here).map(([from,id])=>restoreRoute(data.courses,{from,id})).filter(Boolean);
+        if(links.length){
+          const choices=el('section','','continuations');
+          choices.append(el('strong','여기서 이어 걷기'));
+          for(const next of links)btn(next.title+' 방면\n'+metres(next.length),()=>{
+            if(active.continueOn(next))ctx.close();
+            else ctx.toast('출발 지점에서만 길을 이을 수 있어요.')
+          },choices,'mini');
+          actions.prepend(choices)
+        }
+      }
     }else if(saved&&data.points[saved.from]&&Number.isFinite(saved.x)&&Number.isFinite(saved.z)){
       const route=restoreRoute(data.courses,saved);
       const goal=validPin(saved.nearby)?saved.nearby.title:route&&(route.title||names[route.to]);

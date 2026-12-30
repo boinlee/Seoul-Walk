@@ -4,6 +4,37 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 그림책 언덕
+
+[이대 옷장길 → 북아현 → 서대문역](https://seoul-walk-pink.vercel.app/?street=hillwalk) · [서대문역에서 출발](https://seoul-walk-pink.vercel.app/?street=hillwalkback)
+
+기존 홍대에서 광화문으로 가는 길에서 2.33 km를 골라 걸어요. **지도 → 코스 전체 → 들를 곳**에서 배꽃 리본 가게, 북아현 팝업북, 북아현 그림방, 충정로 고양이 열기구를 고를 수 있어요. **따라 걷기**를 켜면 선택한 곳에 도착했을 때 잠시 멈춥니다.
+
+| [북아현 팝업북 펼치기](https://seoul-walk-pink.vercel.app/?street=popbook) | [충정로 고양이 열기구 타기](https://seoul-walk-pink.vercel.app/?street=catride) |
+| --- | --- |
+| ![가을에 펼친 종이 지붕과 서울타워](hill-day-popbook-wide.jpg) | ![봄날 지붕 위로 올라간 열기구](hill-day-catride-wide.jpg) |
+| ![눈 내리는 밤의 팝업북](hill-night-popbook-wide.jpg) | ![여름비 속 열기구 조명](hill-night-catride-wide.jpg) |
+
+열기구를 타고 **바구니 구도**를 누르면 [가까이서 사진을 찍을 수 있어요](hill-day-ride-tall.jpg). 카메라를 닫으면 걷던 길로 돌아옵니다. 체험과 상점은 게임을 위해 창작했어요.
+
+### 도착한 자리에서 계속 걷기
+
+이대 옷장길과 서대문역에서 산책을 마치면 지도를 열어 보세요. **여기서 이어 걷기**에서 다음 목적지를 택하면 그 자리에 새 안내가 나타나요. [이대 옷장길의 세로 화면](hill-links2-sinchonback-join.jpg) · [서대문역의 가로 화면](hill-links2-saemunan-join.jpg)
+
+브라우저에서 두 방향을 각각 완주했어요. 터치 조이스틱으로 출발한 [이대 → 서대문역](hill-onward-arrival.jpg)과 키보드로 출발한 [서대문역 → 이대](hill-return-arrival.jpg) 모두 게임의 달리기와 따라 걷기를 썼고, 좌표와 이동 시간을 변경하지 않았어요. 팝업북과 열기구에서 각각 사진을 찍고 앨범에 담았습니다. 도착 뒤에는 다음 길로 안내를 바꿔 조금 더 걸었어요.
+
+### 같은 거리의 변화
+
+홍대 출발 기준 거리입니다. 비교 촬영에만 이동 계산을 가속했어요. 도로와 건물은 OpenStreetMap을 따르고 그 위에 진열창과 전시를 더했어요.
+
+| 변경 전 | 변경 후 |
+| --- | --- |
+| ![북아현로11길 3383 m](hill-before-3383.jpg) | ![모퉁이에서 보이는 팝업북](hill-final-3383.jpg) |
+| ![경기대로9길 4130 m](hill-before-4130.jpg) | ![그림책 극장과 다방](hill-final-4130.jpg) |
+| ![경기대로9길 4282 m](hill-before-4282.jpg) | ![열기구와 조명 정원](hill-final-4282.jpg) |
+| ![충정로 4700 m](hill-before-4700.jpg) | ![좁은 보도의 벽면 전시](hill-final-4700.jpg) |
+| ![충정로 4750 m](hill-before-4750.jpg) | ![색유리 아치창 상점가](hill-final-4750.jpg) |
+
 ## 네 정거장 승차권
 
 [신당에서 행당동까지 2.92 km](https://seoul-walk-pink.vercel.app/?street=platform) · [행당동에서 출발](https://seoul-walk-pink.vercel.app/?street=platformback) · [성수역에서 자양로까지 2.95 km](https://seoul-walk-pink.vercel.app/?street=aquarium) · [자양로에서 출발](https://seoul-walk-pink.vercel.app/?street=aquariumback)

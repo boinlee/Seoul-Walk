@@ -1,3 +1,5 @@
+import {hillScenes,hillStamp,nextTrails} from './districts/hillpath.js';
+import {hillPortrait} from './districts/hillphoto.js';
 import {exhibits,ticketStamp,glance} from './districts/transfer.js';
 import {clockText} from './climate.js';
 import {composeLine} from './districts/skyletter.js';
@@ -149,6 +151,17 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     panel.append(el('small',(space.route?'기존 걷기 안내는 종료돼요. ':'')+'도착하면 수첩에 기념표가 남아요. 중간 반납도 가능해요.'))
   }
+  // Switch the guide in place at a shared endpoint. Preserve the same
+  // world and avatar, and start the new course with an empty detour list.
+  space.continueOn=trip=>{
+    if(route||!trip?.grove||distance(trip.points[0])>=1.66||
+       !nextTrails(pos.x,pos.z).some(([area,id])=>area===trip.from&&id===trip.id))return false;
+    visitedStops.clear();stop=null;paused=null;
+    from=trip.from;route=space.route=trip;step=1;leg=0;
+    last=record=-1;auto=false;stall=0;rerouted=false;hud.hidden=false;
+    focus();ctx.hero().rotation.y=ctx.yaw()+Math.PI;
+    refresh(ctx.now());return true
+  };
   space.stopRoute=(resume=false)=>{
     if(resume&&route?.local){endNearby();return}
     paused=null;stop=null;
@@ -168,7 +181,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(route.grove){
       collect(route.grove.labels[0]+' → '+route.title+' · '+route.grove.area+' 산책 도장');
-      toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  '+route.grove.area+' 도장을 찍었어요.',3200);
+      const joined=nextTrails(pos.x,pos.z).length>0;
+      toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  '+(joined?'지도에서 다음 코스를 이을 수 있어요.':route.grove.area+' 도장을 찍었어요.'),3200);
       space.stopRoute();return true
     }
     if(route.bike){
@@ -430,6 +444,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
+    if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
     if(exhibits.includes(scene))space.viewpoint={label:scene.button,open:exhibitPortrait};
     if(scene===typewriter)space.viewpoint={label:scene.button,open:()=>{pause();composeLine(ctx,keyPortrait)}};
     if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
@@ -452,6 +467,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(!view&&pos.x>12534&&pos.x<12566&&pos.z>3406&&pos.z<3544)space.label='행당동  ·  필름 산책길';
     if(!view&&pos.x>13595&&pos.x<13936&&pos.z>5099&&pos.z<5351)space.label='성수  ·  '+(space.road||'공방 골목');
     if(!view&&pos.x>15390&&pos.x<15718&&pos.z>5240&&pos.z<5640)space.label='일감호  ·  별빛길';
+    if(!view&&pos.x>4350&&pos.x<5240&&pos.z>2810&&pos.z<3450)space.label='북아현  ·  '+(space.road||'그림책 언덕');
+    if(!view&&pos.x>5520&&pos.x<5850&&pos.z>2658&&pos.z<2860)space.label='충정로  ·  '+(space.road||'다방 골목');
     if(!view&&inSinchon(pos.x,pos.z))space.label='신촌  ·  '+(space.road||'대학가 골목');
     if(!view&&inVillage(pos.x,pos.z))space.label='돈의문  ·  '+(space.road||'새문안 골목');
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
@@ -563,6 +580,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if((view.wind||view.egret)&&riverViews.every(c=>visited.includes(c.name)))collect('중랑천 두 다리 · 백로와 바람개비 도장');
       if((view.otters||view.flotilla)&&riverScenes.every(v=>visited.includes(v.name)))collect('잠실대교 · 한강 물빛 사진 도장');
       if(garlands.includes(view)&&garlands.every(v=>visited.includes(v.name)))collect('을지로에서 동대문까지 · 세 골목 사진 도장');
+      if(hillScenes.includes(view)&&hillScenes.every(e=>visited.includes(e.name)))collect(hillStamp);
       if(exhibits.includes(view)){
         const key=view.key;
         diary.transferTimes={...diary.transferTimes,[key]:clockText(ctx.climate.minutes)};
