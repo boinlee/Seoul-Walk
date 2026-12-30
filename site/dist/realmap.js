@@ -26,6 +26,8 @@ import {northStarts,teaStart} from './districts/ceramics.js';
 import {lanternStudio} from './districts/creekshops.js';
 import {fairStart} from './districts/redfair.js';
 import {wausanStarts} from './districts/wausan.js';
+import {bookStops} from './districts/wordmarket.js';
+import {wordStarts} from './districts/wordwalk.js';
 import {creekStarts} from './districts/creekpath.js';
 import {hillStarts} from './districts/hillpath.js';
 import {clothStarts,resumeCloth} from './districts/clothwalk.js';
@@ -59,7 +61,7 @@ import {onward,connect,ends,other,keyOf,restoreRoute,itinerary} from './coursepl
 
 // Street starts, including the guided spur. No city stamp on entry.
 const marketStarts=destinations.map(d=>[d.key,d.label,...d.spawn]);
-const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1]],2:[...creekStarts,tiger.start,[lanternStudio.key,lanternStudio.title,...lanternStudio.spawn]],3:[
+const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...districtStarts,bookScene.start,...filmStarts[1]],2:[...creekStarts,tiger.start,[lanternStudio.key,lanternStudio.title,...lanternStudio.spawn]],3:[
   ...wildStarts(3),...animalStarts,
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],

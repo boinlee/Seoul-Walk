@@ -1,3 +1,4 @@
+import {wordCart,displayLetters} from './wordmarket.js';
 import {cartGoods} from './sindang.js';
 // Small-shop frontage in local coordinates, shared by illustrated and OSM streets.
 import {craftShop,craftWindow} from './northshops.js';
@@ -179,7 +180,7 @@ function counter(p,kind){
   }
 }
 export function cart(k,x,z,a,n=0){
-  const goods=cartGoods(x,z,n);
+  const goods=cartGoods(x,z,n)??wordCart(x,z,n);
   const kind=n%4,p=face(k,x,z,a),c=goods?.color??[0xd75c42,0x28706a,0xc25468,0xbe7829][kind];
   p.box(0,.63,0,2.671,.766,1.326,c);
   for(const side of [-1,1]){
@@ -196,7 +197,8 @@ export function cart(k,x,z,a,n=0){
     for(let j=-2;j<=2;j++)p.ball(.392*j,2.124,.685*side,.042,.052,.042,0xffedaa,true);
     lantern(p,side*1.238,1.786,side*.744,kind%2?0xffc979:0xff8d42)
   }
-  if(goods){
+  if(goods?.word!==undefined)displayLetters(p,goods.word);
+  else if(goods){
     for(const d of [-1,1]){
       const u=d*.87;
       if(goods.i===0){

@@ -6,6 +6,8 @@ import {samilSpan,paperHit} from './samil.js';
 import {arcadeSpan,chungSpan,theatreHit} from './euljiwalk.js';
 import {shelfSpan} from './ginkgo.js';
 import {wetReflections,streetRain} from './rainlight.js';
+import {fairExit as leaveBooks} from './wordmarket.js';
+import {onWordStage} from './wordwalk.js';
 import {cartExit} from './sunsetmarket.js';
 import {exitDisplay} from './transfer.js';
 import {leaveKeys} from './bangsan.js';
@@ -178,11 +180,12 @@ export async function createSeoul(ctx,points,origin,saved){
   try{
     await Promise.all([...wantTiles].map(fetchTile));
     if(saved){
+      const stage=onWordStage(sx,sz);if(stage)[sx,sz]=stage.spot;
       if(stageHit(sx,sz))[sx,sz]=tiger.at(0,2.32);
       if(atChime(sx,sz))sz+=1.086;
       if(theatreHit(sx,sz))sz=sz>2598?2600.7:2597.55;
       if(paperHit(sx,sz))sx=7767.7;
-      [sx,sz]=cartExit(sx,sz);
+      [sx,sz]=leaveBooks(...cartExit(sx,sz));
       [sx,sz]=exitDisplay(...leaveKeys(...clearPillar(...clearTram(sx,sz))));
       [sx,sz]=clearCyclePath(...parkExit(sx,sz));
       [sx,sz]=fairExit(...clearStage(sx,sz));

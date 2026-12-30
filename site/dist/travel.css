@@ -637,3 +637,13 @@
   #trail{gap:5px;padding-inline:6px}
 }
 .whaleCall{background:#0a4859ed;color:#fff2c5;border-color:#87eadb;min-height:44px}
+/* Leave the short phrase and its confirmation visible in landscape. */
+#overlay.wordDesk #modalTitle{white-space:nowrap;margin-bottom:4px}
+#overlay.wordDesk #content small{display:block;word-break:keep-all;line-height:1.4}
+#overlay.wordDesk .row .option[aria-pressed=true]{background:#226860;color:#fff7dd}
+#overlay.wordDesk .option:disabled{opacity:.55}
+@media(max-height:480px){
+  #overlay.wordDesk #content{padding:14px 24px}
+  #overlay.wordDesk #modalTitle{font-size:21px}
+  #overlay.wordDesk #content input[type=text],#overlay.wordDesk #content .option{margin-top:7px;min-height:40px;padding-block:8px}
+}

@@ -18,11 +18,14 @@ export const creekStarts=[
   ['lanterns','청계광장 → 광통교 → 소원등'],['lanternsback','소원등 → 광통교 → 청계광장'],
   ...creekScenes.map(e=>[e.key,e.name,...e.spot,e.angle,e.pitch])
 ];
+export const plazaGate=[6854.2,2292];
 export function creekWalk(rows,id,unpack){
   const row=rows.find(([a,b])=>a===1&&b===2);
-  if(!row||!['lanterns','lanternsback'].includes(id))return null;
-  const line=unpack(row[3]),start=line.findIndex(([x,z])=>x===6854.2&&z===2292);
-  if(start<0||start>=line.length-1)return null;
+  if(!row||!/^(lanterns|wordwalk)(back)?$/.test(id))return null;
+  const line=unpack(row[3]),start=line.findIndex(([x,z])=>x===plazaGate[0]&&z===plazaGate[1]);
+  if(start<1||start>=line.length-1)return null;
+  if(id.startsWith('wordwalk'))return parkWalk(line.slice(0,start+1),['광화문','세종대로','청계광장'],
+    [6817.2,2050],1,'wordwalk','해치의 낱말길',id==='wordwalkback');
   return parkWalk(line.slice(start),['청계광장','광통교','소원등'],[7158.1,2343.5],2,'lanterns','등불길',id==='lanternsback')
 }
 export function exhibitNear(x,z){

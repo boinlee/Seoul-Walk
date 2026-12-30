@@ -1,3 +1,4 @@
+import {bookStops} from './districts/wordmarket.js';
 import {needleShop} from './districts/sindang.js';
 import {picnicVendors,iceShop} from './districts/sogang.js';
 import {inletVendors} from './districts/inletwalk.js';
@@ -30,7 +31,7 @@ function vendor(rows,m,d,title,story){
   return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
 }
 const sites=[
-  northStop,
+  northStop,...bookStops.map(e=>e.pin),
   // From DDP the shop is on the next walk, beyond two crossings.
   // Offer it only on routes that actually pass its side of the street.
   {...shop(needleShop.title,needleShop.door,'다솜의 단추 리본을 달고 실타래 고양이와 짝꿍 사진 찍기'),maxGap:6},
@@ -49,7 +50,7 @@ const sites=[
   ...studios.map(d=>shop(d.title,d.door,d.story)),
   ...viewpoints.map(v=>{
     const [x,z]=v.approach||v.spot;
-    return {x,z,title:v.name,aim:v.target||v.aim,range:v.approach?0:1.05,story:v.view+' · '+(v.button||'한강 사진 찍기')}
+    return {x,z,title:v.name,aim:v.target||v.aim,maxGap:v.maxGap,range:v.approach?0:1.05,story:v.view+' · '+(v.button||'한강 사진 찍기')}
   }),
   shop(cobbler.title,cobbler.door,'가죽과 끈을 골라 직접 만든 구두 신고 걷기'),
   shop(filmStand.name,filmStand.door,'첫차부터 막차까지 필름 한 장 인화하기'),

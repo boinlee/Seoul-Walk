@@ -1,3 +1,5 @@
+import {fairSpace,letterRoof,bookCounter} from './wordmarket.js';
+import {wordClear} from './wordwalk.js';
 import {fishCard} from './fishprint.js';
 import {pondStand,roofBadge,workshop} from './pondlane.js';
 import {potteryClear} from './ceramics.js';
@@ -53,16 +55,17 @@ function print(p,x,y,z,j,w){
   }
   p.box(x,y-h*.301,z+.11,w*.87,h*.179,.019,j%2?0xd79d73:0x417776)
 }
-export function stall(k,x,z,a,theme,variant,seed){
+export function stall(k,x,z,a,theme,variant,seed,festival){
   const nearPond=pondStand(x,z);
   if(nearPond)variant=nearPond[3];
   const block=(Math.floor(x/21)+2*Math.floor(z/21)+[2,0,1][variant])%4;
   const series=(Math.floor(x/8)+Math.floor(z/13)*3+seed)%4;
   const local=x>15368&&x<15731&&z>5220&&z<5653?['일감호 시집','가오리연 그림','달토끼 찻잔']:
     x>14830&&x<16220&&z>5400&&z<5970?(x<15457?['화양동 문고','대학가 엽서','캠퍼스 그릇']:['자양 헌책','별빛 사진전','물결 도예']):titles[theme];
-  const title=nearPond?nearPond[2]:block?alternatives[variant][block-1+series*3]:local[variant];
-  const tint=nearPond?.[4]??(seed+variant)%4;
+  const title=festival?festival.title:nearPond?nearPond[2]:block?alternatives[variant][block-1+series*3]:local[variant];
+  const tint=festival?.tint??nearPond?.[4]??(seed+variant)%4;
   const p=face(k,x,z,a),color=colors[tint];
+  if(festival)letterRoof(p,festival);
   if(nearPond)roofBadge(p,variant,color);
   const shade=['#28524c','#883938','#394f69','#835327'][tint];
   // Give each approach a working display, including narrow side views.
@@ -133,7 +136,9 @@ export function stall(k,x,z,a,theme,variant,seed){
   p.box(0,.51,.812,4.491,.991,.722,color);
   p.box(0,1.027,.812,4.61,.093,.842,0xf0bd7c);
   for(let j=0;j<3;j++)p.box(0,.28+j*.222,1.178,4.392,.037,.027,0xedbd75);
-  for(let j=-2;j<=2;j++){
+  if(festival){
+    bookCounter(p,festival);bookCounter(back,festival)
+  }else for(let j=-2;j<=2;j++){
     const u=j*.844;
     if(title===workshop){
       // Keep a sightline to the seller between the easels, even in the rain.
@@ -169,7 +174,7 @@ export function stall(k,x,z,a,theme,variant,seed){
   k.pool(x,z,a,8.2,7.4,0xf8b55e);
   p.wall(0,0,4.87,2.54,3.08);
   const counters=[-1,1].map(side=>[x+side*4.12*Math.sin(a),z+side*4.12*Math.cos(a)]);
-  k.stalls.push({x,z,kind:variant+4,title,fishpaint:title===workshop,counters,wall:k.walls.at(-1)})
+  k.stalls.push({x,z,kind:variant+4,title,letterStand:festival,goods:festival?.goods,fishpaint:title===workshop,counters,wall:k.walls.at(-1)})
 }
 function terrace(k,x,z,a,seed){
   const p=face(k,x,z,a);
@@ -190,7 +195,7 @@ export function plazas(k,features,roads,points,occupied,owns){
   const patches=[];
   const parks=features.filter(f=>f.kind==='p');
   const clear=(x,z)=>{
-    if(keepClear(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||cycleClear(x,z)||lawnSpace(x,z)||audience(x,z)||underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
+    if(fairSpace(x,z)||wordClear(x,z)||keepClear(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||cycleClear(x,z)||lawnSpace(x,z)||audience(x,z)||underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
     if(patches.some(([u,v])=>Math.hypot(x-u,z-v)<12.2))return false;
     if(roads.some(r=>lineDistance(x,z,r.line)<r.f.width/2+3.96))return false;
     if(parks.some(f=>contains(f,x,z)))return false;

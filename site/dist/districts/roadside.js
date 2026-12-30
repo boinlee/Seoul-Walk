@@ -1,4 +1,6 @@
 import {sewingFront} from './sewingfront.js';
+import {wordArt,bookWall} from './wordart.js';
+import {wordClear} from './wordwalk.js';
 import {pencilLane,pencilSight} from './pencils.js';
 import {sewingClear} from './sindang.js';
 import {paperLights} from './paperbirds.js';
@@ -94,7 +96,8 @@ import {deck,handrail,ordinaryRail,bridgeLamp} from './riverart.js';
 import {exhibit,stationBay} from './arcade.js';
 import {roadsideTransit} from './stops.js';
 import {gallery} from './gallery.js';
-import {plazas} from './plazas.js';
+import {fairRows,fairLines,fairSpace,fairSight} from './wordmarket.js';
+import {plazas,stall} from './plazas.js';
 import {promenade} from './promenade.js';
 import {shop,cart,lightWalk,lantern} from './streetlife.js';
 import {segments,lineDistance,contains,nearest,obstructed} from './geography.js';
@@ -165,7 +168,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   function tree(x,z,size,kind){
     if(railBed(x,z))return;
     if(x>7544&&x<7551&&z>2399&&z<2410)return;
-    const flowers=pencilSight(x,z);
+    const flowers=pencilSight(x,z)||fairSight(x,z);
     if(!flowers&&!windLane(x,z)&&(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
       k.tree(x,z,size,kind);return
     }
@@ -216,6 +219,13 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   bicycleStops(k,owns,X,Z,features,width);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if((X<7576&&X+width>7554||X<8679&&X+width>8655)&&Z<2528&&Z+width>2410)marketArt(k,owns);
+  if(X<6852&&X+width>6788&&Z<2172&&Z+width>1910){
+    for(const [i,f] of fairRows.entries())if(owns(f.x,f.z)){
+      stall(k,f.x,f.z,f.angle,1,f.type,i,f);occupied.push([f.x,f.z])
+    }
+    fairLines(k,owns)
+  }
+  if(X<6850&&X+width>6779&&Z<2280&&Z+width>1770)wordArt(k,owns);
   if(X<12734&&X+width>12631&&Z<3774&&Z+width>3571)pencilLane(k,owns,occupied);
   // At the right-angle turn after the film gallery, the old fruit cart
   // straddled the following footway. Reserve the inside lot before sampling.
@@ -289,6 +299,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
       if(f.id===15657900&&nz<-.8&&s.l>8)continue;
       if(f.id===1480300&&s.x===7819&&s.z===2168.4)continue;
+      if(bookWall(k,f,s,angle,owns))continue;
       if(printFront(k,f,s,angle,owns,occupied))continue;
       if(fairWall(k,f,s,angle,owns,occupied))continue;
       if(pondFront(k,f,s,angle,owns,occupied))continue;
@@ -408,7 +419,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
-  const atDoor=(x,z)=>sewingClear(x,z)||marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>fairSpace(x,z)||wordClear(x,z)||sewingClear(x,z)||marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

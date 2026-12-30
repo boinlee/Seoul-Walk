@@ -7,7 +7,44 @@ export function souvenir(hero,market,choice){
   const prop=new T.Group(),k=makeKit(prop);
   hero.add(prop);
   const second=choice===1;
-  if(market.key==='riverice'){
+  if(market.goods?.dialog){
+    // The free arm waves toward the chosen book, print or ceramic.
+    const x=second?-.359:.359;
+    if(market.type===0){
+      const color=second?0xba4151:market.index?0x167676:0xdc7e21;
+      k.box(x,.523,.189,.316,.39,.086,color);
+      k.box(x,.523,.237,.279,.364,.016,0xffe6b8);
+      k.box(x,.523,.257,.314,.39,.023,color);
+      const title=market.goods.dialog[second?4:3][0].split(' ')[0];
+      k.sign(title,x,.569,.271,.265,.164,0,'#ffe4a2','#452342',true);
+      k.box(x,.413,.273,.156,.013,.014,0xffefb7)
+    }else if(market.type===1){
+      k.box(x,.544,.186,.354,.413,.053,0xffedce);
+      if(market.index===3){
+        k.box(x,.564,.218,.302,.323,.012,second?0xbd3c32:0x244375);
+        k.box(x,.581,.237,.13,.149,.016,second?0xff9959:0x88deee,0,0,0,true);
+        for(const d of [-1,1])k.box(x,.582+d*.075,.248,.147,.019,.012,0x352945);
+        k.box(x,.467,.251,.021,.055,.011,0xfbc34b)
+      }else{
+        k.box(x,.564,.218,.302,.323,.012,second?0x394a70:0xc05045);
+        k.ball(x+.059,.619,.239,.052,.052,.011,0xffdb87,true);
+        for(let i=-1;i<=1;i++)k.box(x+.093*i,.49,.244,.095,i?.105:.164,.01,i?0x234d5f:0x5f5c7f)
+      }
+    }else if(market.index===2&&second){
+      k.ball(x,.539,.205,.198,.198,.055,0x32afac);
+      k.ball(x,.539,.239,.166,.166,.034,0xffedcc);
+      k.sign('ㅁ',x,.539,.277,.222,.214,0,'#ffedcc','#154979',true)
+    }else if(market.index===5&&!second){
+      k.ball(x,.487,.191,.132,.153,.132,0x4eb8b1);
+      k.cyl(x,.621,.19,.063,.176,0x4eb8b1,.041);
+      k.cyl(x,.725,.19,.059,.033,0xffac43)
+    }else{
+      k.cyl(x,.527,.199,.107,.227,0xffebc9,second?.177:.135);
+      k.cyl(x,.645,.199,second?.181:.14,.026,0x229e9d);
+      k.cyl(x,.666,.199,second?.15:.119,.019,0x804137);
+      if(!second)k.sign('ㄱ',x,.537,.338,.153,.145,0,'#ffebc9','#144568',true)
+    }
+  }else if(market.key==='riverice'){
     const tint=second?0x3ad7ec:0xff4d61;
     k.rod([.283,.46,.15],[.372,.718,.226],.018,0xeeb879);
     k.box(.38,.781,.224,.182,.284,.105,tint,0,0,-.184);
@@ -83,7 +120,7 @@ export function souvenir(hero,market,choice){
     k.cyl(.394,.075,.134,.025,.104,0xe64f3d);
     k.glow(.394,.25,.265,1.037,c)
   }
-  const key=new T.PointLight(0xffe1be,3.65,6,1.465);
+  const key=new T.PointLight(0xffe1be,market.goods?7.02:3.65,6,1.465);
   key.position.set(-.438,2.608,1.89);prop.add(key);
   k.finish();
   return ()=>k.dispose()

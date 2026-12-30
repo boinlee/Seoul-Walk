@@ -146,6 +146,13 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
 
+## 광화문에서 청계광장까지
+
+- `districts/creekpath.js`는 광화문–청계천의 원래 점열에서 청계광장 지점 `[6854.2, 2292]`을 공유한다. `wordwalk`와 `lanterns`를 합치면 원래 점열과 같다. 광화문에서 출발하는 낱말길의 기본 경유지는 해치와 달빛배다. 사용자가 직접 경유지를 바꾸면 `wordTour: false`를 저장한다.
+- `districts/wordwalk.js`와 `wordmarket.js`는 행사장 배치와 이전 저장 위치의 보정을 담당한다. `wordart.js`는 광장의 책과 배, 건물 233400의 서쪽 벽에 걸린 일곱 폭을 그린다. `wordphoto.js`는 책과 돛의 글씨를 같은 브라우저에 보관하고 촬영이 끝나면 보행 위치와 시선을 복원한다. 실제 지도 위의 가상 행사다.
+- `node tests/wordwalk.mjs`는 734.115 m 구간의 충돌과 기념품, 홍대–잠실 15개 구간의 이음새를 양방향으로 검사한다. 경유지 선택은 `node tests/word-fair.cjs`, 따라 걷기를 끈 상태의 터치 이동은 `node tests/word-roam.cjs`, 역방향 노점은 `node tests/word-carts.cjs`에서 확인할 수 있다. 세 검사에 각각 `ALT=1`을 주면 다른 기념품을 고른다.
+- `node tests/wordwalk.cjs`는 지도부터 앨범과 등불길 진입까지 검사한다. `WORD=1 node tests/forest-night.cjs`는 역방향에서 남은 거리별 프레임과 자바스크립트 힙을 기록한다. 로컬 Chromium 휴대폰 에뮬레이션 한 차례에서 21개 구간 평균이 각각 59~60 fps, 프레임 간격 95백분위가 17 ms, 힙 사용량이 36~64 MiB였다. 이 수치는 약 66초의 단일 통과 결과다.
+
 ## 청계천 건넘길과 소원등
 
 기존 지도는 도로의 `bridge`만 남겨 `ford=stepping_stones`로 표시된 길이 물에서 끊어졌다. `tools/stream.py`는 동일한 OpenStreetMap 추출본의 두 끝점을 10cm 단위로 맞추고 원본 길 번호와 다리 이름, 표면 정보를 보존한다. 징검다리 9곳과 광통교·장통교·수표교·새벽다리·나래교를 원래 길에 연결한다. [서울시설공단의 청계천 다리 안내](https://www.sisul.or.kr/open_content/cheonggye/intro/sculpture.jsp)에서 다리 이름과 순서를 대조했다. 한지등과 가게, 다리 장식은 게임 연출이고 실제 방문을 위한 길 안내 자료로 사용할 수 없다.

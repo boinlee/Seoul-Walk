@@ -115,8 +115,9 @@ export function streetMarket(ctx,space,pause){
     const a=Math.atan2(pos.x-stall.x,pos.z-stall.z)+.372;
     ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
     space.portrait={stall,caption};
-    const release=stall.nightMarket&&souvenir(hero,stall.nightMarket,choice);
-    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden||stall.ribbon;
+    const item=stall.nightMarket||stall.letterStand;
+    const release=item&&souvenir(hero,item,choice);
+    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden||stall.ribbon||stall.letterStand;
     if(m){
       ctx.setLook(m.angle,0);hero.rotation.y=m.angle;
       space.lens=camera=>{
@@ -125,6 +126,19 @@ export function streetMarket(ctx,space,pause){
         const [hx,hz]=m.at(m.walker??.975,2.133);
         hero.position.set(hx,0,hz);
         const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle));
+        if(stall.letterStand){
+          // The two wares flank the merchant. Stand beside the chosen one.
+          const [hx,hz]=m.at(choice?-.73:.73,2.31);
+          hero.position.set(hx,0,hz);hero.visible=!ctx.state.hide;
+          hero.userData.portraitPose(1,choice?1:-1);
+          const seller=active.get(stall);
+          if(seller){seller.rotation.y=m.angle; seller.userData.portraitPose(1,choice?-1:1)}
+          const radius=7.64,[x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle));
+          camera.position.set(x,Math.max(.57,2.477+ctx.pitch()*radius),z);
+          camera.fov=Math.min(106,Math.atan(Math.max(3.48,3.982/camera.aspect)/radius)*360/Math.PI);
+          camera.lookAt(m.x,1.899,m.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+          return true
+        }
         if(stall.ribbon){
           // Keep the pair together under the enamel bow, clear of passers-by.
           const {offset=.31,fov=51,span=1.552,height=1.797}=m.portrait||{};
@@ -227,7 +241,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person(s.cinema?6:s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8,7,4,10,3,8,6,9,10][s.kind]);
+      const actor=actors[s.kind]??=person(s.cinema?6:s.goods?.skin??s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8,7,4,10,3,8,6,9,10][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -250,7 +264,7 @@ export function streetMarket(ctx,space,pause){
       }};return
     }
     if(s.goods){
-      space.stall={label:s.goods.dialog[0]+' 구경하기',open:()=>greet(s)};return
+      space.stall={title:s.title,label:s.goods.dialog[0]+' 구경하기',open:()=>greet(s)};return
     }
     if(s.ribbon?.dialog){
       space.stall={title:s.title,label:s.ribbon.dialog[0]+' 고르기',open:()=>greet(s)};return

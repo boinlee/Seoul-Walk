@@ -4,6 +4,43 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 세종대로 해치의 낱말길
+
+[광화문에서 출발](https://seoul-walk-pink.vercel.app/?street=wordwalk) · [해치에게 낱말 남기기](https://seoul-walk-pink.vercel.app/?street=booklion) · [달빛배에서 사진 찍기](https://seoul-walk-pink.vercel.app/?street=wordsail) · [청계광장에서 돌아가기](https://seoul-walk-pink.vercel.app/?street=wordwalkback)
+
+![노을 아래 해치가 펼쳐 든 책에 노을 산책이라는 글씨가 보인다](pg-book.jpg)
+
+광화문에서 청계천으로 가는 기존 OpenStreetMap 경로를 청계광장에서 나눴습니다. 광화문 쪽 구간은 734.1 m로 지도에는 올림한 735 m가 표시됩니다. **따라 걷기**를 누르면 먼저 해치 책마당에서 멈춥니다. 책에 한글·영문·숫자·띄어쓰기로 여섯 자까지 적고 사진을 찍어 보세요. 다시 **따라 걷기**를 누르면 청계광장의 배까지 걸어갑니다. 같은 글씨를 담은 돛을 촬영하면 **책에서 돛까지** 도장이 생깁니다. 글씨는 이 브라우저에만 저장됩니다.
+
+| 눈 내리는 밤의 달빛배 | 청계광장에 도착하면 다음 길 고르기 |
+| --- | --- |
+| ![달빛배 앞 사진](pg-sail.jpg) | ![등불길과 광화문 방면을 함께 보여 주는 지도](pg-join.jpg) |
+
+### 세종 책잔치
+
+실제 지도 위에 가상의 행사장과 상인을 만들었습니다. 일곱 가게와 세 노점에서 스무 가지 기념품을 고를 수 있습니다. **지도 → 코스 전체 → 들를 곳**에서 가게 하나를 선택하면 두 사진 지점 대신 그곳으로 안내합니다. 가게를 둘러본 뒤에는 해치 책마당이나 달빛배 앞에서 직접 촬영할 수 있습니다.
+
+| [시 한 수](https://seoul-walk-pink.vercel.app/?street=poemstand) | [자음 그릇](https://seoul-walk-pink.vercel.app/?street=vowelcup) | [낱말 서림](https://seoul-walk-pink.vercel.app/?street=wordshop) |
+| --- | --- | --- |
+| ![은행잎 시집을 들고 마루와 한 컷](pg-poem.jpg) | ![미음 접시를 들고 다미와 한 컷](pg-plate.jpg) | ![윤슬 낱말책을 들고 한결과 한 컷](pg-shop.jpg) |
+| 은행잎 · 창가 | 기억 · 마음 | 윤슬 · 꽃잠 |
+
+고른 기념품에 따라 [해치의 책에 쓸 수 있는 추천 낱말](pg-words.jpg)이 늘어납니다. 나만의 낱말은 언제든 직접 쓸 수 있습니다.
+
+### 산책 중 발견한 문제와 수정
+
+| 바꾸기 전 | 다시 걸어 본 뒤 |
+| --- | --- |
+| ![일반 간식 수레](pg-519-before.jpg) | ![나무 활자 노점](pg-519.jpg) |
+| ![유리 벽 뒤로 보이는 책방](pg-sign-before.jpg) | ![일곱 폭의 책잔치 걸개](pg-sign.jpg) |
+| ![나무에 가려진 카메라](pg-vase-before.jpg) | ![도예가와 꽃병을 들고 기념 촬영](pg-vase.jpg) |
+| ![청계광장 저녁](pg-774-before.jpg) | ![걸어오면서 보이는 달빛배](pg-774.jpg) |
+
+- `tests/wordwalk.cjs`와 `tests/forest-bank.cjs`에서 게임 속도를 유지하고 터치로 **따라 걷기**를 사용했습니다. 왕복, 저장한 곳에서 재개, 촬영, 앨범과 도장, 다음 코스 선택을 확인했습니다.
+- `tests/word-fair.cjs`와 `tests/word-carts.cjs`에서 지도 경유와 노점 대화를 확인했습니다. `tests/word-roam.cjs`에서는 시 한 수와 낱말 서림에서 출발해 조이스틱으로 인화소, 엽서 가게, 도예점, 사전을 파는 가게에 들렀습니다.
+- 비교용 `tests/west-walk.cjs`는 보행 계산을 가속해 광화문과 청계천에서 각각 22곳을 촬영합니다. 변경 전후 44곳의 좌표가 같았고, 해치와 달빛배 주변 여섯 곳은 자동으로 바라보는 방향이 달라졌습니다. 519 m와 774 m는 각 출발지부터 걸어온 거리입니다.
+- `tests/wordwalk.mjs`로 세종대로 경로 7,393개 지점을 검사하고 홍대에서 잠실까지 15개 코스의 양방향 연결을 확인했습니다. 이 조합의 총 25.52 km는 경로 데이터로 계산한 거리입니다.
+
 ## 행당동에서 성동교까지
 
 [행당동 출발](https://seoul-walk-pink.vercel.app/?street=campuswalk) · [그림전에서 사진 찍기](https://seoul-walk-pink.vercel.app/?street=pencils) · [성동교에서 돌아오기](https://seoul-walk-pink.vercel.app/?street=campuswalkback)

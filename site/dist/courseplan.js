@@ -10,7 +10,7 @@ import {wildWalk,foot,fork} from './districts/wildpath.js';
 import {guidedFilm,filmWalk,westGate,eastGate} from './districts/filmwalk.js';
 import {lakeTrail} from './districts/ilgam-data.js';
 import {mailWalk,ttukseom,bridge} from './districts/airmail.js';
-import {creekWalk} from './districts/creekpath.js';
+import {creekWalk,plazaGate} from './districts/creekpath.js';
 import {nextTrails} from './districts/hillpath.js';
 import {wausanWalk} from './districts/wausan.js';
 import {hillWalk} from './districts/hillpath.js';
@@ -98,7 +98,7 @@ export function restoreRoute(courses,saved){
     const walk=historicWalk(courses,saved.id);
     if(walk)return walk
   }
-  if(saved.from===2&&/^lanterns(back)?$/.test(saved.id))return creekWalk(courses,saved.id,unpack);
+  if(saved.from===2&&/^lanterns(back)?$/.test(saved.id)||saved.from===1&&/^wordwalk(back)?$/.test(saved.id))return creekWalk(courses,saved.id,unpack);
   if(saved.from===7&&/^wausan(back)?$/.test(saved.id))return wausanWalk(courses,saved.id,unpack);
   if(/^(wildwalk|wildnorth|wildsouth|pildong)(back)?$/.test(saved.id))return wildWalk(courses,saved.id,saved.from,unpack);
   if(guidedFilm(saved.id))return filmWalk(courses,saved.id,saved.from,unpack);
@@ -173,7 +173,8 @@ export function onward(data,x,z){
   if(from===8)link(8,'railwalkback','airmailback','yeonmu','eastramble');
   if(from===9)link(9,'hanwalkback','eastrambleback','postcardwalk');
   if(from===2)link(2,'lanternsback');
-  if(from===1)link(1,'saemunanback');
+  if(from===1)link(1,'saemunanback','wordwalk');
+  if(near(plazaGate)){link(1,'wordwalkback');link(2,'lanterns')}
   if(from===7)link(7,'wausan');
   const legs=from<0?[]:data.courses.filter(row=>ends(row,from)).map(row=>itinerary(row,from));
   return local.concat(legs).filter(w=>w&&(near(w.points[0])||w.points[0]===dock?.door))

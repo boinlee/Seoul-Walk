@@ -1,3 +1,4 @@
+import {haechi,sail} from './wordwalk.js';
 import {spoolCat,sindangGate} from './sindang.js';
 import {inletSpace} from './inletwalk.js';
 import {groveSpace} from './grovepath.js';
@@ -125,7 +126,9 @@ export function glance(x,z,dx,dz){
     x>7507&&x<7523&&z>908&&z<971?{target:wheel.door}:null;
   const pod=x>14916&&x<14981&&z>5508&&z<5537?whale:null;
   const hoop=x>9922&&x<10001&&z>2751&&z<2781?spoolCat:null;
-  const e=pod||hoop||north||region(x,z)||exhibitNear(x,z);
+  const plaza=x>6783&&x<6800&&z>1744&&z<1811?haechi:
+    x>6830&&x<6863&&z>2237&&z<2293?sail:null;
+  const e=plaza||pod||hoop||north||region(x,z)||exhibitNear(x,z);
   if(!e)return 0;
   const u=e.target[0]-x,v=e.target[1]-z,n=Math.hypot(dx,dz);
   if(n<.001)return 0;
