@@ -28,7 +28,7 @@ export function footbridge(f){
 const approach=bankTrail.slice(0,bankTrail.indexOf(mid)+1);
 const fork=approach.at(-2),same=(p,q)=>p?.[0]===q[0]&&p[1]===q[1];
 export const paperBird={
-  key:'reedgarden',name:'살곶이 종이학 정원',spot:mix(elbow,west,.445),target:[12899.6,4020.5],
+  key:'reedgarden',name:'살곶이 종이학 정원',short:'종이학 정원',spot:mix(elbow,west,.445),target:[12899.6,4020.5],
   radius:7,pitch:-.074,portrait:true,button:'종이학에 소원 담기',view:'달을 건너는 종이학',grove:true
 };
 export const wishes=[

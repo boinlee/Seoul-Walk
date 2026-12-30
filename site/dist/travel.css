@@ -48,6 +48,10 @@
   #content .places{grid-template-columns:repeat(2,minmax(0,1fr))}
   #where{max-width:calc(100vw - 175px)}#where strong{font-size:15px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:115px}
 }
+@media(max-width:345px){
+  #where{gap:5px;padding-right:8px}
+  #where strong{font-size:14px}
+}
 @media(max-height:520px) and (min-width:564px){
   #nearby,#rideExit{bottom:var(--b)}#toast{bottom:calc(var(--b) + 55px)}
   .journeyMap #modal{width:min(750px,95%)}

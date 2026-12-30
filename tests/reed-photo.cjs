@@ -54,6 +54,18 @@ fs.mkdirSync(dir,{recursive:true});
      await name('앨범에 담기');await tap('#exitPhoto');
      await p.goto(url+'?map=seoul');await ready();await p.getByText(/마지막 위치에서 이어 걷기/).tap();
      await p.waitForSelector('#osmCredit');await shot('return-'+j);
+     if(site===paperBird){
+       for(const width of [320,360,390,430,844]){
+         await p.setViewportSize({width,height:width===844?390:844});
+         const info=await p.evaluate(()=>{
+           const name=document.querySelector('#district'),right=document.querySelector('#where').getBoundingClientRect().right;
+           return [name.textContent,name.clientWidth,name.scrollWidth,document.querySelector('nav').getBoundingClientRect().left-right]
+         });
+         console.log(width,...info);
+         assert(info[0].includes('종이학 정원')&&info[1]>=info[2]&&info[3]>0);
+         if(width===320)await shot('narrow')
+       }
+     }
      const d=await diary();assert(d.landmarkPhotos.includes(site.name));assert(d.collection.some(t=>t.startsWith(site.name+' · ')));
      assert(Math.hypot(d.realLast.x-before.x,d.realLast.z-before.z)<.1);
      if(site===paperBird)assert.equal(d.paperWish,choice);
