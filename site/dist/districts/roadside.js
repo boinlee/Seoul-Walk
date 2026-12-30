@@ -1,3 +1,6 @@
+import {drawBeacon,byBeacon,fairFront} from './fairlane.js';
+import {fairBooth} from './ringart.js';
+import {ringFair,ringSight} from './ringfair.js';
 import {lanternArt} from './lanternart.js';
 import {workClear} from './railwork.js';
 import {foxGarden,stationArch} from './foxgarden.js';
@@ -200,7 +203,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const plaza=features.find(f=>f.name==='동대문디자인플라자');
   const eaves=plaza&&segments(plaza.p,true);
   function tree(x,z,size,kind){
-    if(railBed(x,z)||workClear(x,z)||postSpace(x,z)||reedSight(x,z))return;
+    if(byBeacon(x,z)||ringSight(x,z)||railBed(x,z)||workClear(x,z)||postSpace(x,z)||reedSight(x,z))return;
     if(x>7544&&x<7551&&z>2399&&z<2410)return;
     const flowers=cartSight(x,z)||pencilSight(x,z)||fairSight(x,z);
     if(!flowers&&!windLane(x,z)&&(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
@@ -227,6 +230,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  if(owns(...ringFair.target))fairBooth(k);
+  if(X<12776&&X+width>12690&&Z<3995&&Z+width>3735)drawBeacon(k,owns,occupied);
   if(X<7980&&X+width>7460&&Z<1790&&Z+width>774)chimeWalk(k,owns);
   if(X<9210&&X+width>8340&&Z<2695&&Z+width>2330)awningWalk(k,owns);
   if(X<17300&&X+width>17200&&Z<7925&&Z+width>7795)windFlowers(k,owns,occupied);
@@ -339,6 +344,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
       if(f.id===15657900&&nz<-.8&&s.l>8)continue;
       if(f.id===1480300&&s.x===7819&&s.z===2168.4)continue;
+      if(fairFront(k,f,s,angle,owns,occupied))continue;
       if(majoFront(k,f,s,angle,owns,occupied))continue;
       if(storyFront(k,f,s,angle,owns,occupied))continue;
       if(bookWall(k,f,s,angle,owns))continue;
@@ -469,7 +475,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
-  const atDoor=(x,z)=>workClear(x,z)||postSpace(x,z)||reedSight(x,z)||stageLane(x,z)||glassClear(x,z)||charmClear(x,z)||storyClear(x,z)||seaClear(x,z)||shopClear(x,z)||trainSight(x,z)||shopSight(x,z)||fairSpace(x,z)||wordClear(x,z)||sewingClear(x,z)||marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>byBeacon(x,z)||workClear(x,z)||postSpace(x,z)||reedSight(x,z)||stageLane(x,z)||glassClear(x,z)||charmClear(x,z)||storyClear(x,z)||seaClear(x,z)||shopClear(x,z)||trainSight(x,z)||shopSight(x,z)||fairSpace(x,z)||wordClear(x,z)||sewingClear(x,z)||marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

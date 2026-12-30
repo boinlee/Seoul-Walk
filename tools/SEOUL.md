@@ -750,6 +750,14 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 ### 서울 지도에서 출발지와 경로 검색
 
-- `placefinder.js`의 검색 목록은 지도에 이미 등록된 열 동네와 코스·개별 출발지 318개에서 만든다. 동네 이름 두 개를 입력하면 기존 `connect`가 찾은 길을 출발 전에 보여 준다. 지도를 닫거나 검색을 취소하는 것만으로는 게임의 현재 위치와 안내가 바뀌지 않는다.
-- `node tests/placefinder.mjs`는 열 동네 사이 90가지 방향과 한글 자모, 초성, 띄어쓰기, 이름 우선순위, 분류를 검사한다. `node tests/placefinder.cjs`는 320, 390, 568, 844, 1280 px에서 검색을 열고 좁은 화면에서 코스와 동네로 들어간다. 홍대에서 잠실로 가는 119개 경유지, 역방향 미리보기, 검색 취소 후 위치와 다음 경유지 유지도 확인한다.
+- `placefinder.js`의 검색 목록은 지도에 이미 등록된 열 동네와 코스·개별 출발지 319개에서 만든다. 동네 이름 두 개를 입력하면 기존 `connect`가 찾은 길을 출발 전에 보여 준다. 지도를 닫거나 검색을 취소하는 것만으로는 게임의 현재 위치와 안내가 바뀌지 않는다.
+- `node tests/placefinder.mjs`는 열 동네 사이 90가지 방향과 한글 자모, 초성, 띄어쓰기, 이름 우선순위, 분류를 검사한다. `node tests/placefinder.cjs`는 320, 390, 568, 844, 1280 px에서 검색을 열고 좁은 화면에서 코스와 동네로 들어간다. 홍대에서 잠실로 가는 120개 경유지, 역방향 미리보기, 검색 취소 후 위치와 다음 경유지 유지도 확인한다.
 - `node tests/atlas.cjs`와 `PC=1 node tests/atlas.cjs`는 검색 없이 목록을 넘기고 화면을 돌려서 경로를 선택하는 기존 동작을 검사한다.
+
+### 행당 별고리 마당과 성동교 길 안내
+
+- `districts/ringfair.js`의 체험 지점은 12-3 타일의 보행로 35067 위에 있다. 부스는 도로 4741과 보행로 188158 사이에 두었다. 별고리 마당, 축제 노점, 상점과 간판은 게임용 창작물이다. `districts/fairlane.js`의 상점은 건물 번호와 변의 시작점으로 실제 외벽에 맞춘다. 기존 길의 좌표나 저장한 구간 번호는 바꾸지 않았다.
+- Blender 4.5에서 `blender/fair.py`를 실행하면 같은 폴더에 원본을 저장하고 프로젝트에 웹용 `site/dist/assets/fair.glb`를 만든다. 종이 조형물 도구는 `blender/paper_mesh.py`를 공유한다. 동물은 근처 구역에서 불러오며, 부스의 고리와 별은 Three.js로 움직인다.
+- `node tests/ringfair.mjs`로 길 중앙과 양옆, 표지 기둥과 부스의 여유 공간, 외벽, 고리 판정과 수첩 저장 실패 시 복구를 검사한다. `node tests/waystops.mjs`는 동네 간 90방향, 지역 산책 134방향에서 경유지 181곳과 분기점 215개를 확인한다.
+- 로컬 서버가 8945 포트에서 실행 중일 때 `WALK=campuswalk PC=1 node tests/ringfair.cjs`와 `WALK=campuswalkback NIGHT=1 node tests/ringfair.cjs`로 지도에서 경유지를 고른다. 따라 걷기로 부스에 도착한 뒤 실패, 명중, 중복, 재접속, 사진과 수첩을 확인한다. WALK를 생략하면 부스 앞에서 시작한다.
+- `CAMPUS=1 RAIN=1 HOUR=22 PROFILE=1 node tests/majo-roam.cjs`는 조이스틱으로 이동한다. `CAMPUS=1 PC=1 REVERSE=1 node tests/majo-roam.cjs`는 마우스와 W 키로 반대 방향을 걷는다. 지도에서 현재 좌표를 읽어 보행 방향을 잡고 게임 안의 달리기를 사용한다.

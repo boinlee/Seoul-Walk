@@ -1,3 +1,4 @@
+import {ringFair,ringHit,ringSight} from './ringfair.js';
 import {exitEnd} from './wangwalk.js';
 import {fox,foxClear} from './foxpath.js';
 import {haechi,sail} from './wordwalk.js';
@@ -76,7 +77,7 @@ function region(x,z){
   if(x>15083&&x<15160&&z>5582&&z<5662)return exhibits[2]
 }
 export function keepClear(x,z){
-  if(foxClear(x,z))return true;
+  if(ringSight(x,z)||foxClear(x,z))return true;
   if(inletSpace(x,z)||groveSpace(x,z)||narrowWalk(x,z)||creekClear(x,z))return true;
   if(x>14936&&x<14958&&z>5513&&z<5533){
     const a=x-whale.target[0],b=z-whale.target[1];
@@ -111,6 +112,7 @@ export function keepClear(x,z){
   return false
 }
 export function installationAt(x,z){
+  if(ringHit(x,z))return ringFair;
   if(inGallery(x,z))return exhibition;
   if(x<3000)return artFootprint(x,z);
   if(x<5600)return hillObstacle(x,z);
@@ -137,7 +139,8 @@ export function glance(x,z,dx,dz){
   const hoop=x>9922&&x<10001&&z>2751&&z<2781?spoolCat:null;
   const plaza=x>6783&&x<6800&&z>1744&&z<1811?haechi:
     x>6830&&x<6863&&z>2237&&z<2293?sail:null;
-  const e=plaza||pod||hoop||north||region(x,z)||exhibitNear(x,z);
+  const rings=x>12722&&x<12768&&z>3750&&z<3812?ringFair:null;
+  const e=rings||plaza||pod||hoop||north||region(x,z)||exhibitNear(x,z);
   if(!e)return 0;
   const u=e.target[0]-x,v=e.target[1]-z,n=Math.hypot(dx,dz);
   if(n<.001)return 0;

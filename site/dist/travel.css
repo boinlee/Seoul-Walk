@@ -809,3 +809,18 @@
 @media(max-width:390px){.realMap #content>h2{font-size:clamp(18px,5.5vw,21px);padding-right:104px}.realMap .findPlaces{right:55px;padding-right:10px}}
 
 .realMap #content .placeMatches .pairPreview{grid-column:1/-1;background:#d3e8da;color:#194f49}
+
+/* Haengdang fair. Keep the shutter and the player's hands off the targets. */
+#photo:has(.ringThrow) #zoom{display:none}
+.ringBar,.ringThrow,.ringPose{position:absolute;font-size:14px}
+.ringBar{top:var(--t);left:50%;transform:translateX(-50%);padding:10px 16px;white-space:nowrap;background:#2a1835e8;border-radius:30px;pointer-events:none}
+.ringBar b{color:#ffe28b;margin-right:12px}
+.ringThrow,.ringPose{left:var(--l);border-radius:30px;min-height:46px;padding:10px 17px;background:#36213deb}
+.ringThrow{bottom:var(--b);min-width:112px;border:2px solid #ffe495;color:#fff1c1;font-weight:bold;font-size:16px}
+.ringThrow[data-aim]:not([data-aim=""]):enabled{background:#a53249;box-shadow:0 0 18px #ffbb62b0}
+.ringPose{bottom:calc(var(--b) + 54px)}
+@media(max-width:619px){
+  .ringBar{top:calc(var(--t) + 56px);font-size:12px;padding:10px}
+  .ringBar b{margin-right:8px}
+  .ringThrow,.ringPose{padding:10px 12px;min-width:0;font-size:14px}
+}

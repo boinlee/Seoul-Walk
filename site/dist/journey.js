@@ -1,3 +1,4 @@
+import {ringFair,friends as ringFriends,won,ringCount} from './districts/ringfair.js';
 import {showLampPrint} from './districts/lanternprint.js';
 import {skyLamps,lampTitle} from './districts/lanternpath.js';
 import {showRailPrint} from './districts/trainprint.js';
@@ -314,6 +315,12 @@ export function makeDiary({modal,showGlobe,toast,close,go,showMap,capture}){
         btn('산책 수첩으로',()=>journal(people),actions)
       }
       show(stock.find(p=>p.ink===diary.tramInk)||stock[0])
+    },b,'main');
+    const rings=ringCount(diary);
+    if(rings)btn(ringFair.name+'  ·  '+rings+'/3',()=>{
+      const panel=modal(ringFair.name,'card',rings===3?'세 친구의 금메달을 받았어요.':'행당동에서 성동교로 가는 길에 남은 고리를 걸어 보세요.');
+      ringFriends.forEach(([name],i)=>panel.append(el('p',(won(diary,i)?'★  ':'☆  ')+name)));
+      btn('여행 앨범 보기',album,panel,'main');btn('산책 수첩으로',()=>journal(people),panel)
     },b,'main');
     const lit=skyLamps.filter(e=>diary.landmarkPhotos.includes(e.name));
     if(lit.length)btn(lampTitle+'  ·  '+lit.length+'/3',()=>{

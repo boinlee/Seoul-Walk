@@ -58,15 +58,17 @@ function print(p,x,y,z,j,w){
 export function stall(k,x,z,a,theme,variant,seed,festival){
   const nearPond=pondStand(x,z);
   if(nearPond)variant=nearPond[3];
+  const campus=x>12696&&x<12788&&z>3738&&z<3842&&!festival;
+  if(campus)variant=z<3776?0:x<12744?1:2;
   const block=(Math.floor(x/21)+2*Math.floor(z/21)+[2,0,1][variant])%4;
   const series=(Math.floor(x/8)+Math.floor(z/13)*3+seed)%4;
   const local=x>15368&&x<15731&&z>5220&&z<5653?['일감호 시집','가오리연 그림','달토끼 찻잔']:
     x>14830&&x<16220&&z>5400&&z<5970?(x<15457?['화양동 문고','대학가 엽서','캠퍼스 그릇']:['자양 헌책','별빛 사진전','물결 도예']):titles[theme];
-  const title=festival?festival.title:nearPond?nearPond[2]:block?alternatives[variant][block-1+series*3]:local[variant];
-  const tint=festival?.tint??nearPond?.[4]??(seed+variant)%4;
+  const title=campus?['대학가 독립지','축제 기념사진','오리 찻잔'][variant]:festival?festival.title:nearPond?nearPond[2]:block?alternatives[variant][block-1+series*3]:local[variant];
+  const tint=festival?.tint??nearPond?.[4]??(campus?variant:(seed+variant)%4);
   const p=face(k,x,z,a),color=colors[tint];
   if(festival)letterRoof(p,festival);
-  if(nearPond)roofBadge(p,variant,color);
+  if(nearPond||campus)roofBadge(p,variant,color);
   const shade=['#28524c','#883938','#394f69','#835327'][tint];
   // Give each approach a working display, including narrow side views.
   for(const side of [-1,1]){

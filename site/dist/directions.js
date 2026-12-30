@@ -1,3 +1,5 @@
+import {playRings} from './districts/ringplay.js';
+import {ringFair} from './districts/ringfair.js';
 import {skyLamps,lampRoute,lampTitle,lampStops,lampStamp} from './districts/lanternpath.js';
 import {lampPhoto} from './districts/lanternphoto.js';
 import {frameRoute,frameStops,frameTitle} from './districts/railwork.js';
@@ -656,7 +658,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(away>26)stopShow();
       else concert.volume=.67*Math.min(1,(26-away)/11)
     }
-    if(fresh&&!skyLamps.includes(scene)&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
+    if(fresh&&scene!==ringFair&&!skyLamps.includes(scene)&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
     space.subject=view===stampGarden?gardenFrame:view?.span?view:null;
     if(scene?.train&&ctx.state.photo&&!space.windowRide){
@@ -711,6 +713,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(creekScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();creekPhoto(ctx,space,scene,remember)}};
     if(scene?.paper)space.viewpoint={label:scene.button,open:()=>{pause();openPrint(ctx,space,scene,remember)}};
     if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
+    if(scene===ringFair)space.viewpoint={label:scene.button,open:()=>{pause();playRings(ctx,space,remember)}};
     if(skyLamps.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();lampPhoto(ctx,space,scene,remember)}};
     if(threadWalk.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();threadPortrait(ctx,space,scene,remember)}};
     if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
@@ -931,6 +934,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         return view.name+' · '+design(view).text
       }
       if(view===stage)return stage.name+' · '+acts[actOf(diary)];
+      if(view===ringFair)return view.name+' · '+(space.ringCaption?.()||view.view);
       if(view===fox)return fox.name+' · '+(space.foxCaption?.()||fox.view);
       if(exhibits.includes(view)){
         const key=view.key;
