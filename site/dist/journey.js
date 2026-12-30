@@ -32,11 +32,13 @@ function database(){
 async function query(method,value){
   const db=await database();
   return new Promise((res,rej)=>{
-    const tx=db.transaction(store,method==='getAll'?'readonly':'readwrite');
+    const tx=db.transaction(store,method.startsWith('get')?'readonly':'readwrite');
     const r=tx.objectStore(store)[method](value);
     tx.oncomplete=()=>res(r.result);tx.onabort=()=>rej(tx.error);
   })
 }
+export const albumKeys=async()=>(await query('getAllKeys')).reverse();
+export const albumFrame=id=>query('get',id);
 export async function albumPrints(){return (await query('getAll')).reverse()}
 export const addPrint=item=>query('add',item);
 function image(src,alt){
@@ -134,6 +136,10 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    if(diary.film)btn('별빛극장 시사회 표  ·  '+diary.film.title,async e=>{
+      const button=e.currentTarget,{showTicket}=await import('./districts/cinemaclub.js');
+      if(button.isConnected)showTicket({modal},()=>journal(people))
+    },b);
     if(diary.mailbag)b.append(el('p','뚝섬 밤우편  ·  '+(diary.mailbag.from?'성동교 숲 우체국':'성수 편지창고')+'에서 편지를 받아 보세요.','hint'));
     for(const {post} of diary.letters.filter(m=>m.post)){
       btn('뚝섬 밤우편  ·  '+post.body.slice(0,14),async()=>{

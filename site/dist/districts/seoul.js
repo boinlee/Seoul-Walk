@@ -133,6 +133,7 @@ export async function createSeoul(ctx,points,origin,saved){
       furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points,transit(q.x,q.z,lot));
       k.finish();k.green=[];
       k.group.traverse(o=>{if(o.material?.userData?.foliage!==undefined)k.green.push(o.material)});
+      if(k.feature&&k.feature===props.get(q.id)?.feature)k.showtime=props.get(q.id).showtime;
       props.set(q.id,k);scene.add(k.group)
     }else{
       const rows=getFeatures(q.x,q.z,cell,2);

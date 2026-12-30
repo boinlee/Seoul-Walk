@@ -1,3 +1,4 @@
+import {editFilm} from './cinemaclub.js';
 import {mailDesk} from './postcard.js';
 import {bake} from './fishcake.js';
 import {letterSign} from './signpaint.js';
@@ -85,7 +86,8 @@ const booths=[
   ['달항아리','가람','물레에 흙을 올려 놨어요. 가운데를 살짝 눌러 볼까요? 완성한 그릇은 안국 달빛 전시와 익선 달꽃다실에서도 만날 수 있어요.'],
   ['꽃차','연우','꽃잎이 다 펴질 때까지 천천히 기다려 보세요. 북촌에서 빚어 오신 도자기가 있다면 찻상에 나란히 올려 드릴게요.'],
   ['숲 우체국','송이','성수까지 걸어갈 나에게 한 줄 남겨 볼래요? 뚝섬역에서 비행기를 타면 날개 소인을 찍어 드려요.'],
-  ['편지창고','율','벽돌 창고에서 출발한 편지는 성동교 숲 우체국으로 가요. 우표를 붙여 볼까요?']
+  ['편지창고','율','벽돌 창고에서 출발한 편지는 성동교 숲 우체국으로 가요. 우표를 붙여 볼까요?'],
+  ['필름상회','윤슬','마음에 든 순간이 있었나요? 찍어 둔 사진으로 영화를 만들어 봐요.']
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -144,6 +146,7 @@ export function streetMarket(ctx,space,pause){
       const a=Math.atan2(pos.x-stall.x,pos.z-stall.z);
       ctx.setLook(a+.313,.027);ctx.hero().rotation.y=a+Math.PI
     }
+    if(stall.festival)return editFilm(ctx,panel,intro);
     if(stall.post)return mailDesk(ctx,stall.post,panel,intro);
     panel.append(el('p',intro));
     if(stall.maker){
@@ -190,7 +193,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -202,7 +205,7 @@ export function streetMarket(ctx,space,pause){
     for(let j=.15;j<.86;j+=.15){
       if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
     }
-    space.stall={title:s.post?.title||s.store?.title||s.maker?.title||s.baker?.title||s.printshop?.title,label:s.post?'밤우편 창구':s.printshop?'은호의 등불 사진관':s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
+    space.stall={title:s.festival?.name||s.post?.title||s.store?.title||s.maker?.title||s.baker?.title||s.printshop?.title,label:s.festival?'윤슬의 필름상회':s.post?'밤우편 창구':s.printshop?'은호의 등불 사진관':s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
   }
   return t=>{
     if(t>=next){next=t+.12;scan()}

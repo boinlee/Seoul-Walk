@@ -4,6 +4,39 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 서대문 골목 영화제
+
+[충정로에서 출발](https://seoul-walk-pink.vercel.app/?street=cinemawalk) · [돈의문에서 출발](https://seoul-walk-pink.vercel.app/?street=cinemawalkback)
+
+홍대 탭에서 **골목 영화제**를 고르고 **따라 걷기**를 눌러 보세요. 한 장소에서 체험을 마치면 화면 위의 **코스 복귀** 또는 **따라 걷기**로 다음 장소까지 걸을 수 있어요.
+
+1. [충정로 필름상회](https://seoul-walk-pink.vercel.app/?street=filmshop)에서 윤슬과 제목을 짓고 표 색을 골라요. 앨범이 비어 있으면 전차 그림으로 첫 표를 만들 수 있어요.
+2. [서대문역 회전목마](https://seoul-walk-pink.vercel.app/?street=carousel)에 올라가 보세요. **멈추기**로 원하는 장면을 고정하고, 사진을 찍은 뒤 **앨범에 담기**를 눌러요.
+3. [경교장길 별빛극장](https://seoul-walk-pink.vercel.app/?street=starlight)의 **다시 편집하기**에서 사진을 고르면 누른 순서대로 상영돼요. 수첩에서 시사회 표를 저장할 수 있어요. 사진은 이 브라우저에 남고, 앨범에서 지운 사진은 다음에 표나 영화를 열 때 전차 그림으로 바뀌어요.
+
+| 필름상회 | 회전목마 | 상영 순서 편집 |
+|---|---|---|
+| ![윤슬과 필름상회](cinema-stand.jpg) | ![노을 아래 목마](cinema-pony.jpg) | ![사진을 골라 상영하기](cinema-editor.jpg) |
+
+![밤의 회전목마](cinema-night.jpg)
+![산책 중 찍은 사진을 극장에서 상영](cinema-premiere.jpg)
+![여행 앨범 사진으로 만든 시사회 표](cinema-ticket.jpg)
+
+[조이스틱으로 출발](cinema-joystick.jpg) → [세 곳을 경유하는 지도](cinema-course.jpg) → [돈의문 도착](cinema-arrival.jpg) · [반대로 걸어 충정로 도착](cinema-reverse.jpg) · [서대문 사진관 이어 걷기](cinema-join.jpg)
+
+1.20 km 구간을 휴대폰 터치 에뮬레이션과 PC 키보드로 각각 출발해 게임의 달리기와 따라 걷기로 양방향 완주했어요. 사진 편집과 표 저장 화면은 세 장소의 바로가기를 이용해 따로 촬영했어요.
+
+### 충정로와 경교장길의 변화
+
+같은 홍대 → 광화문 코스에서 이동 계산을 가속하고 같은 누적 거리에서 멈춰 촬영했어요. 길과 건물 외곽은 기존 OpenStreetMap 자료를 사용했어요. 상점과 축제 시설은 게임 속 설정이에요.
+
+| 변경 전 | 변경 후 |
+|---|---|
+| ![충정로9길](cinema-4450-before.jpg) | ![충정로 필름상회](cinema-4450-after.jpg) |
+| ![서대문역 광장](cinema-4850-before.jpg) | ![광장과 회전목마](cinema-4850-after.jpg) |
+| ![기존 상가](cinema-5000-before.jpg) | ![진열장과 포스터](cinema-5000-after.jpg) |
+| ![경교장길](cinema-5250-before.jpg) | ![전차 포스터 전시](cinema-5250-after.jpg) |
+
 ## 성수에서 잠실까지 이어 걷기
 
 [뚝섬역](https://seoul-walk-pink.vercel.app/?street=railwalk)에서 성수에 도착하면 지도의 **내 주변 → 여기서 이어 걷기**를 열어 보세요. 다음 길을 고르면 도착한 자리에서 안내가 시작돼요.

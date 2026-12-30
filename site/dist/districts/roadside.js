@@ -1,3 +1,5 @@
+import {festivalArt} from './festivalart.js';
+import {filmFront} from './filmfront.js';
 import {mailArt} from './mailart.js';
 import {ttukseomFront} from './ttukseom.js';
 import {ceramicFront,chimeWalk} from './ceramicstreet.js';
@@ -160,6 +162,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X+width>12700&&X<13050&&Z+width>3970&&Z<4200)riverBanks(k,owns);
   if(X<13796&&X+width>13650&&Z<5320&&Z+width>5230)skyMarket(k,owns);
   if(X<15618&&X+width>15108&&Z<5770&&Z+width>5614)skyAquarium(k,owns);
+  if(X<6050&&X+width>5608&&Z<2900&&Z+width>2260)festivalArt(k,owns);
   if(X<13550&&X+width>12750&&Z<5000&&Z+width>4350)mailArt(k,owns);
   if(X<3120&&X+width>2060&&Z<3990&&Z+width>3530)wausanArt(k,owns);
   if(X<5560&&X+width>4780)hillArt(k,owns);
@@ -229,6 +232,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(creekFront(k,f,s,angle,owns,occupied))continue;
       if(wausanShop(k,f,s,angle,owns,occupied))continue;
       if(hillShop(k,f,s,angle,owns,occupied))continue;
+      if(filmFront(k,f,s,angle,owns,occupied))continue;
       if(platformShop(k,f,s,angle,owns,occupied))continue;
       if(wangsimniFront(k,f,s,angle,owns,occupied))continue;
       if(campusFront(k,f,s,angle,owns,occupied))continue;

@@ -470,6 +470,7 @@ export function person(index=0,hanbok=false,wardrobe=false) {
       const s=j?1:-1;
       arms[j].rotation.x=-.07+s*(.54*step+.036*Math.sin(a*2.35));
       arms[j].rotation.z=s*(.16+.032*breathe+.06*k);
+      legs[j].rotation.z=feet[j].rotation.z=0;
       legs[j].rotation.x=-s*(id===0?.64:.43)*step-.057*k;
       if(riding){
         // Two-link inverse kinematics, targeting the opposite crank pins.
@@ -480,6 +481,16 @@ export function person(index=0,hanbok=false,wardrobe=false) {
         continue
       }
       feet[j].rotation.x=.48*Math.max(0,-s*sway)+.059*k;
+    }
+  };
+  // Lift the knees clear of the saddle and turn the head toward the camera.
+  root.userData.saddlePose=()=>{
+    neck.rotation.y=-.42;
+    for(let j=0;j<2;j++){
+      const s=j?1:-1;
+      legs[j].rotation.set(-.64,0,s*1.04);
+      feet[j].rotation.set(.91,0,-s*.57);
+      arms[j].rotation.set(-1.02,0,s*.205)
     }
   };
   // A fixed shutter pose leaves the independent stride clock untouched.
