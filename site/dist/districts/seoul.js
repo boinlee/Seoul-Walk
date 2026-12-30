@@ -1,3 +1,4 @@
+import {visibleRoads} from './busway.js';
 import {fox} from './foxpath.js';
 import {lensBlocked} from './streets.js';
 import {nearbyDeck,beneath} from './northbank.js';
@@ -239,6 +240,15 @@ export async function createSeoul(ctx,points,origin,saved){
     // and its approach even if the corner of one of these boxes overlaps it.
     return !block.features.some(f=>f.kind==='r'&&f.lines.some(s=>lineDistance(x,z,s)<.85))
   }
+  // A sidestep can leave the surveyed centreline. Use the clearance
+  // applied to promenades at build time, including the live traffic lanes.
+  function passingSpace(x,z){
+    const block=land.get(index(x,z,cell));
+    if(!block||blocked(x,z)||blocked(x,z,true)||underAwning(x,z,true))return false;
+    if(block.features.some(f=>f.kind==='r'&&(f.type===0||f.type===3)&&
+      f.lines.some(l=>lineDistance(x,z,l)<f.width*.5+.28)))return false;
+    return !visibleRoads(x,z,3.55).size
+  }
   function update(t,cam,night,leaves,sunOffset){
     const {x,z}=pos,street=ctx.extra();
     const plaza=street?.route?.foxSpan||marketSpan(street?.route,street?.step)||namSpan(street?.route,street?.step)||jongSpan(street?.route,street?.step)||plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step)||chungSpan(street?.route,street?.step)||arcadeSpan(street?.route,street?.step)||samilSpan(street?.route,street?.step);
@@ -302,7 +312,7 @@ export async function createSeoul(ctx,points,origin,saved){
       floor.material.emissiveIntensity=(ctx.climate.season===3?.52:ctx.climate.weather===2?.24:0)*(1-night*.87)
     }
   }
-  return {scene,spawn:[sx,sz,angle,Number.isFinite(saved?.pitch)?T.MathUtils.clamp(saved.pitch,-.85,.882):(origin===3&&sz<4500?-.24:origin===1?-.115:origin===9&&!saved?-.061:.048)],blocked,underAwning,update,dispose,
+  return {scene,spawn:[sx,sz,angle,Number.isFinite(saved?.pitch)?T.MathUtils.clamp(saved.pitch,-.85,.882):(origin===3&&sz<4500?-.24:origin===1?-.115:origin===9&&!saved?-.061:.048)],blocked,underAwning,passingSpace,update,dispose,
     ripple:water.material.uniforms.lantern,rippleTint:water.material.uniforms.rippleTint,
     transit:(x,z,w)=>transit(x,z,w),
     perform(key,t){

@@ -3,7 +3,7 @@ import {person} from '../people.js';
 import {source} from './geography.js';
 import {neighborUmbrella} from '../umbrella.js';
 import {locals,corners,introductions,colorOf} from './neighborbook.js';
-import {indexWalks,clearStretch,pace} from './pavementwalk.js';
+import {indexWalks,clearStretch,pace,passingRoom,passStep} from './pavementwalk.js';
 import {el,btn,diary,save,collect} from '../journey.js';
 
 const {sin,cos,PI,hypot,min,max,atan2}=Math;
@@ -125,7 +125,7 @@ export function walkFriends(ctx,space,pause){
   marker.hidden=true;marker.innerHTML='<b></b><b></b><b></b>';
   document.getElementById('markers').append(marker);
   marker.onclick=()=>{if(!marker.hidden)space.neighbor?.open()};
-  let find,chat,next=0,prev=0,dead=false;
+  let find,chat,next=0,prev=0,dead=false,prevX=pos.x,prevZ=pos.z;
   grid().then(value=>{if(!dead)find=value});
   function drop(f){
     visible.delete(f.index);
@@ -154,6 +154,8 @@ export function walkFriends(ctx,space,pause){
   }
   function update(t,cam){
     const dt=min(.085,max(0,t-prev));prev=t;
+    const vx=dt?(pos.x-prevX)/dt:0,vz=dt?(pos.z-prevZ)/dt:0;
+    prevX=pos.x;prevZ=pos.z;
     space.neighbor=null;
     if(space.windowRide){
       marker.hidden=true;
@@ -167,6 +169,27 @@ export function walkFriends(ctx,space,pause){
     let choice,nearest=4.51;
     for(const f of visible.values()){
       const {actor,s,parasol}=f;
+      let stepping=false;
+      if(!chat&&!ctx.state.tab&&!ctx.state.photo){
+        if(!f.pass&&t>=(f.lookAgain||0)&&hypot(actor.position.x-pos.x,actor.position.z-pos.z)<6){
+          f.lookAgain=t+.083;
+          f.pass=passingRoom(actor.position,pos,vx,vz,rain,(x,z)=>{
+            if(!space.passingSpace(x,z))return false;
+            for(const other of visible.values()){
+              if(other===f)continue;
+              const q=other.actor.position,r=other.pass;
+              if(hypot(q.x-x,q.z-z)<1.04||r&&hypot(r.x+r.dx-x,r.z+r.dz-z)<1.04)return false
+            }
+            return true
+          },space.following?space.route?.points:null,space.step)
+        }
+        if(f.pass){
+          const q=passStep(f.pass,pos,dt);
+          if(q.walking&&!space.passingSpace(q.x,q.z)){drop(f);continue}
+          actor.position.set(q.x,0,q.z);stepping=q.walking;
+          if(q.done)f.pass=null
+        }
+      }
       const dx=actor.position.x-pos.x,dz=actor.position.z-pos.z,dist=hypot(dx,dz);
       const side=(a*dx+b*dz)/d2;
       const close=side>0&&side<1.18&&hypot(dx-a*side,dz-b*side)<(rain?1.18:.622);
@@ -184,7 +207,7 @@ export function walkFriends(ctx,space,pause){
         for(let u=.09;u<.96;u+=.079)if(space.blocked(pos.x+u*dx,pos.z+u*dz,true)){clear=false;break}
         if(clear){nearest=dist;choice=f}
       }
-      const face=chat===f||dist<2.44||t<f.waitUntil;
+      const face=chat===f||!!f.pass||dist<2.44||t<f.waitUntil;
       if(!face&&!ctx.state.tab&&!ctx.state.photo)f.time+=dt;
       const pose=pace(s,f.time);
       if(!face){
@@ -200,7 +223,7 @@ export function walkFriends(ctx,space,pause){
       parasol.visible=rain;
       if(rain)parasol.userData.pass(dx,dz,space.lens?3:dist,actor.rotation.y);
       actor.userData.detail(ctx.state.photo?0:dist);
-      actor.userData.animate(t,face?0:pose.strength);
+      actor.userData.animate(t,stepping?.643:face?0:pose.strength);
       if(chat===f&&space.lens)actor.userData.portraitPose(0,1);
       actor.userData.greet(t,rain,chat===f||dist<2.44);
       if(chat===f&&space.lens)ctx.hero().userData.portraitPose(1,-1)

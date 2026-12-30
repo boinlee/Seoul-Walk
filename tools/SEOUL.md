@@ -418,8 +418,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 - 전체 지도 타일과 코스를 준비한 다음 저장소 최상위에서 `node tools/promenades.mjs`를 실행한다. `assets/seoul/promenades.json`은 © [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright), ODbL 1.0으로 배포한다. 출발 좌표와 변위는 0.1 m 단위이며 마지막 값은 가장 가까운 동네의 번호다. 도로와 건물 윤곽에서 보행 후보를 계산했다. 이웃의 신원과 이야기, 인쇄물 여섯 점은 창작이다.
 - 본선 12개와 추가 산책로 6개를 따라 3,497개 구간을 만들었다. 구간은 한 사람이 짧게 왕복하는 위치다. `districts/pavementwalk.js`는 가판대와 벽을 다시 확인해 걸을 수 있는 부분만 남긴다. `districts/walkfriends.js`는 이웃 여덟 명을 재사용하며 동시에 터치 화면과 저사양 모드에서는 최대 네 명, 나머지에서는 최대 여섯 명을 표시한다. 먼 쪽은 의상과 머리카락을 묶어 그리며 가까워지면 옷의 단추와 장식까지 그린다. 이웃 동선 파일을 가져오지 못해도 산책은 계속된다.
+- 길에서 마주 오는 이웃은 현재 이동 속도와 방향에 맞춰 옆으로 한 걸음 비켜선다. 따라 걷기에서는 가까운 모퉁이 너머까지 살펴본다. 차도와 차량 경로, 물가, 벽, 지붕, 다른 행인 쪽으로는 비키지 않는다. 여유가 생기면 잠시 멈춘 보행선으로 돌아온다. 비나 눈이 오면 우산 간격을 더 넓게 잡는다.
 - 기존 `wander.v2`의 `walkFriends`에 첫 만남의 도로명과 대화 두 개의 진행도를 보관한다. 가게와 명소의 조작이 먼저 표시된다. 사진을 찍을 때는 일시적으로 나란히 서고, 나가면 원래 위치와 시점을 돌려놓는다. 양쪽 얼굴 앞까지 벽과 차양을 검사하며 가려지지 않는 구도가 없으면 함께 찍기를 표시하지 않는다.
-- `node tests/pavementwalk.mjs`는 구간마다 101곳에서 건물과 물가, 차로, 이동 차량, 노점을 검사하고 왕복 동작과 짧아진 보행 구간을 점검한다. `node tests/real-network.mjs`는 열 곳의 출발점과 본선 연결을 별도로 검사한다.
+- `node tests/pavementwalk.mjs`는 비켜서는 거리와 원위치 복귀, 성동교 횡단보도 모퉁이의 접근 방향을 확인한다. 구간마다 101곳에서 건물과 물가, 차로, 이동 차량, 노점을 검사하고 왕복 동작과 짧아진 보행 구간을 점검한다. `node tests/real-network.mjs`는 열 곳의 출발점과 본선 연결을 별도로 검사한다.
 - Playwright와 Chromium을 설치하고 로컬 주소를 `BASE_URL`에 지정한다. `node tests/walk-friends.cjs`로 홍대, `SNOW=1 FROM=0 TO=4 node tests/walk-friends.cjs`로 북촌, `PC=1 FROM=8 TO=9 node tests/walk-friends.cjs`로 성수를 확인한다. 조이스틱이나 W키 이후 따라 걷기, 대화, 사진, 앨범, 경유지와 재접속 복원을 확인한다. `MARKER=1`은 말풍선으로 대화를 연다.
 - `node tests/local-pass.cjs`는 홍대에서 조이스틱과 게임의 달리기, 따라 걷기로 출발한다. 저장된 지점 사이의 직선거리 합이 650 m를 넘을 때까지 브라우저 프레임 간격과 JS 힙을 기록한다. `OFFLINE=1`은 이웃 데이터 요청만 차단하고 85 m 이상 진행되는지 확인한다. [같은 지점 비교](../shots/seoul/README.md#와우산로29바길)는 `MARKS='295 335' node tests/west-walk.cjs`를 쓰며 이동을 가속해 성능 측정에서 제외한다.
 
