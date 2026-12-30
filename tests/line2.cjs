@@ -28,8 +28,12 @@ fs.mkdirSync(dir,{recursive:true});
    await name('앨범에 담기');await p.waitForSelector('#overlay',{state:'hidden'});await tap('#exitPhoto')
  }
  try{
-   if(process.env.OFFLINE_ARRIVAL){
-     await p.route('**/assets/seoul/14-5.json',r=>r.abort());
+   let offline=!!process.env.OFFLINE_ARRIVAL,blocked=0;
+   if(offline){
+     await p.route('**/assets/seoul/14-5.json',r=>{
+       if(!offline)return r.continue();
+       blocked++;return r.abort()
+     });
    }
    await p.goto(url+'?street=seongsustation');await ready();await time(18);await shot('seongsu');
    await walk(2380,-1);await shot('exit3');await name('지하철 타기');await shot('select');
@@ -38,7 +42,24 @@ fs.mkdirSync(dir,{recursive:true});
    assert(Math.hypot(saved.x-13861.04,saved.z-5091.79)<5.9);console.log('approach',saved);
    if(process.env.OFFLINE_ARRIVAL){
      await name('바로 도착');await p.waitForSelector('.railPane button:has-text("원래 산책으로")');
-     await shot('offline');await tap('.railPane button:has-text("원래 산책으로")');
+     const clearStatus=async()=>{
+       const toast=await p.locator('#toast').boundingBox(),status=await p.locator('.railStatus').boundingBox();
+       assert(!toast||toast.y>=status.y+status.height,'notification obscures station info')
+     };
+     await shot('offline');assert(blocked>0);await clearStatus();
+     assert.match(await p.locator('.railStatus').innerText(),/6번 출구/);
+     await name('앞창 보기');await p.setViewportSize(tall);await shot('offline-tall');await clearStatus();
+     await name('옆창 보기');
+     if(process.env.OFFLINE_ARRIVAL==='recover'){
+       offline=false;
+       await p.waitForSelector('.railPane',{state:'detached',timeout:25000});
+       await shot('recovered');const a=await diary();
+       assert(a.collection.includes('② 성수역 → 건대입구역 승차권'));
+       assert(Math.hypot(a.realLast.x-14875.07,a.realLast.z-5491.04)<.03);
+       assert(errors.every(e=>e.includes('net::ERR_FAILED')),String(errors));
+       console.log('PASS',url,'arrival after network recovery');return
+     }
+     await tap('.railPane button:has-text("원래 산책으로")');
      await p.waitForSelector('#osmCredit',{state:'hidden'});
      assert.deepEqual((await diary()).realLast,saved);
      assert(!(await diary()).collection.includes('② 성수역 → 건대입구역 승차권'));

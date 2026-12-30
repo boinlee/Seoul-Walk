@@ -169,4 +169,4 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 - [2호선 추출 도구](line2.py)는 OSM 선로 1458437482·625534094와 역순으로 읽은 625534096·1458437483·625534097을 양방향으로 연결한다. 역 중심 네 곳을 선로에 투영하고 양 끝에 236m씩 여유를 둔다. [가공한 좌표](../site/dist/districts/line2-data.js)에도 ODbL 1.0이 적용된다.
 - 기존 타일의 역사 외곽과 지하철 출입구를 대조한다. 교각 174개는 보행로와 횡단보도, 건물, 물, 정류장 및 안내 코스를 피해 배치했다. 역의 상세 디자인, 교각 위치, 차량과 배차는 게임용이다. 이동 중에는 마지막 하차 위치나 출발 위치를 보존하고 도착역 보도가 준비된 뒤에 승차권을 기록한다.
-- `node tests/line2.mjs`는 역사 4곳, 입구 16곳, 교각 충돌과 양방향 선로를 1m 간격으로 검사한다. `node tests/line2.cjs`는 터치 승차, 시점, 앨범과 저장 복원을 확인한다. `OFFLINE_ARRIVAL=1 node tests/line2.cjs`는 도착 타일 요청을 차단해 복귀 동작을 검사한다. `node tests/viaduct.cjs`는 키보드로 역과 촬영 지점을 찾아간다. 브라우저 검사는 Playwright와 Chromium을 사용하며 `BASE_URL`로 공개 주소를 지정할 수 있다.
+- `node tests/line2.mjs`는 역사 4곳, 입구 16곳, 교각 충돌과 양방향 선로를 1m 간격으로 검사한다. `node tests/line2.cjs`는 터치 승차, 시점, 앨범과 저장 복원을 확인한다. `OFFLINE_ARRIVAL=1 node tests/line2.cjs`는 도착 타일 요청을 차단해 복귀 동작을 검사한다. 같은 명령의 환경 변수를 `OFFLINE_ARRIVAL=recover`로 설정하면 통신이 복원된 뒤 자동 하차하는지 확인한다. `node tests/viaduct.cjs`는 키보드로 역과 촬영 지점을 찾아간다. 브라우저 검사는 Playwright와 Chromium을 사용하며 `BASE_URL`로 공개 주소를 지정할 수 있다.

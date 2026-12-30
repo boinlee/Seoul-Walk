@@ -81,13 +81,16 @@ export function boardTrain(ctx,space,from,to){
   const origin=from.d[lane],length=abs(to.d[lane]-origin),duration=journeyTime(length);
   const {pos,camera,state}=ctx;
   const labels=from.name+' → '+to.name;
-  let time=0,front=false,fast=false,base,disposed=false,landing=false;
+  let time=0,front=false,fast=false,base,disposed=false,landing=null;
   const kits=[cabin(false,to),cabin(true,to)];
   const pane=el('div','','railPane'),status=el('div','','railStatus'),line=el('strong',labels),remain=el('span');
   const track=el('div','','railTrack'),progress=el('i');
   track.append(progress);status.append(line,remain,track);pane.append(status);
   const change=btn('앞창 보기',()=>{
-    front=!front;base=null;
+    front=!front;
+    if(landing){
+      base+=front?PI/2:-PI/2;ctx.setLook(base,.036)
+    }else base=null;
     change.textContent=front?'옆창 보기':'앞창 보기'
   },pane,'glass');
   const speed=btn('3배속',()=>{
@@ -110,13 +113,15 @@ export function boardTrain(ctx,space,from,to){
     if(!landing){
       // The doors and platform can occupy different streamed blocks. Keep
       // the camera up on the deck until the pavement is ready to receive us.
-      landing=true;pos.x=x;pos.z=z;return
+      landing=pos.clone();pos.x=x;pos.z=z;
+      speed.disabled=true;speed.hidden=true;
+      return
     }
     if(!space.loaded(x,z)){
       // Keep a way out even when the destination tile is offline. The
       // departure remains the last safe walking position until alighting.
       if(skip.textContent!=='원래 산책으로'){
-        remain.textContent='출구를 불러오는 중…';
+        remain.textContent=no+'번 출구 지도를 불러오는 중…';
         skip.textContent='원래 산책으로';skip.disabled=false;skip.onclick=ctx.leave
       }
       return
@@ -148,15 +153,17 @@ export function boardTrain(ctx,space,from,to){
   function lens(){
     const active=kits[Number(front)];
     kits[0].group.visible=!front;kits[1].group.visible=front;
-    if(landing)return;
-    camera.position.copy(pos);camera.position.y+=.008*sin(time*5.4);
+    // Streaming follows the pavement, but even offline the platform is
+    // available from the bundled rail mesh at the station centre.
+    const seat=landing||pos;
+    camera.position.copy(seat);camera.position.y+=.008*sin(time*5.4);
     camera.rotation.set(-ctx.pitch(),ctx.yaw(),0,'YXZ');
     const fov=camera.aspect<.9?76:camera.aspect>1.82?58:66;
     if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
     camera.updateMatrixWorld();ctx.hero().visible=false;
     active.group.rotation.y=base;
     active.group.scale.x=max(.336,min(1.36,camera.aspect*(camera.aspect<.9?.742:.562)));
-    active.group.position.copy(pos);active.update(time,.7)
+    active.group.position.copy(seat);active.update(time,.7)
   }
   space.trainRide={advance,lens,lane,dispose,switchView:()=>change.click(),skip:()=>skip.click(),
     caption:()=>labels+(front?' · 2호선 앞창':' · 2호선 옆창')};

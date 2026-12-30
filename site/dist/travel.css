@@ -222,3 +222,4 @@
 }
 .railForecast{position:absolute;top:var(--t);left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;white-space:nowrap;padding:11px 18px;border-radius:28px;background:#15534bed;color:#fff7dd}
 @media (max-width:530px){.railForecast{top:calc(var(--t) + 57px);padding:8px 13px;font-size:13px}}
+@media(max-height:540px) and (min-width:570px){#hud.onTrain ~ #toast{top:calc(var(--t) + 56px)}}
