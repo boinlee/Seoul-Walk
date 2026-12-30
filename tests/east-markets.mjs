@@ -15,7 +15,7 @@ for(let x=9;x<=16;x++)for(let y=2;y<=6;y++){
 const features=[...featureMap.values()],shops=features.filter(f=>f.booth?.east);
 assert.equal(shops.length,eastRows.length);
 const signs=new Set(),stalls=[];
-const k=new Proxy({stalls,awnings:[],sign:t=>signs.add(t)},{get:(p,key)=>p[key]||((...args)=>{
+const k=new Proxy({stalls,awnings:[],rainSources:[],sign:t=>signs.add(t)},{get:(p,key)=>p[key]||((...args)=>{
   assert(args.flat().every(v=>typeof v==='boolean'||Number.isFinite(v)),key+' rendered with invalid geometry')
 })});
 for(const f of shops){
@@ -40,4 +40,5 @@ for(const [i,d] of destinations.entries()){
     if(j===199)assert(Math.hypot(u-a,v-b)<3)
   }
 }
+assert(k.rainSources.length>0&&k.rainSources.every(row=>row.length===7&&row.every(Number.isFinite)));
 console.log('PASS',shops.length,'shops',stalls.length,'doors',signs.size,'signs',checks,'arrival checks')

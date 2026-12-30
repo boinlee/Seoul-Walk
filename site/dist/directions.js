@@ -39,6 +39,7 @@ import {nextService} from './districts/line2.js';
 import {viewpoints} from './districts/views.js';
 import {wishLight} from './districts/wish.js';
 import {streetMarket} from './districts/market.js';
+import {crossingCue} from './districts/wangwalk.js';
 import {cueAt} from './streetplan.js';
 import {itinerary,onward} from './courseplan.js';
 export const names=['북촌','광화문','청계천','남산','익선동','을지로','한강','홍대','성수','잠실'];
@@ -232,7 +233,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function remember(){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
-    diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
+    diary.realLast={plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
@@ -521,7 +522,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
-    const message=toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
+    const crossing=!cue.offCourse&&crossingCue(route,step,remaining);
+    const message=toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
     follow.textContent=auto?'Ⅱ 멈춤':route.bike?'▶ 따라 타기':!route.local&&distance(cue.onLine)>1.5?'▶ 코스 복귀':'▶ 따라 걷기';

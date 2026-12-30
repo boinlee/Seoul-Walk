@@ -8,6 +8,7 @@ import {lanternStudio} from './districts/creekshops.js';
 import {wausanStarts} from './districts/wausan.js';
 import {creekStarts} from './districts/creekpath.js';
 import {hillStarts} from './districts/hillpath.js';
+import {plazaStarts,resumePlaza} from './districts/wangwalk.js';
 import {exhibitStarts} from './districts/transfer.js';
 import {marketWalkStarts} from './districts/bangsan.js';
 import {studioStarts} from './districts/songpa.js';
@@ -42,7 +43,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
-],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,...venueStarts(4)],5:[...wildStarts(5),...marketWalkStarts,...exhibitStarts(0),sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
+],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,...venueStarts(4)],5:[...wildStarts(5),...marketWalkStarts,...exhibitStarts(0),...plazaStarts,sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
   ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
@@ -197,6 +198,7 @@ export function realAtlas(ctx){
         const [x,z]=entry.points[step-1],[a,b]=entry.points[step];
         saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step,pottery}
       }
+      saved=resumePlaza(entry,saved);
       space=await createSeoul(ctx,data.points,i,saved);
       if(ticket!==request||button&&!button.isConnected){space.dispose();return}
       navigation(ctx,space,data,i,entry,map,saved,boarding);

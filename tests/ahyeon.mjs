@@ -25,7 +25,7 @@ for(let i=0;i<=10;i++){
   assert(!obstructed(world,x,z));assert(distance(x,z)>1.2)
 }
 const stalls=[],signs=new Set();
-const k=new Proxy({stalls,awnings:[],sign:title=>signs.add(title)},{get:(p,key)=>p[key]||(()=>{})});
+const k=new Proxy({stalls,awnings:[],rainSources:[],sign:title=>signs.add(title)},{get:(p,key)=>p[key]||(()=>{})});
 for(const f of plots){
   const close=slice(world,f.cx-12,f.cz-12,24);
   assert(obstructed(close,f.cx,f.cz));assert(!obstructed(close,...shopExit(f)));
@@ -52,4 +52,5 @@ for(const [a,b,angle,w,d] of [stage,...stands]){
 for(const p of [[2331.26,3734.12],[4048.62,3465.47],[4985.46,3012.29]]){
   assert(distance(...p)<.07);assert(!obstructed(world,...p));assert.deepEqual(clearStage(...p),p)
 }
+assert(k.rainSources.length>0&&k.rainSources.every(row=>row.length===7&&row.every(Number.isFinite)));
 console.log('PASS',plots.length,'plots,',stalls.length,'vendors,',signs.size,'signs, 3 starts,',stands.length,'stands and stage inside Red Road')

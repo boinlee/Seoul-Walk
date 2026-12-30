@@ -51,7 +51,7 @@ for(let from=0;from<points.length;from++)for(let to=0;to<points.length;to++){
   const restored=restoreRoute(courses,{id:trip.id,from});
   assert.deepEqual(wayStops(restored),wayStops(trip))
 }
-for(const [from,id] of [...trails.flatMap(([key,from])=>[[from,key],[from,key+'back']]),[7,'cinemawalk'],[1,'cinemawalkback'],[8,'airmail'],[8,'airmailback'],[8,'railwalk'],[8,'railwalkback'],[2,'lanterns'],[2,'lanternsback'],[7,'wausan'],[7,'wausanback'],[7,'hillwalk'],[7,'hillwalkback'],[5,'platform'],[5,'platformback'],[8,'aquarium'],[8,'aquariumback'],[5,'bangsan'],[5,'bangsanback'],[1,'saemunan'],[1,'saemunanback'],[1,'donuimun'],[7,'sinchon'],[7,'sinchonback'],[7,'yeonnam'],[7,'yeonnamback'],[8,'yeonmu'],[8,'yeonmuback'],[9,'hanwalk'],[9,'hanwalkback'],[8,'eastramble'],[9,'eastrambleback'],[8,'ilgam'],[8,'ilgamback'],[8,'jungnang'],[8,'jungnangback'],[8,'forest'],[8,'forestback']])
+for(const [from,id] of [...trails.flatMap(([key,from])=>[[from,key],[from,key+'back']]),[7,'cinemawalk'],[1,'cinemawalkback'],[8,'airmail'],[8,'airmailback'],[8,'railwalk'],[8,'railwalkback'],[2,'lanterns'],[2,'lanternsback'],[7,'wausan'],[7,'wausanback'],[7,'hillwalk'],[7,'hillwalkback'],[5,'wangwalk'],[5,'wangwalkback'],[5,'platform'],[5,'platformback'],[8,'aquarium'],[8,'aquariumback'],[5,'bangsan'],[5,'bangsanback'],[1,'saemunan'],[1,'saemunanback'],[1,'donuimun'],[7,'sinchon'],[7,'sinchonback'],[7,'yeonnam'],[7,'yeonnamback'],[8,'yeonmu'],[8,'yeonmuback'],[9,'hanwalk'],[9,'hanwalkback'],[8,'eastramble'],[9,'eastrambleback'],[8,'ilgam'],[8,'ilgamback'],[8,'jungnang'],[8,'jungnangback'],[8,'forest'],[8,'forestback']])
   check(restoreRoute(courses,{from,id}));
 assert(places.has('을지 활판소')&&places.has('서울역사박물관 앞')&&places.has('자양 온실'));
 assert.deepEqual(wayStops({bike:true}),[]);assert.deepEqual(wayStops({local:true}),[]);
@@ -60,4 +60,4 @@ assert.equal(outward.length,57);
 assert.deepEqual(wayStops(connect(courses,9,7)).map(s=>s.pin.title),outward.reverse());
 assert.equal(places.size,87);
 assert.deepEqual(failures,[]);
-console.log('PASS 90 ordered city pairs and 45 local walks,',places.size,'stops,',unique.size,'distinct branches');
+console.log('PASS 90 ordered city pairs and 47 local walks,',places.size,'stops,',unique.size,'distinct branches');

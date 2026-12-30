@@ -35,10 +35,12 @@ export function footlights(scene){
   const group=new T.Group();scene.add(group);group.add(flag,path);
   const shape=new T.Object3D(),samples=[];
   let active,renderedStep;
-  function setup(route){
+  function setup(route,plaza){
     active=route;renderedStep=undefined;samples.length=0;
     const {points,remaining}=route;
-    for(let i=points.length-1,d=1.86;i>0;i--){
+    // A city course can span 24 km. Only stamp the 104 m plaza section.
+    const end=plaza?.end??points.length-1;
+    for(let i=end,d=remaining[end]+1.86;i>(plaza?.start??0);i--){
       const [a,b]=points[i-1],[x,z]=points[i],yaw=Math.atan2(a-x,b-z);
       for(;d<remaining[i-1];d+=2.83){
         const t=(d-remaining[i])/(remaining[i-1]-remaining[i]);
@@ -49,16 +51,17 @@ export function footlights(scene){
     }
   }
   return {
-    update(route,step,pos,t,hidden){
-      group.visible=!!route?.local&&!hidden;
+    update(route,step,pos,t,hidden,plaza){
+      group.visible=!!(route?.local||plaza)&&!hidden;
       if(!group.visible)return;
-      if(route!==active)setup(route);
+      if(route!==active)setup(route,plaza);
+      flag.visible=!!route.local||plaza.end===route.points.length-1;
       const [x,z]=route.points.at(-1);
       const dist=Math.hypot(x-pos.x,z-pos.z),size=Math.min(2.46,.85+dist*.048);
       flag.scale.setScalar(size);flag.position.set(x,1.87+size*.42+.11*Math.sin(t*3),z);
       const [a,b]=route.points[step],remaining=route.remaining[step]+Math.hypot(a-pos.x,b-pos.z);
       // Refresh only when the visible span changes.
-      const index=Math.floor((remaining-1.86-.78)/2.83);
+      const index=Math.floor((remaining-(plaza?route.remaining[plaza.end]:0)-1.86-.78)/2.83);
       if(renderedStep===index)return;
       renderedStep=index;path.count=0;
       for(let j=Math.min(index,samples.length-1);j>=0&&path.count<32;j--){

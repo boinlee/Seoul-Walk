@@ -20,7 +20,7 @@ fs.mkdirSync(dir,{recursive:true});
  assert.equal(await p.locator('.destination option').count(),10);
  await select(9);await shot('plan');
  assert.equal(await p.locator('.tripPath').innerText(),route);
- assert.match(await p.locator('.depart').innerText(),/23.65 km/);
+ assert.match(await p.locator('.depart').innerText(),/23.60 km/);
  await select('');assert(await p.locator('.depart').isHidden());
  await start(9);await select(7);assert.equal(await p.locator('.tripPath').innerText(),route.split(' → ').reverse().join(' → '));
  await start(7);await select(9);await p.setViewportSize(wide);await shot('landscape');
@@ -44,6 +44,6 @@ fs.mkdirSync(dir,{recursive:true});
  await name('안내 종료');assert(!(await diary()).realLast.id);assert.deepEqual((await diary()).realCourses,[]);
  await tap('#openMap');await start(2);await select(5);await tap('.depart');await p.waitForSelector('#trail');
  assert.equal((await diary()).realLast.id,'2-5');
- assert.deepEqual(errors,[]);console.log('PASS · 23.65 km preview, reverse, walk, restore, cancel, direct route',url)
+ assert.deepEqual(errors,[]);console.log('PASS · 23.60 km preview, reverse, walk, restore, cancel, direct route',url)
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

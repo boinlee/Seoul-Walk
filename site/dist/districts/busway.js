@@ -37,6 +37,22 @@ export function vehiclePose(road,d,offset=0,base=3.4){
   const yaw=atan2(u-a,v-b);
   return {x:x-offset*Math.cos(yaw),z:z+offset*Math.sin(yaw),yaw}
 }
+// Vehicle-local axes, metres and seconds. Brake before a walker steps off
+// the kerb. Sidewalk traffic parallel to the lane must not stop a whole road.
+export function yieldSpeed(speed,along,side,forward,lateral,half){
+  if(along<=0)return speed;
+  const gap=abs(side)-2.35;
+  let time=0;
+  if(gap>0){
+    const closing=side>0?-lateral:lateral;
+    if(closing<.35||gap>closing*.89)return speed;
+    time=gap/closing;
+    // A vehicle that will have cleared the walker by then can continue.
+    if(speed*time>along+forward*time+half+1.65)return speed
+  }
+  const clear=max(0,along+min(0,forward*time)-half-2.87);
+  return min(speed,Math.sqrt(10*clear),clear*1.29)
+}
 export function visibleRoads(x,z,radius){
   const nearby=new Map();
   for(const {road,s} of grid.get(floor(x/cell)*128+floor(z/cell))||[]){

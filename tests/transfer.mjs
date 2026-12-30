@@ -20,9 +20,11 @@ for(const [key,row] of walls){
   for(const item of row.stores){assert(item.item&&item.caption);names.push(item.name)}
 }
 assert.equal(walls.size,fronts.length);assert.equal(new Set(names).size,names.length);
-assert.equal(names.length,240);
+assert.equal(names.length,254);
+assert.equal(names.filter(n=>n==='꽃열차 화원').length,1);
+assert.equal(fronts.filter(f=>f[0]===6283100).reduce((v,f)=>v+f[3],0),14);
 let checks=0;
-for(const [id,from,to,len] of [['platform',5,8,2920.98],['aquarium',8,9,2951.07]]){
+for(const [id,from,to,len] of [['platform',5,8,2873.16],['aquarium',8,9,2951.07]]){
   const forward=restoreRoute(courses,{id,from}),back=restoreRoute(courses,{id:id+'back',from});
   assert.deepEqual([...forward.points].reverse(),back.points);
   assert(Math.abs(forward.length-len)<.01);

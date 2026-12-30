@@ -27,7 +27,7 @@ function post(k,stop){
     const q=face(k,x,z,angle+s*Math.PI/2);
     q.box(0,1.352,.09,.458,1.239,.029,cream);
     if(metro){
-      q.sign(stop.line2?stop.station:'지하철',0,3.12,.116,.693,.352,'#125b5e','#fffadb');
+      q.sign(stop.station||'지하철',0,3.12,.116,.693,.352,'#125b5e','#fffadb');
       q.sign(name,0,2.622,.116,.603,.625,'#ffce62','#213546');
       q.sign('출구',0,2.216,.116,.628,.261,'#125b5e','#fffadb')
     }else{

@@ -34,7 +34,8 @@ export function platformShop(k,f,s,angle,owns,occupied){
     }
     p.box(0,5.641,.186,w+.055,.145,.569,iron);
     if((n+zone)%3===0)strand(k,p.point(-w*.46,5.641,.542),p.point(w*.46,5.641,.542),.731,10,[0xffab66,0xffda93,0xadffea],.074);
-    if(zone===0){
+    if(f.id===6283100)flowerGallery(k,p,w,n,stock.item);
+    else if(zone===0){
       const u=-w*.375;
       p.rod([u,4.267,.32],[u,4.267,.415],.482,brass);
       p.rod([u,4.267,.414],[u,4.267,.468],.393,cream,true);
@@ -43,4 +44,40 @@ export function platformShop(k,f,s,angle,owns,occupied){
     }
   }
   return true
+}
+
+// Centras, across the forecourt from the steam train. A brass flower
+// frieze ties the five separate walls together above the shop signs.
+function flowerGallery(k,p,w,n,item){
+  const frame=0x215456,petal=[0xff9785,0xffb6bf,0xffcb56,0xffefc1,0xf995ab][n%5];
+  p.box(0,5.94,.04,w,.586,.193,frame);
+  p.box(0,6.27,.118,w,.098,.416,brass);
+  p.box(0,5.623,.565,w,.055,.1,0xffdfa1,0,0,0,true);
+  for(const s of [-1,1]){
+    p.box(s*w*.486,4.72,.226,.108,2.976,.24,brass);
+    p.rod([s*w*.486,4.912,.215],[s*w*.486,5.57,.762],.044,frame);
+    p.box(s*w*.284,5.922,.156,w*.291,.047,.057,brass)
+  }
+  for(let j=0;j<7;j++){
+    const a=j*2*Math.PI/7;
+    p.ball(.353*Math.cos(a),5.949+.343*Math.sin(a),.362,.174,.177,.104,petal,true)
+  }
+  p.rod([0,5.951,.329],[0,5.951,.499],.222,0xffde67,true);
+  p.glow(0,5.931,.561,2.269,petal);
+  if(item!=='flower'){
+    if(n%2===0)p.sign('상왕십리  ·  꽃길',0,3.592,.335,2.85,.363,'#1b4a4a','#ffedba',true);
+    return
+  }
+  for(const side of [-1,1]){
+    const u=side*w*.29;
+    p.box(u,.251,.946,w*.311,.493,.646,frame);
+    p.box(u,.462,.95,w*.32,.086,.682,brass);
+    for(let j=0;j<18;j++){
+      const dx=(j%6-2.5)*w*.047,h=.7+(17-j)*.021+.13*Math.sin(j*3.6),v=.75+.191*Math.floor(j/6);
+      p.rod([u+dx,.482,v],[u+dx,h,v],.018,0x589756);
+      k.bud(...p.point(u+dx-.052,h-.108,v),.089,.116,.086,0x7b9c41);
+      k.bud(...p.point(u+dx,h,v),.096,.116,.091,[petal,0xffb563,0xffeedd,0xff738d][j%4],true)
+    }
+    p.wall(u,.846,w*.31,.832,1.04)
+  }
 }

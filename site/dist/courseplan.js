@@ -1,3 +1,4 @@
+import {plazaWalk,clockEnd,exitEnd} from './districts/wangwalk.js';
 import {wildWalk,foot,fork} from './districts/wildpath.js';
 import {guidedFilm,filmWalk,westGate,eastGate} from './districts/filmwalk.js';
 import {lakeTrail} from './districts/ilgam-data.js';
@@ -76,6 +77,7 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  if(saved.from===5&&/^wangwalk(back)?$/.test(saved.id))return plazaWalk(courses,saved.id==='wangwalkback',unpack);
   if(/^(platform|aquarium)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
   if(saved.from===5&&['bangsan','bangsanback'].includes(saved.id))return marketWalk(saved.id==='bangsanback');
   if(/^(hanwalk|eastramble)(back)?$/.test(saved.id))return jamsilWalk(courses,saved.id,saved.from);
@@ -119,6 +121,8 @@ export function onward(data,x,z){
   const link=(district,...ids)=>{
     for(const id of ids)local.push(restoreRoute(data.courses,{from:district,id}))
   };
+  if(near(clockEnd))link(5,'wangwalk');
+  if(near(exitEnd))link(5,'wangwalkback');
   if(near(ttukseom))link(8,'forest','jungnangback','railwalk');
   if(from===5)link(5,'pildong');
   if(near(foot)){link(3,'wildwalk','wildnorth');link(5,'pildongback')}

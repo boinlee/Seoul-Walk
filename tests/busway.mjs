@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {streets,vehiclePose,visibleRoads,boardAt,callsAlongRiver,laterStops} from '../site/dist/districts/busway.js';
+import {yieldSpeed,streets,vehiclePose,visibleRoads,boardAt,callsAlongRiver,laterStops} from '../site/dist/districts/busway.js';
 import {decode,slice,obstructed,lineDistance} from '../site/dist/districts/geography.js';
 import {marketLayer} from '../site/dist/districts/marketplots.js';
 import {indexTransit} from '../site/dist/districts/transit.js';
@@ -49,3 +49,24 @@ for(const road of streets){
   }
 }
 console.log('PASS',streets.length,'roads,',Math.floor(metres),'directed metres,',trips,'bus rides,',samples,'road checks')
+
+for(const half of [2.34,4.93])for(const side of [-1,1]){
+  const speed=12;
+  assert.equal(yieldSpeed(speed,9,side*4,4,0,half),speed); // parallel
+  assert.equal(yieldSpeed(speed,9,side*4,0,side*4,half),speed); // leaving
+  assert.equal(yieldSpeed(speed,-7,0,0,0,half),speed); // behind
+  assert(yieldSpeed(speed,14,side*4,0,-side*4,half)<speed); // approaching
+  assert.equal(yieldSpeed(speed,half+2,0,0,0,half),0);
+  for(const dt of [1/60,.08]){
+    let d=17,v=speed;
+    for(let t=0;t<4;t+=dt){
+      const here=side*Math.max(0,6-t*4);
+      v=yieldSpeed(Math.min(speed,v+3.91*dt),d,here,0,-side*4,half);
+      d-=v*dt;
+      assert(d>half+2.86)
+    }
+    assert(v<.25);
+    assert(yieldSpeed(v+.3,d,side*4,0,side*4,half)>v)
+  }
+}
+console.log('PASS pedestrian approach, stop and restart on both sides, bus and car');

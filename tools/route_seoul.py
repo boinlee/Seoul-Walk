@@ -1,12 +1,12 @@
 """Choose starting points on the connected OSM street graph and bake walking courses.
-Routes are for the game, not for physical navigation. The game has no traffic.
+Routes are for the game, not for physical navigation. Moving traffic is decorative.
 """
 import sys, json, math
 from collections import Counter
 from pathlib import Path
 import networkx as nx
 from shapely.geometry import LineString
-from barriers import clear
+from barriers import clear, decode
 from pack_seoul import WIDTH,DEPTH,OUTPUT,write,PATH,MAJOR,quantize
 
 # Targets in metres relative to (126.9,37.59). Snap to a connected OSM vertex.
@@ -23,6 +23,36 @@ TARGETS=[
  (17860,8866,'석촌호수','송파나루길',2.7)
 ]
 PAIRS=[(0,4),(4,2),(2,5),(7,6),(8,9),(0,1),(1,2),(5,3),(7,1),(5,8),(3,6),(4,5)]
+
+def plaza(line, graph):
+    """Cross Wangsimni Square on four mapped crosswalks.
+
+    The OSM graph has a break on the paved refuge between each pair of
+    crossings. A shortest path via shared nodes turns into the traffic lanes
+    midway. Keep the ten anchors so a saved step outside the plaza is stable.
+    """
+    walk = [(11953.9,3159.3),(11956.9,3162.8),(11959,3165.3),
+            (11962.8,3167.9),(11965.6,3170.3),(11984.4,3183),
+            (11988.1,3189),(11988,3210.4),(11991.4,3214),(12001.9,3214.4)]
+    points = list(decode(line))
+    first, last = points.index(walk[0]), points.index(walk[-1])
+    if last-first+1 != len(walk):
+        raise ValueError('Wangsimni route changed, review saved indices')
+    original = LineString(points[first:last+1])
+    nodes = [p for p in graph if 11952<p[0]<12003 and 3158<p[1]<3216]
+    for i,j in [(0,2),(3,5),(6,7),(8,9)]:
+        # Reject a future snapshot if the footway moves away from the pins.
+        trace = LineString(walk[i:j+1])
+        a,b = (min(nodes,key=lambda p:math.dist(p,q)) for q in (walk[i],walk[j]))
+        actual = nx.shortest_path(graph,a,b,weight='w')
+        if (not all(graph[u][v]['kind']=='footway' for u,v in zip(actual,actual[1:]))
+                or LineString(actual).hausdorff_distance(trace)>.24):
+            raise ValueError('Wangsimni crossing moved')
+    if not clear(LineString(walk), .58):
+        raise ValueError('Obstructed plaza')
+    points[first:last+1] = walk
+    return quantize(points), LineString(walk).length-original.length
+
 
 def main(src):
     graph=nx.Graph()
@@ -64,7 +94,11 @@ def main(src):
             graph.remove_edges_from(bad)
         route=LineString(path)
         names=Counter(graph[a][b]['name'] for a,b in zip(path,path[1:]) if graph[a][b]['name'])
-        courses.append([i,j,round(route.length),quantize(route.simplify(.04).coords)])
-        print(i,j,round(route.length),names.most_common(3))
+        line, change = quantize(route.simplify(.04).coords), 0
+        if (i,j)==(5,8):
+            line, change = plaza(line, graph)
+        length = round(route.length+change)
+        courses.append([i,j,length,line])
+        print(i,j,length,names.most_common(3))
     write(OUTPUT/'courses.json',dict(points=starts,courses=courses))
 if __name__=='__main__':main(sys.argv[1])

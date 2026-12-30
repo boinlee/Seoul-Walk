@@ -1,3 +1,4 @@
+import {plazaLights} from './plazalights.js';
 import {streetWindow,pageDisplays} from './bookloom.js';
 import {eveningMarket,marketSpace} from './sunsetmarket.js';
 import {forestScenes} from './wildart.js';
@@ -316,11 +317,13 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     if(occupied.some(([a,b])=>hypot(x-a,z-b)<4.04))continue;
     catGallery(k,...v);occupied.push([x,z])
   }
+  const square=X<12005&&X+width>11948&&Z<3219&&Z+width>3156;
+  if(square)plazaLights(k,owns,occupied);
   roadsideTransit(k,transit,owns,features,roads,occupied);
   seoulForest(k,features,roads,owns,occupied);
   woodland(k,features,roads,owns,occupied);
   const crossings=transit.filter(s=>s.parts),stops=transit.filter(s=>!s.parts);
-  const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(f.length>16?2.89:f.length>9?2.41:2.08)));
+  const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(square?4.17:f.length>16?2.89:f.length>9?2.41:2.08)));
   const vendors=X>2020&&X<2830&&Z>4400&&Z<5110?features.map(mapoDoor).filter(Boolean):
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];

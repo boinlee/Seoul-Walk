@@ -2,7 +2,7 @@
 // the current view neighbourhood own a mesh. The walking mesh stays free.
 import * as T from 'three';
 import {makeKit} from './kit.js';
-import {vehiclePose,visibleRoads} from './busway.js';
+import {vehiclePose,visibleRoads,yieldSpeed} from './busway.js';
 const {sin,cos,min,max,floor,abs,hypot,PI}=Math;
 const tire=0x292533,glass=0x384157,silver=0xd1c6b2,cream=0xfff1c8,white=0xfff9cc;
 const paint=[0x2670bc,0x57a143,0xed702f,0xf4ebd7,0x42776e,0x7a5263];
@@ -163,9 +163,14 @@ function makeVehicle(scene,kind,cache){
 export function traffic(scene,touch){
   const flows=new Map(),pool=[],cache=new Map();
   const limit=touch?9:13,radius=touch?87:106;
-  let previous=0;
+  let previous=0,px,pz;
   function update(t,night,position,cam,ride){
     const {x,z}=position,dt=min(.08,max(0,t-previous));previous=t;
+    // Estimate the walker's velocity from the last rendered step. A camera
+    // jump, a return from a shop or a long pause is not a crossing.
+    const moving=dt>.001&&hypot(x-px,z-pz)<dt*16;
+    const vx=moving?(x-px)/dt:0,vz=moving?(z-pz)/dt:0;
+    px=x;pz=z;
     const roads=visibleRoads(x,z,radius+6),jobs=[];
     for(const road of flows.keys())if(!roads.has(road))flows.delete(road);
     for(const [road,{d,dist}] of roads){
@@ -184,9 +189,8 @@ export function traffic(scene,touch){
         const dx=x-q.x,dz=z-q.z,s=sin(q.yaw),c=cos(q.yaw),gap=hypot(dx,dz);
         if(gap>radius)continue;
         const along=dx*s+dz*c,across=abs(dx*c-dz*s),half=kind<2?4.93:2.34;
-        if(!ride&&dist<8&&across<2.35&&along>0){
-          const clear=max(0,along-half-2.87);
-          target=min(target,Math.sqrt(10*clear),clear*1.29)
+        if(!ride&&dist<14&&along>0&&along<42){
+          target=yieldSpeed(target,along,dx*c-dz*s,vx*s+vz*c,vx*c-vz*s,half)
         }
         const cx=cam.position.x-q.x,cz=cam.position.z-q.z;
         if((abs(along)<half+1.64&&across<1.924)||

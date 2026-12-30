@@ -29,6 +29,8 @@ export function indexTransit({walks,stops}){
     // Entrance node 3404991268 belongs to the station building.
     if(type===2&&[59362,59342,58446,58498,58919,59141,58798,59075].includes(u)&&v>26000&&v<27500)pt.station='서대문역';
     if(type===2&&[22352,22932,23842,24185,21103,21310,20034].includes(u)&&v>34500&&v<37500)pt.station='홍대입구역';
+    if(type===2&&[113775,114090,114759].includes(u)&&v>28000&&v<28500)pt.station='상왕십리역';
+    if(type===2&&[120140,119349,119597,119196,120280,119631,120044,119164].includes(u)&&v>31400&&v<32600)pt.station='왕십리역';
     if(type===2&&u===63008&&v===53654)pt.station='남영역';
     record(pt,pt.x-7,pt.z-7,pt.x+7,pt.z+7)
   }

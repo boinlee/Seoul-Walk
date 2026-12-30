@@ -19,7 +19,7 @@ const course=segments(unpack(read('courses').courses.find(([a,b])=>a===7&&b===6)
 const near=(x,z)=>slice(fs,x-9,z-9,18);
 const distance=(x,z)=>Math.min(...course.map(s=>lineDistance(x,z,s)));
 const stalls=[],signs=new Set();
-const k=new Proxy({stalls,awnings:[],sign:title=>signs.add(title)},{get:(p,key)=>p[key]||(()=>{})});
+const k=new Proxy({stalls,awnings:[],rainSources:[],sign:title=>signs.add(title)},{get:(p,key)=>p[key]||(()=>{})});
 assert.equal(shops.length,mapoRows.length);
 for(const f of shops){
   const around=near(f.cx,f.cz);
@@ -55,4 +55,5 @@ for(let i=0;i<100;i++){
   assert(stageView(x,z));assert(!obstructed(near(x,z),x,z))
 }
 assert(obstructed(near(...floatingStage),...floatingStage));
+assert(k.rainSources.length>0&&k.rainSources.every(row=>row.length===7&&row.every(Number.isFinite)));
 console.log('PASS',shops.length,'shops,',picnics.length,'park sites,',stalls.length,'merchants,',signs.size,'signs, 6 trailheads, stage and shoreline')
