@@ -1,3 +1,4 @@
+import {pondGifts} from './pondgifts.js';
 import {openFair} from './redcollect.js';
 import {souvenir} from './marketsouvenir.js';
 import {brewTea} from './fieldbook.js';
@@ -9,7 +10,7 @@ import {chooseFrame} from './filmprint.js';
 // One reusable character per stall type. Moving between streamed blocks
 // must never keep the retired kits or their sign textures alive.
 import {person} from '../people.js';
-import {btn,el,collect,diary,openCinema,openCreekCard} from '../journey.js';
+import {btn,el,collect,diary,fishStudio,openCinema,openCreekCard} from '../journey.js';
 
 const booths=[
   ['붕어빵','미소','틀을 막 열었어요. 꼬리 쪽이 제일 바삭해요. 어떤 걸로 드릴까요?',
@@ -145,7 +146,7 @@ export function streetMarket(ctx,space,pause){
   function greet(stall){
     pause();
     if(stall.fair)return openFair(ctx,space,stall,pose);
-    const [name,merchant,intro,...choices]=booths[stall.kind];
+    const [name,merchant,intro,...choices]=pondGifts[stall.title]??booths[stall.kind];
     const place=stall.title||space.road||name+' 노점';
     const panel=ctx.modal(merchant,'dialog',stall.title||place+' · '+name);
     if(stall.store?.key==='photostudio'){
@@ -222,6 +223,19 @@ export function streetMarket(ctx,space,pause){
     // Ignore the cart's own footprint, but never talk through a shop wall.
     for(let j=.15;j<.86;j+=.15){
       if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
+    }
+    if(s.fishpaint){
+      space.stall={title:s.title,label:'금붕어 색칠하기',open:()=>{
+        pause();
+        fishStudio(ctx,({spot:[x,z],name,target})=>{
+          const path=space.planTo({x,z,title:name,range:1.05,aim:target});
+          if(!path){ctx.toast('내 주변 지도에서 하늘 연못을 찾아보세요.');return}
+          ctx.close();space.walkTo(path,true)
+        })
+      }};return
+    }
+    if(pondGifts[s.title]){
+      space.stall={title:s.title,label:pondGifts[s.title][0]+' 구경하기',open:()=>greet(s)};return
     }
     if(s.cinema){
       space.stall={title:s.title,label:'별밤극장 포스터 고르기',open:()=>{pause();openCinema(ctx)}};return

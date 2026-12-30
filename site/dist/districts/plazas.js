@@ -1,3 +1,5 @@
+import {fishCard} from './fishprint.js';
+import {pondStand,roofBadge,workshop} from './pondlane.js';
 import {potteryClear} from './ceramics.js';
 import {keepClear} from './transfer.js';
 import {forecourt} from './historyplots.js';
@@ -13,7 +15,7 @@ import {lawnSpace} from './yeouido.js';
 // well back from the mapped walking lanes and never replace a footprint.
 import {audience} from './redroad.js';
 import {underpass} from './namyeong.js';
-import {face,wood,cream,cafeSet,planter,strand} from './streets.js';
+import {face,wood,cream,brass,cafeSet,planter,strand} from './streets.js';
 import {nearest,obstructed,lineDistance,contains} from './geography.js';
 
 const titles=[
@@ -52,13 +54,17 @@ function print(p,x,y,z,j,w){
   p.box(x,y-h*.301,z+.11,w*.87,h*.179,.019,j%2?0xd79d73:0x417776)
 }
 export function stall(k,x,z,a,theme,variant,seed){
+  const nearPond=pondStand(x,z);
+  if(nearPond)variant=nearPond[3];
   const block=(Math.floor(x/21)+2*Math.floor(z/21)+[2,0,1][variant])%4;
   const series=(Math.floor(x/8)+Math.floor(z/13)*3+seed)%4;
   const local=x>15368&&x<15731&&z>5220&&z<5653?['일감호 시집','가오리연 그림','달토끼 찻잔']:
     x>14830&&x<16220&&z>5400&&z<5970?(x<15457?['화양동 문고','대학가 엽서','캠퍼스 그릇']:['자양 헌책','별빛 사진전','물결 도예']):titles[theme];
-  const title=block?alternatives[variant][block-1+series*3]:local[variant];
-  const p=face(k,x,z,a),color=colors[(seed+variant)%4];
-  const shade=['#28524c','#883938','#394f69','#835327'][(seed+variant)%4];
+  const title=nearPond?nearPond[2]:block?alternatives[variant][block-1+series*3]:local[variant];
+  const tint=nearPond?.[4]??(seed+variant)%4;
+  const p=face(k,x,z,a),color=colors[tint];
+  if(nearPond)roofBadge(p,variant,color);
+  const shade=['#28524c','#883938','#394f69','#835327'][tint];
   // Give each approach a working display, including narrow side views.
   for(const side of [-1,1]){
     const [u,,v0]=p.point(side*2.34,0,0);
@@ -129,6 +135,19 @@ export function stall(k,x,z,a,theme,variant,seed){
   for(let j=0;j<3;j++)p.box(0,.28+j*.222,1.178,4.392,.037,.027,0xedbd75);
   for(let j=-2;j<=2;j++){
     const u=j*.844;
+    if(title===workshop){
+      // Keep a sightline to the seller between the easels, even in the rain.
+      if(!j)continue;
+      const hue=(j+3)%3;
+      for(const side of [-1,1]){
+        const q=side===1?p:back;
+        q.box(u,1.42,1.011,.738,.674,.067,brass);
+        k.sign('금붕어 그림 '+hue,...q.point(u,1.424,1.052),.688,.617,a+(side===1?0:Math.PI),null,null,true,(g,w,h)=>{
+          const c=document.createElement('canvas');fishCard(c,{ink:hue,name:''});g.drawImage(c,0,0,w,h)
+        })
+      }
+      continue
+    }
     if(j){
       print(back,u,1.514,1.088,seed+j,.576);
       print(p,u,1.514,-1.013,seed+j,.576)
@@ -150,7 +169,7 @@ export function stall(k,x,z,a,theme,variant,seed){
   k.pool(x,z,a,8.2,7.4,0xf8b55e);
   p.wall(0,0,4.87,2.54,3.08);
   const counters=[-1,1].map(side=>[x+side*4.12*Math.sin(a),z+side*4.12*Math.cos(a)]);
-  k.stalls.push({x,z,kind:variant+4,title,counters,wall:k.walls.at(-1)})
+  k.stalls.push({x,z,kind:variant+4,title,fishpaint:title===workshop,counters,wall:k.walls.at(-1)})
 }
 function terrace(k,x,z,a,seed){
   const p=face(k,x,z,a);

@@ -1,3 +1,5 @@
+import {diary} from '../journey.js';
+import {inks,fishPrint} from './fishprint.js';
 import * as T from 'three';
 import {paintedModel,lakeSurface,rng,TAU} from './waterfront.js';
 import {exhibits,ribs,tunnelPoint,tunnelAngle} from './transfer.js';
@@ -35,9 +37,17 @@ function veil(color,sign){
   });
   return new T.Mesh(geo,mat)
 }
-function goldfish(color){
+function goldfish(color,crowned=false){
   const fish=paintedModel(p=>{
     const oval=(x,y,z,a,b,c,t,lit=false)=>p.add(new T.SphereGeometry(1,26,15).scale(a,b,c),t,x,y,z,lit);
+    if(crowned){
+      p.box(.548,1.018,0,.826,.141,.372,0xffb528,true);
+      for(const d of [-1,0,1]){
+        const x=.548+d*.368,y=d?1.35:1.542;
+        p.tube([.548+d*.264,1.025,0],[x,y,0],.181,0xffc43a,true,.054);
+        p.oval(x,y,0,.084,.084,.084,cream,true)
+      }
+    }
     oval(0,0,0,1.498,.894,.74,0xffefd8,true);
     oval(.79,.186,0,.741,.693,.66,color,true);
     oval(-.523,.144,0,.809,.724,.677,color,true);
@@ -127,6 +137,22 @@ function pond(k,e){
     const fish=goldfish(tint);fish.scale.setScalar([1.253,.844,.681,.547][i]);
     scene.add(fish);return fish
   });
+  // The maker and the pool may be in different streamed blocks. The
+  // journal is the single source of truth after recolouring or returning.
+  let oldInk,guest;
+  function syncGuest(){
+    const ink=fishPrint(diary)?.ink;
+    if(oldInk===ink)return;
+    oldInk=ink;
+    if(guest){
+      guest.removeFromParent();
+      guest.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
+      guest=null
+    }
+    if(ink!==undefined){
+      guest=goldfish(inks[ink][1],true);guest.scale.setScalar(.963);scene.add(guest)
+    }
+  }
   const bubbles=new T.InstancedMesh(new T.TorusGeometry(1,.054,4,16),new T.MeshBasicMaterial({color:0xa0fafa}),68);
   const grains=new T.InstancedMesh(new T.IcosahedronGeometry(.088,0),new T.MeshBasicMaterial({color:0xfff6bf}),24);
   const seeds=Array.from({length:68},()=>[rand(-6.87,6.87),rand(-2,3),rand(0,1),rand(.058,.245)]);
@@ -135,6 +161,15 @@ function pond(k,e){
   k.tick(t=>{
     const dt=t-(k.showtime??-100);
     const feed=dt>0&&dt<11?Math.min(1,dt*.78,(11-dt)*.586):0;
+    syncGuest();
+    if(guest){
+      const u=t*.551;
+      guest.position.set(4.022*sin(u)*(1-feed),6.986+.387*cos(2*u)-feed*2.228,2.712+.488*cos(u)+feed*1.226);
+      guest.rotation.set(0,(1-feed)*Math.atan2(.488*sin(u),4.022*cos(u))-.136*feed,.142*sin(3*u),'YXZ');
+      guest.userData.swim(t*3.16)
+    }
+    const spread=guest?[3.355,3.197,3.969,3.508]:[2.486,2.073,3.43,2.151];
+    const heights=guest?[6.784,3.129,2.33,7.583]:[5.343,3.421,2.43,7.383];
     for(const [i,fish] of school.entries()){
       const phase=t*(.439+.043*i)+i*1.777;
       const radius=4.506+.52*sin(i*3.64);
@@ -143,8 +178,8 @@ function pond(k,e){
       const baseline=Math.atan2(1.851*sin(phase),radius*cos(phase));
       const face=side>0?-2.933:-.219;
       const turn=Math.atan2(sin(face-baseline),cos(face-baseline));
-      u+=feed*(side*([2.486,2.073,3.43,2.151][i]+.377*sin(t*2))-u);
-      h+=feed*([5.343,3.421,2.43,7.383][i]+.451*sin(t*2+i)-h);
+      u+=feed*(side*(spread[i]+.377*sin(t*2))-u);
+      h+=feed*(heights[i]+.451*sin(t*2+i)-h);
       fish.position.set(u,h,v+feed*(1.373-v));
       fish.rotation.set(.091*sin(phase),baseline+turn*feed,.142*cos(phase*3+i)+feed*.205*sin(t*2+i),'YXZ');
       fish.userData.swim(t*3.4+i)

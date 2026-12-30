@@ -1,3 +1,4 @@
+import {inks,fishPrint,fishCard} from './districts/fishprint.js';
 import {posterNames,poster,cinemaName} from './districts/marquee.js';
 import {countMarks,stampSheet,fairTitle} from './districts/redfair.js';
 import {tickets,flavours,ticket,punched} from './districts/breadpass.js';
@@ -53,6 +54,42 @@ function image(src,alt){
 }
 function download(src,name,parent){
   const link=el('a','기기에 저장','main');link.href=src;link.download=name;parent.append(link);return link
+}
+const fishLabel='하늘 연못의 금붕어';
+export function fishStudio({modal,toast},walk,back){
+  const stored=fishPrint(diary),draft={ink:stored?.ink??0,name:stored?.name??''};
+  const panel=modal('금붕어 그림방','folio',back?'하늘 연못에서 헤엄치는 나의 금붕어예요.':'우진  ·  물감과 이름을 골라 봐요. 연못에서 작은 왕관을 찾으면 돼요.');
+  const body=el('div','','folioDesk posterDesk fishDesk'),canvas=el('canvas'),choices=el('div'),row=el('div','','row');
+  body.append(canvas,choices);panel.append(body);canvas.setAttribute('aria-label','왕관을 쓴 금붕어 엽서');
+  if(back){
+    fishCard(canvas,stored);
+    choices.append(row);download(canvas.toDataURL('image/png'),'하늘-연못-금붕어.png',row);btn('수첩으로',back,row);return
+  }
+  const colors=el('div','','fishColors'),name=el('input');name.type='text';name.maxLength=10;
+  name.placeholder='금붕어 이름 (선택)';name.setAttribute('aria-label','금붕어 이름');name.value=draft.name;
+  choices.append(colors,name,row);
+  const tabs=inks.map(([title,c],i)=>{
+    const b=btn(title,()=>{draft.ink=i;draw()},colors,'mini');
+    b.style.borderBottom='4px solid #'+c.toString(16).padStart(6,'0');return b
+  });
+  function draw(){
+    draft.name=name.value.trim();
+    fishCard(canvas,draft);
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===draft.ink)));
+    row.replaceChildren();
+    if(fishPrint(diary)?.ink===draft.ink&&diary.pondFish.name===draft.name){
+      btn('연못까지 걸어가기',()=>walk(exhibits.find(q=>q.key==='skypond')),row,'main');
+      download(canvas.toDataURL('image/png'),'하늘-연못-금붕어.png',row);return
+    }
+    btn(fishPrint(diary)?'내 금붕어 바꾸기':'연못에 띄우기',()=>{
+      const before=diary.pondFish,items=diary.collection;
+      diary.pondFish={...draft};
+      if(!items.includes(fishLabel))diary.collection=[...items,fishLabel];
+      if(!save()){diary.pondFish=before;diary.collection=items;toast('수첩을 저장할 공간이 부족해요.');return}
+      draw()
+    },row,'main')
+  }
+  name.oninput=draw;draw()
 }
 const printName=i=>cinemaName+' · '+posterNames[i];
 const hasPrint=i=>diary.collection.includes(printName(i));
@@ -191,6 +228,7 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
     const met=locals.filter(([name])=>diary.walkFriends?.[name]).length;
     if(met)btn('길에서 만난 이웃  ·  '+met+'/'+locals.length,()=>openNeighbors({diary,modal,el,btn},()=>journal(people)),b,'main');
+    if(fishPrint(diary))btn(fishLabel,()=>fishStudio({modal,toast},null,()=>journal(people)),b,'main');
     const films=posterNames.filter((_,i)=>hasPrint(i)).length;
     if(films)btn(cinemaName+' 포스터  ·  '+films+'/3',()=>openCinema({modal,toast},()=>journal(people)),b,'main');
     const stamps=countMarks(diary);

@@ -101,11 +101,15 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   // visit to a shop cannot award stamps or reset a long walk.
   const planTo=space.planTo=pin=>{
     if(pin?.breadWalk)return stationPath(space.blocked,pos);
-    const stall=space.stalls().find(s=>s.x===pin.x&&s.z===pin.z);
+    const stalls=space.stalls(),stall=stalls.find(s=>s.x===pin.x&&s.z===pin.z);
     // The sides of a bookcase are solid. Prefer the nearest open counter
     // so the merchant is visible at the end of the walk.
     if(stall?.counters&&distance([pin.x,pin.z])>pin.range+.16){
       for(const [x,z] of [...stall.counters].sort((a,b)=>distance(a)-distance(b))){
+        // The market offers the closest seller. A free patch between a
+        // bookcase and a flower cart can belong to the wrong merchant.
+        const d=hypot(x-stall.x,z-stall.z);
+        if(stalls.some(s=>s!==stall&&hypot(x-s.x,z-s.z)<d+.14))continue;
         const path=localPath(space.blocked,[pos.x,pos.z],{x,z,title:pin.title,range:0,aim:[pin.x,pin.z]});
         if(path){path.local=pin;return path}
       }
@@ -575,6 +579,24 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     auto=false;last=-1;refresh(ctx.now());remember();
     toast(pin.title+'까지 가는 길이 막혔어요. 내 주변 지도를 확인해 주세요.')
   }
+  // A tree can miss the character-to-camera ray but hide the shopkeeper.
+  // Sample both sightlines once on arrival, without moving the walker.
+  function counterAngle(stall,facing){
+    const preferred=stall.fishpaint?.521:.36;
+    for(const offset of [preferred,-preferred,.648,-.648]){
+      const a=facing+offset,lensX=pos.x+5.65*sin(a),lensZ=pos.z+5.65*cos(a);
+      const clear=(x,z)=>{
+        const dx=lensX-x,dz=lensZ-z,n=Math.ceil(hypot(dx,dz)/.31);
+        for(let i=1;i<=n;i++){
+          const u=x+dx*i/n,v=z+dz*i/n;
+          if(space.blocked(u,v,true,stall.wall)||space.underAwning?.(u,v))return false
+        }
+        return true
+      };
+      if(clear(pos.x,pos.z)&&clear(stall.x,stall.z))return a
+    }
+    return facing+preferred
+  }
   function arriveHere(pin){
     auto=false;
     if(stop?.pin.title===pin.title)stop=null;
@@ -594,7 +616,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const pitch=desk?-.24:subject?.pitch??.015;
       const offset=desk?desk.angle-facing-.426:counter?.maker?counter.maker.angle-facing+.027:counter?.store?.paperRoom?counter.store.viewOffset:counter ? .32 : 0;
       // Frame the seller to the right of the umbrella on rainy days.
-      if(merchant)ctx.setLook(merchant.angle+.576,.092);
+      if(counter?.counters&&!merchant&&!desk&&!counter.store&&!counter.maker)ctx.setLook(counterAngle(counter,facing),counter.fishpaint?.079:pitch);
+      else if(merchant)ctx.setLook(merchant.angle+.576,.092);
       else ctx.setLook(facing+offset,pitch<-.45?pitch-.127:pitch);
       ctx.hero().rotation.y=facing+Math.PI
     }

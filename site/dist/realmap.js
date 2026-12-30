@@ -1,3 +1,4 @@
+import {workshopStart} from './districts/pondlane.js';
 import {cinemaStart} from './districts/marquee.js';
 import {flowerStart} from './districts/railgarden.js';
 import {resumeNam,bakery} from './districts/namwalk.js';
@@ -72,7 +73,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
-  longStarts[0],...kiteStarts,...mailStarts,...craftStarts,...exhibitStarts(1),...lakeStarts,...forestStarts,...bankStarts,
+  longStarts[0],...kiteStarts,...mailStarts,...craftStarts,...exhibitStarts(1),workshopStart,...lakeStarts,...forestStarts,...bankStarts,
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
   ['ducklings','서울숲 호수 다리',...lake,.57,.094],

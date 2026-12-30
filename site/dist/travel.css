@@ -601,3 +601,7 @@
   .posterDesk{grid-template-columns:.82fr 1fr}
   .posterDesk canvas{max-height:53vh;grid-row:auto}
 }
+.fishDesk .fishColors{display:flex;gap:5px;flex-wrap:wrap}
+.fishDesk .fishColors button{flex:1;white-space:nowrap;justify-content:center;padding:10px 6px}
+.fishDesk input{width:100%;box-sizing:border-box;border:1px solid #a37d5b7d;background:#fffdf4;color:#452637;font:inherit;font-size:16px;border-radius:11px;padding:10px 12px;margin:9px 0 5px;touch-action:auto}
+.fishDesk .row{flex-wrap:wrap}

@@ -15,7 +15,7 @@ fs.mkdirSync(dir,{recursive:true});
  const diary=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
  try{
    await p.goto(url+'?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:60000});
-   for(const [i,title,activity] of [[7,'독립 서점','책방'],[5,'세운 소품','도예'],[2,'다리 밑 사진전','사진전']]){
+   for(const [i,title,activity] of [[7,'독립 서점','책방'],[5,'세운 소품','도예'],[2,'노을 판화','사진전']]){
      if(i!==7)await tap('#openMap');
      await p.locator('.starts button').nth(i).tap();await tap('.courseList .main');await p.waitForSelector('#osmCredit');
      await p.waitForTimeout(1050);await tap('#openMap');await shot(i+'-map');

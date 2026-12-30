@@ -1,3 +1,4 @@
+import {pondFront} from './pondlane.js';
 import {railGarden} from './railgarden.js';
 import {fairWall} from './fairwalls.js';
 import {namCounter,namArt,namWindow} from './namfront.js';
@@ -258,6 +259,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(f.id===1480300&&s.x===7819&&s.z===2168.4)continue;
       if(printFront(k,f,s,angle,owns,occupied))continue;
       if(fairWall(k,f,s,angle,owns,occupied))continue;
+      if(pondFront(k,f,s,angle,owns,occupied))continue;
       if(namWindow(k,f,s,angle,owns,occupied))continue;
       if(jewelRow(k,f,s,angle,owns,occupied))continue;
       if(alleyPrint(k,f,s,angle,owns,occupied))continue;
