@@ -19,7 +19,8 @@ import {walker} from './navigation.js';
 
 const icon=i=>'<svg aria-hidden="true"><use href="#'+i+'"/></svg>', {PI,cos,sin,abs,atan2,hypot}=Math;
 const data={
-  progress:[],sprint:false,photo:false,hide:false,quality:'auto',zoom:1,near:null,tab:null
+  progress:[],sprint:false,photo:false,hide:false,quality:'auto',zoom:1,near:null,tab:null,
+  get posingWithCharm(){return !!friendPose}
 };
 const people=[
  {name:'유나',job:'달빛다방 바리스타',id:1,x:-1.762,z:18.66,ry:.6,

@@ -51,6 +51,20 @@ fs.mkdirSync(dir,{recursive:true});
      await shot(shotName);await name('산책 계속하기')
    };
    await trade('강의실 레코드','새벽 고양이','cat');
+   if(process.env.INTERRUPT){
+     await p.setViewportSize({width:390,height:844});
+     const before=await here();await shot('walking');
+     await tap('#openMenu');await name('내 인형 상자');await name('뒷모습 찍기');
+     await touch('touchStart',294,391);
+     for(let i=1;i<=18;i++)await touch('touchMove',294-12*i,391+4*i);
+     await touch('touchEnd');await shot('rotated');
+     await p.goto(url+'?map=seoul');await ready();
+     await p.getByText(/마지막 위치에서 이어 걷기/).tap();
+     await p.waitForSelector('#osmCredit');await shot('restored');
+     const next=await here();
+     for(const k of ['x','z','yaw','pitch'])assert(Math.abs(next[k]-before[k])<.0001,k+' changed on resume');
+     assert.deepEqual(errors,[]);console.log('PASS portrait touch drag, leave during photo and resume',url);return
+   }
    async function portrait(style,back,photo){
      const before=await here();
      await tap('#openMenu');await name('내 인형 상자');await name(back?'뒷모습 찍기':'인형 안고 찍기');

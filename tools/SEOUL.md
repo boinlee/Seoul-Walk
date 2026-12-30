@@ -154,6 +154,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/charms.mjs`로 보행선 표본 25,299개, 가게와 카메라 표본 2,555개, 첫 선택 32가지와 추가 수집, 복원과 저장 실패를 확인한다. `node tests/waystops.mjs`로 전체 경유지 순서를 검사한다.
 - `HOUR=18 node tests/charms.cjs`와 `REVERSE=1 ALT=1 HOUR=20 SNOW=1 node tests/charms.cjs`는 양방향으로 두 곳을 들른 뒤 이어 걷기, 다음 세 가게 사진, 코스 연결, 인형 교체와 보관, 앨범 복원을 확인한다. `DIRECT=1`은 다섯 가게 바로 가기, `MANUAL=1`은 자동 경유 해제를 확인한다. `node tests/charm-links.cjs`와 `REVERSE=1 node tests/charm-links.cjs`는 지도에서 각각 홍대와 이대를 골라 달리기와 따라 걷기로 첫 구간을 지나 인형 가게까지 간다.
 - `node tests/charm-roam.cjs`는 레코드 가게에서 만화방을 지나 기타 가게까지 약 180 m를 안내 없이 조이스틱과 화면 드래그로 이동한다. 가방과 포옹 사진을 찍은 뒤 원래 좌표와 각도, 앨범, 브라우저 프레임 간격과 JS 힙 표본을 확인한다. `HANBOK=1 SHORT=1`은 별도 브라우저의 초기 복장만 한복으로 지정해 두 구도를 확인한다. 모두 물리 기기가 아닌 Chromium 모바일 에뮬레이션이다. 공개판은 `BASE_URL=https://seoul-walk-pink.vercel.app/`을 앞에 붙인다.
+- `node tests/charm-camera.cjs`는 PC에서 W·M·E 키로 다섯 가게를 방문해 열 가지 인형과 도장 하나를 확인한다. 각 가게는 바로 가기로 연다. 스페이스바 촬영과 앨범 저장, 두 구도에서 각각 시점을 돌리다 페이지를 떠난 뒤 지도에서 이어 걷기를 검사한다. `INTERRUPT=1 node tests/charm-roam.cjs`는 세로 화면에서 터치로 같은 복원 동작을 검사한다. 카메라를 켜기 직전의 걷기 방향은 촬영 도중 자동 저장이나 페이지 종료로 덮어쓰지 않는다.
 
 ## 을지로에서 필동까지 보리의 첫 배달
 

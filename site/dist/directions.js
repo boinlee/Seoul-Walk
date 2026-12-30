@@ -291,7 +291,9 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     last=-1;record=-1;return false
   }
   function remember(){
-    if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
+    // Photo mode records the walking direction before applying a pose.
+    // This also runs on pagehide when the player leaves the camera open.
+    if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle||ctx.state.posingWithCharm)return;
     diary.realLast={marketVersion:1,namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?route.from:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       wordTour:(paused?.route||route)?.id==='wordwalk'?tour===wordStops:undefined,
