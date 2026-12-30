@@ -737,7 +737,16 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     return facing+preferred
   }
-  function arriveHere(pin){
+  // A player can reach a counter from the side and interact without ever
+  // stepping on the short detour's final waypoint. Finish only the matching
+  // visit, leaving the player's camera and unrelated navigation untouched.
+  space.checkInAtStall=stall=>{
+    const pin=route?.local||stop?.pin;
+    if(!pin||pin.returning||pin.title!==stall.title||hypot(stall.x-pin.x,stall.z-pin.z)>.01)return;
+    if(route?.local)endNearby();
+    recordVisit(pin);last=-1;refresh(ctx.now());remember()
+  };
+  function recordVisit(pin){
     auto=false;
     if(stop?.pin.title===pin.title)stop=null;
     if(route&&upcomingStops(route).some(s=>s.pin.title===pin.title))visitedStops.add(pin.title);
@@ -745,6 +754,9 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       stop=nextTourStop();
       if(!stop)tour=null
     }
+  }
+  function arriveHere(pin){
+    recordVisit(pin);
     if(pin.aim||pin.range>2.5){
       const [x,z]=pin.aim||[pin.x,pin.z];
       const subject=viewpoints.find(v=>v.name===pin.title);

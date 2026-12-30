@@ -193,7 +193,7 @@ export function streetMarket(ctx,space,pause){
     ctx.photo(true)
   }
   function greet(stall){
-    pause();
+    pause();space.checkInAtStall(stall);
     if(stall.glass)return glassStudio(ctx,space,stall,pose);
     if(stall.companion)return openCounter(ctx,space,stall,pose);
     if(stall.chapter)return openChapter(ctx,space,stall,pose);
