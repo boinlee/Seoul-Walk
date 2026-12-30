@@ -21,15 +21,33 @@ fs.mkdirSync(dir,{recursive:true});
      await p.waitForSelector('#trail');await tap('#runBtn');await shot('approach');
      const cdp=await p.context().newCDPSession(p);
      const box=await p.locator('#joystick').boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
-     const touch=(type,dy)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:dy===undefined?[]:[{x,y:y+dy,id:0}]});
+     const touch=(type,dy,dx=0)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:dy===undefined?[]:[{x:x+dx,y:y+dy,id:0}]});
+     const confirm=async()=>{
+       await tap('#openMap');await press('계속 걷기');
+       await p.waitForSelector('#overlay',{state:'hidden'});
+       const q=(await read()).realLast;
+       assert.equal(q.id,'ilgam');
+       return q
+     };
+     const {whale}=await import('../site/dist/districts/whalepath.js');
+     const [u,v]=whale.spot,distance=q=>Math.hypot(q.x-u,q.z-v);
      await touch('touchStart',0);await touch('touchMove',-47);
-     await p.waitForSelector('#nearby:text-is("고래와 사진 찍기")',{timeout:15000});
-     await p.waitForTimeout(475);await touch('touchEnd');await p.waitForTimeout(180);
-     await tap('#openMap');await press('계속 걷기');
-     const q=(await read()).realLast;
-     console.log('joystick',q.id,q.x,q.z);
-     assert.equal(q.id,'ilgam');
-     assert(Math.hypot(q.x-14946.5,q.z-5521.85)<3.3)
+     // Locator retries can sleep for half a second between checks. Observe
+     // the interaction prompt on the next frame, with the stick still down.
+     await p.waitForFunction(()=>{
+       const n=document.getElementById('nearby');
+       return !n.hidden&&n.textContent==='고래와 사진 찍기'
+     },null,{polling:'raf',timeout:20000});
+     await p.waitForTimeout(530);await touch('touchEnd');
+     let q=await confirm();
+     for(let i=0;i<3&&distance(q)>.8;i++){
+       const a=Math.atan2(q.x-u,q.z-v)-q.yaw;
+       await touch('touchStart',0);await touch('touchMove',-47*Math.cos(a),-47*Math.sin(a));
+       await p.waitForTimeout(distance(q)*1000/11.2);
+       await touch('touchEnd');q=await confirm()
+     }
+     console.log('joystick',q.id,q.x,q.z,'error (m)',distance(q).toFixed(2));
+     assert(distance(q)<.9)
    }
    if(process.env.NIGHT){await tap('#climateBtn');await press('22시');await press('비');await press('이 풍경으로 걷기')}
    await shot('start');const origin=(await read()).realLast;
