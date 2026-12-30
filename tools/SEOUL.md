@@ -19,6 +19,8 @@ python tools/stream.py /tmp/korea.osm.pbf
 python tools/yongsan.py /tmp/korea.osm.pbf
 python tools/songpa.py
 python tools/ahyeon.py
+python tools/line2.py /tmp/korea.osm.pbf
+node tests/line2.mjs
 node tests/ahyeon.mjs
 node tests/seokchon.mjs
 node tests/yongsan.mjs
@@ -162,3 +164,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - OSM의 [레드로드 지점](https://www.openstreetmap.org/node/11014563992)과 와우산로35길에 인접한 보행로 고리 안에 무대와 여섯 매대를 놓았다. 무대, 그림, 음반과 책은 게임용 창작물이다. 사용자가 재생을 눌러야 기존 오리지널 연주가 시작되고, 멀어지거나 장면을 떠나면 연주가 멈춘다.
 - [배치 도구](ahyeon.py)는 홍대에서 광화문으로 가는 도중 이화여대8길, 북아현로11길과 14길 주변의 빈 구간에 가상 주택과 상점 184채를 배치한다. [좌표](../site/dist/districts/ahyeon-data.js)는 ODbL 1.0이다. 타일의 실측 건물과 분리하고, 고정 지물과 교통 시설을 비운 뒤 블록이 로드될 때 충돌과 진열을 더한다.
 - `node tests/ahyeon.mjs`에서 새 출발점 세 곳, 상점 모서리와 문 앞, 상인 두 명까지의 거리, 광장 경계와 이전 저장 위치를 검사한다. `node tests/ahyeon.cjs`는 키보드로 상인에게 다가가서 기념품을 받고 같이 사진을 찍는다. `node tests/redroad.cjs`는 터치로 연주 재생과 정지, 사진 확대, 수첩과 앨범 복원을 확인한다. 두 브라우저 검사 모두 `BASE_URL`로 공개판을 지정할 수 있다.
+
+## 뚝섬에서 구의까지
+
+- [2호선 추출 도구](line2.py)는 OSM 선로 1458437482·625534094와 역순으로 읽은 625534096·1458437483·625534097을 양방향으로 연결한다. 역 중심 네 곳을 선로에 투영하고 양 끝에 236m씩 여유를 둔다. [가공한 좌표](../site/dist/districts/line2-data.js)에도 ODbL 1.0이 적용된다.
+- 기존 타일의 역사 외곽과 지하철 출입구를 대조한다. 교각 174개는 보행로와 횡단보도, 건물, 물, 정류장 및 안내 코스를 피해 배치했다. 역의 상세 디자인, 교각 위치, 차량과 배차는 게임용이다. 이동 중에는 마지막 하차 위치나 출발 위치를 보존하고 도착역 보도가 준비된 뒤에 승차권을 기록한다.
+- `node tests/line2.mjs`는 역사 4곳, 입구 16곳, 교각 충돌과 양방향 선로를 1m 간격으로 검사한다. `node tests/line2.cjs`는 터치 승차, 시점, 앨범과 저장 복원을 확인한다. `OFFLINE_ARRIVAL=1 node tests/line2.cjs`는 도착 타일 요청을 차단해 복귀 동작을 검사한다. `node tests/viaduct.cjs`는 키보드로 역과 촬영 지점을 찾아간다. 브라우저 검사는 Playwright와 Chromium을 사용하며 `BASE_URL`로 공개 주소를 지정할 수 있다.

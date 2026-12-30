@@ -4,6 +4,48 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 노을 속 2호선 창가 여행
+
+[성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=seongsustation) · [뚝섬역](https://seoul-walk-pink.vercel.app/?street=ttukseom) · [건대입구역](https://seoul-walk-pink.vercel.app/?street=kkustation) · [구의역](https://seoul-walk-pink.vercel.app/?street=guui) · [고가길에서 사진 찍기](https://seoul-walk-pink.vercel.app/?street=greenline)
+
+![아차산로 위를 달리는 초록 전동차](line2-rail-photo.jpg)
+
+| 성수역 3번 출구 | 승강장 | 건대입구역 6번 출구 |
+| --- | --- | --- |
+| ![출발](line2-exit3.jpg) | ![창가](line2-train.jpg) | ![도착](line2-arrival.jpg) |
+
+![앞창 너머로 보이는 아차산로](line2-tracks.jpg)
+
+| 앞창 | 옆창 | 여행 앨범 |
+| --- | --- | --- |
+| ![앞창](line2-tall.jpg) | ![옆창](line2-tall-rolling.jpg) | ![저장한 사진](line2-album.jpg) |
+
+Chromium 모바일 에뮬레이션에서 조이스틱으로 성수역까지 걸어간 뒤 건대입구역까지 약 1.26km를 게임의 3배속으로 탔습니다. 이동 중 화면을 세로로 돌리고 앞창 사진을 저장했습니다. 돌아올 때는 바로 도착을 사용했고, 다시 접속해서 산책 위치와 앨범을 확인했습니다. 승차권과 도보 완주 도장은 따로 기록됩니다.
+
+| 비 오는 밤 뚝섬에서 성수로 | 눈 내리는 오후 건대입구에서 구의로 |
+| --- | --- |
+| ![비](line2-rain.jpg) | ![눈](line2-snow.jpg) |
+
+키보드로 뚝섬역과 건대입구역 출구에 접근하고 구의역 출발점도 확인했습니다. 뚝섬에서 성수까지는 3배속으로 달렸고 나머지 세 번은 바로 도착을 사용했습니다. 아차산로 촬영 지점까지 걸어가 보니 나무가 열차를 가렸습니다. 시야를 비우고 열차가 다가오는 시간을 표시했습니다.
+
+| 촬영 지점 수정 전 | 수정 후 |
+| --- | --- |
+| ![나무에 가린 철길](line2-blocked.jpg) | ![전동차 등장](line2-rail-photo.jpg) |
+
+### 성수에서 잠실로 걷는 길
+
+동일한 코스 거리에서 비교하기 위해 로컬 브라우저에서 자동 보행의 계산 횟수를 늘려 촬영했습니다. 거리 표시는 성수 출발점 기준입니다.
+
+| 코스 거리 | 변경 전 | 변경 후 |
+| --- | --- | --- |
+| 48m | ![변경 전](line2-48-before.jpg) | ![변경 후](line2-48-after.jpg) |
+| 176m | ![변경 전](line2-176-before.jpg) | ![변경 후](line2-176-after.jpg) |
+| 246m | ![변경 전](line2-246-before.jpg) | ![변경 후](line2-246-after.jpg) |
+| 525m | ![변경 전](line2-525-before.jpg) | ![변경 후](line2-525-after.jpg) |
+| 1,240m | ![변경 전](line2-1240-before.jpg) | ![변경 후](line2-1240-after.jpg) |
+| 1,414m | ![변경 전](line2-1414-before.jpg) | ![변경 후](line2-1414-after.jpg) |
+| 1,610m | ![변경 전](line2-1610-before.jpg) | ![변경 후](line2-1610-after.jpg) |
+
 ## 홍대 공연에서 북아현 그림방까지
 
 [거리 공연 듣기](https://seoul-walk-pink.vercel.app/?street=redroad) · [나리의 리본 가게](https://seoul-walk-pink.vercel.app/?street=ewha) · [유진의 그림방](https://seoul-walk-pink.vercel.app/?street=ahyeon)

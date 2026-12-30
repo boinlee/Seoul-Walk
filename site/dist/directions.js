@@ -1,5 +1,6 @@
 import {fountainTints,tintOf} from './districts/lakeart.js';
 import {diary,save,collect,btn,el,$} from './journey.js';
+import {nextService} from './districts/line2.js';
 import {viewpoints} from './districts/views.js';
 import {wishLight} from './districts/wish.js';
 import {streetMarket} from './districts/market.js';
@@ -59,10 +60,11 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     last=-1;record=-1;return false
   }
   function remember(){
-    if(space.portrait)return; // The camera pose is temporary. Keep the saved walking direction.
+    if(space.portrait||space.trainRide)return; // The camera pose is temporary. Keep the saved walking direction.
     diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),step,id:space.route?.id};
     save()
   }
+  space.rememberWalk=remember;
   function pause(){if(auto)toggle();remember()}
   const market=streetMarket(ctx,space,pause),wish=wishLight(ctx,space,pause);
   let offered=null;
@@ -94,7 +96,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     remember();ctx.photo(true)
   }
-  let concert;
+  let concert,forecast;
   function stopShow(){concert?.pause()}
   function openConcert(){
     pause();
@@ -156,7 +158,16 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(fresh&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
+    if(scene?.train&&ctx.state.photo&&!space.trainRide){
+      if(!forecast){
+        forecast=el('div','','glass railForecast');
+        $('photo').append(forecast)
+      }
+      const seconds=nextService(t);
+      forecast.textContent=seconds?'전동차가 지나기까지 약 '+seconds+'초':'지금 전동차가 지나가요'
+    }else if(forecast){forecast.remove();forecast=null}
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
+    if(scene?.train)space.viewpoint={label:scene.button,open:frameView};
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
     if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
@@ -206,6 +217,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     return {x:dx*fraction,z:dz*fraction}
   };
   space.snapshot=()=>{
+    if(space.trainRide)return space.trainRide.caption();
     if(space.portrait)return space.portrait.caption;
     if(view){
       const visited=view.target?diary.landmarkPhotos:diary.riverPhotos;
@@ -223,13 +235,14 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     return (space.road||names[space.current])+' · 실제 서울'
   };
   const update=space.update,dispose=space.dispose;
-  space.update=(t,...args)=>{update(t,...args);market(t);wish.update(t);refresh(t)};
+  space.update=(t,...args)=>{update(t,...args);if(!space.trainRide){market(t);wish.update(t);refresh(t)}};
   space.dispose=()=>{
+    forecast?.remove();
     if(concert){
       window.removeEventListener('pagehide',stopShow);
       stopShow();concert.removeAttribute('src');concert.load();concert=null
     }
-    wish.dispose();remember();window.removeEventListener('pagehide',remember);
+    wish.dispose();remember();space.trainRide?.dispose();window.removeEventListener('pagehide',remember);
     hud.hidden=true;hud.onclick=null;dispose()
   };
   space.reset=()=>view?frameView():wasNear?ctx.photo(true):open();

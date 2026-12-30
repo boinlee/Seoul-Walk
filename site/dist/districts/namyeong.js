@@ -11,15 +11,15 @@ const spans=[
 const blue=0x254379,teal=0x33716f,rust=0xdf5c43,lit=0xffe1a2;
 export const underpass=(x,z)=>x>6268&&x<6318&&z>5325&&z<5383;
 
-function carriage(){
+export function carriage(band=blue,stripe=rust){
   return paintedModel(({box,oval})=>{
     box(0,1.99,0,3,2.85,17.63,0xe0d9cb);
     box(0,.59,0,2.64,.67,17.31,ink);
     for(let i=-1;i<=1;i++)box(0,3.522,i*5.3,2.08,.27,3.23,0x8e8c96);
     for(const s of [-1,1]){
-      box(s*1.505,2.35,0,.038,1.401,17.65,blue);
-      box(s*1.509,1.196,0,.059,.292,17.65,rust);
-      box(s*1.51,3.24,0,.038,.16,17.65,blue);
+      box(s*1.505,2.35,0,.038,1.401,17.65,band);
+      box(s*1.509,1.196,0,.059,.292,17.65,stripe);
+      box(s*1.51,3.24,0,.038,.16,17.65,band);
       for(const i of [-6.47,-2.15,2.15,6.47]){
         box(s*1.55,2.03,i,.059,2.56,1.57,0xb6b4ac);
         box(s*1.589,2.03,i,.025,2.52,.061,ink);
@@ -33,7 +33,7 @@ function carriage(){
           box(s*1.571,1.92,z,.067,.218,.622,0x695363)
         }
       }
-      box(0,2.117,s*8.86,2.908,2.477,.11,blue);
+      box(0,2.117,s*8.86,2.908,2.477,.11,band);
       box(0,2.364,s*8.935,2.551,1.142,.05,ink);
       for(const j of [-1,1])box(.998*j,1.334,s*8.949,.481,.212,.047,cream,true)
     }

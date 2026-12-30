@@ -1,3 +1,4 @@
+import {stops as greenStops} from './districts/line2.js';
 import {streetPlan} from './streetplan.js';
 import {btn,el,diary,collect} from './journey.js';
 import {names,metres,navigation} from './directions.js';
@@ -15,6 +16,12 @@ const byways={3:[
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
+],8:[
+  ['ttukseom','뚝섬역 2번 출구',12960.53,4705.22,-1.957,-.048],
+  ['seongsustation','성수역 3번 출구',13849.8,5087.8,-1.915,-.044],
+  ['kkustation','건대입구역 6번 출구',14864.05,5486.29,-1.978,-.048],
+  ['guui','구의역 4번 출구',16357.3,5912.6,-1.225,-.064],
+  ['greenline','아차산로 고가길',14118.33,5181.88,-1.925,-.109]
 ],9:[
   ['jamsilbridge','잠실대교 야경길',16854,7191.5,-2.50,-.107],
   ['songpa','송파대로 산책로',17528.4,8326.1,-2.58,-.077],
@@ -142,6 +149,23 @@ export function realAtlas(ctx){
     const space=ctx.extra(),metro=stop.type===2,mode=metro?'지하철':'버스';
     const title=stop.station?stop.station+' '+stop.name+'번 출구':metro?'지하철 '+stop.name+'번 출구':stop.name.replaceAll('.',' · ');
     const panel=ctx.modal(title,'boarding',mode+'  ·  서울 산책 급행');
+    if(stop.line2){
+      const nearby=el('div','','localRail');
+      nearby.append(el('strong','②  한 정거장 창가 여행'));
+      for(const i of [stop.line2.i-1,stop.line2.i+1]){
+        const dest=greenStops[i];if(!dest)continue;
+        btn(dest.name+'까지 타기',async e=>{
+          const button=e.currentTarget;button.disabled=true;
+          try{
+            const {boardTrain}=await import('./districts/carwindow.js');
+            if(button.isConnected&&ctx.extra()===space)boardTrain(ctx,space,stop.line2,dest)
+          }catch(error){
+            if(button.isConnected){button.disabled=false;ctx.toast('열차를 불러오지 못했어요. 다시 눌러 주세요.')}
+          }
+        },nearby,'mini')
+      }
+      panel.append(nearby)
+    }
     const list=el('div','','stops'),ticket=el('div','','ticket');
     const origin=el('span',stop.station||names[space.current]+' 일대'),to=el('strong','도착지 선택');
     ticket.append(origin,el('span','→'),to);panel.append(ticket,list);
@@ -250,7 +274,7 @@ export function realAtlas(ctx){
       detail.replaceChildren();
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===7?'홍대에서 북아현까지 자유 산책':'잠실에서 자유 산책'));
+        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===7?'홍대에서 북아현까지 자유 산책':i===8?'2호선 고가길에서 자유 산책':'잠실에서 자유 산책'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');

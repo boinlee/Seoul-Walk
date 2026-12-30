@@ -270,7 +270,7 @@ function updatePeople(dt){
       p.tag.style.transform='translate3d('+((a.x+1)*innerWidth/2-21.5)+'px,'+((1-a.y)*innerHeight/2-17)+'px,0) scale('+sc+')'
     }
   }
-  if(room==='real')visitHost(dt);
+  if(room==='real'&&!extra.trainRide)visitHost(dt);
   $('talkBtn').classList.toggle('far',!data.near&&!nearDoor)
 }
 
@@ -316,6 +316,7 @@ function interact(){
 }
 
 function updateCamera(dt){
+  if(extra?.trainRide){extra.trainRide.lens();return}
   if(room==='deck'||extra?.firstPerson){
     if(camera.fov!==(extra?.fov??60)){camera.fov=extra?.fov??60;camera.updateProjectionMatrix()}
     hero.visible=false;camera.position.copy(pos);camera.position.y+=extra?.eye??1.56;
@@ -409,7 +410,9 @@ function frame(stamp){
   if(!data.tab&&keys.has('KeyR'))yaw-=dt*1.75;
   xr?.poll(dt);
   const rideCam=exp.update(elapsed);
-  if(!rideCam){
+  if(extra?.trainRide){
+    extra.trainRide.advance(dt);updateCamera(dt)
+  }else if(!rideCam){
     move(dt);updateCamera(dt)
   }else{
     hero.visible=false;camera.position.copy(rideCam);
@@ -422,7 +425,7 @@ function frame(stamp){
   }
   if(xr?.active)xr.update();
   prompts();updatePeople(dt);
-  const {night,sunOffset,leaves}=weather.update(elapsed,dt,pos,indoors()&&room!=='real',room==='real'?roomScene:scene);
+  const {night,sunOffset,leaves}=weather.update(elapsed,dt,pos,extra?.trainRide?.covered||indoors()&&room!=='real',room==='real'?roomScene:scene);
   const step=Math.floor(time.minutes/4);
   const clockLabel=clockText(time.minutes),weatherLabel=seasons[time.season]+(time.weather?' '+weathers[time.weather]:'');
   if($('time').textContent!==clockLabel)$('time').textContent=clockLabel;
@@ -518,6 +521,12 @@ function controls(){
   $('shutter').onclick=book.snap;
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
+    if(extra?.trainRide&&!data.tab&&!data.photo){
+      if(e.code==='KeyV')extra.trainRide.switchView();
+      else if(e.code==='KeyP')photo(true);
+      else if(e.code==='Escape')extra.trainRide.skip();
+      return
+    }
     if(e.code==='Escape'){
       if(data.tab)close();else if(data.photo)photo(false);else if(exp.ride)exp.off();else if(room)leave();else menu();return
     }
@@ -590,7 +599,8 @@ function photo(on){
   if(!on)extra?.photoClosed?.();
   if(on){clearTimeout(toastTimer);$('toast').hidden=true}
   resetControls();data.photo=on;$('photo').hidden=!on;$('hud').hidden=$('markers').hidden=on;
-  data.hide=false;hero.visible=true;$('toggleHero').textContent='인물 숨기기';data.zoom=1;$('zoom').value=1;resize()
+  $('toggleHero').hidden=!!extra?.trainRide&&on;
+  data.hide=false;hero.visible=!extra?.trainRide;$('toggleHero').textContent='인물 숨기기';data.zoom=1;$('zoom').value=1;resize()
 }
 
 function capture(){

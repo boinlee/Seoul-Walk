@@ -193,3 +193,32 @@
   #zoom{left:auto;right:calc(var(--r) - 47px);bottom:calc(var(--b) + 157px);
     width:156px;height:42px;margin:0;transform:rotate(-90deg);cursor:pointer}
 }
+
+/* Subway window. Keep the centre clear and leave the camera accessible. */
+#content .localRail{display:flex;align-items:center;flex-wrap:wrap;gap:6px;background:#dcebdd;color:#145c51;border-radius:16px;margin-top:10px;padding:10px}
+#content .localRail strong{font-size:14px;width:100%}
+#content .localRail button{flex:1 0 auto;width:auto;background:#11685b;color:#fff8e3;font-size:14px;margin:0;min-height:42px;padding:7px 9px}
+#hud.onTrain>:not(.railPane,nav,#osmCredit),#hud.onTrain nav>:not(#openPhoto){display:none}
+.railPane,.railStatus{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px}
+.railPane{bottom:calc(var(--b) + 15px);width:100%;left:0}
+.railPane .glass{padding:10px 17px;min-height:44px;border-radius:42px;font-weight:bold;font-size:14px;white-space:nowrap;background:#173f40ed}
+.railPane [aria-pressed=true]{background:#ffe4ae;color:#2a4845}
+.railStatus{position:fixed;top:var(--t);left:50%;transform:translateX(-50%);border-radius:20px;padding:10px 19px 14px;color:#fff8e3;background:#0f413eea;box-shadow:0 2px 16px #140b253d;font-size:14px;white-space:nowrap}
+.railStatus span{font-size:13px;color:#ffdfa4;font-variant-numeric:tabular-nums}
+.railTrack{position:absolute;bottom:7px;left:18px;right:18px;height:3px;border-radius:5px;background:#ffffff40}
+.railTrack i{display:block;height:100%;border-radius:inherit;background:#79efb7}
+@media(max-width:490px){
+  .railStatus{left:var(--l);transform:none;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 16px 15px}
+  .railPane{gap:5px}
+  .railPane .glass{padding:9px 13px}
+}
+@media(max-height:530px) and (min-width:540px){
+  #content .localRail{padding:6px 10px}
+  #content .localRail strong{width:auto}
+  #content .localRail button{min-height:36px}
+}
+@media (max-height:409px) and (orientation:landscape){
+  #zoom{left:auto;right:calc(var(--r) + 94px);bottom:calc(var(--b) + 9px);width:min(26vw,164px);height:42px;margin:0;transform:none}
+}
+.railForecast{position:absolute;top:var(--t);left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;white-space:nowrap;padding:11px 18px;border-radius:28px;background:#15534bed;color:#fff7dd}
+@media (max-width:530px){.railForecast{top:calc(var(--t) + 57px);padding:8px 13px;font-size:13px}}

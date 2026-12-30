@@ -62,32 +62,39 @@ export function exhibit(k,x,z,angle,w,id){
   }
 }
 
-// Recessed platform glazing and green fascia follow the long mapped faces of
-// Konkuk University station. Numbered entrance interactions use OSM nodes.
-export function stationBay(k,x,z,angle,w,i){
+// Under the four real station footprints the base stays solid up to the
+// platform. A separate open shed above it lets both tracks pass through.
+const latin=['TTUKSEOM','SEONGSU','KONKUK UNIV.','GUUI'];
+export function stationBay(k,x,z,angle,w,i,s){
   const p=face(k,x,z,angle);
-  p.box(0,4.976,.008,w+.018,9.968,.156,0x4a5666);
-  p.box(0,2.052,.134,w,4.105,.132,0x31465c);
-  p.box(0,2.088,.211,w-.275,3.51,.047,i%3===1?0x81959e:0x546b7c);
-  p.box(0,3.357,.24,w-.32,.211,.031,0xffce88,0,0,0,true);
-  p.box(0,.675,.247,w,.917,.073,0x46505e);
-  for(let j=0;j<6;j++){
-    const u=w*((j+.5)/6-.5);
-    p.box(u,7.184,.122,w/6-.088,2.389,.076,(j+i)%4?0x82a6b3:0xd6b095);
-    p.box(u,8.083,.175,w/6-.127,.087,.049,0xffdea0,0,0,0,true);
-    p.box(u,2.05,.271,.059,3.88,.125,0x293f54)
-  }
-  p.box(0,9.388,.128,w+.02,1.019,.29,0xb1c5ce);
-  p.box(0,5.396,.241,w+.02,.786,.284,0x188465);
-  p.box(0,4.552,.512,w+.01,.393,1.14,0x445360);
-  p.box(0,4.362,.946,w+.01,.062,.099,0xffde97,0,0,0,true);
-  p.box(-w/2+.143,2.184,.292,.413,4.302,.427,0xadaba4);
-  if(i%3===1){
-    p.box(0,2.342,.327,w*.74,1.48,.138,ink);
-    p.sign('건대입구역',0,2.556,.411,w*.694,.93,'#106455','#fff9de',true);
-    p.sign('KONKUK UNIV.',0,1.893,.409,w*.694,.371,'#f0ead8','#254657')
+  p.box(0,3.736,.005,w+.02,7.47,.153,0x4b5b67);
+  p.box(0,1.928,.12,w,3.859,.136,0x274156);
+  p.box(0,2.018,.202,w-.202,3.535,.057,i%4===1?0x708893:0x495877);
+  p.box(0,3.452,.24,w-.32,.201,.037,0xffce88,0,0,0,true);
+  p.box(0,.508,.249,w,.776,.078,0x425569);
+  p.box(0,5.029,.221,w+.02,1.167,.273,0x16765d);
+  p.box(0,4.255,.443,w+.025,.331,.956,0x334154);
+  p.box(0,4.083,.877,w+.01,.063,.112,0xffdb8d,0,0,0,true);
+  p.box(0,6.537,.172,w+.027,1.708,.236,0x91a4aa);
+  for(let j=-2;j<=2;j++)p.box(0,6.554+.31*j,.304,w+.01,.093,.097,0x667982);
+  for(let j=0;j<6;j++)p.box(w*((j+.5)/6-.5),2.05,.264,.062,3.88,.123,0x293f54);
+  p.box(-w/2+.143,2.014,.311,.394,4.018,.38,0x9a9696);
+  if(i%4===1&&w>3.2){
+    p.box(0,2.121,.333,w*.779,1.732,.135,ink);
+    p.sign(s.name,0,2.321,.412,w*.747,1.056,'#0a6d4e','#fff9e2',true);
+    p.sign(latin[s.i],0,1.593,.411,w*.747,.397,'#f5e8c6','#264c5b');
+    p.glow(w*.38,3.44,.381,2.461,0xffbc67)
+  }else if(i%4===2){
+    p.sign('②   '+s.no+'   '+s.name,0,5.041,.378,w-.072,.966,'#116649','#fff9dc',true);
+    p.box(0,2.19,.338,w*.417,2.597,.106,0x222939);
+    for(let j=-2;j<=2;j++)p.box(j*w*.072,2.177,.402,w*.065,2.478,.023,j%2?0xffc575:0xba8064,0,0,0,true);
+    p.sign('↑  타는 곳',0,3.257,.455,w*.478,.512,'#26495c','#fff4b5',true)
   }else{
-    p.box(0,2.07,.314,w-.36,.171,.089,cream);
-    if(i%3===0)p.sign('건대입구',0,5.391,.396,w*.57,.69,'#15544b','#fbfadc')
+    p.box(0,1.922,.32,w-.286,.122,.089,cream);
+    if(w>4.3){
+      const theme=[5,5,6,7][s.i],v=(i+s.no)%3;
+      k.sign('고가길 전시'+s.no+'-'+v,...p.point(0,2.173,.394),3.28,1.878,angle,null,null,false,
+        (g,W,H)=>draw(g,W,H,theme,v))
+    }
   }
 }

@@ -97,7 +97,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     }
     k.pool(x,z,0,4.3,4.3,0xffb695)
   }
-  const station=features.find(f=>f.kind==='b'&&f.name==='건대입구');
+  const station=features.find(f=>f.metro);
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
@@ -152,11 +152,11 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         if(owns(x,z))gallery(k,x,z,angle,s.l);
         continue
       }
-      if(f.name==='건대입구'){
+      if(f.metro){
         const n=ceil(s.l/7.15),w=s.l/n;
         for(let i=0;i<n;i++){
           const u=(i+.5)/n,x=s.x+s.dx*u+nx*.093,z=s.z+s.dz*u+nz*.093;
-          if(owns(x,z))stationBay(k,x,z,angle,w,i)
+          if(owns(x,z))stationBay(k,x,z,angle,w,i,f.metro)
         }
         continue
       }
@@ -214,6 +214,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const atDoor=(x,z)=>vendors.some(([a,b])=>hypot(a-x,b-z)<3.88);
   const fits=(x,z,gap=2.9)=>{
     if(atDoor(x,z))return false;
+    // Keep the tree crowns out of the view from the Achasan-ro photo stop.
+    if(x>14115&&x<14156&&z>5163&&z<5189)return false;
     // Keep the picture plane clear between the photo stop and the screen.
     if(z>1510&&z<1529&&x>7890&&x<7905)return false;
     if(x>17618&&x<17686&&z>8490&&z<8559&&Math.abs((x-17637.8)*.765-(z-8515.7)*.644)<5.8)return false;

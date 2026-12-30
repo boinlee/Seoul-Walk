@@ -1,3 +1,4 @@
+import {tracks} from './districts/line2-data.js';
 import {launch,viewpoints} from './districts/views.js';
 // North-up detail map. All geometry comes from the same nearby tiles as the
 // scene, including the distinction between exposed water and bridge decks.
@@ -95,6 +96,15 @@ export function streetPlan(canvas,active,here,yaw,destination){
     g.setLineDash([4.4,2.3]);pen('#fff4d6',6.1);g.restore()
   }
   area('b','#d5b79f','#bf9e88');
+  if(x>12675&&x<16840&&z>4470&&z<6080){
+    g.save();
+    for(const f of features)if(f.metro){
+      path(f);g.fillStyle='#b1cbb9';g.fill();pen('#347b6c',2.6)
+    }
+    g.beginPath();line(tracks[0].map(([a,b])=>[a/10,b/10]));
+    pen('#fff9e6',15);pen('#218562',9);
+    g.setLineDash([13,16]);pen('#94e4ac',3);g.restore()
+  }
   g.fillStyle='#cf856a';
   for(const f of features)if(f.booth){path(f);g.fill()}
   for(const f of features)if(f.kind==='w'){path(f);pen('#805d4b',6)}

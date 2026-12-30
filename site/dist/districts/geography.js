@@ -1,3 +1,4 @@
+import {stationBuilding,pillar} from './line2.js';
 import {streamWays} from './stream-data.js';
 import {identifyCrossing} from './crossings.js';
 const banks=new Map(streamWays.map(([a,b,id,name,material])=>[a+':'+b,{id,name,material}]));
@@ -62,6 +63,10 @@ export function decode(tile){
     const f={kind,id,p};
     if(area)f.holes=fields.at(-1).map(unpack).filter(h=>h.length>2);
     if(b)Object.assign(f,{h:fields[0]/10,style:fields[1],name:fields[2]});
+    if(b&&id>=5849800&&id<=6161300){
+      const station=stationBuilding(f);
+      if(station){f.metro=station;f.name=station.name;f.h=7.42}
+    }
     // Building tags omitted by the compact pack. Check both ID and origin
     // so a repack cannot attach the summit models to an unrelated building.
     if(b&&id===9840900&&p[0].join(',')==='17859.4,8579.8'){f.lakeTower=true;f.name='롯데월드타워'}
@@ -104,6 +109,7 @@ function rail(f,x,z,features){
     g.lines.some(r=>Math.abs(segment.dx*r.dz-segment.dz*r.dx)>.32*segment.l*r.l&&lineDistance(x,z,r)<g.width/2+1.67))
 }
 export function obstructed(features,x,z,cam=false){
+  if(pillar(x,z))return true;
   let water=false,bridge=false;
   for(const f of features){
     if(x<f.x1||x>f.x2||z<f.z1||z>f.z2)continue;

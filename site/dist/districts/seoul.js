@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {viaduct} from './viaduct.js';
+import {clearPillar} from './line2.js';
 import {makeKit} from './kit.js';
 import {lakesideShow} from './lakeart.js';
 import {skylineTower} from './laketower.js';
@@ -60,6 +62,7 @@ export async function createSeoul(ctx,points,origin,saved){
   // The rail viaduct is longer than a single prop cell. Keep the whole
   // structure alive only near the station, including its two approaches.
   let rail,show;
+  const elevated=viaduct(scene);
   function updateLake(x,z){
     const d=hypot(x-17826,z-8900);
     if(!show&&d<190){
@@ -94,6 +97,7 @@ export async function createSeoul(ctx,points,origin,saved){
     pending.set(id,promise);return promise
   }
   function request(x,z){
+    if(elevated.stream(x,z))dirty=true;
     prevX=x;prevZ=z;updateRail(x,z);updateLake(x,z);
     wantTiles=new Set(around(x,z,size,264).map(q=>q.id));
     wantLand=around(x,z,cell,132);wantProps=around(x,z,lot,54);
@@ -138,7 +142,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   function dispose(){
-    show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
+    elevated.dispose();show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
     for(const p of pools){p.geometry.dispose();p.material.dispose()}
     horizon.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
     lakeTower.dispose();towerGlow.dispose();sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
@@ -147,6 +151,7 @@ export async function createSeoul(ctx,points,origin,saved){
   try{
     await Promise.all([...wantTiles].map(fetchTile));
     if(saved){
+      [sx,sz]=clearPillar(sx,sz);
       [sx,sz]=clearStage(sx,sz);
       const over=getFeatures(sx-1,sz-1,2).find(f=>f.booth&&contains(f,sx,sz));
       if(over)[sx,sz]=shopExit(over);
@@ -225,6 +230,7 @@ export async function createSeoul(ctx,points,origin,saved){
       sun.target.position.copy(pos);sun.position.copy(pos).add(sunOffset);
       renderer.shadowMap.needsUpdate=true;dirty=false;lastShadow=step
     }
+    elevated.update(t,night,ctx.extra()?.trainRide?.lane);
     show?.update(t,night);lakeTower.update(pos,night,t);
     rail?.update(t,night);towerGlow.update(night);kit.update(t,night);arch.update(night,t);
     for(const k of props.values()){
@@ -244,6 +250,8 @@ export async function createSeoul(ctx,points,origin,saved){
     ripple:water.material.uniforms.lantern,rippleTint:water.material.uniforms.rippleTint,
     transit:(x,z,w)=>transit(x,z,w),
     stalls:()=>[...props.values()].flatMap(k=>k.stalls),
+    get railCells(){return elevated.cells},
+    loaded:(x,z)=>tiles.has(index(x,z,size))&&land.has(index(x,z,cell)),
     mapFeatures:(x,z,r)=>getFeatures(x-r,z-r,2*r),
     get current(){return current},get road(){return road},get counts(){return [tiles.size,land.size,props.size,pending.size]}}
 }
