@@ -58,7 +58,8 @@ export function altitude(t,launched){
 // alone suffices after reload, even when there is no longer an active route.
 const joins=[
   [[3109.2,3782.4],[[7,'sinchon'],[7,'wausanback']]],
-  [[4041.1,3465.8],[[7,'hillwalk'],[7,'sinchonback']]],
+  [[4041.1,3465.8],[[7,'hillwalk'],[7,'sinchonback'],[7,'threadwalk']]],
+  [hillScenes[0].spot,[[7,'threadwalkback']]],
   [[5868.4,2626.9],[[1,'saemunan'],[7,'hillwalkback']]]
 ];
 export function nextTrails(x,z){

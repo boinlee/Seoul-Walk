@@ -6,7 +6,7 @@ import {localPath,clearLine,validPin} from '../site/dist/nearby.js';
 import {decode,obstructed,slice,unpack} from '../site/dist/districts/geography.js';
 import {marketLayer} from '../site/dist/districts/marketplots.js';
 import {wayStops,upcomingStops} from '../site/dist/waystops.js';
-import {connect,restoreRoute} from '../site/dist/courseplan.js';
+import {connect,restoreRoute,onward} from '../site/dist/courseplan.js';
 const load=id=>JSON.parse(readFileSync(new URL('../site/dist/assets/seoul/'+id+'.json',import.meta.url)));
 const {points,courses}=load('courses');
 function surroundings([x,z]){
@@ -52,11 +52,24 @@ for(let from=0;from<points.length;from++)for(let to=0;to<points.length;to++){
   const restored=restoreRoute(courses,{id:trip.id,from});
   assert.deepEqual(wayStops(restored),wayStops(trip))
 }
-const walks=[[1,'wordwalk'],[1,'wordwalkback'],[5,'campuswalk'],[5,'campuswalkback'],...[6,7,8,9].flatMap(i=>dockStarts(i).map(([id])=>[i,id])),...trails.flatMap(([key,from])=>[[from,key],[from,key+'back']]),[7,'cinemawalk'],[1,'cinemawalkback'],[8,'airmail'],[8,'airmailback'],[8,'railwalk'],[8,'railwalkback'],[2,'lanterns'],[2,'lanternsback'],[7,'wausan'],[7,'wausanback'],[7,'hillwalk'],[7,'hillwalkback'],[7,'threadwalk'],[7,'threadwalkback'],[1,'tramwalk'],[1,'tramwalkback'],[5,'ribbonwalk'],[5,'ribbonwalkback'],[5,'clothwalk'],[5,'clothwalkback'],[5,'wangwalk'],[5,'wangwalkback'],[5,'platform'],[5,'platformback'],[8,'aquarium'],[8,'aquariumback'],[5,'bangsan'],[5,'bangsanback'],[1,'saemunan'],[1,'saemunanback'],[1,'donuimun'],[7,'sinchon'],[7,'sinchonback'],[7,'yeonnam'],[7,'yeonnamback'],[8,'yeonmu'],[8,'yeonmuback'],[9,'postcardwalk'],[9,'postcardwalkback'],[9,'songpawalk'],[9,'songpawalkback'],[9,'otterwalk'],[9,'otterwalkback'],[9,'hanwalk'],[9,'hanwalkback'],[8,'eastramble'],[9,'eastrambleback'],[8,'ilgam'],[8,'ilgamback'],[8,'postwalk'],[8,'postwalkback'],[8,'kitewalk'],[8,'kitewalkback'],[8,'jungnang'],[8,'jungnangback'],[8,'forest'],[8,'forestback']];
+const walks=[[1,'wordwalk'],[1,'wordwalkback'],[5,'campuswalk'],[5,'campuswalkback'],...[6,7,8,9].flatMap(i=>dockStarts(i).map(([id])=>[i,id])),...trails.flatMap(([key,from])=>[[from,key],[from,key+'back']]),[7,'cinemawalk'],[1,'cinemawalkback'],[8,'airmail'],[8,'airmailback'],[8,'railwalk'],[8,'railwalkback'],[2,'lanterns'],[2,'lanternsback'],[7,'wausan'],[7,'wausanback'],[7,'hillwalk'],[7,'hillwalkback'],[7,'threadwalk'],[7,'threadwalkback'],[1,'tramwalk'],[1,'tramwalkback'],[5,'ribbonwalk'],[5,'ribbonwalkback'],[5,'clothwalk'],[5,'clothwalkback'],[5,'wangwalk'],[5,'wangwalkback'],[5,'platform'],[5,'platformback'],[8,'aquarium'],[8,'aquariumback'],[5,'bangsan'],[5,'bangsanback'],[1,'saemunan'],[1,'saemunanback'],[1,'donuimun'],[1,'donuimunback'],[7,'sinchon'],[7,'sinchonback'],[7,'yeonnam'],[7,'yeonnamback'],[8,'yeonmu'],[8,'yeonmuback'],[9,'postcardwalk'],[9,'postcardwalkback'],[9,'songpawalk'],[9,'songpawalkback'],[9,'otterwalk'],[9,'otterwalkback'],[9,'hanwalk'],[9,'hanwalkback'],[8,'eastramble'],[9,'eastrambleback'],[8,'ilgam'],[8,'ilgamback'],[8,'postwalk'],[8,'postwalkback'],[8,'kitewalk'],[8,'kitewalkback'],[8,'jungnang'],[8,'jungnangback'],[8,'forest'],[8,'forestback']];
 for(const [from,id] of walks)
   check(restoreRoute(courses,{from,id}));
 assert(places.has('을지 활판소')&&places.has('서울역사박물관 앞')&&places.has('자양 온실'));
 assert.deepEqual(wayStops({bike:true}),[]);assert.deepEqual(wayStops({local:true}),[]);
+// The map must offer each walk at its own start and an onward option
+// after arrival. Test the real itinerary, including fractional endpoints.
+for(const [from,id] of walks){
+  const trip=restoreRoute(courses,{from,id});
+  const options=onward({points,courses},...trip.points[0]);
+  assert.equal(options.filter(w=>w.from===from&&w.id===id).length,1,id+' missing or duplicated at start');
+  assert(onward({points,courses},...trip.points.at(-1)).length,id+' stranded at arrival')
+}
+const station=restoreRoute(courses,{from:8,id:'aquarium'});
+const stationLinks=position=>onward({points,courses},...position).filter(w=>w.id==='aquarium');
+assert.equal(stationLinks(station.points[0])[0].startStep??1,1);
+assert.equal(stationLinks(station.points[1])[0].startStep,2);
+assert.equal(stationLinks(station.points[2]).length,0);
 const outward=wayStops(connect(courses,7,9)).map(s=>s.pin.title);
 assert.equal(outward.length,86);assert(outward.includes("돈의문 전차 매표소"));assert(outward.includes("잠실 바람꽃 정원"));
 assert.deepEqual(wayStops(connect(courses,9,7)).map(s=>s.pin.title),outward.reverse());

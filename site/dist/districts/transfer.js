@@ -29,9 +29,10 @@ export const exhibits=[
   return {...q,index:i,angle,c:Math.cos(angle),s:Math.sin(angle),radius:8.37}
 });
 export const haengdang=[12608.4,3541.1];
+export const aquariumGates=[[13864.7,5093.1],[16339.4,6355.6]];
 const trips=[
   ['platform',5,8,sindangGate,haengdang,['신당','왕십리','행당동'],'꽃열차와 시계탑'],
-  ['aquarium',8,9,[13864.7,5093.1],[16339.4,6355.6],['성수역','건대입구','자양로'],'하늘 수족관'],
+  ['aquarium',8,9,...aquariumGates,['성수역','건대입구','자양로'],'하늘 수족관'],
   ['campuswalk',5,8,haengdang,bridge,['행당동','대학가 골목','성동교'],'행당 대학가',[12723.1,3746.6]]
 ];
 export function exhibitStarts(n){

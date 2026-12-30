@@ -19,7 +19,7 @@ assert.deepEqual(a.points.slice().reverse(),b.points);
 assert.equal(trail('hillwalk',1),null);
 assert.equal(trail('hillwalkback',0),null);
 assert.equal(restoreRoute([],{from:7,id:'hillwalk'}),null);
-assert.deepEqual(nextTrails(...hillScenes[0].spot),[]);
+assert.deepEqual(nextTrails(...hillScenes[0].spot),[[7,'threadwalkback']]);
 const complete=connect(courses,7,1),prev=trail('sinchon'),next=trail('saemunan',1);
 for(const [walk,other] of [[prev,a],[a,next],[trail('saemunanback',1),b],[b,trail('sinchonback')]]){
   const end=walk.points.at(-1);

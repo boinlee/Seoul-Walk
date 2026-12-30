@@ -7,12 +7,13 @@ import {restoreRoute} from '../site/dist/courseplan.js';
 import {marketLayer} from '../site/dist/districts/marketplots.js';
 const read=id=>JSON.parse(readFileSync(new URL('../site/dist/assets/seoul/'+id+'.json',import.meta.url)));
 const {courses}=read('courses');
-const [route,back,alley]=['saemunan','saemunanback','donuimun'].map(id=>historicWalk(courses,id));
+const [route,back,alley,returnAlley]=['saemunan','saemunanback','donuimun','donuimunback'].map(id=>historicWalk(courses,id));
 assert.deepEqual(route.points.slice().reverse(),back.points);
 assert(route.length>2121&&route.length<2122);
 assert(alley.length>118&&alley.length<120);
 const path=segments(route.points);
-for(const r of [route,back,alley]){
+assert.deepEqual(returnAlley.points,alley.points.slice().reverse());
+for(const r of [route,back,alley,returnAlley]){
   assert.deepEqual(restoreRoute(courses,{id:r.id,from:1}),r);
   assert(!restoreRoute(courses,{id:r.id,from:7}));
   assert(districtStarts.some(([key])=>key===r.id));

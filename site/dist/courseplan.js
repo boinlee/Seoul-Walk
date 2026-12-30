@@ -14,15 +14,17 @@ import {creekWalk,plazaGate} from './districts/creekpath.js';
 import {nextTrails} from './districts/hillpath.js';
 import {wausanWalk} from './districts/wausan.js';
 import {hillWalk} from './districts/hillpath.js';
-import {exhibitTrail,haengdang} from './districts/transfer.js';
+import {exhibitTrail,haengdang,aquariumGates} from './districts/transfer.js';
 import {marketWalk} from './districts/bangsan.js';
 import {jamsilWalk,jamsilCrossing,southApproach,sectionStarts} from './districts/jamsilway.js';
 import {lakeWalk} from './districts/ilgam.js';
 import {craftWalk} from './districts/yeonmu.js';
+import {bankTrail} from './districts/jungnang-data.js';
+import {yeonPath} from './districts/yeonnam-data.js';
 import {bankWalk} from './districts/jungnang.js';
 import {sinchonWalk} from './districts/sinchon.js';
 import {tramView} from './districts/tramline.js';
-import {historicWalk} from './districts/saemunan.js';
+import {historicWalk,studio} from './districts/saemunan.js';
 // Link verified walking courses only. Never cut across a building or a river
 // to join two streets that happen to be near one another on the map.
 import {yeonWalk} from './districts/yeonpath.js';
@@ -153,6 +155,17 @@ export function onward(data,x,z){
   if(near(sindangGate))link(5,'ribbonwalkback','platform');
   if(near(clockEnd))link(5,'wangwalk');
   if(near(exitEnd))link(5,'wangwalkback');
+  if(near(bankTrail[0]))link(8,'jungnang');
+  // The Seongsu share link opens at the pavement turn, 2.60 m from
+  // the station exit. Offer the same walk at both real entry points.
+  if(Math.hypot(x-aquariumGates[0][0],z-aquariumGates[0][1])<4.4){
+    const aquarium=restoreRoute(data.courses,{from:8,id:'aquarium'});
+    if(aquarium){
+      if(!near(aquarium.points[0])&&near(aquarium.points[1]))aquarium.startStep=2;
+      local.push(aquarium)
+    }
+  }
+  if(near(aquariumGates[1]))link(8,'aquariumback');
   if(near(ttukseom))link(8,'forest','jungnangback','railwalk','postwalkback');
   if(from===5)link(5,'pildong','bangsan');
   if(near(foot)){link(3,'wildwalk','wildnorth');link(5,'pildongback')}
@@ -160,6 +173,9 @@ export function onward(data,x,z){
   if(from===3)link(3,'wildwalkback','wildsouthback');
   if(near(westGate))link(7,'cinemawalk');
   if(near(eastGate))link(1,'donuimun','tramwalk','cinemawalkback');
+  // The shop door is 1.23 m from the walk's projected endpoint. Prefilter
+  // by the door, then apply the exact same start-radius check as all walks.
+  if(Math.hypot(x-studio.door[0],z-studio.door[1])<3)link(1,'donuimunback');
   if(near(tramView.spot))link(1,'tramwalkback');
   if(near(haengdang))link(5,'platformback','campuswalk');
   if(near(bridge)){link(8,'airmail','kitewalk');link(5,'campuswalkback')}
@@ -175,7 +191,8 @@ export function onward(data,x,z){
   if(from===2)link(2,'lanternsback');
   if(from===1)link(1,'saemunanback','wordwalk');
   if(near(plazaGate)){link(1,'wordwalkback');link(2,'lanterns')}
-  if(from===7)link(7,'wausan');
+  if(from===7)link(7,'wausan','yeonnam');
+  if(near(yeonPath.at(-1)))link(7,'yeonnamback');
   const legs=from<0?[]:data.courses.filter(row=>ends(row,from)).map(row=>itinerary(row,from));
-  return local.concat(legs).filter(w=>w&&(near(w.points[0])||w.points[0]===dock?.door))
+  return local.concat(legs).filter(w=>w&&(near(w.points[(w.startStep??1)-1])||w.points[0]===dock?.door))
 }

@@ -224,7 +224,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   space.continueOn=trip=>{
     if(route||!trip||!onward(data,pos.x,pos.z).some(w=>w.from===trip.from&&w.id===trip.id))return false;
     tour=null;visitedStops.clear();stop=null;paused=null;
-    from=trip.from;route=space.route=trip;step=1;leg=0;
+    from=trip.from;route=space.route=trip;step=trip.startStep??1;leg=0;
     if(onTramWalk(trip.id))stop=tramWindow();
     if(trip.id==='wordwalk'){tour=wordStops;stop=nextTourStop()}
     if(trip.id==='ribbonwalk'){tour=ribbonStops;stop=nextTourStop()}

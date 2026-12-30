@@ -4,6 +4,23 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 도착한 자리에서 돌아가기
+
+[서대문 사진관으로 걷기](https://seoul-walk-pink.vercel.app/?street=donuimun) · [돈의문으로 돌아가기](https://seoul-walk-pink.vercel.app/?street=donuimunback) · [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=aquarium)
+
+서대문 사진관 앞에서 **지도 → 내 주변 → 여기서 이어 걷기**를 열면 걸어온 골목을 따라 119 m를 돌아갈 수 있습니다. 돈의문에 도착한 뒤에는 서울 전차 381호나 충정로역 방면으로 이어집니다. 동진시장, 북아현 팝업북, 성수역, 자양로, 살곶이다리에도 이어 걷기 버튼을 추가했습니다.
+
+| 사진관 앞에서 지도를 열었을 때 | 같은 위치에서 돈의문 골목 선택 |
+| --- | --- |
+| ![이전 지도](turn-old.jpg) | ![돌아가기 버튼](turn-new.jpg) |
+| ![사진관에서 돈의문으로 걷는 골목](turn-lane.jpg) | ![돈의문에서 갈 수 있는 세 방향](turn-tram.jpg) |
+
+[성수역 수정 전](turn-station-before.jpg) · [성수역 수정 후](turn-station.jpg) · [자양로 방면으로 걷기](turn-walk.jpg)
+
+- 성수역에서는 코스 도착점과 바로 가기로 출발하는 모퉁이가 2.6 m 떨어져 있습니다. 두 지점 모두 현재 자리에서 자양로까지 이어 걸을 수 있습니다.
+- `tests/waystops.mjs`는 방향별 동네 코스 90개의 시작점마다 해당 선택지가 한 번만 표시되고, 도착점마다 다음 코스가 있는지 검사합니다.
+- `tests/local-turns.cjs`로 터치 화면에서 돈의문 골목을 왕복하고, 사진관 앞 저장을 다시 불러온 뒤 전차길로 전환했습니다. `SIDE=1`은 바로 가기 출발점에서 안내를 껐다가 다시 고르는 검사입니다. 나머지 다섯 도착점은 로컬에서 `FAST=1`로 보행 계산을 가속해 확인했습니다. 코스를 선택하는 순간의 위치 변화는 1 cm 미만이어야 통과합니다.
+
 ## 세종대로 해치의 낱말길
 
 [광화문에서 출발](https://seoul-walk-pink.vercel.app/?street=wordwalk) · [해치에게 낱말 남기기](https://seoul-walk-pink.vercel.app/?street=booklion) · [달빛배에서 사진 찍기](https://seoul-walk-pink.vercel.app/?street=wordsail) · [청계광장에서 돌아가기](https://seoul-walk-pink.vercel.app/?street=wordwalkback)
