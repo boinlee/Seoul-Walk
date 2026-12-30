@@ -16,11 +16,16 @@ export const airfield={
   ...lot('airfield','뚝섬 우편 비행장',[13037.42,4736.49],[13044.58,4718.89],5.38,5.54),
   approach:[13039.83,4730.56],view:'빨간 복엽기와 서울 하늘',button:'우편 비행기 타기',pitch:-.121,radius:9.4
 };
-export const stampGarden=lot('stampgarden','구름 우표 정원',[12802.03,4604.9],[12816.48,4592.56],10.71,1.911);
+export const stampGarden={
+  ...lot('stampgarden','구름 우표 정원',[12802.03,4604.9],[12816.48,4592.56],10.71,1.911),
+  radius:9.5,maxGap:12,portrait:true,grove:true,pitch:-.124,button:'그림 우표 찍기',view:'뚝섬 우표 세 장'
+};
 export const mailLots=[offices[0],airfield,offices[1]];
 export const displays=[...mailLots,stampGarden];
 export const mailStops=mailLots.map(e=>e.name);
 export const mailStarts=[
+  [stampGarden.key,stampGarden.name,...stampGarden.spot,stampGarden.angle,stampGarden.pitch],
+  ['stampstation','구름 우표 정원 → 뚝섬역'],['stampoffice','구름 우표 정원 → 숲 우체국 앞'],
   ['airmail','밤우편 · 성동교 → 뚝섬역 → 성수'],['airmailback','밤우편 · 성수 → 뚝섬역 → 성동교'],
   ['railwalk','뚝섬역 → 성수'],['railwalkback','성수 → 뚝섬역'],
   ...mailLots.map(e=>e===airfield?[e.key,e.name,...e.approach,e.angle,e.pitch]:

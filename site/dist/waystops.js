@@ -13,6 +13,7 @@ import {fair} from './districts/redfair.js';
 import {eveningVendors} from './districts/sunsetmarket.js';
 import {rest} from './districts/wildpath.js';
 import {booth} from './districts/filmwalk.js';
+import {letterShops} from './districts/poststops.js';
 import {offices} from './districts/airmail.js';
 import {wheel,teahouse} from './districts/ceramics.js';
 import {lanternStudio} from './districts/creekshops.js';
@@ -52,6 +53,7 @@ const sites=[
   ...eveningVendors.map(t=>shop(t.title,t.door,t.story)),
   shop(rest.name,rest.door,'솔바람 고개에서 하람과 꽃차를 우리고 숲 도감에 꽃잎 붙이기'),
   shop(booth.name,booth.door,'내 앨범에서 골라 만드는 영화와 시사회 표'),
+  ...letterShops.map(q=>({...shop(q.title,q.door,q.story),maxGap:10})),
   ...offices.map(e=>shop(e.title,e.door,'다음 골목의 나에게 편지를 쓰거나 도착한 엽서 받기')),
   shop(wheel.title,wheel.door,'물레에서 모양을 잡고 무늬를 입혀 도자기 굽기'),
   shop(teahouse.title,teahouse.door,'내 작품 옆에 꽃차와 다과를 차려 사진 찍기'),

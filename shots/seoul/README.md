@@ -4,6 +4,30 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 뚝섬 우표길과 구름 우표 정원
+
+[숲 우체국 앞에서 걷기](https://seoul-walk-pink.vercel.app/?street=postwalk) · [뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=postwalkback) · [구름 우표 정원 바로 가기](https://seoul-walk-pink.vercel.app/?street=stampgarden)
+
+지도에서 **들를 곳**을 고르고 따라 걷거나, 붉은 길을 따라 직접 걸어 보세요. 숲 우체국 앞에서 97 m쯤 가면 날개 달린 편지 봉투가 보여요. 우표 정원은 길이 꺾이는 곳에, 여행 과자점은 전철 아래에 있어요.
+
+| 장소 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 숲 우체국 앞에서 89 m | ![왕십리로 노점](postpress-89-before.jpg) | ![한지 봉투를 파는 가게](postpress-89.jpg) |
+| 숲 우체국 앞에서 225 m | ![예전 우표 전시](postpress-225-before.jpg) | ![그림 우표와 우편 다람쥐](postpress-225.jpg) |
+| 뚝섬역에서 100 m | ![시야를 가리는 가로등](postpress-100-before.jpg) | ![열기구 아래 여행 과자점](postpress-100.jpg) |
+
+| 한지점의 지안과 함께 | 과자점의 채림과 함께 |
+| --- | --- |
+| ![노을 속 한지점](postpress-paper.jpg) | ![전철 아래 과자점](postpress-bake.jpg) |
+
+정원에서 [그림 우표 세 장](postpress-choose.jpg)을 모으면 산책 수첩에 기록이 남아요. 앨범에서 사진을 고르고 **엽서 만들기**를 누르면 우표와 문구를 바꿀 수 있어요. **사진으로**를 눌러 돌아가면 원본 사진도 앨범에 담을 수 있어요.
+
+| 가로 화면에서 편집하기 | 저장한 엽서 |
+| --- | --- |
+| ![모은 우표 선택과 엽서 저장](postpress-wide.jpg) | ![세로 사진으로 만든 엽서](postpress-card.jpg) |
+
+전후 장면은 게임의 이동 계산을 가속해 양방향 60곳에서 위치와 시선을 대조한 뒤 골랐습니다. 별도로 게임의 따라 걷기를 끈 상태에서 한 방향은 터치 조이스틱으로, 반대는 W 키와 마우스로 전 구간을 통과했습니다. 지도는 © OpenStreetMap contributors, ODbL입니다. 가게와 상인, 우표는 게임용 창작물입니다.
+
 ## 남산에서 여의도까지
 
 [원효대교 북단에서 출발](https://seoul-walk-pink.vercel.app/?street=wonhyowalk) · [남단에서 용산 쪽으로](https://seoul-walk-pink.vercel.app/?street=wonhyowalkback) · [여의도 강변 산책](https://seoul-walk-pink.vercel.app/?street=yeouiwalk)

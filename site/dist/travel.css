@@ -727,3 +727,34 @@
 @media(max-width:394px){#photo .foxAction{top:calc(var(--t) + 53px);left:var(--l)}}
 #photo .paperAction{background:#4c2037ed;border:1px solid #ffca85;color:#fff2cb;white-space:nowrap;font-size:13px;min-height:44px;padding:8px 13px}
 @media(max-width:452px){#photo .paperAction{top:calc(var(--t) + 53px);left:var(--l)}}
+
+/* Ttukseom commemorative stamps and the travel album's photo editor. */
+#content .stampTray,#content .postPapers{display:flex;align-items:stretch;gap:6px}
+#content .stampChoice,#content .postPapers button{min-width:0;flex:1 1 0%;padding:5px;margin-top:12px;font-size:12px;border-radius:10px}
+#content .stampChoice{display:flex;flex-flow:column;gap:4px;background:#edd7bf;color:#79443b}
+.stampChoice canvas{display:block;width:100%;height:auto}
+#content :is(.stampTray,.postPapers) button[aria-pressed=true]{background:#265a58;color:#fff9e6}
+.stampDesk #content p{text-align:center;font-size:14px;margin-block:12px 0;word-break:keep-all}
+#overlay.photoPost .row>*{margin-top:8px}
+#overlay.photoPost textarea{min-height:74px;margin-top:12px}
+@media(max-width:360px){
+  #overlay:is(.photoPost,.stampDesk) #content{padding:15px}
+  #content .postPapers button{font-size:11px;padding-inline:3px}
+}
+@media(max-height:510px) and (min-width:540px){
+  #overlay.photoPost #modal{width:min(810px,100%)}
+  #overlay.photoPost #content{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:14px 19px;align-items:center}
+  #overlay.photoPost #content>canvas{grid-column:1;grid-row:1/6;max-height:calc(100dvh - 76px);margin:0;object-fit:contain}
+  #overlay.photoPost #content>:not(canvas){grid-column:2;margin:0}
+  #overlay.photoPost #modalTitle{font-size:18px;line-height:1.3}
+  #overlay.photoPost #content>small{font-size:12px}
+  #overlay.photoPost #content textarea{min-height:60px;height:66px;padding:8px 10px;resize:none}
+  #overlay.photoPost #content :is(.postPapers,.row)>*{margin:0;padding:5px 3px;font-size:12px}
+  #overlay.photoPost #content .postPapers{gap:3px}
+  #overlay.stampDesk #modal{width:min(540px,100%)}
+  #overlay.stampDesk #content{padding:12px 21px}
+  #overlay.stampDesk #modalTitle{font-size:19px;margin:0}
+  #overlay.stampDesk .stampTray{max-width:308px;margin:auto}
+  #overlay.stampDesk #content :is(.stampChoice,p,.main){margin-top:5px}
+  #overlay.stampDesk #content .main{min-height:41px;padding:6px}
+}

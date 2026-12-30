@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {paperArt,validPaper} from './cloudstamps.js';
+import {diary} from '../journey.js';
 import {makeKit} from './kit.js';
 import {face,strand,brass,cream,ink,wood,canopy,planter} from './streets.js';
 import {displays,stampGarden,airfield,flight} from './airmail.js';
@@ -208,7 +210,43 @@ function runway(k,p,e){
 }
 // Three oversized perforated stamps beside the bend on Wangsimni-ro.
 // Layered paper landscapes are also visible from the opposite approach.
+// The flying postman follows the stamp that the player just picked.
+// Keep the wings separate from his satchel and rotate at the shoulders.
+function carrier(k,p){
+  const body=makeKit(new T.Group()),local=face(body,0,0);
+  squirrel(local,0,0,0);
+  local.ball(0,.039,0,1.174,.226,.72,teal);
+  local.ball(0,-.068,0,1.051,.198,.676,gold,true);
+  body.finish();
+  const wings=[-1,1].map(side=>{
+    const wing=makeKit(new T.Group());
+    for(let j=0;j<5;j++){
+      const r=side*(2.34-j*.254),rise=1.072-j*.372;
+      wing.rod([0,.347,0],[r,rise,0],.154,cream,true);
+      wing.ball(r,rise,0,.165,.163,.162,lemon,true)
+    }
+    wing.ball(side*.357,.219,0,.671,.434,.231,gold);
+    wing.finish();wing.group.position.set(side*.855,.506,-.322);
+    body.group.add(wing.group);return wing.group
+  });
+  k.group.add(body.group);
+  let u=0,last;
+  k.tick(t=>{
+    const i=validPaper(diary.cloudStamp)?diary.cloudStamp:1;
+    const aim=6.49*(i-1),dt=last==null?1:Math.min(.25,t-last);last=t;
+    u+=(aim-u)*(1-Math.exp(-4.6*dt));
+    const phase=t*3.17;
+    const h=8.12-.93*Math.abs(u/6.49)+.176*Math.sin(phase);
+    body.group.position.set(...p.point(u,h,1.18));
+    body.group.rotation.y=stampGarden.angle-.021*u+.125*Math.sin(t);
+    body.group.rotation.z=.046*Math.sin(phase*.5);
+    wings[0].rotation.z=-.26-.304*Math.cos(phase);
+    wings[1].rotation.z=-wings[0].rotation.z
+  })
+}
 function garden(k,p){
+  carrier(k,p);
+  k.pool(...stampGarden.target,stampGarden.angle,24,10,0xffc45d);
   p.box(0,.24,0,21.14,.47,3.16,teal);
   p.box(0,.52,0,21.31,.12,3.25,brass);
   for(const i of [-1,0,1]){
@@ -219,20 +257,17 @@ function garden(k,p){
       p.ball(x+s*2.837,y+.451*j,0,.172,.162,.174,cream);
       p.ball(x+.448*j,y+s*2.89,0,.162,.172,.174,cream)
     }
-    p.rod([x+.96,y+1.059,.22],[x+.96,y+1.059,.314],1.094,lemon,true);
-    p.glow(x+.96,y+1.059,.348,3.1,0xffbf61);
-    for(let j=-3;j<=3;j++){
-      const h=1.411+.799*Math.sin(j*5.765+i);
-      p.box(x+.684*j,y-1.92+h/2,.352,.678,h,.206,j%2?0x312d4d:0x384868);
-      for(let r=0;r<3;r++)for(const s of [-1,1])if(h>.581+r*.487)
-        p.box(x+.684*j+s*.132,y-1.59+r*.487,.49,.142,.222,.063,(j+r)%2?0xff9561:lemon,0,0,0,true)
+    // Both faces belong to the same sign atlas. The far footway sees
+    // the backs of the frames, so give that side a separate orientation.
+    for(const side of [-1,1]){
+      k.sign('뚝섬 그림 우표 '+i,...p.point(x,y,side*.263),5.251,5.48,
+        stampGarden.angle+(side<0?Math.PI:0),null,null,false,(g,w,h)=>paperArt(g,w,h,i+1));
+      for(const corner of [-1,1]){
+        const u=x+corner*2.682;
+        p.ball(u,y+2.737,side*.286,.073,.08,.073,lemon,true);
+        if(side>0)p.glow(u,y+2.737,.316,1.926,gold)
+      }
     }
-    if(i===0)envelope(p,x-.445,y+.36,.597,2.634);
-    else for(let j=0;j<4;j++){
-      const u=x-1.81+.87*j,v=y+.552+Math.sin(j)*.847;
-      for(const s of [-1,1])p.rod([u,v,.537],[u+.361*s,v+.233,.543],.062,cream,true)
-    }
-    p.sign(['성 동 교','구름 우표 정원','뚝 섬 역'][i+1],x,y-2.199,.44,4.876,.724,'#ffe6b4','#533141');
     p.box(x,.905,1.12,5.623,.828,.921,wood);
     for(let j=0;j<24;j++){
       const u=x+.22*(j-11.5),h=1.407+.26*Math.abs(Math.sin(j*3.63));

@@ -9,12 +9,12 @@ import {parkLinks} from './districts/yeouiwalk.js';
 import {dockWalk,isDockWalk,atDock} from './districts/forestbank.js';
 import {northDocks} from './districts/northbank.js';
 import {clothWalk,ddpEnd,loomEnd} from './districts/clothwalk.js';
-import {kiteWalk,postWalk,workshopEnd} from './districts/kitepath.js';
+import {kiteWalk,postWalk,stampWalk,workshopEnd} from './districts/kitepath.js';
 import {plazaWalk,clockEnd,exitEnd} from './districts/wangwalk.js';
 import {wildWalk,foot,fork} from './districts/wildpath.js';
 import {guidedFilm,filmWalk,westGate,eastGate} from './districts/filmwalk.js';
 import {lakeTrail} from './districts/ilgam-data.js';
-import {mailWalk,ttukseom,bridge} from './districts/airmail.js';
+import {mailWalk,ttukseom,bridge,stampGarden} from './districts/airmail.js';
 import {creekWalk,plazaGate} from './districts/creekpath.js';
 import {nextTrails} from './districts/hillpath.js';
 import {wausanWalk} from './districts/wausan.js';
@@ -97,6 +97,7 @@ export function restoreRoute(courses,saved){
   if(south)return southLink(courses,south,unpack);
   if(eastLinks.some(v=>v.id===saved.id))return eastLink(courses,saved.id,saved.from,unpack);
   if(isDockWalk(saved.id))return dockWalk(courses,saved.id,saved.from);
+  if(saved.from===8&&['stampstation','stampoffice'].includes(saved.id))return stampWalk(saved.id);
   if(saved.from===8&&/^postwalk(back)?$/.test(saved.id))return postWalk(saved.id==='postwalkback');
   if(saved.from===8&&/^reedwalk(back)?$/.test(saved.id))return reedWalk(saved.id==='reedwalkback');
   if(saved.from===5&&/^campusbank(back)?$/.test(saved.id))
@@ -202,6 +203,7 @@ export function onward(data,x,z){
   if(near(tramView.spot))link(1,'tramwalkback');
   if(near(haengdang))link(5,'platformback','campuswalk','haengwalkback','campusbank');
   if(near(bridge)){link(8,'airmail','kitewalk','reedwalk');link(5,'campuswalkback')}
+  if(near(stampGarden.spot))link(8,'stampstation','stampoffice');
   if(near(workshopEnd))link(8,'kitewalkback','postwalk');
   // Each leg keeps its own district for restoration, even at a shared
   // endpoint. In particular Jayang-ro joins a Seongsu and a Jamsil walk.

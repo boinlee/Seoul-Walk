@@ -19,7 +19,7 @@ import {kiteHouse} from './kitepath.js';
 import {paperScenes} from './pagewalk.js';
 import {wildlife} from './wildpath.js';
 import {carousel,cinema} from './filmwalk.js';
-import {airfield} from './airmail.js';
+import {airfield,stampGarden} from './airmail.js';
 import {exhibition} from './ceramics.js';
 import {creekScenes} from './creekpath.js';
 import {comic} from './wausan.js';
@@ -45,7 +45,7 @@ import {stage} from './majopath.js';
 import {fox} from './foxpath.js';
 export const landmarks=[
   fox,stage,
-  ...lanterns,tinyTrain,...wordViews,pencilView,spoolCat,flight,whale,windGarden,...threadWalk,...paperScenes,...wildlife,...historicViews,tramDesk,...cats,...murals,...riverViews,paperBird,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
+  ...lanterns,tinyTrain,...wordViews,pencilView,spoolCat,flight,whale,windGarden,...threadWalk,...paperScenes,...wildlife,...historicViews,tramDesk,...cats,...murals,...riverViews,paperBird,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,stampGarden,carousel,cinema,
   {name:'을지로 빛마당',spot:lookout,target:orrery,stars:true,
     view:'별이 도는 밤',button:'별빛 고르기',radius:11,pitch:-.16},
   butterfly,

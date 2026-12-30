@@ -43,7 +43,8 @@ import {wildlife,wildStops,guidedWild} from './districts/wildpath.js';
 import {observe} from './districts/fieldbook.js';
 import {carousel,cinema,filmStops,guidedFilm} from './districts/filmwalk.js';
 import {festivalPhoto} from './districts/cinemaclub.js';
-import {airfield,mailStops,guidedMail} from './districts/airmail.js';
+import {papers,paperArt,pickPaper,validPaper,ownedPapers} from './districts/cloudstamps.js';
+import {airfield,mailStops,guidedMail,stampGarden} from './districts/airmail.js';
 import {chooseKite} from './districts/kitefly.js';
 import {pilotPhoto} from './districts/pilot.js';
 import {exhibition,craftStops} from './districts/ceramics.js';
@@ -84,6 +85,7 @@ import {crossingCue} from './districts/wangwalk.js';
 import {cueAt} from './streetplan.js';
 import {itinerary,onward} from './courseplan.js';
 export const names=['북촌','광화문','청계천','남산','익선동','을지로','한강','홍대','성수','잠실'];
+const gardenFrame={target:stampGarden.target,span:21.1};
 const compositions=['북촌 돌담과 처마','궁 앞의 저녁','물길의 반짝임','남산 숲의 빛','익선동 작은 가게','인쇄 골목의 불빛','강변 산책로','홍대의 색','연무장길의 창','석촌호수 물결'];
 const {hypot,atan2,sin,cos}=Math;
 export const metres=n=>n<1000?Math.ceil(Math.round(n*1000)/1000)+' m':(n/1000).toFixed(2)+' km';
@@ -563,6 +565,31 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       choice.style.borderBottom='5px solid #'+tint.toString(16).padStart(6,'0')
     })
   }
+  function pressStamp(){
+    pause();
+    const panel=ctx.modal(stampGarden.name,'stampDesk','우표를 골라 찍으면 앨범의 다른 사진에도 붙일 수 있어요.');
+    const row=el('div','','stampTray'),note=el('p');
+    panel.append(row,note);
+    const owned=ownedPapers(diary);
+    let chosen=validPaper(diary.cloudStamp)?diary.cloudStamp:0;
+    const options=papers.map(([name],i)=>{
+      const card=btn('',()=>{chosen=i;refreshPress()},row,'stampChoice');
+      const picture=el('canvas');picture.width=360;picture.height=400;
+      paperArt(picture.getContext('2d'),360,400,i);picture.setAttribute('aria-hidden','true');
+      card.setAttribute('aria-label',name);card.append(picture,el('span',owned.has(i)?'✓ 모은 우표':'새 우표'));
+      return card
+    });
+    const action=btn('우표 찍고 사진 남기기',()=>{
+      if(!pickPaper(diary,chosen,save)){note.textContent='우표를 담을 공간이 부족해요. 저장 공간을 확인해 주세요.';return}
+      space.photoStamp=chosen;ctx.close();frameView()
+    },panel,'main');
+    function refreshPress(){
+      options.forEach((card,i)=>card.setAttribute('aria-pressed',String(i===chosen)));
+      note.textContent=papers[chosen][1];
+      action.style.background=papers[chosen][2]
+    }
+    refreshPress()
+  }
   function chooseWish(){
     pause();
     const panel=ctx.modal(paperBird.name,'lotus','어떤 마음을 담아 날려 보낼까요? 고른 소원은 종이학의 빛깔과 사진 제목에 남아요.');
@@ -621,7 +648,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(fresh&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
-    space.subject=view?.span?view:null;
+    space.subject=view===stampGarden?gardenFrame:view?.span?view:null;
     if(scene?.train&&ctx.state.photo&&!space.windowRide){
       if(!forecast){
         forecast=el('div','','glass railForecast');
@@ -632,6 +659,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }else if(forecast){forecast.remove();forecast=null}
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove||scene?.name===stationPin.title&&tickets(diary).length)space.viewpoint={label:scene.button,open:frameView};
+    space.photoStamp=scene===stampGarden?diary.cloudStamp:undefined;
+    if(scene===stampGarden)space.viewpoint={label:scene.button,open:pressStamp};
     if(scene===paperBird)space.viewpoint={label:scene.button,open:chooseWish};
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
     if(scene?.wild)space.viewpoint={label:scene.button,open:()=>{pause();observe(ctx,space,scene,remember)}};
@@ -924,6 +953,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         return view.name+' · '+view.view
       }
       if(view===flight)return view.name+' · '+(paperColors[diary.flightInk]||paperColors[0])[0]+' · '+view.view;
+      if(view===stampGarden&&validPaper(diary.cloudStamp))return view.name+' · '+papers[diary.cloudStamp][0];
       if(view===paperBird)return view.name+' · '+wishOf(diary.paperWish)[0];
       if(view.wind)return view.name+' · '+(wingTints[diary.windPaper]||wingTints[0])[0]+' · '+view.view;
       if(view.mural&&murals.every(c=>visited.includes(c.name)))collect('대학가 두 벽화 · 고래와 배꽃 도장');

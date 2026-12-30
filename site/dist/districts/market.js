@@ -177,7 +177,14 @@ export function streetMarket(ctx,space,pause){
         const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle)),[u,v]=m.at(0,0);
         camera.position.set(x,Math.max(.32,(stall.baker?2.95:1.334)+ctx.pitch()*radius),z);
         hero.visible=!ctx.state.hide;
-        if(stall.garden)camera.fov=Math.min(105,Math.atan(Math.max(2.745,m.halfWidth/camera.aspect)/radius)*360/Math.PI);
+        if(stall.garden){
+          camera.fov=Math.min(105,Math.atan(Math.max(m.halfHeight??2.745,m.halfWidth/camera.aspect)/radius)*360/Math.PI);
+          if(stall.goods){
+            hero.userData.portraitPose(1,1);
+            const seller=active.get(stall);
+            if(seller){seller.rotation.y=m.angle;seller.userData.portraitPose(1,-1)}
+          }
+        }
         else if(stall.nightMarket||stall.fair)camera.fov=Math.min(104,Math.atan(Math.max(3.12,2.832/camera.aspect)/radius)*360/Math.PI);
         else if(stall.baker)camera.fov=Math.min(104,Math.atan(Math.max(4.42,5.19/camera.aspect)/radius)*360/Math.PI);
         else camera.fov=portrait?Math.min(99,Math.max(79,2*Math.atan(3.27/(camera.aspect*(radius-.5)))*180/Math.PI)):54;

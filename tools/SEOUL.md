@@ -146,6 +146,15 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
 
+## 뚝섬 우표길
+
+- 숲 우체국 앞에서 뚝섬역까지의 410.14 m 구간은 12-4 타일의 기존 보행선 8개 점을 그대로 쓴다. 정원의 촬영 위치를 사이에 둔 두 짧은 코스만 새 시작점을 쓴다. `stampoffice`는 우체국까지 224.40 m, `stampstation`은 역까지 185.74 m다. 기존 저장의 단계 번호는 그대로다.
+- `node tests/stamps.mjs`는 두 경로 연결과 경유 순서, 10 cm 간격 보행 충돌, 시설 배치 표본 2,925곳과 우표 중복·저장 실패 복구를 검사한다. `node tests/waystops.mjs`는 도시 간 90개 방향과 지역 130개 코스의 경유지 171곳을 확인한다. 홍대와 잠실 사이는 양방향 110곳이다.
+- `POST=1 node tests/majo-roam.cjs`는 조이스틱으로, `POST=1 PC=1 REVERSE=1 node tests/majo-roam.cjs`는 W 키와 마우스로 반대 방향을 걷는다. 안내를 켜지 않고 게임이 저장한 현재 위치로 보행을 확인한다.
+- `node tests/stamp-walk.cjs`는 지도에서 경유지를 선택해 지안과 채림에게 선물을 받고 함께 사진을 찍는다. 정원에서 엽서를 내려받고 산책을 재개해 다음 코스로 넘어간다. `REVERSE=1 PC=1 HOUR=22`를 붙이면 PC 야간 역방향을 검사한다.
+- `node tests/stamp-exits.cjs`는 정원에서 좌표가 바뀌지 않고 이어 걷는지, 도착 후 다음 코스를 시작할 수 있는지, 직접 링크도 같은 길을 여는지 확인한다. `REVERSE=1`은 숲 우체국 방향이다.
+- `node tests/stamp-press.cjs`는 다섯 화면 크기에서 편집기 잘림, 84자 문구, 세 가지 우표와 서울 소인의 인쇄 결과, 새로고침 후 사진별 우표 복원을 확인한다. 우표 보유 목록은 산책 수첩과 함께 저장하고 촬영 당시 선택은 각 사진과 함께 IndexedDB에 보관한다. 기존 사진도 모은 우표를 골라 엽서로 저장할 수 있다.
+
 ## 행당동과 살곶이 물새길
 
 - `reedwalk`는 기존 중랑천 보행선의 0~11번 점을 거꾸로 따라가는 376.05 m 길이다. `campusbank`는 대학가 코스와 이 길이 만나는 10번 점에서 동쪽으로 꺾어 896.98 m를 걷는다. 경로를 합칠 때 성동교 북단까지 15.74 m를 왕복하지 않는다. 각각 `back`을 붙이면 역방향이다. 기존 저장 위치와 점 번호는 유지한다.
@@ -159,7 +168,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - 12-3 타일의 건물 외벽 22개를 건물 ID와 모서리 좌표로 찾는다. 가게 16곳과 매표소, 극장, 공연 그림은 게임용이다. 노점 뒤 긴 외벽은 위쪽에 포스터를 걸고 노점 옆의 빈 부분에 종이비행 연구실을 만들었다. 조형물과 그림은 해당 구역과 함께 로드하고 해제한다.
 - `districts/majopath.js`의 극장 앞 지점은 공방길 28번과 29번 점 사이에 있다. 원래 코스의 저장 인덱스를 유지하고, 극장에서 출발할 때만 이 지점에서 경로를 나눈다. `majoexit`은 역까지 713.38 m, `majohaeng`은 행당동까지 449.17 m다. 게임의 거리 표시는 1 m 단위로 올린다. 각 경로는 별도 도장을 저장한다.
 - `districts/majoart.js`의 세 그림을 한 텍스처에 그리고, 태엽이 돌 때 텍스처 좌표만 바꾼다. `majoAct`는 마지막으로 본 장면의 번호다. 저장 실패 시 장면과 수첩을 모두 복원한다.
-- `node tests/majo.mjs`는 22개 외벽, 2,782개 보행 지점, 도장과 저장 실패, 두 짧은 코스를 확인한다. `node tests/waystops.mjs`는 열 동네 90개 방향과 지역 코스 128개에서 경유지와 경로 복원을 검사한다.
+- `node tests/majo.mjs`는 22개 외벽, 2,782개 보행 지점, 도장과 저장 실패, 두 짧은 코스를 확인한다. `node tests/waystops.mjs`는 열 동네 90개 방향과 지역 코스 130개에서 경유지와 경로 복원을 검사한다.
 - `REVERSE=1 HOUR=20 node tests/majo-roam.cjs`는 터치 조이스틱, `PC=1 HOUR=18 node tests/majo-roam.cjs`는 마우스와 W 키로 직접 왕복한다. 좌표를 쓰거나 자동 길 안내를 켜지 않는다. `SMALL=1 EXIT8=1 FINISH=1 node tests/majo-touch.cjs`와 `PC=1 FINISH=1 node tests/majo-touch.cjs`는 2막 및 3막 복원, 사진 저장, 극장 출발, 중간 재접속 후 따라 걷기와 도장을 확인한다. [비교 화면](../shots/seoul/README.md#마조로-종이극장)은 따로 촬영했다.
 
 ## 행당 공방길과 필름 골목
@@ -175,7 +184,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `districts/foxpath.js`는 기존 왕십리 건널목의 서쪽 두 횡단보도 또는 동쪽 두 횡단보도에서 광장 대각선 횡단보도로 합류한다. 11-3 타일의 도로 식별자 8322와 8308에서 건널목과 정원 앞 보행선을 가져왔다. 별여우와 역 입구 조형물은 게임 속 창작물이다.
 - `foxwalk`, `foxeight`와 각 역방향은 세 횡단보도와 두 보행섬을 지난다. 기존 코스의 경유지를 고르면 보행섬에서 기존 걸음과 목적지를 보존하고 짧은 구간으로 전환한다. 주변 지도에서 정원을 바로 선택해도 가장 가까운 보행선에서 출발한다. 건널목 도중 저장했을 때는 이미 지난 꼭짓점을 제외한다.
 - `districts/foxgarden.js`의 회전하는 별과 여우는 광장과 함께 로드하고 해제한다. 시계탑 쪽에서 초승달이 늦게 나타나지 않도록 정원 한 구역만 미리 요청한다. `foxphoto.js`에서 움직인 인물은 촬영이 끝나면 원래 위치로 돌아온다. 세 색의 수집 여부와 마지막 색을 각각 `foxStars`, `foxLight`에 저장한다.
-- `node tests/fox.mjs`는 지도 자료, 전체 건널목, 양방향 경유, 중간 위치 복원, 중복 도장 방지와 저장 실패 시 복구를 검사한다. `tests/waystops.mjs`는 도시 간 90가지 방향과 지역 코스 128개를 별도 검사한다.
+- `node tests/fox.mjs`는 지도 자료, 전체 건널목, 양방향 경유, 중간 위치 복원, 중복 도장 방지와 저장 실패 시 복구를 검사한다. `tests/waystops.mjs`는 도시 간 90가지 방향과 지역 코스 130개를 별도 검사한다.
 - `node tests/fox-roam.cjs`와 `REVERSE=1 SNOW=1 HOUR=22 node tests/fox-roam.cjs`는 Chromium에서 조이스틱으로 두 코스를 잇는다. 지도에서 좌표를 읽고 화면을 돌리며, 좌표를 쓰거나 따라 걷기를 켜지 않는다. 프레임 표본에는 지도와 카메라를 여는 시간도 포함한다.
 - `node tests/fox-guide.cjs`는 게임의 따라 걷기와 저장 복원을 검사한다. `DETOUR=1`은 코스 경유, `PICKER=1`은 주변 지도 경로, `REVERSE=1`은 반대편 출발이다. `node tests/fox-lights.cjs`는 별, 인물 전환, 촬영, 앨범, 새로고침을 확인하며 `SMALL=1`로 320 × 568과 568 × 320을 검사한다.
 

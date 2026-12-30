@@ -1,5 +1,6 @@
 // The same OSM vertices are present in the city course, the two-bridge
 // walk and the mail route. Keep their saved step numbers unchanged.
+import {stampGarden} from './airmail.js';
 import {bankTrail} from './jungnang-data.js';
 import {parkWalk} from './forestpath.js';
 export const kiteHouse={
@@ -29,7 +30,20 @@ export function kiteWalk(back){
   return parkWalk(path,labels.slice(),path[4],8,'kitewalk','성수 바람길',back)
 }
 export function postWalk(back){
-  return parkWalk(station,['숲 우체국 앞','구름 우표 정원','뚝섬역'],station[2],8,'postwalk','뚝섬 우표길',back)
+  const walk=parkWalk(station,['숲 우체국 앞',stampGarden.name,'뚝섬역'],stampGarden.spot,8,'postwalk','뚝섬 우표길',back);
+  // Do not offer the runway 87 m beyond the station or send the player
+  // back up the previous walk to reach the kite shop.
+  walk.maxStopGap=20;return walk
+}
+// The photo mark is partway along station[2] → station[3]. Preserve the
+// original step numbers for existing long walks and saved detours.
+export function stampWalk(id){
+  const stationBound=id==='stampstation';
+  if(!stationBound&&id!=='stampoffice')return null;
+  const path=[stampGarden.spot,...(stationBound?station.slice(3):station.slice(0,3).reverse())];
+  const walk=parkWalk(path,[stampGarden.name,stationBound?'아차산로':'왕십리로',stationBound?'뚝섬역':'숲 우체국 앞'],
+    stationBound?station[5]:station[1],8,id,'뚝섬 우표길',false);
+  walk.maxStopGap=20;return walk
 }
 export const kiteStarts=[
   ['kitewalk','성동교 북단 → 숲 우체국 앞'],['kitewalkback','숲 우체국 앞 → 성동교 북단'],
