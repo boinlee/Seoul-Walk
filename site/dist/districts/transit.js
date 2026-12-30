@@ -1,9 +1,14 @@
+import {jongCrossings} from './jongno.js';
 // Source positions and game-side furniture positions are kept separate.
 // Index the overlay once per page, not on every move or district change.
 import {chung} from './euljiwalk.js';
 import {entrance} from './line2.js';
 import {cell,segments,source,unpack} from './geography.js';
 
+export const gameCrossings=[
+  {path:chung.slice(2,4),signal:1},
+  ...jongCrossings.slice(1).map(path=>({path,signal:0}))
+];
 export function indexTransit({walks,stops},gamePaths=[]){
   const buckets=new Map();
   function visit(x1,z1,x2,z2,fn){
@@ -25,7 +30,7 @@ export function indexTransit({walks,stops},gamePaths=[]){
   }
   for(const [signal,line] of walks)crossing(unpack(line),signal,false);
   // The game connection is not part of the source crossing inventory.
-  for(const path of gamePaths)crossing(path,1,true);
+  for(const {path,signal} of gamePaths)crossing(path,signal,true);
   for(const [type,u,v,x,z,yaw,name] of stops){
     const pt={type,name,pin:[u/10,v/10],x:x/10,z:z/10,angle:yaw/1000};
     const platform=type===2&&entrance(u,v);
@@ -48,7 +53,7 @@ export function indexTransit({walks,stops},gamePaths=[]){
 }
 let pending;
 export function loadTransit(){
-  return pending??=source('transit').then(data=>indexTransit(data,[chung.slice(2,4)])).catch(()=>{pending=null;return null})
+  return pending??=source('transit').then(data=>indexTransit(data,gameCrossings)).catch(()=>{pending=null;return null})
 }
 
 // Draw the markings above the base road paint, clipped to dry paving. A

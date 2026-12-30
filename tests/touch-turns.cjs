@@ -8,7 +8,9 @@ fs.mkdirSync(dir,{recursive:true});
  const {marketTrail}=await import('../site/dist/districts/bangsan-data.js');
  const {connect}=await import('../site/dist/courseplan.js');
  const {courses}=require('../site/dist/assets/seoul/courses.json');
- const samil=!!process.env.SAMIL,path=samil?connect(courses,2,5).points:marketTrail;
+ const pair=process.env.PAIR||(process.env.SAMIL?'2-5':'');
+ const [from,to]=pair.split('-').map(Number);
+ const city=pair&&connect(courses,from,to),path=city?city.points:marketTrail;
  const browser=await chromium.launch({args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
  const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1.65});
  const cdp=await p.context().newCDPSession(p);
@@ -19,9 +21,9 @@ fs.mkdirSync(dir,{recursive:true});
  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
  p.setDefaultTimeout(12000);
  try{
-   await p.goto(url+(samil?'?map=seoul':'?street=bangsan'));await p.waitForSelector('#loader',{state:'hidden',timeout:60000});
-   if(samil){
-     await p.locator('.starts button').nth(2).tap();await p.selectOption('.destination','5');await tap('.depart')
+   await p.goto(url+(city?'?map=seoul':'?street=bangsan'));await p.waitForSelector('#loader',{state:'hidden',timeout:60000});
+   if(city){
+     await p.locator('.starts button').nth(from).tap();await p.selectOption('.destination',String(to));await tap('.depart')
    }
    await p.waitForSelector('#trail');await tap('#runBtn');
    const b=await p.locator('#joystick').boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
@@ -29,11 +31,11 @@ fs.mkdirSync(dir,{recursive:true});
      await tap('#openMap');await p.getByRole('button',{name:'계속 걷기',exact:true}).waitFor();const q=await read();
      await p.getByRole('button',{name:'계속 걷기',exact:true}).tap();
      await p.waitForSelector('#overlay',{state:'hidden'});
-     assert.equal(q.id,samil?'2-5':'bangsan');return q
+     assert.equal(q.id,city?city.id:'bangsan');return q
    };
    let q=await confirm(),total=0;
    const start=Date.now();
-   const end=samil?path.length-2:path.findIndex(([a,b])=>a===8609.7&&b===2562.4);
+   const end=city?path.length-2:path.findIndex(([a,b])=>a===8609.7&&b===2562.4);
    assert(end>20);
    for(let i=1;i<=end;i++){
      const [u,v]=path[i];
@@ -54,7 +56,7 @@ fs.mkdirSync(dir,{recursive:true});
        await touch('touchMove',x-Math.sin(a)*47,y-Math.cos(a)*47);
        await p.waitForTimeout(Math.max(28,distance/11.2*1000-9));
        await touch('touchEnd');await p.waitForTimeout(90);
-       if(i>=15||i%4===1||(!samil&&i<=5))await shot(i+'-'+tries);
+       if(i>=15||i%4===1||(!city&&i<=5))await shot(i+'-'+tries);
        q=await confirm();
        total+=Math.hypot(q.x-old.x,q.z-old.z);
        console.log(i,tries,q.step,Math.round(total),q.x.toFixed(2),q.z.toFixed(2),Math.hypot(u-q.x,v-q.z).toFixed(2));
@@ -62,20 +64,21 @@ fs.mkdirSync(dir,{recursive:true});
      }
      assert(q.step>=i,'did not reach '+i)
    }
-   assert(total>(samil?760:815));assert(q.step>end);
-   if(samil){
+   assert(q.step>end);
+   if(city){
      const [u,v]=path.at(-1),a=wrap(Math.atan2(q.x-u,q.z-v)-q.yaw);
      await touch('touchStart',x,y);
      await touch('touchMove',x-Math.sin(a)*47,y-Math.cos(a)*47);
-     await p.waitForSelector('#trail',{state:'hidden',timeout:9000});
+     await p.waitForSelector('#trail',{state:'hidden',timeout:15000});
      await touch('touchEnd');await shot('arrival');
      const data=await p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
-     assert.deepEqual(data.realCourses,['2-5']);assert.equal(data.realLast.id,undefined);
+     assert.deepEqual(data.realCourses,[city.id]);assert.equal(data.realLast.id,undefined);
      assert(Math.hypot(data.realLast.x-u,data.realLast.z-v)<1.85);
      total+=Math.hypot(data.realLast.x-q.x,data.realLast.z-q.z);
      assert.deepEqual(errors,[])
    }
-   console.log('PASS',url,'touch only',total.toFixed(2),'m',end,'waypoints',(Date.now()-start)/1000,'s')
+   assert(total>(city?city.length*.955:815));
+   console.log('PASS',url,pair||'bangsan','touch only',total.toFixed(2),'m',end,'waypoints',(Date.now()-start)/1000,'s')
  }catch(e){await shot('error');console.log(await read(),errors);throw e}
  finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

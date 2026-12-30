@@ -14,7 +14,15 @@ fs.mkdirSync(dir,{recursive:true});
  try{
    await p.goto(url+'?street=bangsan');await ready();await p.waitForSelector('#trail');
    const original=await p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
-   const corners=[
+   const jong=!!process.env.JONG;
+   const corners=jong?[
+     {name:'west',end:2,point:[7844.2,2171.8],old:[7834.9,2182.45],target:[7834.7,2172.65],
+       stop:'종로 낙관방',version:'jongVersion',shift:0},
+     {name:'east',end:5,point:[7902,2168.4],old:[7915.1,2176.3],target:[7914.45,2167.55],
+       stop:'종로 낙관방',version:'jongVersion',shift:0},
+     {name:'bridge',end:5,point:[7968.4,2432.3],old:[7999.45,2435.35],target:[8000.85,2430.3],
+       stop:'종로 낙관방',version:'jongVersion',shift:0}
+   ]:[
      {name:'chung',point:[8126.9,2612.2],old:[8155.2,2618.2],target:[8158.3,2610.5],
        stop:'충무로 골목극장',version:'chungVersion',shift:0},
      {name:'ddp',point:[9473.7,2639.5],old:[9482.65,2642.25],target:[9481.1,2639.1],
@@ -23,7 +31,9 @@ fs.mkdirSync(dir,{recursive:true});
        stop:'을지로 전구 골목',version:'arcadeVersion',shift:1}
    ];
    for(const c of corners)for(const back of [false,true]){
-     for(const r of [connect(courses,...(back?[9,7]:[7,9])),restoreRoute(courses,{from:5,id:back?'bangsanback':'bangsan'})]){
+     const trips=jong?[connect(courses,...(back?[c.end,4]:[4,c.end]))]:
+       [connect(courses,...(back?[9,7]:[7,9])),restoreRoute(courses,{from:5,id:back?'bangsanback':'bangsan'})];
+     for(const r of trips){
        const i=r.points.findIndex(([x,z])=>x===c.point[0]&&z===c.point[1]);
        const added=!back&&r.legs.some(l=>l.id==='2-5')?3:0;
        const step=i+(back?0:1)-added;
@@ -44,6 +54,6 @@ fs.mkdirSync(dir,{recursive:true});
        assert.deepEqual(now.visitedStops,last.visitedStops)
      }
    }
-   assert.deepEqual(errors,[]);console.log('PASS',url,'twelve retired road saves moved to the sidewalk')
+   assert.deepEqual(errors,[]);console.log('PASS',url,jong?6:12,'retired road saves moved to the sidewalk')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,3 +1,4 @@
+import {span,project,onNewEdge} from './walksection.js';
 import {marketTrail} from './bangsan-data.js';
 
 const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
@@ -8,27 +9,6 @@ const old=[[8358,2688.5],[8390.3,2617.4],[8440.5,2614.3],[8439.8,2600.2],
 export const chung=marketTrail.slice(1,7);
 const oldChung=[[8122.2,2565.1],[8127.8,2620.2],[8182.6,2616.2],
   [8184.8,2634.5],[8187.3,2667.8],[8214.6,2666]];
-function span(path){
-  const cache=new WeakMap();
-  return (route,step)=>{
-    if(!route?.points||!step||route.local)return;
-    // Namsan → Euljiro → Seongsu retraces the same corner in both
-    // directions. Match the active occurrence, not just the first one.
-    if(!cache.has(route)){
-      const spans=[];
-      route.points.forEach((p,a)=>{
-        if(!same(p,path[0]))return;
-        for(const dir of [1,-1]){
-          if(!path.every((q,j)=>same(route.points[a+j*dir],q)))continue;
-          const b=a+(path.length-1)*dir;
-          spans.push({a,dir,start:Math.min(a,b),end:Math.max(a,b)})
-        }
-      });
-      cache.set(route,spans)
-    }
-    return cache.get(route).find(s=>step>s.start&&step<=s.end)
-  }
-}
 export const arcadeSpan=span(arcade),chungSpan=span(chung);
 export function arcadeCue(route,step,left){
   const c=chungSpan(route,step);
@@ -47,11 +27,6 @@ export function arcadeCue(route,step,left){
   if(j===(s.dir>0?2:3)&&d<34)return '횡단보도까지 '+d+' m';
   if(j===(s.dir>0?6:5)&&d<26)return s.dir>0?'왼쪽 인쇄 골목':'달전구 쪽 보도';
   return ''
-}
-function project(p,[x,z],[u,v]){
-  const dx=u-x,dz=v-z,t=Math.max(0,Math.min(1,((p.x-x)*dx+(p.z-z)*dz)/(dx*dx+dz*dz)));
-  const a=x+t*dx,b=z+t*dz;
-  return {x:a,z:b,t,d:Math.hypot(a-p.x,b-p.z)}
 }
 export function resumeArcade(route,saved){
   if(!saved||saved.arcadeVersion||saved.nearby)return saved;
@@ -82,11 +57,7 @@ export function eastbound(points){
 export function resumeChung(route,saved){
   if(!saved||saved.chungVersion||saved.nearby)return saved;
   const s=chungSpan(route,saved.step);if(!s)return saved;
-  const j=(saved.step-s.a)*s.dir;
-  const {d,t}=project(saved,oldChung[j-s.dir],oldChung[j]);
-  if(d>1.45)return saved;
-  const [x,z]=chung[j-s.dir],[u,v]=chung[j];
-  return {...saved,x:x+(u-x)*t,z:z+(v-z)*t,yaw:Math.atan2(x-u,z-v),chungVersion:1}
+  return onNewEdge(saved,s,oldChung,chung,'chungVersion')
 }
 export const alleyTheatre={
   name:'충무로 골목극장',spot:[8187.9,2608.9],target:[8192.3,2595.1],

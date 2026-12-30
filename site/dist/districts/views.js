@@ -1,3 +1,5 @@
+import {fishView} from './jongno.js';
+import {sealShop} from './jongseal.js';
 import {alleyTheatre} from './euljiwalk.js';
 import {eveningPaper} from './samil.js';
 import {ginkgo} from './ginkgo.js';
@@ -27,7 +29,7 @@ import {floatingStage} from './mapo-data.js';
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
-  ...paperScenes,...wildlife,...historicViews,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
+  ...paperScenes,...wildlife,...historicViews,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
   {name:'을지로 빛마당',spot:lookout,target:orrery,stars:true,
     view:'별이 도는 밤',button:'별빛 고르기',radius:11,pitch:-.16},
   {name:'서울숲 꽃그늘길',spot:[12459.55,4987.28],target:[12451.5,4983.5],grove:true,

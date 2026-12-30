@@ -4,6 +4,27 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 종로 낙관방과 수표교 물고기등
+
+[종로 낙관방](https://seoul-walk-pink.vercel.app/?street=seal) · [수표교 물고기등](https://seoul-walk-pink.vercel.app/?street=supyo) · [익선동에서 출발](https://seoul-walk-pink.vercel.app/?map=seoul)
+
+| 익선동에서 청계천으로 | 익선동에서 을지로로 |
+| --- | --- |
+| ![낙관을 새기고 찍은 사진](jong-seal.jpg) | ![수표교 물고기등 옆에서 찍은 사진](jong-fish.jpg) |
+
+**들를 곳**에서 종로 낙관방을 골라 가게에 도착했어요. [도장에 글자와 색을 고르고](jong-edit.jpg) 기념사진을 찍은 뒤 다시 접속했어요. [수첩](jong-journal.jpg)에서 다시 고른 [주홍색 도장 원본](jong-seal.png)과 [비 오는 밤의 쪽빛 도장](jong-blue.jpg)을 볼 수 있어요. 수표교에서는 [우산을 들고 걷다가](jong-rain.jpg) [세로 사진](jong-portrait.jpg)을 찍었어요.
+
+종로 두 길을 모두 차로에서 보도로 옮겼어요. [예전 종로17길 앞 차로](jong-west-road.jpg)와 [수표로 앞 차로](jong-east-road.jpg)는 이동 경로가 바뀌기 전 모습이에요. 서쪽은 지도에 있는 횡단보도를 따르고 동쪽은 횡단 보행로를 보도까지 연장했어요. 일부 횡단 표시, 상점과 장식은 산책을 위해 만들었어요.
+
+| 익선동 출발 | 보행로를 옮긴 직후 | 가게와 조명 추가 후 |
+| --- | --- | --- |
+| 청계천 방향 488 m | ![종로의 비어 있는 창](jong-488-before.jpg) | ![붓과 도장을 파는 낙관방](jong-488.jpg) |
+| 청계천 방향 617 m | ![삼일대로 건너편](jong-617-before.jpg) | ![새로 불을 켠 은세공 가게](jong-617.jpg) |
+| 을지로 방향 518 m | ![종로 모퉁이](jong-518-before.jpg) | ![모퉁이를 따라 이어지는 금은방](jong-518.jpg) |
+| 을지로 방향 989 m | ![수표교에서 동쪽으로](jong-989-before.jpg) | ![청계천을 따라 걸린 물고기등](jong-989.jpg) |
+
+비교 촬영은 로컬에서 이동 계산을 가속했어요. 두 코스 61곳에서 캐릭터 위치와 보는 방향을 각각 맞췄어요. 별도로 가로형 모바일 Chromium의 터치 입력만으로 청계천까지 31개, 을지로까지 37개 지점을 거쳐 걷고 반대 방향도 완주했어요. 낙관방 체험 검사는 게임의 따라 걷기를 사용했어요.
+
 ## 충무로 골목극장
 
 [극장 바로 가기](https://seoul-walk-pink.vercel.app/?street=chungmuro) · [을지로에서 걸어가기](https://seoul-walk-pink.vercel.app/?street=bangsan)

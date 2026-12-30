@@ -1,3 +1,4 @@
+import {jongPaving} from './jongfront.js';
 import {cornerPaint} from './paperstand.js';
 import {arcadePaint} from './euljilights.js';
 import {windowRow} from './shopwindows.js';
@@ -102,7 +103,7 @@ function ground(features,x,z,cache,transit,rain){
       g.lineCap='round'
     }
   }
-  paint(0);cornerPaint(g,x,z,cell,pattern);arcadePaint(g,x,z,cell,pattern);stationPaint(g,x,z,cell,pattern);islandPaint(g,x,z,cell);stageFloor(g,x,z,cell);
+  paint(0);jongPaving(g,x,z,cell,pattern);cornerPaint(g,x,z,cell,pattern);arcadePaint(g,x,z,cell,pattern);stationPaint(g,x,z,cell,pattern);islandPaint(g,x,z,cell);stageFloor(g,x,z,cell);
   if(plaza)for(const f of roads)if(f===plaza||f.id===12334){
     path(f);stroke(f.width,'#bc4444');stroke(.167,'#ffcf93',[.66,.58])
   }

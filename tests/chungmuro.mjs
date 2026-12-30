@@ -14,7 +14,7 @@ const nearby=slice(tile,8115,2550,160),parts=segments(chung);
 const old=[[8122.2,2565.1],[8127.8,2620.2],[8182.6,2616.2],[8184.8,2634.5],[8187.3,2667.8],[8214.6,2666]];
 const crossing=chung.slice(2,4),data=read('transit');
 assert(!indexTransit(data)(8185,2606,32).some(q=>q.authored));
-const game=indexTransit(data,[crossing]);
+const game=indexTransit(data,[{path:crossing,signal:1}]);
 for(const p of crossing)assert(game(...p,0).some(q=>q.authored&&q.path===crossing));
 assert(theatreHit(...alleyTheatre.target));assert(!theatreHit(...alleyTheatre.spot));
 assert(!obstructed(nearby,...alleyTheatre.at(...alleyTheatre.pose)));
