@@ -17,7 +17,7 @@ fs.mkdirSync(dir,{recursive:true});
  try{
    const back=!!process.env.REVERSE,key=back?'bangsanback':'bangsan';
    const stops=[
-     ['을지로 전구 골목'],['을지 달전구','저녁의 시작'],['방산시장 종이꽃길'],['방산 종이새','종이로 접은 꿈'],
+     ['충무로 골목극장'],['을지로 전구 골목'],['을지 달전구','저녁의 시작'],['방산시장 종이꽃길'],['방산 종이새','종이로 접은 꿈'],
      ['동대문 비단길'],['새벽 재봉실','한 땀의 기억']
    ];
    if(back)stops.reverse();

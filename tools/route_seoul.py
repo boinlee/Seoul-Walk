@@ -8,7 +8,7 @@ import networkx as nx
 from shapely.geometry import LineString
 from barriers import clear, decode
 from ddp import corner
-from eulji import frontage
+from eulji import frontage, chungmuro
 from samil import samil
 from pack_seoul import WIDTH,DEPTH,OUTPUT,write,PATH,MAJOR,quantize
 
@@ -107,6 +107,10 @@ def main(src):
             pts = list(decode(line))
             change += corner(pts)
             change += frontage(pts)
+            line = quantize(pts)
+        if (i,j) in ((5,8), (5,3)):
+            pts = list(decode(line))
+            change += chungmuro(pts)
             line = quantize(pts)
         length = round(route.length+change)
         courses.append([i,j,length,line])

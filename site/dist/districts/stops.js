@@ -113,6 +113,8 @@ export function roadsideTransit(k,items,owns,features,roads,occupied){
       const [px,pz]=t===1?s.path[0]:s.path.at(-1);
       for(const side of [1,-1]){
         const x=px-dz*2.784*side,z=pz+dx*2.784*side;
+        // The busier kerb at the theatre turns across the west post.
+        if(s.authored&&t===1&&side===1)continue;
         if(obstructed(features,x,z)||occupied.some(([u,v])=>Math.hypot(u-x,v-z)<2.43))continue;
         if(roads.some(r=>lineDistance(x,z,r.line)<r.f.width/2+.35))continue;
         if(owns(x,z))signal(k,x,z,Math.atan2(dx,dz));

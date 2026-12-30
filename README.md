@@ -68,7 +68,7 @@
 
 - **출발지** 번호를 누른 뒤 자유 산책이나 12개 연결 코스 중 하나를 고르세요. 북촌에서 익선동을 지나 청계천과 을지로까지, 홍대에서 한강까지, 성수에서 석촌호수까지 걸을 수 있어요. 코스 선택 시 해당 출발지로 이동합니다.
 - **목적지 선택**에서 다른 아홉 동네 중 하나를 고르면 12개 코스 중 총거리가 가장 짧은 조합을 찾아요. [홍대에서 잠실까지](shots/seoul/samil-plan.jpg)는 광화문, 청계천, 을지로, 성수를 거쳐 약 23.65km예요. 경유지에서 다음 구간으로 이어지고 구간별 도장은 수첩에 남아요. 도중에 게임을 닫아도 **마지막 위치에서 이어 걷기**로 같은 코스에 돌아올 수 있어요.
-- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 60곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
+- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 61곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
 - **따라 걷기**를 누르면 방향과 남은 거리를 보며 길을 따라가요. 달리기로 속도를 높이거나 조이스틱, 방향키로 직접 걸을 수 있어요. 모퉁이에 가까워지면 회전 방향과 거리가 표시돼요.
 - **[내 주변](shots/seoul/map-nearby.jpg)**에서 골목 이름과 보는 방향을, **[코스 전체](shots/seoul/map-course.jpg)**에서 출발지와 목적지를 확인하세요. **서울 전체**로 바꾸면 열 동네가 모두 보여요. 길을 벗어나면 파란 점선이 현재 코스와의 간격을 표시해요.
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
@@ -97,6 +97,7 @@
 - **[성수역 → 건대입구 → 자양로 2.95 km](https://seoul-walk-pink.vercel.app/?street=aquarium)** · [하늘 연못](https://seoul-walk-pink.vercel.app/?street=skypond)에서 금붕어에게 먹이를 주고 [해파리 조명 아래](https://seoul-walk-pink.vercel.app/?street=jellywalk)를 걸어 보세요. [자양로 출발](https://seoul-walk-pink.vercel.app/?street=aquariumback)
 - **[네 정거장 승차권](shots/seoul/transfer-print-4.jpg)** · 위의 네 곳에서 한 장이라도 찍었다면 메뉴에서 **산책 수첩 → 네 정거장 승차권**을 열어 보세요. 앨범에 담아 둔 사진과 촬영 시각을 모아 한 장으로 저장할 수 있어요.
 - **[동대문 원단길 397 m](https://seoul-walk-pink.vercel.app/?street=clothwalk)** · 새벽 재봉실 앞에서 진열창의 한복과 조각보를 구경하며 장충단로 건널목 세 곳을 건너 보세요. DDP에 도착하면 방산시장으로 이어 걸을 수 있어요. [DDP에서 반대쪽으로 걷기](https://seoul-walk-pink.vercel.app/?street=clothwalkback) · [같은 거리에서 본 전후 화면](shots/seoul/README.md#동대문-원단길)
+- **[충무로 골목극장](https://seoul-walk-pink.vercel.app/?street=chungmuro)**에서 첫차, 남산의 저녁, 한강의 밤을 담은 포스터 옆에 서 보세요. [비 오는 밤](shots/seoul/chung-rain.jpg)에는 전구와 포스터가 물에 비쳐요. 을지로에서 성수, 남산, 방산시장으로 걸어가며 **들를 곳**에서 고를 수도 있어요.
 - **[을지로에서 방산시장을 돌아 동대문까지 2.60 km](https://seoul-walk-pink.vercel.app/?street=bangsan)** · 인쇄 골목에서 출발해 [하늘 타자기](https://seoul-walk-pink.vercel.app/?street=typewriter)에 한 줄을 남겨 보세요. [동대문 DDP에서 거꾸로 걷기](https://seoul-walk-pink.vercel.app/?street=bangsanback)도 가능합니다.
 - **[밤의 간판길](shots/seoul/README.md#밤의-간판길)** · [을지 달전구](https://seoul-walk-pink.vercel.app/?street=neontube), [방산 종이새](https://seoul-walk-pink.vercel.app/?street=paperbird), [새벽 재봉실](https://seoul-walk-pink.vercel.app/?street=stitch)에서 주인과 이야기하고 내 글씨와 문양을 골라 간판을 걸어 보세요. 간판과 편지는 지금 쓰는 브라우저에 저장됩니다.
 - **세 골목 사진 도장** · 비 오는 밤 [전구 골목](https://seoul-walk-pink.vercel.app/?street=bulblane), 노을 지는 [종이꽃길](https://seoul-walk-pink.vercel.app/?street=paperlane), 눈 내리는 [비단길](https://seoul-walk-pink.vercel.app/?street=silklane)을 추천해요. 계절이나 시간에 상관없이 세 곳을 모두 찍으면 도장이 생겨요.

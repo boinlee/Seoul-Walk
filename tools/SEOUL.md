@@ -161,7 +161,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 - Blender 4.5에서 `blender --background --factory-startup --python blender/palgakjeong.py`로 편집용 원본과 웹 모델을 다시 만들 수 있다. 부재의 면 법선은 로더가 셰이더에서 계산한다. 팔각정이 포함된 구역에서만 736,608바이트의 GLB를 요청하고 이후 방문 시 원본을 재사용한다.
 - `node tests/summit.mjs`는 지도에 연결한 세 지물과 Blender 모델 크기, 사진 지점 접근로 440점을 확인한다. `node tests/namsan.cjs`는 휴대폰 브라우저를 에뮬레이션해 시간 변경, 조이스틱과 카메라 회전, 두 장소의 사진 촬영, 주변 지도, 재접속, 수첩과 앨범, 원래 월드 복귀를 검사한다. 공개판도 `BASE_URL`로 지정할 수 있다.
-- `NAMSAN=1 node tests/mobile-render.cjs`는 을지로에서 남산 방향 33곳과 남산에서 한강 방향 8곳을 촬영하고 캐릭터의 가슴과 얼굴 앞을 가린 물체가 있는지 검사한다. `MOBILE=1 COURSES='5-3 3-6' FAST_STEPS=15 node tests/streets.cjs`는 두 코스 4,771m와 8,543m의 도착까지 검사한다. 두 검사는 로컬에서 이동 계산을 가속한다.
+- `NAMSAN=1 node tests/mobile-render.cjs`는 을지로에서 남산 방향 33곳과 남산에서 한강 방향 8곳을 촬영하고 캐릭터의 가슴과 얼굴 앞을 가린 물체가 있는지 검사한다. `MOBILE=1 COURSES='5-3 3-6' FAST_STEPS=15 node tests/streets.cjs`는 두 코스 4,770m와 8,543m의 도착까지 검사한다. 두 검사는 로컬에서 이동 계산을 가속한다.
 
 ## 남산에서 한강으로 내려가는 용산 구간
 
@@ -312,7 +312,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 - `districts/wildpath.js`는 을지로에서 남산으로 연결되는 기존 OpenStreetMap 경로의 정점을 보존하면서 필동 입구와 솔바람 고개에서 구간을 나눈다. 을지로부터 필동까지 1,513.93 m, 북쪽 숲 1,543.51 m, 남쪽 숲 1,713.42 m이다. 필동에서 정상까지 한 번에 걷는 3,256.93 m 코스를 포함해 양방향 여덟 가지로 들어갈 수 있다. 기존 본선에서는 한 곳씩 선택해 들를 수 있다. 게임용 고개 이름과 관찰 장소, 동물, 찻집과 조경은 창작했다. 실측한 고도나 서식 정보가 아니다.
 - Blender 4.5로 `blender --background --python blender/woodland.py`를 실행하면 원본 모델과 `site/dist/assets/woodland.glb`가 생성된다. 처음 관찰 구역에 접근할 때 모델 묶음을 한 번 읽고 구역을 떠나면 복제한 장면만 분리한다. `districts/wildart.js`와 `districts/fieldbook.js`는 동물의 동작과 카메라에 같은 시계를 쓴다. 도감에는 여행 앨범의 IndexedDB 사진 키만 기록한다. 사진이 없으면 동물 그림으로 대체한다.
-- `node tests/wild.mjs`로 기존 4,771 m의 40,183개 위치와 열한 곳의 배치, 구간 연결과 복귀, 동물 모델 이름과 회전 연속성을 확인한다. `NAMSAN=1 node tests/mobile-render.cjs`는 별도로 빠르게 이동해 가림을 검사한다.
+- `node tests/wild.mjs`로 기존 4,770 m의 40,178개 위치와 열한 곳의 배치, 구간 연결과 복귀, 동물 모델 이름과 회전 연속성을 확인한다. `NAMSAN=1 node tests/mobile-render.cjs`는 별도로 빠르게 이동해 가림을 검사한다.
 - `MOBILE=1 node tests/wild-walk.cjs`와 `REVERSE=1 node tests/wild-walk.cjs`는 휴대폰 터치 에뮬레이션과 PC에서 각각 조이스틱과 키보드로 출발한다. 달리기와 따라 걷기로 다섯 곳을 방문해 촬영과 차 우리기, 복귀, 도착 도장을 확인한다. 좌표나 시간 진행 속도를 덮어쓰지 않는다. `PART=wildnorth` 또는 `PART=wildsouth`로 나눠서 검사할 수 있다.
 - `node tests/wild-resume.cjs`는 지도 진입, 날씨, 재접속, 경유 해제와 이어 걷기를 검사한다. `node tests/wild-touch.cjs`는 각 장소에 바로 들어가 가로·세로 사진, 도감 저장과 앨범 사진 삭제를 검사한다. [게임 화면](../shots/seoul/README.md#남산-숲-도감)
 
@@ -335,7 +335,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ## 왕십리광장 보행선
 
 - 원본 그래프에서 횡단보도 끝점끼리 연결되지 않은 세 곳을 게임용으로 이었다. `tools/route_seoul.py`의 `plaza`는 네 건널목의 보행로가 해당 지도에 있는지 확인하고 전 구간에 0.58m의 여유가 있는지 검사한다. 지도 판본이 바뀌면 다시 확인해야 한다. 실제 길 안내에 사용할 수 없다.
-- 을지로–성수는 8,089m, 홍대–잠실은 구간 길이 합계 23,654m다. 왕십리 구간은 양끝과 꼭짓점 수를 유지했다. `districts/wangwalk.js`는 과거에 바뀐 선 위에서 저장한 경우에만 가까운 건널목 끝으로 옮긴다. 새 기록과 다른 구간, 주변 가게에 들른 기록은 그대로 둔다.
+- 을지로–성수는 8,088m, 홍대–잠실은 구간 길이 합계 23,653m다. 왕십리 구간은 양끝과 꼭짓점 수를 유지했다. `districts/wangwalk.js`는 과거에 바뀐 선 위에서 저장한 경우에만 가까운 건널목 끝으로 옮긴다. 새 기록과 다른 구간, 주변 가게에 들른 기록은 그대로 둔다.
 - `node tests/wangwalk.mjs`는 양방향, 광역 코스, 지역 코스, 도로 표시, 48개 이전 저장 지점을 확인한다. `node tests/busway.mjs`는 보행자가 양쪽에서 차로에 다가오고 멈추거나 떠나는 상황을 검사한다. 교통과 조명, 가게와 화단은 게임 연출이다.
 - `node tests/plaza-cross.cjs`와 `PC=1 node tests/plaza-cross.cjs`는 지도에서 출발해 조이스틱 또는 W 키와 따라 걷기로 왕복한다. 복귀 중 보행섬에서 새로 열어 좌표, 안내 번호, 양방향 도장을 확인한다. `WEATHER=rain REVERSE=1 node tests/across-seoul.cjs`는 비 오는 잠실에서 홍대까지, `WEATHER=snow node tests/across-seoul.cjs`는 눈 오는 홍대에서 잠실까지 화면의 버튼으로 진행한다. 저장 경로는 실행마다 별도 `SHOTS`로 지정한다.
 
@@ -363,9 +363,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `districts/euljilights.js`는 건물 10147300과 7644100의 마주 보는 벽에 장식용 가게 아홉 곳을 맞춘다. 게임 차량은 남쪽 보도 옆에서 중앙선 쪽으로 휜다. `node tests/euljiwalk.mjs`로 보행선과 좌우 75 cm의 12,840개 표본, 횡단보도의 정렬, 평행하게 달리는 차량과의 간격, 예전 저장 위치 168건을 검사한다. `node tests/cloth-restore.cjs`는 을지로와 동대문의 이전 저장 위치를 Chromium에서 지도 메뉴로 복원한다. 이 검사는 저장 데이터를 주입한다.
 - [화면 비교](../shots/seoul/README.md#을지로-전자상가와-조명-거리)는 `STREET=bangsan MINUTES=1060 MARKS="620 628 790" node tests/west-walk.cjs`와 `STREET=bangsanback MINUTES=1280 WEATHER=1 MARKS="1960 1969" node tests/west-walk.cjs`로 재현한다.
 
-- `tools/bangsan.py`는 기존 을지로 출발점에서 을지로16길·18길, 을지로27길과 창경궁로8길, 동호로37길, 을지로27가길·35길을 거쳐 DDP 촬영점으로 이어지는 OSM 보행 경로를 만든다. 방산시장 안쪽의 기준점은 기존 을지로–성수 코스에서 190 m 이상 떨어져 있다. 길이 2,599.49 m, 꼭짓점 114개다. 반대 방향에는 같은 점을 거꾸로 쓴다.
-- `presswalls.js`는 건물 ID와 벽 시작점을 기준으로 가게를 배치한다. `node tests/bangsan.mjs`는 벽 170면과 상호 253개, 간판을 편집할 수 있는 세 점포의 위치를 검증한다. 이름, 상품, 인물, 타자기와 길 위의 장식은 창작물이다. 보행선 26,170개 표본에 가게 접근로를 더한 26,257개 지점, 비단길 지주 14개의 통행 여유와 기존 저장 위치의 복원도 확인한다.
-- 로컬 서버를 8945번 포트에서 실행하고 Playwright의 Chromium을 사용한다. `node tests/bangsan-walk.cjs`와 `MOBILE=1 REVERSE=1 node tests/bangsan-walk.cjs`는 각각 키보드와 터치 조이스틱으로 출발해 게임의 달리기와 따라 걷기를 이용한다. 장식 세 곳과 간판 세 곳에 차례로 들러 사진을 저장하고 양쪽 종점의 도장을 검사한다. 좌표나 시계를 덮어쓰지 않는다. `LETTER=1 node tests/bangsan-walk.cjs`는 을지로에서 타자기까지 걸어 편지를 쓴 뒤 다시 걷는 짧은 검사다.
+- `tools/bangsan.py`는 기존 을지로 출발점에서 을지로16길·18길, 을지로27길과 창경궁로8길, 동호로37길, 을지로27가길·35길을 거쳐 DDP 촬영점으로 이어지는 OSM 보행 경로를 만든다. 방산시장 안쪽의 기준점은 기존 을지로–성수 코스에서 190 m 이상 떨어져 있다. 길이 2,598.77 m, 꼭짓점 114개다. 반대 방향에는 같은 점을 거꾸로 쓴다.
+- `presswalls.js`는 건물 ID와 벽 시작점을 기준으로 가게를 배치한다. `node tests/bangsan.mjs`는 벽 170면과 상호 253개, 간판을 편집할 수 있는 세 점포의 위치를 검증한다. 이름, 상품, 인물, 타자기와 길 위의 장식은 창작물이다. 보행선 26,163개 표본에 가게 접근로를 더한 26,250개 지점, 비단길 지주 14개의 통행 여유와 기존 저장 위치의 복원도 확인한다.
+- 로컬 서버를 8945번 포트에서 실행하고 Playwright의 Chromium을 사용한다. `node tests/bangsan-walk.cjs`와 `MOBILE=1 REVERSE=1 node tests/bangsan-walk.cjs`는 각각 키보드와 터치 조이스틱으로 출발해 게임의 달리기와 따라 걷기를 이용한다. 극장과 장식 세 곳, 간판 세 곳에 차례로 들러 사진을 저장하고 양쪽 종점의 도장을 검사한다. 좌표나 시계를 덮어쓰지 않는다. `LETTER=1 node tests/bangsan-walk.cjs`는 을지로에서 타자기까지 걸어 편지를 쓴 뒤 다시 걷는 짧은 검사다.
 - `node tests/neonsigns.cjs`와 `node tests/bangsan-photos.cjs`는 지도에서 각 지점으로 바로 들어가 휴대폰 가로·세로 화면, 편집 취소와 재방문, 앨범, 새로고침, 비와 눈을 확인한다. 배포본은 `BASE_URL`에 마지막 슬래시까지 지정한다. 비교 이미지는 `STREET=bangsan MINUTES=1200 MARKS="388 540 1300 1920" node tests/west-walk.cjs`로 이동 계산을 가속해 같은 거리에서 촬영한다. 이때의 결과는 실시간 성능 측정에 쓰지 않는다.
 
 ## 송파 은행길과 은행잎 서가
@@ -462,7 +462,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ## 산책 중 들를 곳
 
 - `waystops.js`는 고정된 상점 입구와 촬영 지점을 현재 경로에 수직으로 투영한다. 투영점까지의 거리를 목록에 표시한다. 본 코스에 정점을 끼우지 않으므로 이전 저장의 구간 번호가 유지된다. 길에서 105 m 이내인 장소만 제안하고, 갈림길에 도착하면 불러온 지도의 실제 충돌 판정을 이용해 진입 경로를 구한다. 지도에서 고른 한 곳을 다녀오면 다음 장소를 고를 수 있다.
-- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 59개에서 경유지 90곳과 서로 다른 갈림길 109개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
+- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 59개에서 경유지 91곳과 서로 다른 갈림길 110개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
 - `node tests/waystops.cjs`는 모바일 Chromium 터치 에뮬레이션으로 청계천에서 잠실 방면을 선택하고, 새로고침 후 을지 활판소까지 따라 걸어 상인에게 말을 걸고 실내에 들어갔다가 원래 구간으로 복귀한다. `FROM=5 TO=8 STOP='을지로 빛마당'` 또는 `FROM=9 TO=7 STOP='롯데월드타워'`로 다른 지점을 고를 수 있다. `AUTO_RETURN=1 node tests/nearby-detour.cjs`는 청계천 반대편에서 복귀 도중 다시 접속하는 경우를 검사한다.
 - `node tests/waystops-pc.cjs`는 서대문역부터 전차 앞까지 키보드와 게임의 따라 걷기를 사용해 이동하고 촬영 구도를 확인한 뒤 새문안길에 복귀한다. 브라우저 검사는 출발 후 좌표를 덮어쓰거나 게임 시계를 가속하지 않는다.
 - `FROM=7 TO=9 STOP='홍대 레드로드' node tests/waystops.cjs`는 홍대에서 출발해 약 424 m를 걷고 공연을 열어 사진 모드와 코스 복귀를 확인한다. 첫 비교 화면까지 약 350 m를 이동하므로 게임에서 달리기를 켜도 30초 이상 걸린다. `tests/ahyeon.mjs`는 마지막 모퉁이의 건물 앞면과 진열창 여유 폭을 확인한다.
@@ -474,3 +474,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `umbrella.js`는 옷을 바꿔도 한 개의 우산을 재사용한다. 우산 색은 `wander.v2`의 `umbrella`에 저장하며 예전 기록은 유리 우산으로 시작한다. `tests/rainwalk.cjs`는 여름 밤을 선택하고 실제로 골목을 걸어 인쇄소를 출입한 뒤 촬영, 앨범, 재접속, 날씨와 색 변경, 홍대에서 잠실 방향으로 출발하는 과정을 검사한다. 기본 실행은 모바일 Chromium 터치 에뮬레이션이며 `PC=1`로 키보드를 사용한다. `BASE_URL`로 공개판을 지정할 수 있다. 홍대의 600회 requestAnimationFrame 간격은 브라우저 프레임 콜백의 표본이다. 실기기 GPU 속도와 발열을 대신하지 않는다.
 - `node tests/rain-hosts.cjs`는 열 동네에서 각각 출발해 가로와 세로의 말풍선 중심이 올바른 대화 버튼인지 확인하고 두 화면에서 직접 터치한다. `node tests/downtown.mjs`는 골목 명칭의 적용 범위, 17개 건물 벽과 두 진입로를 확인한다.
 - [빗길 비교 화면](../shots/seoul/README.md#상점과-가로등이-비치는-길)은 `WEATHER=1 SEASON=1 MINUTES=1320 FROM=7 TO=광화문 MARKS="32" node tests/west-walk.cjs`로 재촬영한다. 을지로는 `FROM=5 TO=성수 MARKS="518"`, 잠실은 `FROM=9 TO=성수 MARKS="873"`를 사용한다. 이 비교 도구에서는 이동 계산만 가속하므로 성능 및 완주 기록과 분리한다.
+
+## 을지로3가에서 충무로로 건너기
+
+- `tools/eulji.py`의 `chungmuro`는 을지로–성수, 을지로–남산과 방산시장 코스가 공유하는 시작 부분의 보행선을 바꾼다. 기존 꼭짓점 수를 유지하며 3번 출구와 건물 외곽을 따라 두 보도를 잇는다. 이 교차로의 횡단보도는 내려받은 자료에 없어 게임용으로 그렸다. 원본 교통 자료와 분리해 `loadTransit`에서만 더한다. 극장, 상점, 작품과 이동 경로는 실제 영업 정보나 길 안내로 쓸 수 없다.
+- `node tests/chungmuro.mjs`는 진행 방향과 같은 구간 재통과를 구별한다. 방향별 여정 46개에서 54번의 통과, 이전 좌표 810개, 보행선과 양옆 80cm에 걸친 표본 8,115개를 확인한다. 횡단보도를 제외한 보도의 중심선과 차량 중심 궤적의 최소 간격은 4.31m다. `tests/cloth-restore.cjs`는 지난 버전의 예시 저장 12개를 별도 Chromium에서 다시 연다.
+- `node tests/touch-turns.cjs`는 화면 회전과 조이스틱만으로 을지로부터 모퉁이 23곳을 지나간다. `node tests/theatre.cjs`는 극장 바로가기에서 촬영, 앨범, 새로고침을 확인한다. `PC=1`로 노을을, `SNOW=1`로 눈 내리는 밤을 검사한다. [화면 비교](../shots/seoul/README.md#충무로-골목극장)에서 비교 촬영과 일상 속도 보행을 구분했다.

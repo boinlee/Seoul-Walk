@@ -35,7 +35,7 @@ export function choosePoem(ctx,space,remember){
 export function streetPortrait(ctx,space,remember,subject){
   const hero=ctx.hero(),before=[ctx.yaw(),ctx.pitch()],rot=hero.rotation.y;
   const {angle,target:[x,z],at}=subject,paper=subject!==ginkgo;
-  const [u,v]=paper?at(-1.62,2.67):at(-1.827,1.88);
+  const [u,v]=at(...(subject.pose??(paper?[-1.62,2.67]:[-1.827,1.88])));
   const fill=new T.PointLight(0xffdeab,3.62,5.6,1.46);
   const [a,b]=at(-.88,3.7);fill.position.set(a,2.67,b);space.scene.add(fill);
   ctx.photo(true);ctx.setLook(angle,0);

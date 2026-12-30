@@ -15,6 +15,8 @@ fs.mkdirSync(dir,{recursive:true});
    await p.goto(url+'?street=bangsan');await ready();await p.waitForSelector('#trail');
    const original=await p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
    const corners=[
+     {name:'chung',point:[8126.9,2612.2],old:[8155.2,2618.2],target:[8158.3,2610.5],
+       stop:'충무로 골목극장',version:'chungVersion',shift:0},
      {name:'ddp',point:[9473.7,2639.5],old:[9482.65,2642.25],target:[9481.1,2639.1],
        stop:'새벽 재봉실',version:'clothVersion',shift:0},
      {name:'eulji',point:[8439.6,2595.3],old:[8535,2594.325],target:[8534.6571,2589.5245],
@@ -42,6 +44,6 @@ fs.mkdirSync(dir,{recursive:true});
        assert.deepEqual(now.visitedStops,last.visitedStops)
      }
    }
-   assert.deepEqual(errors,[]);console.log('PASS',url,'eight retired road saves moved to the sidewalk')
+   assert.deepEqual(errors,[]);console.log('PASS',url,'twelve retired road saves moved to the sidewalk')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

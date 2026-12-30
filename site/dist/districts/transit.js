@@ -1,9 +1,10 @@
 // Source positions and game-side furniture positions are kept separate.
 // Index the overlay once per page, not on every move or district change.
+import {chung} from './euljiwalk.js';
 import {entrance} from './line2.js';
 import {cell,segments,source,unpack} from './geography.js';
 
-export function indexTransit({walks,stops}){
+export function indexTransit({walks,stops},gamePaths=[]){
   const buckets=new Map();
   function visit(x1,z1,x2,z2,fn){
     for(let i=Math.floor(x1/cell);i<=Math.floor(x2/cell);i++)
@@ -16,12 +17,15 @@ export function indexTransit({walks,stops}){
       buckets.get(id).push(f)
     })
   }
-  for(const [signal,line] of walks){
-    const path=unpack(line),parts=segments(path),xs=path.map(p=>p[0]),zs=path.map(p=>p[1]);
-    if(!parts.length)continue;
+  function crossing(path,signal,authored){
+    const parts=segments(path),xs=path.map(p=>p[0]),zs=path.map(p=>p[1]);
+    if(!parts.length)return;
     const last=parts.at(-1),length=last.offset+last.l;
-    record({signal,parts,path,length},Math.min(...xs)-4,Math.min(...zs)-4,Math.max(...xs)+4,Math.max(...zs)+4)
+    record({signal,parts,path,length,authored},Math.min(...xs)-4,Math.min(...zs)-4,Math.max(...xs)+4,Math.max(...zs)+4)
   }
+  for(const [signal,line] of walks)crossing(unpack(line),signal,false);
+  // The game connection is not part of the source crossing inventory.
+  for(const path of gamePaths)crossing(path,1,true);
   for(const [type,u,v,x,z,yaw,name] of stops){
     const pt={type,name,pin:[u/10,v/10],x:x/10,z:z/10,angle:yaw/1000};
     const platform=type===2&&entrance(u,v);
@@ -44,7 +48,7 @@ export function indexTransit({walks,stops}){
 }
 let pending;
 export function loadTransit(){
-  return pending??=source('transit').then(indexTransit).catch(()=>{pending=null;return null})
+  return pending??=source('transit').then(data=>indexTransit(data,[chung.slice(2,4)])).catch(()=>{pending=null;return null})
 }
 
 // Draw the markings above the base road paint, clipped to dry paving. A

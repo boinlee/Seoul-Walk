@@ -1,8 +1,10 @@
-import {arcade,lane} from './euljiwalk.js';
+import {arcade,lane,chung} from './euljiwalk.js';
 import {face,iron,cream,brass,canopy,blade,planter} from './streets.js';
 const {hypot,atan2}=Math;
 export function arcadePaint(g,x,z,size,paving){
-  if(x>8619||x+size<8339||z>2627||z+size<2577)return;
+  const west=x<=8217&&x+size>=8123&&z<=2670&&z+size>=2606;
+  const east=x<=8619&&x+size>=8339&&z<=2627&&z+size>=2577;
+  if(!west&&!east)return;
   g.save();g.lineCap='round';g.lineJoin='round';g.setLineDash([]);
   // Keep both ends of the offset lane continuous. The existing transit
   // layer paints the actual crossing on top of this pavement.
@@ -10,8 +12,9 @@ export function arcadePaint(g,x,z,size,paving){
     g.beginPath();for(const pt of pts)g.lineTo(...pt);
     g.lineWidth=w;g.strokeStyle=c;g.stroke()
   };
-  stroke(lane,6.5,'#716976');stroke(lane,.14,'#f3c980');
-  for(const path of [arcade.slice(1,3),arcade.slice(3,7)]){
+  if(east){stroke(lane,6.5,'#716976');stroke(lane,.14,'#f3c980')}
+  const paths=west?[chung.slice(1,3),chung.slice(3,6)]:[arcade.slice(1,3),arcade.slice(3,7)];
+  for(const path of paths){
     stroke(path,3.31,'#e7bd8b');stroke(path,3.02,paving)
   }
   g.restore()

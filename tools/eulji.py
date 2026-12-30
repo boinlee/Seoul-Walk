@@ -22,3 +22,21 @@ def frontage(points):
     if not clear(after,1.05):
         raise ValueError('Euljiro shopfront obstructed')
     return after.length-before.length
+
+
+def chungmuro(points):
+    """Route three walks past exit 3, with a game crossing east of the junction."""
+    old = [(8122.2,2565.1),(8127.8,2620.2),(8182.6,2616.2),
+           (8184.8,2634.5),(8187.3,2667.8),(8214.6,2666)]
+    first = points.index(old[0])
+    if points[first:first+len(old)] != old:
+        raise ValueError('Check Chungmuro approach and old saves')
+    # North kerb along 14689800 and 14689700. Leave the station post at
+    # (8154.5,2612.4) on the street side. The map has no crossing geometry
+    # here. The two offset kerbs and their connection are for gameplay.
+    walk = [old[0],(8126.9,2612.2),(8189.7,2608.8),
+            (8191.9,2634.5),(8194.8,2667.3),old[-1]]
+    if not clear(LineString(walk),1.05):
+        raise ValueError('Blocked at Chungmuro')
+    points[first:first+len(old)] = walk
+    return LineString(walk).length - LineString(old).length

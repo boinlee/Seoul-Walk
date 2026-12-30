@@ -54,7 +54,7 @@ fs.mkdirSync(dir,{recursive:true});
        await touch('touchMove',x-Math.sin(a)*47,y-Math.cos(a)*47);
        await p.waitForTimeout(Math.max(28,distance/11.2*1000-9));
        await touch('touchEnd');await p.waitForTimeout(90);
-       if(i>=15||i%4===1)await shot(i+'-'+tries);
+       if(i>=15||i%4===1||(!samil&&i<=5))await shot(i+'-'+tries);
        q=await confirm();
        total+=Math.hypot(q.x-old.x,q.z-old.z);
        console.log(i,tries,q.step,Math.round(total),q.x.toFixed(2),q.z.toFixed(2),Math.hypot(u-q.x,v-q.z).toFixed(2));
