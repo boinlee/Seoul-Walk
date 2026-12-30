@@ -2,6 +2,7 @@
 // These little houses are game scenery in gaps, never replacements for OSM.
 import {face,ink,iron,brass,cream,wood,planter,blade,storefront,display,strand} from './streets.js';
 import {shop,lantern} from './streetlife.js';
+import {pearFront} from './pear.js';
 import {westShop} from './westshops.js';
 
 const hosts=new Map([[2531,[6,10,'배꽃 리본 가게']],[3664,[9,11,'북아현 그림방']]]);
@@ -109,9 +110,13 @@ export function westFrontage(k,f){
     if(host){
       stock.name=host[2];stock.blade=ewha?'리본':'그림';stock.ribbon=ewha;
       stock.caption=ewha?'배꽃 리본':'그림 엽서';
-      const [u,v]=studioDoor(f);k.stalls.push({x:u,z:v,y:0,kind:host[1],title:stock.name});
-      p.box(0,3.984,.291,3.537,.599,.146,iron);
-      p.sign(ewha?'오늘의 머리끈':'동네 수채화 전시',0,3.989,.373,3.457,.536,'#723752','#fff9b2',true)
+      const [u,v]=studioDoor(f);k.stalls.push({x:u,z:v,y:0,kind:host[1],title:stock.name,
+        ribbon:ewha?{angle,at:(a,b)=>[x+a*Math.cos(angle)+b*Math.sin(angle),z-a*Math.sin(angle)+b*Math.cos(angle)]}:null});
+      if(ewha)pearFront(k,p,w,angle);
+      else{
+        p.box(0,3.984,.291,3.537,.599,.146,iron);
+        p.sign('동네 수채화 전시',0,3.989,.373,3.457,.536,'#723752','#fff9b2',true)
+      }
     }
     shop(k,x,z,angle,w,n,7,i%4!==0||!!host,stock);
     if(!ewha&&!residential&&i%3)art(p,w,i)

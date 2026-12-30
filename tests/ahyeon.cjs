@@ -20,7 +20,7 @@ fs.mkdirSync(dir,{recursive:true});
    };
    for(const [start,owner,gift,key] of [['이대 앞 옷장길','나리','배꽃 리본','ewha'],['북아현 예술 골목','유진','북아현 창문 그림','studio']]){
      await select(start);await shot(key+'-street');
-     await p.keyboard.down('w');await p.waitForSelector('#nearby.market',{timeout:8000});await p.keyboard.up('w');
+     await p.keyboard.down('w');await p.locator('#nearby.market').filter({hasText:key==='ewha'?'리본':'수채화'}).waitFor({timeout:10000});await p.keyboard.up('w');
      await shot(key);await p.keyboard.press('e');await p.waitForSelector('.dialog');
      assert.equal((await p.locator('#modalTitle').innerText()).split('\n')[0],owner);
      await shot(key+'-dialog');await click(gift);await shot(key+'-receipt');await click('같이 사진 찍기');

@@ -1,4 +1,5 @@
 import {carryUmbrella,neighborUmbrella} from './umbrella.js';
+import {ribbonCase,pinnedRibbon,fasten} from './ribbons.js';
 import {shoeName,pairs,worn} from './shoes.js';
 import {extensions} from './extensions.js';
 import * as T from 'three';
@@ -216,12 +217,32 @@ function printShop(){
 const outfits={};
 function newHero(){
   const model=person(0,diary.style==='hanbok',true);
+  model.userData.pin(pinnedRibbon(diary));
   model.userData.wear(shoeName(worn(diary)));attachShadow(model);return model
 }
 function wearShoes(id){
   diary.wearing=id;
   for(const model of Object.values(outfits))model.userData.wear(shoeName(id));
   save()
+}
+function wearRibbon(name){
+  if(!fasten(diary,name,save)){toast('리본을 저장할 공간이 부족해요.');return false}
+  const ribbon=pinnedRibbon(diary);
+  for(const model of Object.values(outfits))model.userData.pin(ribbon);
+  return true
+}
+function openRibbons(){
+  const b=modal('내 리본 상자','shoes','이대 앞 옷장길에서 나리가 만들어 준 리본이에요.');
+  const current=pinnedRibbon(diary);
+  for(const ribbon of [...ribbonCase(diary),null]){
+    const title=ribbon?.name||'리본 풀기',active=(current??null)===ribbon;
+    const button=btn(title,()=>{
+      if(!wearRibbon(ribbon?.name??null))return;
+      close();toast(ribbon?title+'  ·  머리에 달았어요.':'리본을 상자에 넣었어요.')
+    },b,active?'main':'');
+    button.setAttribute('aria-pressed',String(active));
+    if(ribbon)button.style.borderLeft='12px solid #'+ribbon.silk.toString(16).padStart(6,'0')
+  }
 }
 function shoeRack(){
   const b=modal('내 신발장','shoes','성수에서 만든 구두를 골라 신어 보세요.');
@@ -684,6 +705,7 @@ function menu(){
   const b=modal('Seoul Wander','help','내가 기억하고 싶은 서울');
   const row=el('div','','row');b.append(row);
   btn('산책 수첩',()=>book.journal(people),row,'main');btn('여행 앨범',book.album,row);
+  if(ribbonCase(diary).length)btn('내 리본 상자',openRibbons,b);
   if(pairs(diary).length)btn('내 신발장',shoeRack,b);
   btn('동네별 즐길 거리',()=>plan.activities(),b);
   btn('시간과 날씨',plan.climateMenu,b);
@@ -751,7 +773,7 @@ async function start(){
   exp=experiences({scene,modal,toast,close,travel,enter,rebuild,setLook,photo,subway:()=>plan.atlas(true),write:book.write,room:()=>room,
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);
-  const context={enterStore,cycle,modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
+  const context={enterStore,wearRibbon,cycle,modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
     viewYaw:()=>yaw+aside,yaw:()=>yaw,pitch:()=>pitch,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
   ({environment,network,xr}=extensions(context));
   window.addEventListener('pagehide',save);

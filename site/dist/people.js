@@ -242,6 +242,35 @@ function beret(head) {
   egg(h,0x831a2a,0,-6.8,-36.6,3.35,3.2,2.4,null,12);
   egg(h,0xffc868,0,-6.8,-38.7,2.15,2.1,.9,null,12);
 }
+// A full bow covers the small red knot at the nape. Its matching barrette
+// faces the portrait camera. Both are baked into one mesh on the head joint.
+function hairRibbon(head,hanbok,{silk,edge,fold,bloom}){
+  const bow=node(head),back=hanbok?-37:-39;
+  function flower(x,y,z,scale,angle){
+    for(let i=0;i<5;i++){
+      const a=i*TAU/5,dx=Math.sin(a)*scale*3.9;
+      egg(bow,bloom,x+dx*Math.cos(angle),y+Math.cos(a)*scale*3.9,z-dx*Math.sin(angle),
+        2.98*scale,4.28*scale,2.2*scale,[0,angle,-a],10)
+    }
+    egg(bow,0xffb642,x,y,z+Math.sign(Math.cos(angle))*2.19*scale,3.44*scale,3.44*scale,2.34*scale,[0,angle,0]);
+    egg(bow,0xfff5bc,x-.88*scale,y+.94*scale,z+Math.sign(Math.cos(angle))*4.19*scale,1.33*scale,1.21*scale,.83*scale)
+  }
+  for(const s of [-1,1]){
+    // Each loop flares from a gathered waist and rolls back into a dark fold.
+    loft(bow,silk,[[0,3,2],[6,6,3.7],[14,10,4.6],[21,11.42,4.1],[24,10.2,3.6],[25,7,2.5],[25.1,0,0]],14,.69,
+      0,0,138,back,[0,0,-s*1.32]);
+    line(bow,edge,.82,[[s*3,143,back-1],[s*14,151.1,back-1.88],[s*19,153.6,back-2],[s*21.7,152.6,back-2]],7);
+    line(bow,fold,.9,[[s*3,138,back-3.6],[s*11,140.3,back-4.55],[s*19,143,back-4.35]],7);
+    line(bow,edge,.7,[[s*3,136,back-3.3],[s*10,136.6,back-4.61],[s*18,137.1,back-4.28]],7);
+    loft(bow,silk,[[111,5.8,1.2,s*14,-3],[116,5.6,1.7,s*12,-2.3],[126,5,2.5,s*10,-1.9],[134,5,1.69,s*7,-.5],[138,3,1,s*4,0]],10,.52,0,0,0,back);
+    line(bow,edge,.84,[[s*9,114,back-4.3],[s*13,114,back-4.52],[s*18,114,back-4.1]],4);
+    puff(bow,silk,-30+s*6,hanbok?132:146,hanbok?24+s*4.5:27+s*4.5,7,5,2.8,[0,-.62,s*.35],10)
+  }
+  flower(0,138,back-6,1.04,Math.PI);
+  flower(-30,hanbok?132:146,hanbok?27:30,.74,-.62);
+  pack(bow);return bow
+}
+
 function hat(head,id,shirt,detail) {
   if(id===0)beret(head);
   if(id===1){
@@ -484,6 +513,14 @@ export function person(index=0,hanbok=false,wardrobe=false,streetLOD=false) {
       neck.rotation.set(-.18-.17*height,.128,-.069);
       if(item.parent!==body)body.add(item);
       item.position.set(-2,-34,1).applyQuaternion(arm.quaternion).add(arm.position)
+    };
+    let ribbon;
+    root.userData.pin=style=>{
+      if(ribbon){
+        ribbon.removeFromParent();
+        ribbon.children[0].geometry.dispose()
+      }
+      ribbon=style&&hairRibbon(head,hanbok,style)
     };
     let boots=[];
     root.userData.wear=pair=>{

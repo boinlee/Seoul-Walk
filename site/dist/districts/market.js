@@ -1,3 +1,4 @@
+import {ribbons} from '../ribbons.js';
 import {pondGifts} from './pondgifts.js';
 import {openFair} from './redcollect.js';
 import {souvenir} from './marketsouvenir.js';
@@ -43,9 +44,9 @@ const booths=[
   ['호수 엽서','우림','호수에 일렁이는 달을 색연필로 그렸어요. 한 장 골라 보세요.',
     ['석촌호수 달 엽서','종이 위 은박 달이 손을 기울일 때마다 빛나요.'],
     ['석촌호수 꽃 엽서','물에 내려앉은 꽃잎을 작은 점으로 찍어 두었어요.']],
-  ['리본','나리','낮에 남은 천으로 머리끈을 만들어 봤어요. 어떤 색이 좋아요?',
-    ['배꽃 리본','하얀 천에 노란 실로 꽃술을 수놓았어요. 손목에 살짝 둘러 봐요.'],
-    ['자줏빛 리본','가로등 아래에서 천을 뒤집으니 자줏빛 안감이 반짝여요.']],
+  ['리본','나리','오늘 들여온 천으로 리본을 만들었어요. 어떤 색으로 머리를 묶어 드릴까요?',
+    [ribbons[0].name,'하얀 천에 노란 실로 꽃술을 수놓았어요. 작은 배꽃 핀도 곁들였어요.'],
+    [ribbons[1].name,'가로등 아래에서 천을 뒤집으니 자줏빛 안감이 반짝여요.']],
   ['수채화','유진','가게 문을 열기 전에 골목을 한 장씩 그려요. 마음에 드는 그림이 있나요?',
     ['북아현 창문 그림','유리창의 주황색이 아직 마르지 않았어요. 조심스레 수첩을 펼쳐요.'],
     ['북아현 지붕 그림','기와 사이에 웅크린 고양이까지 그려 넣었네요.']],
@@ -115,7 +116,7 @@ export function streetMarket(ctx,space,pause){
     ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
     space.portrait={stall,caption};
     const release=stall.nightMarket&&souvenir(hero,stall.nightMarket,choice);
-    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden;
+    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden||stall.ribbon;
     if(m){
       ctx.setLook(m.angle,0);hero.rotation.y=m.angle;
       space.lens=camera=>{
@@ -123,8 +124,19 @@ export function streetMarket(ctx,space,pause){
         // model while the shutter is open, never the walk or its saved point.
         const [hx,hz]=m.at(m.walker??.975,2.133);
         hero.position.set(hx,0,hz);
+        const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle));
+        if(stall.ribbon){
+          // Keep the pair together under the enamel bow, clear of passers-by.
+          const [x,z]=m.at(4.6*Math.sin(angle)+.31,2+4.6*Math.cos(angle)),[u,v]=m.at(.31,2);
+          camera.position.set(x,1.249+ctx.pitch()*4.6,z);
+          camera.fov=Math.max(51,Math.atan(1.552/(4.6*camera.aspect))*360/Math.PI);
+          camera.lookAt(u,1.797,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+          hero.visible=!ctx.state.hide;hero.userData.portraitPose(1,1);
+          active.get(stall)?.userData.portraitPose(1,-1);
+          return true
+        }
         const portrait=camera.aspect<.79;
-        const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle)),radius=stall.fair?6.6:stall.baker?12.03:m.index===2?7.19:8.03;
+        const radius=stall.fair?6.6:stall.baker?12.03:m.index===2?7.19:8.03;
         const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle)),[u,v]=m.at(0,0);
         camera.position.set(x,Math.max(.32,(stall.baker?2.95:1.334)+ctx.pitch()*radius),z);
         hero.visible=!ctx.state.hide;
@@ -191,9 +203,11 @@ export function streetMarket(ctx,space,pause){
     const row=el('div','','reply');panel.append(row);
     choices.forEach(([item,line],i)=>btn(item,()=>{
       const fresh=!diary.collection.includes(item);
-      collect(item);
+      if(stall.ribbon){
+        if(!ctx.wearRibbon(item))return
+      }else collect(item);
       const receipt=ctx.modal(item,'dialog',place);
-      receipt.append(el('p',line),el('small',fresh?'산책 수첩에 기념품을 담았어요.':'산책 수첩에 이미 담아 둔 기념품이에요.'));
+      receipt.append(el('p',line),el('small',stall.ribbon?'머리에 달았어요. 메뉴의 내 리본 상자에서 바꿀 수 있어요.':fresh?'산책 수첩에 기념품을 담았어요.':'산책 수첩에 이미 담아 둔 기념품이에요.'));
       if(stall.title)btn('같이 사진 찍기',()=>pose(stall,place+' · '+merchant+' · '+item,i),receipt);
       btn('산책 계속하기',ctx.close,receipt,'main')
     },row,i?'':'main'))

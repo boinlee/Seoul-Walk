@@ -4,6 +4,18 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 이대 앞 옷장길의 배꽃 리본 가게
+
+[옷장길에서 출발](https://seoul-walk-pink.vercel.app/?street=ewha) · [비 오는 밤의 자줏빛 리본](ribbons-night.jpg)
+
+분홍 리본 간판 아래에서 나리를 만나면 머리 뒤에는 큰 리본을, 앞에는 작은 배꽃 핀을 달아요. 이전에 받은 리본도 **메뉴 → 내 리본 상자**에서 다시 꺼낼 수 있어요.
+
+| 옷장길 출발점에서 본 가게 | 같은 자리에 달린 리본 간판 |
+| --- | --- |
+| ![기존 거리](ribbons-before.jpg) | ![새 리본 가게](ribbons-after.jpg) |
+
+![배꽃 핀을 달고 나리와 찍은 사진](ribbons-portrait.jpg)
+
 ## 잠실대교 남단의 바람꽃 정원
 
 [다리 남단에서 111 m 걷기](https://seoul-walk-pink.vercel.app/?street=songpawalkback) · [정원 바로 가기](https://seoul-walk-pink.vercel.app/?street=windgarden) · [겨울밤 세로 사진](windgarden-snow.jpg)

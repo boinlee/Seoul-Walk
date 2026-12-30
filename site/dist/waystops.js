@@ -46,7 +46,7 @@ const sites=[
   shop(bookshop.title,bookshop.door,'신촌 책방에서 이야기의 결말 고르기'),
   ...[...venues,studio].map(d=>shop(d.title,d.door,d.entrance)),
   ...destinations.map((d,i)=>shop(d.title,eastDoors[i],['신당 떡볶이 맛보기','행당동 하늘 판화 고르기','꽃다발 고르기','소풍 도시락 고르기'][i])),
-  vendor(ahyeonRows,2531,2,'배꽃 리본 가게','나리의 손수 만든 리본'),
+  vendor(ahyeonRows,2531,2,'배꽃 리본 가게','나리가 만든 리본을 머리에 달고 함께 사진 찍기'),
   vendor(ahyeonRows,3664,2,'북아현 그림방','유진의 골목 수채화'),
   vendor(mapoRows,929,1.86,'상수 노을 레코드','윤재의 음반 책갈피'),
   vendor(mapoRows,1473,1.86,'강바람 다실','보라의 독막로 꽃차'),
