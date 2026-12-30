@@ -19,6 +19,8 @@ python tools/stream.py /tmp/korea.osm.pbf
 python tools/yongsan.py /tmp/korea.osm.pbf
 python tools/songpa.py
 python tools/ahyeon.py
+python tools/boulevards.py /tmp/korea.osm.pbf
+node tests/busway.mjs
 python tools/line2.py /tmp/korea.osm.pbf
 node tests/line2.mjs
 python tools/mapo.py /tmp/korea.osm.pbf
@@ -195,3 +197,10 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - 을지로에서 성수, 성수에서 잠실로 이어지는 보행선 옆에 신당 30곳, 행당 25곳, 자양 63곳을 배치한다. 도로·건물·수면과 보행선은 기존 타일과 같은 © OpenStreetMap contributors 데이터(ODbL 1.0)를 쓴다. 점포 위치와 상호, 진열품, 실내, 인물은 게임 창작물이다. 가까운 지도 지점이 44m 이내에 있으면 업종 분류만 참고한다.
 - 같은 PBF와 코스 파일로 `tools/east_markets.py`를 실행하면 `districts/east-data.js`를 생성한다. `tests/east-markets.mjs`는 건물 모서리, 저장 후 복귀할 발판, 네 가게 입구와 코스 사이의 거리, 간판의 종류를 확인한다. 보행망은 `node tests/real-network.mjs`로 별도 검사한다.
 - 로컬 서버의 기본 주소는 `http://127.0.0.1:8945/`다. Playwright와 Chromium 설치 후 `node tests/east-walk.cjs`로 두 구간을 키보드로 달린다. `node tests/east-stores.cjs`는 지도에서 각 입구로 이동한 뒤 직접 걸어 입장해 주문·촬영·수첩·복귀를 검사한다. `node tests/east-mobile.cjs`는 터치 조이스틱으로 두 점포를 방문하고 화면 회전, 지도, 새로고침 후 기록을 검사한다. `BASE_URL`과 `SHOTS`로 대상 주소와 촬영 폴더를 바꿀 수 있다.
+
+## 도로 위의 차량과 노을버스
+
+- `tools/boulevards.py`가 같은 PBF에서 장거리 도로를 추출한다. 같은 방향으로 이어지는 일방통행 도로와 원효대교 양쪽 차도를 쓰고, 차로가 넓은 일부 양방향 도로는 진행 방향별로 중앙에서 오른쪽 2.15m에 배치한다. `districts/avenues.js`에 담긴 162개 방향별 선형의 합은 약 249km다. 양방향은 각각 세므로 보행 코스나 고유 도로의 길이와 다르다. © OpenStreetMap contributors · ODbL 1.0.
+- 차량은 보행자 가까이에서 감속하고 촬영 시야를 막을 때 숨긴다. 128m 공간 인덱스로 주변 도로만 조회하고 화면 근처에서 모바일 최대 9대, 일반 화면 최대 13대를 표시한다. 교차로의 실제 신호 주기와 교통량은 모사하지 않는다.
+- 노을버스는 실제 정류장 6곳과 자양로·송파대로의 두 차도를 활용한 게임 속 노선이다. 양 끝에서 전망쉼터 또는 반대편까지, 전망쉼터에서는 해당 방향의 종점까지 이용할 수 있다. 배차, 좌석 시점, 속도, 간판은 연출이다. 중간에 새로고침하면 마지막으로 안전하게 서 있던 승차 지점에서 다시 시작한다.
+- `node tests/busway.mjs`가 여섯 정류장과 여섯 구간, 양방향 버스 궤적 9,168곳의 충돌을 검사한다. `node tests/bus-stops.cjs`는 지도에서 네 출발점을 선택한 뒤 키보드로 걷고 중간 정류장에서 하차·환승한다. `node tests/sunset-bus.cjs`는 터치 조이스틱, 3배속 전 구간 주행, 앞창·옆창 촬영과 복귀를 검사한다. `OFFLINE_ARRIVAL=recover` 또는 `OFFLINE_ARRIVAL=exit`을 주면 도착 타일 실패 후 재시도와 안전 복귀를 따로 검사한다. `BASE_URL`과 `SHOTS`로 주소와 이미지 폴더를 지정한다.

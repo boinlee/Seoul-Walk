@@ -113,7 +113,7 @@ function approach(d){
 // visiting a shop. A world change unwinds both spaces, one exit unwinds one.
 function enterStore(stall,actor,offer){
   return transition(async()=>{
-    if(room!=='real'||extra.route?.bike||extra.trainRide||!actor)return;
+    if(room!=='real'||extra.route?.bike||extra.windowRide||!actor)return;
     const {openStore}=await import('./districts/inside.js');
     const space=openStore(stall,actor,offer,{modal,toast,close,photo,pos,hero,state:data,setLook,yaw:()=>yaw,pitch:()=>pitch});
     extra.rememberWalk();
@@ -301,7 +301,7 @@ function updatePeople(dt){
       p.tag.style.transform='translate3d('+((a.x+1)*innerWidth/2-21.5)+'px,'+((1-a.y)*innerHeight/2-17)+'px,0) scale('+sc+')'
     }
   }
-  if(room==='real'&&!extra.trainRide)visitHost(dt);
+  if(room==='real'&&!extra.windowRide)visitHost(dt);
   $('talkBtn').classList.toggle('far',!data.near&&!nearDoor)
 }
 
@@ -350,7 +350,7 @@ function interact(){
 
 function updateCamera(dt){
   if(extra?.lens?.(camera))return;
-  if(extra?.trainRide){extra.trainRide.lens();return}
+  if(extra?.windowRide){extra.windowRide.lens();return}
   if(room==='deck'||extra?.firstPerson){
     if(camera.fov!==(extra?.fov??60)){camera.fov=extra?.fov??60;camera.updateProjectionMatrix()}
     hero.visible=false;camera.position.copy(pos);camera.position.y+=extra?.eye??1.56;
@@ -450,8 +450,8 @@ function frame(stamp){
   if(!data.tab&&keys.has('KeyR'))yaw-=dt*1.75;
   xr?.poll(dt);
   const rideCam=exp.update(elapsed);
-  if(extra?.trainRide){
-    extra.trainRide.advance(dt);updateCamera(dt)
+  if(extra?.windowRide){
+    extra.windowRide.advance(dt);updateCamera(dt)
   }else if(!rideCam){
     move(dt);updateCamera(dt)
   }else{
@@ -465,7 +465,7 @@ function frame(stamp){
   }
   if(xr?.active)xr.update();
   prompts();updatePeople(dt);
-  const {night,sunOffset,leaves}=weather.update(elapsed,dt,pos,extra?.trainRide?.covered||indoors()&&room!=='real',room==='real'?roomScene:scene);
+  const {night,sunOffset,leaves}=weather.update(elapsed,dt,pos,extra?.windowRide?.covered||indoors()&&room!=='real',room==='real'?roomScene:scene);
   const step=Math.floor(time.minutes/4);
   const clockLabel=clockText(time.minutes),weatherLabel=seasons[time.season]+(time.weather?' '+weathers[time.weather]:'');
   if($('time').textContent!==clockLabel)$('time').textContent=clockLabel;
@@ -568,10 +568,10 @@ function controls(){
   $('shutter').onclick=book.snap;
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
-    if(extra?.trainRide&&!data.tab&&!data.photo){
-      if(e.code==='KeyV')extra.trainRide.switchView();
+    if(extra?.windowRide&&!data.tab&&!data.photo){
+      if(e.code==='KeyV')extra.windowRide.switchView();
       else if(e.code==='KeyP')photo(true);
-      else if(e.code==='Escape')extra.trainRide.skip();
+      else if(e.code==='Escape')extra.windowRide.skip();
       return
     }
     if(e.code==='Escape'){
@@ -649,8 +649,8 @@ function photo(on){
   if(!on)extra?.photoClosed?.();
   if(on){extra?.rememberWalk?.();clearTimeout(toastTimer);$('toast').hidden=true}
   resetControls();data.photo=on;$('photo').hidden=!on;$('hud').hidden=$('markers').hidden=on;
-  $('toggleHero').hidden=!!extra?.trainRide&&on;
-  data.hide=false;hero.visible=!extra?.trainRide;$('toggleHero').textContent='인물 숨기기';data.zoom=1;$('zoom').value=1;resize()
+  $('toggleHero').hidden=!!extra?.windowRide&&on;
+  data.hide=false;hero.visible=!extra?.windowRide;$('toggleHero').textContent='인물 숨기기';data.zoom=1;$('zoom').value=1;resize()
 }
 
 function capture(){

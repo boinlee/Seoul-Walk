@@ -1,3 +1,4 @@
+import {divided} from './busway.js';
 import {bikePaint} from './riverside.js';
 import {stageFloor} from './yeouido.js';
 // Ground layers are drawn north-up in metres. Cut the river out of the paving
@@ -68,8 +69,25 @@ function ground(features,x,z,cache,transit){
       if(t===1||t===2){g.globalAlpha=t===2?.55:.25;stroke(w,pattern);g.globalAlpha=1}
       g.lineCap='butt';
       if(t===0){
-        stroke(.146,'#ffce83');
-        if(w>8)stroke(.083,'#ffedbe',[3,4])
+        if(f.lines.length&&divided(f)){
+          const lanes=Math.max(2,Math.round(w/3.22));
+          g.save();g.lineWidth=.154;g.setLineDash([3.31,4.5]);
+          for(let j=1;j<lanes;j++){
+            const offset=w*(j/lanes-.5);
+            g.strokeStyle=lanes>2&&j===1?'#a2d7e6':'#fbefdd';
+            g.beginPath();
+            for(const s of f.lines){
+              const u=s.x-offset*s.dz/s.l,v=s.z+offset*s.dx/s.l;
+              if(s===f.lines[0])g.moveTo(u,v);else g.lineTo(u,v);
+              g.lineTo(u+s.dx,v+s.dz)
+            }
+            g.stroke()
+          }
+          g.restore()
+        }else{
+          stroke(.146,'#ffce83');
+          if(w>8)stroke(.083,'#ffedbe',[3,4])
+        }
       }else if(t===1&&w>=5)stroke(.1,'#f2d7a6',[1.96,3.54]);
       else if(t===3)stroke(.094,'#ffedbf',[1.3,1.9]);
       else if(t===4)stroke(w,'#efd5ad',[.122,.27]);

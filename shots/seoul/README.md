@@ -4,6 +4,39 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 자양동에서 잠실역까지 노을버스 타기
+
+[자양동에서 출발](https://seoul-walk-pink.vercel.app/?street=jaybus) · [잠실역에서 출발](https://seoul-walk-pink.vercel.app/?street=songpabus) · [전망쉼터 서편](https://seoul-walk-pink.vercel.app/?street=viewbus) · [전망쉼터 동편](https://seoul-walk-pink.vercel.app/?street=vieweast)
+
+![잠실대교를 건너며 앞창으로 본 타워와 유람선](bus-tower-sign.jpg)
+
+휴대폰 터치 에뮬레이션에서 조이스틱으로 자양동 정류장까지 걸어갔어요. **버스 타기 → 01 노을버스 → 잠실역까지 타기**를 누른 뒤 게임의 3배속으로 약 2.41km를 건너며 앞창과 옆창에서 사진을 찍었습니다. 돌아올 때는 **바로 도착**을 사용했어요.
+
+| 정류장 | 창밖 풍경 |
+| --- | --- |
+| ![자양동에서 목적지 선택](bus-jaybus-board.jpg) | ![잠실대교 안내판과 택시](bus-bridge-sign.jpg) |
+| ![동편 전망쉼터](bus-east-stop.jpg) | ![도로변 도시락 가게](bus-shops.jpg) |
+| ![잠실역에 내려서](bus-west-arrival.jpg) | ![잠실에서 본 야경](bus-north-front.jpg) |
+| ![자양동의 노을버스 지도](bus-south-map.jpg) | ![두 창에서 담은 사진](bus-album.jpg) |
+
+<img src="bus-songpabus-stop.jpg" width="218" alt="야간 승차"> <img src="bus-portrait-front.jpg" width="218" alt="고양이가 있는 앞창"> <img src="bus-night.jpg" width="218" alt="자양동으로 돌아오는 길">
+
+PC에서는 지도에 있는 네 출발점에서 각각 걸어 접근하고, 전망쉼터의 양쪽 승강장에서 내린 뒤 같은 방향의 다음 편을 선택할 수 있는지 확인했습니다. 이 검사에서는 도착 건너뛰기를 사용했어요. 정류장과 차도는 지도에 기반하고 버스 노선과 운행 시간은 게임에 맞게 꾸몄습니다.
+
+### 정류장 앞과 큰길의 변화
+
+카메라 위치·시선·시각을 고정한 비교예요. 자양동과 잠실역에서는 노점이 표지와 인물을 가려 승차 공간을 비웠습니다.
+
+| 구간 | 이전 | 개선 후 |
+| --- | --- | --- |
+| 자양동 | ![자양동 이전](bus-before-bus0.jpg) | ![자양동 이후](bus-after-bus0.jpg) |
+| 잠실역 | ![잠실역 이전](bus-before-bus3.jpg) | ![잠실역 이후](bus-after-bus3.jpg) |
+| 잠실대교 북단 | ![잠실대교 북단 이전](bus-before-river.jpg) | ![잠실대교 북단 이후](bus-after-river.jpg) |
+| 잠실대교 야경 | ![잠실대교 야경 이전](bus-before-bridge.jpg) | ![잠실대교 야경 이후](bus-after-bridge.jpg) |
+| 퇴계로 | ![퇴계로 이전](bus-before-toegye.jpg) | ![퇴계로 이후](bus-after-toegye.jpg) |
+| 왕십리로 | ![왕십리로 이전](bus-before-chung.jpg) | ![왕십리로 이후](bus-after-chung.jpg) |
+| 서울숲 방면 | ![서울숲 방면 이전](bus-before-forest.jpg) | ![서울숲 방면 이후](bus-after-forest.jpg) |
+
 ## 동쪽 네 가게 산책
 
 [퇴계로에서 걷기](https://seoul-walk-pink.vercel.app/?street=toegye) · [자양로에서 걷기](https://seoul-walk-pink.vercel.app/?street=jayangwalk)

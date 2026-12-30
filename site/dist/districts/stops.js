@@ -1,3 +1,4 @@
+import {boardAt} from './busway.js';
 import {MeshLambertMaterial} from 'three';
 // Small instanced fittings following the OSM public transport nodes. The
 // painted strip on each timetable is decorative, never a live route number.
@@ -42,6 +43,14 @@ function post(k,stop){
       q.box(0,y,.115,.376,.056,.018,colors[j]);
       for(let n=0;n<3;n++)q.box(-.025,y-.082-.061*n,.116,.307,.021,.023,0x817370)
     }
+  }
+  const local=boardAt(stop);
+  if(local){
+    const q=face(k,x,z,local.exit[2]);
+    q.box(0,3.765,0,1.694,.533,.172,black);
+    for(const s of [-1,1])q.sign('01  노을버스',0,3.77,.094*s,1.605,.436,'#16417a','#ffdf89',true,s<0?Math.PI:0);
+    q.box(0,4.058,0,1.647,.049,.143,0xffbf5a,0,0,0,true);
+    q.glow(0,4.073,0,1.83,0xffae50)
   }
   p.wall(0,0,.39,.39,1.78);k.pool(x,z,angle,3.2,3.8,0xfcd397)
 }

@@ -100,7 +100,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     last=-1;record=-1;return false
   }
   function remember(){
-    if(ctx.room()==='store'||space.portrait||space.trainRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
+    if(ctx.room()==='store'||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
     diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),step,id:space.route?.id};
     save()
   }
@@ -211,7 +211,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(fresh&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
-    if(scene?.train&&ctx.state.photo&&!space.trainRide){
+    if(scene?.train&&ctx.state.photo&&!space.windowRide){
       if(!forecast){
         forecast=el('div','','glass railForecast');
         $('photo').append(forecast)
@@ -277,7 +277,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   };
   space.snapshot=()=>{
     if(route?.bike)return docks[route.bike.start].name+' → '+route.title+' · '+paints[diary.paint]?.[0]+' 자전거';
-    if(space.trainRide)return space.trainRide.caption();
+    if(space.windowRide)return space.windowRide.caption();
     if(space.portrait)return space.portrait.caption;
     if(view){
       const visited=view.target?diary.landmarkPhotos:diary.riverPhotos;
@@ -295,14 +295,14 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     return (space.road||names[space.current])+' · 실제 서울'
   };
   const update=space.update,dispose=space.dispose;
-  space.update=(t,...args)=>{update(t,...args);if(!space.trainRide){market(t);wish.update(t);refresh(t)}};
+  space.update=(t,...args)=>{update(t,...args);if(!space.windowRide){market(t);wish.update(t);refresh(t)}};
   space.dispose=()=>{
     forecast?.remove();
     if(concert){
       window.removeEventListener('pagehide',stopShow);
       stopShow();concert.removeAttribute('src');concert.load();concert=null
     }
-    wish.dispose();remember();if(route?.bike)ctx.cycle(false);space.trainRide?.dispose();window.removeEventListener('pagehide',remember);
+    wish.dispose();remember();if(route?.bike)ctx.cycle(false);space.windowRide?.dispose();window.removeEventListener('pagehide',remember);
     hud.hidden=true;hud.onclick=null;dispose()
   };
   space.reset=()=>view?frameView():wasNear?ctx.photo(true):open();

@@ -1,3 +1,4 @@
+import {traffic} from './traffic.js';
 import {clearCyclePath} from './cyclepath.js';
 import {parkExit} from './parkplots.js';
 import {floatingConcert} from './mulbit.js';
@@ -65,6 +66,7 @@ export async function createSeoul(ctx,points,origin,saved){
   // The rail viaduct is longer than a single prop cell. Keep the whole
   // structure alive only near the station, including its two approaches.
   let rail,show;
+  const fleet=traffic(scene,navigator.maxTouchPoints||ctx.state.quality==='low');
   const elevated=viaduct(scene),concert=floatingConcert(scene,water);
   function updateLake(x,z){
     const d=hypot(x-17826,z-8900);
@@ -145,7 +147,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   function dispose(){
-    concert.dispose();elevated.dispose();show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
+    fleet.dispose();concert.dispose();elevated.dispose();show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
     for(const p of pools){p.geometry.dispose();p.material.dispose()}
     horizon.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
     lakeTower.dispose();towerGlow.dispose();sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
@@ -234,7 +236,8 @@ export async function createSeoul(ctx,points,origin,saved){
       sun.target.position.copy(pos);sun.position.copy(pos).add(sunOffset);
       renderer.shadowMap.needsUpdate=true;dirty=false;lastShadow=step
     }
-    elevated.update(t,night,ctx.extra()?.trainRide?.lane);
+    elevated.update(t,night,ctx.extra()?.windowRide?.lane);
+    fleet.update(t,night,pos,cam,ctx.extra()?.windowRide);
     concert.update(pos,t,night);
     show?.update(t,night);lakeTower.update(pos,night,t);
     rail?.update(t,night);towerGlow.update(night);kit.update(t,night);arch.update(night,t);

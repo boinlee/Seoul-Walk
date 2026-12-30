@@ -76,20 +76,25 @@ export function travelled(t,metres){
   return (t-2.5)*21
 }
 export function boardTrain(ctx,space,from,to){
-  if(space.trainRide||abs(from.i-to.i)!==1)return;
+  if(space.windowRide||abs(from.i-to.i)!==1)return;
   const lane=from.i<to.i?0:1,dir=lane?-1:1;
-  const origin=from.d[lane],length=abs(to.d[lane]-origin),duration=journeyTime(length);
+  const origin=from.d[lane],length=abs(to.d[lane]-origin);
+  rideWindow(ctx,space,from,to,{lane,length,kits:[cabin(false,to),cabin(true,to)],pose:m=>coach(origin+dir*m,lane)})
+}
+// Both window trips keep the departure save until the arrival pavement
+// has streamed in. A player can still leave if the new tile fails.
+export function rideWindow(ctx,space,from,to,{road,lane,length,front=false,kits,pose}){
+  const bus=!!road,rate=bus?.68:1,duration=journeyTime(length)/rate;
   const {pos,camera,state}=ctx;
   const labels=from.name+' → '+to.name;
-  let time=0,front=false,fast=false,base,disposed=false,landing=null;
-  const kits=[cabin(false,to),cabin(true,to)];
-  const pane=el('div','','railPane'),status=el('div','','railStatus'),line=el('strong',labels),remain=el('span');
+  let time=0,fast=false,base,disposed=false,landing=null;
+  const pane=el('div','',bus?'railPane busPane':'railPane'),status=el('div','','railStatus'),line=el('strong',labels),remain=el('span');
   const track=el('div','','railTrack'),progress=el('i');
   track.append(progress);status.append(line,remain,track);pane.append(status);
-  const change=btn('앞창 보기',()=>{
+  const change=btn(front?'옆창 보기':'앞창 보기',()=>{
     front=!front;
     if(landing){
-      base+=front?PI/2:-PI/2;ctx.setLook(base,.036)
+      base+=(front?1:-1)*(PI/2-(bus?.214:0));ctx.setLook(base,.036)
     }else base=null;
     change.textContent=front?'옆창 보기':'앞창 보기'
   },pane,'glass');
@@ -106,7 +111,7 @@ export function boardTrain(ctx,space,from,to){
     if(disposed)return;
     disposed=true;hud.classList.remove('onTrain');pane.remove();
     for(const k of kits)k.dispose();
-    space.trainRide=null;ctx.resetControls()
+    space.windowRide=null;ctx.resetControls()
   }
   function alight(){
     const [x,z,yaw,no]=to.exit;
@@ -121,7 +126,7 @@ export function boardTrain(ctx,space,from,to){
       // Keep a way out even when the destination tile is offline. The
       // departure remains the last safe walking position until alighting.
       if(skip.textContent!=='원래 산책으로'){
-        remain.textContent=no+'번 출구 지도를 불러오는 중…';
+        remain.textContent=(bus?to.name+' 정류장':no+'번 출구')+' 지도를 불러오는 중…';
         skip.textContent='원래 산책으로';skip.disabled=false;skip.onclick=ctx.leave
       }
       return
@@ -129,18 +134,21 @@ export function boardTrain(ctx,space,from,to){
     dispose();
     ctx.travel(x,z,yaw,.034);
     space.rememberWalk();
-    collect('② '+labels+' 승차권');
-    ctx.toast(to.name+' '+no+'번 출구에 도착했어요.',2300)
+    collect((bus?'노을버스 ':'② ')+labels+' 승차권');
+    ctx.toast(to.name+(bus?' 정류장':' '+no+'번 출구')+'에 도착했어요.',2300)
   }
   function advance(dt){
     if(state.photo||state.tab)return;
     if(landing){alight();return}
-    time=min(duration,time+dt*(fast?3:1));
-    const m=travelled(time,length);
-    const q=coach(origin+dir*m,lane);
-    pos.set(q.x,9.613,q.z);
-    space.trainRide.covered=m<103||length-m<103;
-    const yaw=q.yaw+(front?PI:PI/2)+lane*PI;
+    const when=min(duration,time+dt*(fast?3:1));
+    const m=travelled(when*rate,length),q=pose(m);
+    if(bus&&when<duration&&!space.loaded(q.x,q.z)){
+      remain.textContent='다음 도로를 불러오는 중…';return
+    }
+    time=when;
+    pos.set(q.x,bus?2.093:9.613,q.z);
+    space.windowRide.covered=!bus&&(m<103||length-m<103);
+    const yaw=q.yaw+(front?PI:PI/2+(bus?.214:0))+(lane||0)*PI;
     const delta=base===undefined||base===null?0:ctx.yaw()-base;
     const look=atan2(sin(delta),cos(delta));
     const pitch=base==null?.036:ctx.pitch();
@@ -165,7 +173,7 @@ export function boardTrain(ctx,space,from,to){
     active.group.scale.x=max(.336,min(1.36,camera.aspect*(camera.aspect<.9?.742:.562)));
     active.group.position.copy(seat);active.update(time,.7)
   }
-  space.trainRide={advance,lens,lane,dispose,switchView:()=>change.click(),skip:()=>skip.click(),
-    caption:()=>labels+(front?' · 2호선 앞창':' · 2호선 옆창')};
+  space.windowRide={advance,lens,lane,road,dispose,switchView:()=>change.click(),skip:()=>skip.click(),
+    caption:()=>labels+' · '+(bus?'노을버스':'2호선')+(front?' 앞창':' 옆창')};
   advance(0);lens()
 }

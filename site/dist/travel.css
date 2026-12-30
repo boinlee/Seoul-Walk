@@ -230,3 +230,9 @@
 
 #bikeAngle{position:absolute;left:calc(var(--l) + 54px);top:var(--t);padding:12px 14px;border-radius:44px;font-size:14px}
 @media(max-width:350px){#bikeAngle{top:calc(var(--t) + 54px);left:var(--l)}}
+
+#content .localRail.localBus{background:#dceaf5;color:#244568}
+#content .localBus button,.busPane .glass,.busPane .railStatus{background:#173b69f2}
+#content .localBus small{font-size:12px;color:#344967}
+.busPane .railTrack i{background:#ffd685}
+.busPane [aria-pressed=true]{background:#ffdf9a;color:#142f52}

@@ -1,5 +1,6 @@
 import {destinations,eastDoors} from './districts/eastmarket.js';
 import {docks} from './districts/cyclepath.js';
+import {boardAt} from './districts/busway.js';
 import {tracks} from './districts/line2-data.js';
 import {launch,viewpoints} from './districts/views.js';
 // North-up detail map. All geometry comes from the same nearby tiles as the
@@ -174,7 +175,8 @@ export function streetPlan(canvas,active,here,yaw,destination){
     if(u<16||v<16||u>W-16||v>H-16||labels.length>=5)continue;
     const metro=s.type===2,ink=metro?'#126459':'#295796';
     const name=s.station?s.station+' '+s.name+'번':metro?'지하철 '+s.name+'번':s.name.split(/[.·(]/)[0].slice(0,9);
-    const text=metro?name:'버스 · '+name;
+    const bus=boardAt(s);
+    const text=metro?name:bus?'노을버스 · '+bus.name:'버스 · '+name;
     g.font='bold 25px sans-serif';
     const w=g.measureText(text).width+36;
     const offsets=[[0,-46],[0,46],[0,-106],[0,106],[w/2+78,-40],[-w/2-78,-40]];

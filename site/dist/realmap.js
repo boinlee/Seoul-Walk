@@ -1,3 +1,4 @@
+import {boardAt,callsAlongRiver,laterStops} from './districts/busway.js';
 import {destinations} from './districts/eastmarket.js';
 import {docks} from './districts/cyclepath.js';
 import {stops as greenStops} from './districts/line2.js';
@@ -30,7 +31,7 @@ const byways={3:[
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
-  ...marketStarts.slice(2),
+  ...marketStarts.slice(2),callsAlongRiver[0].start,
   ['jayangwalk','자양로 강변 산책길',16232.01,6034.41,-2.83709,.042],
   ['ttukseom','뚝섬역 2번 출구',12960.53,4705.22,-1.957,-.048],
   ['seongsustation','성수역 3번 출구',13849.8,5087.8,-1.915,-.044],
@@ -38,6 +39,7 @@ const byways={3:[
   ['guui','구의역 4번 출구',16357.3,5912.6,-1.225,-.064],
   ['greenline','아차산로 고가길',14118.33,5181.88,-1.925,-.109]
 ],9:[
+  ...[3,1,4].map(i=>callsAlongRiver[i].start),
   ['jamsilbridge','잠실대교 야경길',16854,7191.5,-2.50,-.107],
   ['songpa','송파대로 산책로',17528.4,8326.1,-2.58,-.077],
   ['jamsilstation','잠실역 사거리',17651.2,8531.6,-2.44,.021],
@@ -165,6 +167,24 @@ export function realAtlas(ctx){
     const space=ctx.extra(),metro=stop.type===2,mode=metro?'지하철':'버스';
     const title=stop.station?stop.station+' '+stop.name+'번 출구':metro?'지하철 '+stop.name+'번 출구':stop.name.replaceAll('.',' · ');
     const panel=ctx.modal(title,'boarding',mode+'  ·  서울 산책 급행');
+    const local=boardAt(stop);
+    if(local){
+      const options=el('div','','localRail localBus');
+      options.append(el('strong','01  노을버스  ·  '+local.name+' 출발'));
+      for(const dest of laterStops(local)){
+        btn(dest.name+'까지 타기',async e=>{
+          const b=e.currentTarget;b.disabled=true;
+          try{
+            const {busTrip}=await import('./districts/buswindow.js');
+            if(b.isConnected&&ctx.extra()===space)busTrip(ctx,space,local,dest)
+          }catch{
+            if(b.isConnected){b.disabled=false;ctx.toast('버스를 불러오지 못했어요. 다시 눌러 주세요.')}
+          }
+        },options,'mini')
+      }
+      options.append(el('small','차창으로 거리를 보며 이동해요. 사진도 찍어 보세요.'));
+      panel.append(options)
+    }
     if(stop.line2){
       const nearby=el('div','','localRail');
       nearby.append(el('strong','②  한 정거장 창가 여행'));

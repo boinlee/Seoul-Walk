@@ -1,4 +1,5 @@
 import {reserved} from './eastmarket.js';
+import {clearStop} from './busway.js';
 import {cycleClear} from './cyclepath.js';
 import {lawnSpace} from './yeouido.js';
 // Temporary bookstalls, print tables and gardens on open paving. They stand
@@ -115,7 +116,7 @@ export function plazas(k,features,roads,points,occupied,owns){
   const patches=[];
   const parks=features.filter(f=>f.kind==='p');
   const clear=(x,z)=>{
-    if(reserved(x,z)||cycleClear(x,z)||lawnSpace(x,z)||audience(x,z)||underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
+    if(clearStop(x,z)||reserved(x,z)||cycleClear(x,z)||lawnSpace(x,z)||audience(x,z)||underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
     if(patches.some(([u,v])=>Math.hypot(x-u,z-v)<12.2))return false;
     if(roads.some(r=>lineDistance(x,z,r.line)<r.f.width/2+3.96))return false;
     if(parks.some(f=>contains(f,x,z)))return false;
