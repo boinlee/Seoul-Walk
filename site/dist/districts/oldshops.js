@@ -57,8 +57,71 @@ function cups(p,u,y,color){
   p.cyl(u,y+.174,.275,.079,.008,wood);
   p.ball(u+.096,y+.112,.269,.045,.041,.027,color)
 }
+// Window opposite the cinema. Each object is a shallow relief in the same
+// recess, so the return walk can pass close to the original building line.
+function livingRoom(k,p,a,u,span,s){
+  p.box(u,.731,.23,span,.231,.062,0x874533);
+  p.box(u,.834,.265,span,.055,.154,wood);
+  const dial=(x,y,r,c)=>p.rod([x,y,.307],[x,y,.342],r,c);
+  for(const t of [-1,1]){
+    const x=u+t*span*.242;
+    if(s<0){
+      for(const l of [-1,1]){
+        p.rod([x+l*.443,.948,.257],[x+l*.538,.842,.257],.042,wood);
+        p.rod([x,1.739,.239],[x+l*.335,2.074,.239],.013,iron);
+        p.ball(x+l*.335,2.074,.239,.032,.032,.024,brass)
+      }
+      p.box(x,1.354,.248,1.532,.835,.087,t<0?jade:clay);
+      p.box(x-.129,1.35,.301,1.165,.717,.025,ink);
+      const i=t<0?1:2;
+      k.sign('골목 텔레비전 '+i,...p.point(x-.129,1.35,.319),1.078,.628,a,null,null,true,(g,W,H)=>{
+        g.fillStyle='#2a1f2a';g.fillRect(0,0,W,H);g.save();g.beginPath();g.roundRect(0,0,W,H,H*.15);g.clip();
+        streetPrint(g,W,H,i);
+        g.fillStyle='#2d193e29';for(let y=3;y<H;y+=5)g.fillRect(0,y,W,1);
+        g.restore()
+      });
+      for(const y of [1.582,1.372]){
+        dial(x+.601,y,.093,cream);p.box(x+.601,y,.349,.018,.137,.012,ink,0,0,t*.52)
+      }
+      for(let i=0;i<4;i++)p.box(x+.601,1.044+i*.048,.31,.184,.019,.035,ink)
+    }else if(t<0){
+      p.box(x,1.238,.251,1.436,.695,.097,0x903e33);
+      p.box(x,1.417,.306,1.317,.216,.026,cream);
+      for(let j=-8;j<=8;j++)p.box(x+.067*j,1.444,.328,.02,j%2?.061:.117,.014,wood);
+      p.box(x+.211,1.42,.347,.026,.206,.02,ruby);
+      for(const l of [-1,1])dial(x+l*.539,1.115,.113,brass);
+      for(let j=-7;j<=7;j++)p.box(x+.051*j,1.126,.313,.023,.273,.028,ink);
+      p.rod([x-.549,1.585,.26],[x+.511,2.035,.26],.013,iron);
+      p.sign('골목 라디오',x,1.859,.307,1.137,.256,'#833331',paper,true)
+    }else{
+      p.box(x,1.181,.258,1.037,.574,.098,jade);
+      p.box(x,.917,.267,1.247,.11,.121,ink);
+      p.box(x,1.567,.291,1.207,.134,.083,ink);
+      for(const l of [-1,1])p.ball(x+l*.585,1.49,.301,.158,.162,.059,ink);
+      dial(x,1.205,.252,cream);
+      for(let j=0;j<10;j++){
+        const a=j*Math.PI/5;
+        p.ball(x+.187*Math.cos(a),1.205+.187*Math.sin(a),.346,.039,.039,.01,ink)
+      }
+      p.ball(x,1.205,.346,.083,.083,.014,brass);
+      p.sign('다이얼 전화기',x,1.859,.307,1.137,.256,'#18514c',paper,true)
+    }
+  }
+}
 export function shopGlass(k,p,a,name,mid,span,side){
-  if(name==='서울도시건축센터'||name==='한옥 모형실'){
+  if(name==='생활사전시관')livingRoom(k,p,a,mid,span,side);
+  else if(name==='서대문여관'){
+    // Brass room keys and numbered tags behind the inn's reception glass.
+    p.box(mid,1.382,.223,span-.094,1.422,.034,wood);
+    for(let j=0;j<2;j++)for(let i=0;i<4;i++){
+      const x=mid+(i-1.5)*span*.223,y=1.097+j*.626;
+      p.box(x,y,.255,span*.206,.547,.029,0x442e37);
+      p.sign(String((2-j)*100+i+1),x,y+.138,.278,.319,.149,'#ffc87e','#50272c',true);
+      p.rod([x,y+.024,.304],[x,y-.161,.304],.019,brass);
+      p.ball(x,y+.019,.304,.053,.048,.023,brass);
+      p.box(x+.037,y-.137,.307,.071,.041,.028,brass)
+    }
+  }else if(name==='서울도시건축센터'||name==='한옥 모형실'){
     // Glazed architectural models at the west entrance to the exhibition.
     p.box(mid,.726,.242,span,.231,.183,wood);
     for(let i=-1;i<=1;i++){

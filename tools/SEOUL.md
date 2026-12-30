@@ -549,3 +549,5 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/tramwalk.mjs`는 양방향 코스 연결과 도로 폭, 통행 가능 여부, 사진 속 인물 위치, 승차권 중복 발급과 저장 실패 시 복구를 검사한다. 경로를 9 cm 이하 간격으로 나눠 3,331회 검사한다. 스트리밍 장식과 카메라는 브라우저에서 별도로 확인한다.
 - `node tests/tramwalk.cjs`는 터치로 출발하고 전차를 향해 따라 걷는다. 매표소에서 승차권 두 장을 받고 달빛 전차 검표, 두 구도 전환, 앨범 저장, 새로고침 후 수첩 복원과 PNG 저장을 검사한다. `NIGHT=1`은 밤 10시 비, `PC=1 REVERSE=1`은 키보드로 출발해 매표소를 거쳐 돈의문까지 걷는다. `node tests/route-header.cjs`는 긴 실제 도로 이름과 방향 안내, 지도 메뉴가 10개 화면 크기에서 겹치는지 확인한다.
 - 같은 자리의 전후 사진은 `STREET=donuimun MINUTES=1090 MARKS="24 82 93" node tests/west-walk.cjs`와 `STREET=tramwalk DIRECT=1 MINUTES=1090 MARKS="265 275 284" node tests/west-walk.cjs`로 찍는다. DIRECT 옵션은 지도에서 매표소 자동 정차를 해제한다. 이 비교 도구는 그림을 그리는 프레임 사이에 이동 계산을 여러 번 하므로 실제 보행 속도와 성능 측정에는 쓰지 않는다.
+- `DISTRICT=1 STREET=tramwalk FRAMES=1 node tests/touch-turns.cjs`는 별도 브라우저에서 따라 걷기를 켜지 않고 터치 조이스틱과 카메라 드래그로 11개 중간점을 지나며 도착 후 산책 도장을 검사한다. 반대 방향은 `STREET=tramwalkback`을 쓴다. 지도에서 매표소 자동 정차를 해제하고 모퉁이마다 지도를 열어 일반 게임 저장 위치로 다음 터치를 정한다. 경로 좌표는 방향을 계산할 때만 읽는다.
+- FRAMES 옵션은 조이스틱을 누른 동안의 브라우저 애니메이션 프레임 간격과 모퉁이의 JS 힙 사용량을 기록한다. 지도 열기와 스크린샷 시간은 제외한다. 실제 기기의 GPU 렌더링 시간이나 전체 메모리를 나타내지 않는다.

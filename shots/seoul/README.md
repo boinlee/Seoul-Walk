@@ -25,6 +25,16 @@
 
 전후 비교용으로만 시각을 고정하고 이동 계산을 가속했어요. 별도로 터치 조이스틱과 PC 키보드로 출발한 뒤 게임의 **따라 걷기**로 양방향을 완주했어요. 검표한 승차권은 새로고침 후 **산책 수첩 → 서울 전차 승차권**에서 PNG로 저장했어요.
 
+### 전차에서 골목으로 돌아오는 길
+
+[박물관에서 출발](https://seoul-walk-pink.vercel.app/?street=tramwalkback)해 새문안극장에서 모퉁이를 돌면 생활사전시관이 보여요. 옛 텔레비전에서 노을과 달빛 전차를 찾아보세요. [서대문여관](tram-inn.jpg) 창에는 호실별 열쇠도 걸려 있어요.
+
+| 극장 맞은편의 기존 진열장 | 같은 모퉁이에서 본 생활사전시관 |
+| --- | --- |
+| ![원래 진열창](tram-display-before.jpg) | ![브라운관 TV 두 대와 라디오, 다이얼 전화기](tram-display-after.jpg) |
+
+두 장 모두 모바일 Chromium에서 화면을 돌리고 조이스틱으로 이동해 촬영했어요. 각 모퉁이에서 지도를 열어 다음 조작 방향을 계산했어요. 게임의 따라 걷기, 시간 가속과 위치 변경은 쓰지 않았어요.
+
 ## 고양이의 실타래
 
 [이대에서 팝업북으로](https://seoul-walk-pink.vercel.app/?street=threadwalk) · [팝업북에서 이대로](https://seoul-walk-pink.vercel.app/?street=threadwalkback) · [수첩에서 저장한 그림엽서](thread-card.png)
