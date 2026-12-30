@@ -18,7 +18,7 @@ function recolor(map,color){
   }
   c.putImageData(data,0,0);const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;return t
 }
-function precipitation(scene,mode,count){
+export function precipitation(scene,mode,count){
   const rain=mode==='rain',geo=new T.BufferGeometry(),a=new Float32Array(count*(rain?6:3));
   const particles=Array.from({length:count},()=>[Math.random()*26-13,Math.random()*15,Math.random()*26-13,Math.random()]);
   geo.setAttribute('position',new T.BufferAttribute(a,3));
@@ -30,6 +30,18 @@ function precipitation(scene,mode,count){
   }
   const options={color:rain?0xb6e1ff:mode==='snow'?0xffffff:0xffaec9,transparent:true,depthWrite:false,opacity:rain?.6:.96};
   const m=rain?new T.LineSegments(geo,new T.LineBasicMaterial(options)):new T.Points(geo,new T.PointsMaterial({...options,map:brush,size:mode==='snow'?.076:.118}));
+  // Keep a foreground flake from filling a portrait. Fade in eye space,
+  // since the camera can orbit several metres away from the walker.
+  m.material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying float weatherFade;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+      #include <project_vertex>
+      weatherFade = smoothstep(0.92, 2.75, -mvPosition.z);
+    `);
+    shader.fragmentShader='varying float weatherFade;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      diffuseColor.a *= weatherFade;
+      #include <opaque_fragment>
+    `)
+  };
   m.frustumCulled=false;scene.add(m);m.visible=false;
   return (enabled,t,p,root,season)=>{
     if(mode==='petals')m.material.color.setHex(season===2?0xffc839:0xffbfcb);
