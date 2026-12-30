@@ -20,6 +20,13 @@ lock = threading.Lock()
 
 
 class WanderServer(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Revalidate edited modules on local reload, as on the public host.
+        # Keep the browser cache for the large unchanged textures and meshes.
+        if self.path.split('?',1)[0].endswith(('.js','.css','.html','.json')):
+            self.send_header('Cache-Control','no-cache')
+        super().end_headers()
+
     def do_GET(self):
         if self.path != '/walk/features':
             return super().do_GET()

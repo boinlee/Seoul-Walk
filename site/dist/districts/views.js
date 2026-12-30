@@ -1,3 +1,4 @@
+import {bakery,stationPin} from './namwalk.js';
 import {fishView} from './jongno.js';
 import {sealShop} from './jongseal.js';
 import {alleyTheatre} from './euljiwalk.js';
@@ -29,7 +30,7 @@ import {floatingStage} from './mapo-data.js';
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
-  ...paperScenes,...wildlife,...historicViews,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
+  ...paperScenes,...wildlife,...historicViews,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
   {name:'을지로 빛마당',spot:lookout,target:orrery,stars:true,
     view:'별이 도는 밤',button:'별빛 고르기',radius:11,pitch:-.16},
   {name:'서울숲 꽃그늘길',spot:[12459.55,4987.28],target:[12451.5,4983.5],grove:true,
@@ -48,7 +49,7 @@ export const landmarks=[
     button:'분수 빛 고르기',fountain:true,radius:10.6,pitch:-.097},
   {name:'롯데월드타워',spot:[17837.2,8847.1],target:[17902.95,8597.2],view:'하늘로 열린 두 날개',
     button:'타워 사진 찍기',radius:6.7,pitch:-.525},
-  {name:'남영역 철길',spot:[6328.6,5345.8],target:[6305,5354],view:'불 켜진 전동차',
+  {name:stationPin.title,spot:[stationPin.x,stationPin.z],target:stationPin.aim,view:'불 켜진 전동차',
     button:'전동차 사진 찍기',radius:7,pitch:-.116},
   {name:'남산 봉수대',spot:[7731.9,4220.3],target:[7732.73,4210.98],view:'다섯 연기 굴뚝',
     button:'봉수대 사진 찍기',radius:4.25,pitch:-.052},

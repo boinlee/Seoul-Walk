@@ -1,3 +1,4 @@
+import {namCrossings} from './namwalk.js';
 import {jongCrossings} from './jongno.js';
 // Source positions and game-side furniture positions are kept separate.
 // Index the overlay once per page, not on every move or district change.
@@ -6,6 +7,7 @@ import {entrance} from './line2.js';
 import {cell,segments,source,unpack} from './geography.js';
 
 export const gameCrossings=[
+  ...[namCrossings[0],namCrossings[2]].map(path=>({path,signal:0})),
   {path:chung.slice(2,4),signal:1},
   ...jongCrossings.slice(1).map(path=>({path,signal:0}))
 ];

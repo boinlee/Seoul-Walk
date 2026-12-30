@@ -38,7 +38,7 @@ export function clearLine(blocked,[a,b],[x,z]){
   for(let i=1;i<=parts;i++)if(blocked(a+(x-a)*i/parts,b+(z-b)*i/parts))return false;
   return true
 }
-function finish(pin,points){
+export function localRoute(pin,points){
   const remaining=points.map(()=>0);
   for(let i=points.length-2;i>=0;i--){
     const [x,z]=points[i],[a,b]=points[i+1];
@@ -67,7 +67,7 @@ export function localPath(blocked,here,pin){
     if(across(at,end))return end
   }
   const straight=approach(here);
-  if(straight)return finish(pin,[here,straight]);
+  if(straight)return localRoute(pin,[here,straight]);
   const left=max(-127,min(x-sx,0)-77),right=min(127,max(x-sx,0)+77);
   const top=max(-127,min(z-sz,0)-77),bottom=min(127,max(z-sz,0)+77);
   const root={point:here,i:0,j:0,score:0,cost:0,key:0};
@@ -91,7 +91,7 @@ export function localPath(blocked,here,pin){
           if(hypot(path[i][0]-path[j][0],path[i][1]-path[j][1])>.001)line.push(path[j]);
           i=j
         }
-        if(line.length>1)return finish(pin,line)
+        if(line.length>1)return localRoute(pin,line)
       }
     }
     for(const [di,dj] of directions){

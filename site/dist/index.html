@@ -70,6 +70,17 @@
   <div id="toast" role="status" hidden></div>
   <div id="loader"><div class="loadingArt"><svg><use href="#leaf"/></svg></div><h1>Seoul Wander</h1><p>서울의 거리를 불러오는 중</p><div class="track"><b></b></div></div>
 </main>
-<script type="module" src="./game.js"></script>
+<script type="module">
+  // A missing dependency fails before game.js can install its startup UI.
+  import('./game.js').catch(error=>{
+    console.error(error);
+    const loader=document.getElementById('loader');
+    loader.querySelector('p').textContent='거리를 불러오지 못했어요. 연결을 확인해 주세요.';
+    const retry=document.createElement('button');
+    retry.textContent='다시 불러오기';
+    retry.onclick=()=>location.reload();
+    loader.querySelector('.track').replaceWith(retry)
+  })
+</script>
 </body>
 </html>

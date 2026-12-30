@@ -58,6 +58,6 @@ assert.deepEqual(wayStops({bike:true}),[]);assert.deepEqual(wayStops({local:true
 const outward=wayStops(connect(courses,7,9)).map(s=>s.pin.title);
 assert.equal(outward.length,61);
 assert.deepEqual(wayStops(connect(courses,9,7)).map(s=>s.pin.title),outward.reverse());
-assert.equal(places.size,93);
+assert(places.has("남영 빵열차"));assert.equal(places.size,94);
 assert.deepEqual(failures,[]);
 console.log('PASS 90 ordered city pairs and 59 local walks,',places.size,'stops,',unique.size,'distinct branches');

@@ -14,8 +14,15 @@ fs.mkdirSync(dir,{recursive:true});
  try{
    await p.goto(url+'?street=bangsan');await ready();await p.waitForSelector('#trail');
    const original=await p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
-   const jong=!!process.env.JONG;
-   const corners=jong?[
+   const jong=!!process.env.JONG,nam=!!process.env.NAM;
+   const corners=nam?[
+     {name:'hangang',point:[6435.1,5271.4],old:[6429.95,5281.35],target:[6436.2,5280.1],
+       stop:'남산팔각정',version:'namVersion',shift:0},
+     {name:'lane77',point:[6403.6,5294.7],old:[6417.25,5309.45],target:[6406.15,5317.35],
+       stop:'남산팔각정',version:'namVersion',shift:0},
+     {name:'wonhyo',point:[6247,5361.9],old:[6246.45,5376.3],target:[6239.5,5365.6],
+       stop:'남영역 철길',version:'namVersion',shift:0}
+   ]:jong?[
      {name:'west',end:2,point:[7844.2,2171.8],old:[7834.9,2182.45],target:[7834.7,2172.65],
        stop:'종로 낙관방',version:'jongVersion',shift:0},
      {name:'east',end:5,point:[7902,2168.4],old:[7915.1,2176.3],target:[7914.45,2167.55],
@@ -31,7 +38,7 @@ fs.mkdirSync(dir,{recursive:true});
        stop:'을지로 전구 골목',version:'arcadeVersion',shift:1}
    ];
    for(const c of corners)for(const back of [false,true]){
-     const trips=jong?[connect(courses,...(back?[c.end,4]:[4,c.end]))]:
+     const trips=nam?[connect(courses,...(back?[6,3]:[3,6]))]:jong?[connect(courses,...(back?[c.end,4]:[4,c.end]))]:
        [connect(courses,...(back?[9,7]:[7,9])),restoreRoute(courses,{from:5,id:back?'bangsanback':'bangsan'})];
      for(const r of trips){
        const i=r.points.findIndex(([x,z])=>x===c.point[0]&&z===c.point[1]);
@@ -54,6 +61,6 @@ fs.mkdirSync(dir,{recursive:true});
        assert.deepEqual(now.visitedStops,last.visitedStops)
      }
    }
-   assert.deepEqual(errors,[]);console.log('PASS',url,jong?6:12,'retired road saves moved to the sidewalk')
+   assert.deepEqual(errors,[]);console.log('PASS',url,nam||jong?6:12,'retired road saves moved to the sidewalk')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

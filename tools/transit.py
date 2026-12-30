@@ -70,15 +70,16 @@ def street_index():
                 blocks.append(Polygon(list(decode(data[-2]))).buffer(0))
             elif kind == 'w':
                 blocks.append(LineString(list(decode(data[-1]))).buffer(.68))
+    first_course = len(lanes)
     courses = json.loads((OUTPUT/'courses.json').read_text())['courses']
     for row in courses:
         lanes.append(LineString(list(decode(row[3]))))
         widths.append(1.28)
-    return STRtree(motor), STRtree(lanes), widths, STRtree(blocks)
+    return STRtree(motor), STRtree(lanes), widths, STRtree(blocks), first_course
 
 
 def place(nodes):
-    motor, lanes, widths, blocks = street_index()
+    motor, lanes, widths, blocks, first_course = street_index()
     near = {}
     for kind, (x, z, label) in nodes:
         pin = Point(x, z)
@@ -108,7 +109,13 @@ def place(nodes):
                         continue
                     rx, rz = (2.34*abs(c)+.83*abs(s), .83*abs(c)+2.34*abs(s)) if wide else (.46, .46)
                     pad = box(xx-rx, zz-rz, xx+rx, zz+rz)
-                    if any(lanes.geometries[i].distance(pad) < widths[i]+.19 for i in ids):
+                    # Exit 3 at Euljiro 3-ga sits beside the new pavement.
+                    # Check the narrow post against the course, keeping all
+                    # road and building buffers on the full sign envelope.
+                    slim=kind=='exit' and (round(x*10),round(z*10))==(81547,26151)
+                    post=Point(xx,zz).buffer(.16) if slim else pad
+                    if any(lanes.geometries[i].distance(post if i>=first_course else pad)
+                           < widths[i]+.19 for i in ids):
                         continue
                     if any(blocks.geometries[i].distance(pad) < .49 for i in walls):
                         continue

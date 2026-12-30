@@ -1,3 +1,4 @@
+import {tickets,flavours,ticket,punched} from './districts/breadpass.js';
 import {sealShop,pigments,paintSeal,validSeal} from './districts/jongseal.js';
 import {poems,poemCard} from './districts/ginkgo.js';
 import {locals,openNeighbors} from './districts/neighborbook.js';
@@ -149,6 +150,20 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
     const met=locals.filter(([name])=>diary.walkFriends?.[name]).length;
     if(met)btn('길에서 만난 이웃  ·  '+met+'/'+locals.length,()=>openNeighbors({diary,modal,el,btn},()=>journal(people)),b,'main');
+    const passes=tickets(diary);
+    if(passes.length)btn('남영 빵열차  ·  '+passes.length+'장',()=>{
+      const panel=modal('남영 빵열차','card','남영역 철길에서 전동차를 찍으면 마지막에 받은 승차권에 도장이 찍혀요.');
+      const card=el('canvas'),options=el('div','','row'),actions=el('div','','row');
+      panel.append(card,options,actions);
+      function show(i){
+        ticket(card,i,punched(diary,i));actions.replaceChildren();
+        download(card.toDataURL('image/png'),'남영-빵열차-'+flavours[i][0]+'.png',actions);
+        btn('산책 수첩으로',()=>journal(people),actions)
+      }
+      for(const i of passes.slice().reverse())
+        btn(flavours[i][0]+(punched(diary,i)?' ✓':''),()=>show(i),options,'mini');
+      show(passes.at(-1))
+    },b,'main');
     const seals=Array.isArray(diary.seals)?diary.seals.filter(validSeal):[];
     if(seals.length)btn('종로 낙관방  ·  '+seals.length+'개',()=>{
       const panel=modal(sealShop.name,'card','종로에서 직접 새긴 낙관이에요.');

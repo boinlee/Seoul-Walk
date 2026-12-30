@@ -1,3 +1,6 @@
+import {orderBread} from './districts/bakery.js';
+import {punch,flavours,ticketIndex,tickets} from './districts/breadpass.js';
+import {namCue,bakery,stationPath,stationPin} from './districts/namwalk.js';
 import {carveSeal} from './districts/sealshop.js';
 import {sealShop} from './districts/jongseal.js';
 import {jongCue,fishView} from './districts/jongno.js';
@@ -94,6 +97,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   // The detour has no course ID. Suspend the exact leg and step, so a
   // visit to a shop cannot award stamps or reset a long walk.
   const planTo=space.planTo=pin=>{
+    if(pin?.breadWalk)return stationPath(space.blocked,pos);
     const stall=space.stalls().find(s=>s.x===pin.x&&s.z===pin.z);
     // The sides of a bookcase are solid. Prefer the nearest open counter
     // so the merchant is visible at the end of the walk.
@@ -243,7 +247,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function remember(){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
-    diary.realLast={jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
+    diary.realLast={namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
@@ -481,10 +485,21 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       forecast.textContent=seconds?'전동차가 지나기까지 약 '+seconds+'초':'지금 전동차가 지나가요'
     }else if(forecast){forecast.remove();forecast=null}
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
-    if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
+    if(scene?.train||scene?.grove||scene?.name===stationPin.title&&tickets(diary).length)space.viewpoint={label:scene.button,open:frameView};
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
     if(scene?.wild)space.viewpoint={label:scene.button,open:()=>{pause();observe(ctx,space,scene,remember)}};
     if(scene===carousel||scene===cinema)space.viewpoint={label:scene.button,open:()=>{pause();festivalPhoto(ctx,space,scene,remember)}};
+    if(scene===bakery)space.viewpoint={label:scene.button,open:()=>{
+      pause();
+      const station=space.availableStops().find(s=>s.pin.title===stationPin.title);
+      orderBread(ctx,space,remember,station?()=>{
+        ctx.close();space.chooseStop(station);toggle()
+      }:!route?()=>{
+        const path=planTo(stationPin);
+        if(!path){toast('빵집 앞 보도에서 다시 길을 찾아보세요.');return}
+        ctx.close();space.walkTo(path,true);remember()
+      }:null)
+    }};
     if(scene===eveningPaper||scene===alleyTheatre||scene===fishView)space.viewpoint={label:scene.button,open:()=>{pause();streetPortrait(ctx,space,remember,scene)}};
     if(scene===sealShop)space.viewpoint={label:scene.button,open:()=>{pause();carveSeal(ctx,space,remember)}};
     if(scene===ginkgo)space.viewpoint={label:scene.button,open:()=>{pause();choosePoem(ctx,space,remember)}};
@@ -538,7 +553,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
-    const crossing=!cue.offCourse&&(jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
+    const crossing=!cue.offCourse&&(namCue(route,step,remaining)||jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
     const bend=!cue.offCourse&&shelfCue(route,step,remaining,stop);
     const message=bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
     if(hint.textContent!==message)hint.textContent=message;
@@ -641,6 +656,14 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if((view.otters||view.flotilla)&&riverScenes.every(v=>visited.includes(v.name)))collect('잠실대교 · 한강 물빛 사진 도장');
       if(garlands.includes(view)&&garlands.every(v=>visited.includes(v.name)))collect('을지로에서 동대문까지 · 세 골목 사진 도장');
       if(hillScenes.includes(view)&&hillScenes.every(e=>visited.includes(e.name)))collect(hillStamp);
+      if(view===bakery&&ticketIndex(diary.breadOrder))return view.name+' · '+flavours[diary.breadOrder][0];
+      if(view.name===stationPin.title){
+        const old=diary.breadPunches;
+        if(punch(diary)){
+          if(save())toast('남영역 도장 · '+flavours[diary.breadOrder][0]+' 승차권');
+          else{diary.breadPunches=old;toast('승차권에 도장을 저장하지 못했어요.')}
+        }
+      }
       if(view===ginkgo)return view.name+' · '+poems[poemIndex(diary.ginkgo)][0];
       if(view.paper){
         if(paperScenes.every(e=>visited.includes(e.name)))collect(pairStamp);

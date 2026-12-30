@@ -11,6 +11,7 @@ import osmium as osm
 from shapely import LineString, Point, Polygon, STRtree, box
 
 from barriers import decode
+from namyeong import adjust
 from extract_seoul import point
 from pack_seoul import OUTPUT
 
@@ -97,7 +98,9 @@ def plots(route):
 
 def main(path):
     course=next(q for q in json.loads((OUTPUT/'courses.json').read_text())['courses'] if q[:2]==[3,6])
-    route=LineString(list(decode(course[3])))
+    points=list(decode(course[3]))
+    adjust(points,reverse=True)
+    route=LineString(points)
     pins=source(path,route)
     rows=list(plots(route))
     output='// tools/yongsan.py · © OpenStreetMap contributors · ODbL 1.0\n'

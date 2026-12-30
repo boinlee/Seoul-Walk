@@ -69,6 +69,7 @@ h2,p,h1{margin:0}h2{font-size:25px;letter-spacing:-.045em}p{font-size:16px;line-
 #zoom{bottom:calc(var(--b) + 81px);accent-color:#ffe394;width:175px}
 #shot{width:100%;max-height:52vh;object-fit:contain;border-radius:12px;margin-top:14px;user-select:auto;touch-action:auto;-webkit-touch-callout:default;-webkit-user-select:auto}
 #loader{background:linear-gradient(#695399,#e78582 56%,#febd7f);color:#fff8df;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:10;transition:opacity .42s}
+#loader button{background:#603742;color:#fff7da;font-weight:bold;padding:13px 28px;border-radius:24px}
 #loader h1{font-size:36px;letter-spacing:.05em}
 #loader p{font-size:14px;margin:11px 0 22px}
 .loadingArt svg{width:56px;height:56px;transform:rotate(24deg);color:#ffdd72;margin-bottom:18px;animation:drift 2s infinite alternate ease-in-out}

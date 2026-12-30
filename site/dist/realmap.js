@@ -1,3 +1,4 @@
+import {resumeNam,bakery} from './districts/namwalk.js';
 import {sealShop} from './districts/jongseal.js';
 import {resumeJong,fishView} from './districts/jongno.js';
 import {resumeSamil} from './districts/samil.js';
@@ -48,6 +49,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ...wildStarts(3),...animalStarts,
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
+  bakery.start,
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
 ],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,sealShop.start,...venueStarts(4)],5:[...wildStarts(5),...marketWalkStarts,fishView.start,['chungmuro','충무로 골목극장',8190.3,2604.65,-.205,-.049],...clothStarts,...exhibitStarts(0),...plazaStarts,sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
@@ -205,7 +207,7 @@ export function realAtlas(ctx){
         const [x,z]=entry.points[step-1],[a,b]=entry.points[step];
         saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step,pottery}
       }
-      saved=resumeJong(entry,resumeSamil(entry,saved));
+      saved=resumeNam(entry,resumeJong(entry,resumeSamil(entry,saved)));
       saved=resumeChung(entry,resumeArcade(entry,resumeCloth(entry,resumePlaza(entry,saved))));
       space=await createSeoul(ctx,data.points,i,saved);
       if(ticket!==request||button&&!button.isConnected){space.dispose();return}

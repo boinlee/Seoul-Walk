@@ -11,6 +11,7 @@ from ddp import corner
 from eulji import frontage, chungmuro
 from samil import samil
 import jongno
+import namyeong
 from pack_seoul import WIDTH,DEPTH,OUTPUT,write,PATH,MAJOR,quantize
 
 # Targets in metres relative to (126.9,37.59). Snap to a connected OSM vertex.
@@ -104,6 +105,10 @@ def main(src):
             for section in ([jongno.WEST] if j==2 else [jongno.EAST,jongno.BANK]):
                 change += jongno.align(pts,graph,section)
             line = quantize(pts)
+        if (i,j)==(3,6):
+            pts = list(decode(line))
+            change = namyeong.adjust(pts)
+            line = quantize(pts)
         if (i,j)==(2,5):
             pts = list(decode(line))
             change = samil(pts, graph)
@@ -122,5 +127,6 @@ def main(src):
         courses.append([i,j,length,line])
         print(i,j,length,names.most_common(3))
     jongno.write_paths()
+    namyeong.write_paths(graph)
     write(OUTPUT/'courses.json',dict(points=starts,courses=courses))
 if __name__=='__main__':main(sys.argv[1])
