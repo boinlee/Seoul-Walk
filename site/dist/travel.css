@@ -346,3 +346,25 @@
   .rollPrint #content>:not(#shot){grid-column:2;margin-block:2px}
   .rollPrint #content .row .option{padding-block:9px;min-height:36px}
 }
+
+/* Keep the 3D turntable in the space outside the fitting controls. */
+#overlay.shoeFit{place-items:end center;background:linear-gradient(transparent 42%,#341e2238);padding:12px 12px max(12px,env(safe-area-inset-bottom))}
+.shoeFit #modal{width:min(407px,100%);max-height:59dvh}
+.shoeFit #content{padding:18px 22px}
+.shoeFit h2{font-size:21px;padding-right:38px}
+.shoeFit #content small{padding-right:12px;margin-bottom:10px}
+.shoeColors,.turnShoe{display:flex;align-items:center;gap:10px;font-size:14px;min-height:45px}
+.shoeColors strong{width:32px;flex:none}
+#content .shoeColors .option{width:min(44px,11vw);height:min(44px,11vw);min-height:0;margin:0;padding:3px;flex-shrink:1;aspect-ratio:1;border-radius:50%;background:var(--swatch);background-clip:content-box;border:2px solid #70473321}
+#content .shoeColors .option[aria-pressed=true]{border-color:#642d37;box-shadow:inset 0 0 0 3px #fff3ce}
+.turnShoe input{accent-color:#8f4242;flex:1;width:0;height:34px}
+@media(min-aspect-ratio:6/5){
+  #overlay.shoeFit{place-items:center end;padding-right:max(15px,env(safe-area-inset-right))}
+  .shoeFit #modal{width:min(390px,46vw);max-height:calc(100dvh - 26px)}
+}
+@media(max-height:480px){
+  .shoeFit #content{padding:12px 17px}
+  .shoeFit #content .option.main{margin-top:3px;min-height:39px;padding:7px}
+  .shoeFit #content .shoeColors .option{width:36px;height:36px}
+  .shoeColors,.turnShoe{min-height:40px}
+}

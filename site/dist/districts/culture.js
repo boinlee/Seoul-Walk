@@ -11,7 +11,7 @@ import {collect,el,btn,$} from '../journey.js';
 import {printDesk} from './letterpress.js';
 
 const claret=0x9f2f40,plum=0x531d32,teal=0x32605c,white=0xffdd9f;
-function room(k,cinema){
+export function room(k,cinema){
   const c=cinema?plum:teal,top=cinema?0x3e2130:0xeee3c6;
   k.box(0,-.126,0,14.4,.25,23,cinema?0x542838:wood);
   for(let i=-14;i<=14;i++){

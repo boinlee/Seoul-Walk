@@ -1,3 +1,4 @@
+import {cobbler} from './districts/yeonmu.js';
 import {filmStand} from './districts/wangsimni.js';
 // Index only fixed, named places. The branch is a point on the original
 // polyline, not a new vertex. Existing save steps and leg stamps stay stable.
@@ -19,6 +20,7 @@ const sites=[
     const [x,z]=v.approach||v.spot;
     return {x,z,title:v.name,aim:v.target||v.aim,range:v.approach?0:1.05,story:v.view+' · '+(v.button||'한강 사진 찍기')}
   }),
+  shop(cobbler.title,cobbler.door,'가죽과 끈을 골라 직접 만든 구두 신고 걷기'),
   shop(filmStand.name,filmStand.door,'첫차부터 막차까지 필름 한 장 인화하기'),
   shop(bookshop.title,bookshop.door,'신촌 책방에서 이야기의 결말 고르기'),
   ...[...venues,studio].map(d=>shop(d.title,d.door,d.entrance)),

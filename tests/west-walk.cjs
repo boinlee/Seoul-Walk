@@ -1,5 +1,6 @@
 /* Pause after walking the same measured distance on a selected walk.
-   Default route Hongdae → Gwanghwamun. Set FROM and TO for other routes.
+   Default route Hongdae → Gwanghwamun. Set FROM and TO for other routes,
+   or STREET to open a guided local walk by its share key.
    More movement ticks per draw for the local approach, ordinary input during
    each stop. Don't assign world coordinates or change the route guide. */
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
@@ -30,10 +31,13 @@ fs.mkdirSync(dir,{recursive:true});
    await req.fulfill({response:file,body:body+'\nwindow.walked=0;window.clockAt=m=>Object.assign(time,{mode:"fixed",minutes:m,weather:0,season:2});window.sample=()=>[pos.x,pos.z,yaw,extra.road,renderer.info.render.calls,renderer.info.render.triangles,renderer.info.memory.geometries,renderer.info.memory.textures]' })
   });
   const shoot=async name=>p.screenshot({path:dir+'/'+name+'.jpg',quality:93});
-  await p.goto('http://127.0.0.1:8945/?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:55000});
+  const street=process.env.STREET;
+  await p.goto('http://127.0.0.1:8945/?'+(street?'street='+encodeURIComponent(street):'map=seoul'));await p.waitForSelector('#loader',{state:'hidden',timeout:55000});
   await p.evaluate(m=>window.clockAt(m),Number(process.env.MINUTES||1068));
-  await p.locator('.starts button').nth(Number(process.env.FROM||7)).click();
-  await p.locator('.course').filter({hasText:process.env.TO||'광화문'}).click();
+  if(!street){
+    await p.locator('.starts button').nth(Number(process.env.FROM||7)).click();
+    await p.locator('.course').filter({hasText:process.env.TO||'광화문'}).click();
+  }
   await p.waitForSelector('#trail');await p.click('#runBtn');await p.waitForTimeout(480);
   for(const mark of marks){
     await p.evaluate(m=>window.target=m,mark);await p.click('#trail');

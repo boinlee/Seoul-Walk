@@ -4,6 +4,29 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 연무장길 수제화 거리
+
+[성수에서 건대입구역까지](https://seoul-walk-pink.vercel.app/?street=yeonmu) 가는 길이에요. 연무장길에서 알록달록한 우산을 올려다보고 아차산로에서 [성수 한 켤레](https://seoul-walk-pink.vercel.app/?street=cobbler)에 들러 보세요. 민재가 기다리는 공방에서 구두를 돌려 보고 가죽과 끈을 고를 수 있어요. 완성한 구두를 신고 원래 산책으로 나가도 메뉴의 **내 신발장**에서 갈아 신을 수 있어요.
+
+| 공방 입구 | 민재의 작업대 | 구두 제작 | 새 구두를 신은 모습 |
+| --- | --- | --- | --- |
+| ![구두 진열창과 민재](yeonmu-door.jpg) | ![공방 안 재봉틀과 실](yeonmu-room.jpg) | ![청록 가죽과 레몬색 끈](yeonmu-teal.jpg) | ![라일락 구두](yeonmu-worn.jpg) |
+
+[우산 정원](https://seoul-walk-pink.vercel.app/?street=parasol)은 실제 도로 위에 꾸민 가상의 전시예요. 아래 노을 사진은 정방향 코스에서 키보드와 게임의 따라 걷기로 들러 찍었어요. 모바일 날씨 비교는 지도에서 전시를 골라 촬영했어요.
+
+![연무장길 우산 정원의 저녁](yeonmu-evening.jpg)
+
+| 여름비 | 겨울 눈 | 가을 밤 |
+| --- | --- | --- |
+| ![비가 내리는 여름 저녁](yeonmu-rain.jpg) | ![눈이 쌓인 전시](yeonmu-snow.jpg) | ![조명이 켜진 골목](yeonmu-night.jpg) |
+
+아래 네 장은 연무장길을 열고 상점을 꾸미기 전과 후를 비교한 화면이에요. 위치를 맞추기 위해 로컬에서 이동 계산을 가속했어요.
+
+| 바꾸기 전 | 바꾼 뒤 |
+| --- | --- |
+| ![우산을 달기 전](yeonmu-market-before.jpg) | ![공방과 우산 정원](yeonmu-market.jpg) |
+| ![공방이 들어서기 전 유리벽](yeonmu-corner-before.jpg) | ![수제화 공방까지 20 m를 알리는 벽화](yeonmu-corner.jpg) |
+
 ## 중랑천 두 다리와 행당동
 
 [살곶이다리에서 뚝섬역까지](https://seoul-walk-pink.vercel.app/?street=jungnang) 1.19 km를 걷는 길이에요. 물억새 사이에 백로가 보이면 카메라를 열어 보세요. 성동교에선 바람개비에 불을 켜고 사진을 찍을 수 있어요. [행당동 필름 골목](https://seoul-walk-pink.vercel.app/?street=hangfilm)에서 도하가 그린 첫차부터 막차까지의 풍경도 만나 보세요.

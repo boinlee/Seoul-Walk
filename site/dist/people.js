@@ -353,7 +353,47 @@ function clothing(g,tail,id,shirt,pants,accent,skin) {
     }
   }
 }
-function limbs(body,id,shirt,pants,shoes,skin,accent){
+function ankleBoot(f,shoes){
+  // Leather ankle boots, stitched soles, dark welt and crossed laces.
+  puff(f,0x3e2930,0,-22.15,2.15,7.65,1.86,11.6,null,14);
+  puff(f,0xb06b43,0,-20.74,2.15,7.6,.93,11.48,null,14);
+  puff(f,shoes,0,-17.8,2.55,7.45,4.62,10.9,null,14);
+  loft(f,shoes,[[-18,7.4,8.7,0,.7],[-13,7.1,7.6],[-9.4,7.5,7.7],[-8.3,6.4,6.6]],14);
+  loft(f,tone(shoes,1.5),[[-11,7.55,7.8],[-9.1,7.72,8.02],[-8.4,6.85,7.1]],14);
+  for(let j=0;j<2;j++)line(f,0xffca82,.48,[[-3,-11-j*2,7.2+j*.7],[0,-12-j*2,8+j*1.5],[3,-11-j*2,7.2+j*.7]],3,4);
+}
+// The counter sample and both feet share this pattern. The small boot is
+// in centimetres relative to the knee. Only the player swaps this piece.
+export function bootMesh(pair){
+  const g=new T.Group();
+  if(!pair)ankleBoot(g,styles[0][6]);
+  else{
+    const {body:c,thread:t}=pair,brown=0x543236,rim=0xffc56c;
+    puff(g,brown,0,-22.75,2.15,7.88,1.23,11.69,null,20);
+    puff(g,0xffdeac,0,-21.31,2.15,7.91,.796,11.72,null,20);
+    loft(g,c,[[-20.7,7.62,11.41,0,2.12],[-18.5,7.64,11.54,0,2.17],[-16.6,7.48,11.36,0,2.13],
+      [-15.3,7.06,10.51,0,1.73],[-14.6,6.92,9.23,0,.94],[-13,7.1,7.94],[-8.7,7.29,7.77]],24,.71);
+    loft(g,t,[[-10.25,7.48,7.99],[-9.42,7.73,8.18],[-8.36,7.53,8.01],[-8.26,6.16,6.63],[-11.85,6.11,6.58]],24,.79);
+    egg(g,brown,0,-11.54,0,6.44,1.02,6.85);
+    for(const side of [-1,1]){
+      // Welt stitches on the outer edges, lacing eyelets, contrast heel tab.
+      for(let j=0;j<7;j++)puff(g,t,side*7.646,-19.84,-3.6+j*1.87,.168,.184,.586,null,6);
+      for(let j=0;j<3;j++){
+        const z=7.97+.68*j*j,y=-10.95-1.86*j;
+        egg(g,rim,side*3.3,y,z,.704,.69,.381);
+        line(g,t,.375,[[side*3.3,y,z+.3],[0,y-.598,z+1.144],[-side*3.3,y-1.55,z+.71+j*.681]],6,6)
+      }
+      // Embroidered four-point star on each side of the ankle.
+      for(const a of [-1,1])puff(g,t,side*7.341,-14.251,-1.562,.319,.347,2.261,[a*.786,0,0],8);
+      line(g,t,.351,[[0,-11,8.3],[side*3.83,-9.4,9.5],[side*3.71,-10.95,9.84],[0,-11,8.3]],10,6)
+    }
+    puff(g,t,0,-12.42,-7.911,1.395,4.604,.465,null,8);
+    egg(g,rim,0,-14.41,-8.228,.724,.731,.353)
+  }
+  pack(g);
+  const mesh=g.children[0];mesh.removeFromParent();return mesh
+}
+function limbs(body,id,shirt,pants,shoes,skin,accent,separate){
   const arms=[],legs=[],feet=[];
   for(const s of [-1,1]){
     const g=node(body,s*18,77,0);
@@ -372,17 +412,11 @@ function limbs(body,id,shirt,pants,shoes,skin,accent){
       loft(f,0xfff1d5,[[-3,6.25,7],[-2,7,7.2],[.65,6.7,7],[.7,5.9,6]],12);
       loft(f,accent,[[-2.8,7,7.3],[-1.8,7.1,7.4]],12);
     }
-    // Leather ankle boots, stitched soles, dark welt and crossed laces.
-    puff(f,0x3e2930,0,-22.15,2.15,7.65,1.86,11.6,null,14);
-    puff(f,0xb06b43,0,-20.74,2.15,7.6,.93,11.48,null,14);
-    puff(f,shoes,0,-17.8,2.55,7.45,4.62,10.9,null,14);
-    loft(f,shoes,[[-18,7.4,8.7,0,.7],[-13,7.1,7.6],[-9.4,7.5,7.7],[-8.3,6.4,6.6]],14);
-    loft(f,tone(shoes,1.5),[[-11,7.55,7.8],[-9.1,7.72,8.02],[-8.4,6.85,7.1]],14);
-    for(let j=0;j<2;j++)line(f,0xffca82,.48,[[-3,-11-j*2,7.2+j*.7],[0,-12-j*2,8+j*1.5],[3,-11-j*2,7.2+j*.7]],3,4);
+    if(!separate)ankleBoot(f,shoes);
   }
   return {arms,legs,feet};
 }
-export function person(index=0,hanbok=false) {
+export function person(index=0,hanbok=false,wardrobe=false) {
   const id=((index%6)+6)%6;
   const palette=styles[id].slice();
   if(index>=6){
@@ -399,8 +433,15 @@ export function person(index=0,hanbok=false) {
   const tail=node(body,-16,82,-15),swing=node(body,17,69,-33.8);
   clothing(body,tail,hanbok?5:id,hanbok?0xffc7ac:shirt,hanbok?0xc64b5b:pants,accent,skin);
   if(!id&&!hanbok)backpack(body,swing);
-  const {arms,legs,feet}=limbs(body,hanbok?5:id,hanbok?0xffc7ac:shirt,hanbok?0xc64b5b:pants,shoes,skin,accent);
+  const {arms,legs,feet}=limbs(body,hanbok?5:id,hanbok?0xffc7ac:shirt,hanbok?0xc64b5b:pants,shoes,skin,accent,wardrobe);
   root.traverse(pack);
+  if(wardrobe){
+    let boots=[];
+    root.userData.wear=pair=>{
+      for(const mesh of boots){mesh.removeFromParent();mesh.geometry.dispose()}
+      boots=feet.map(foot=>{const mesh=bootMesh(pair);foot.add(mesh);return mesh})
+    }
+  }
   const phase=id*1.47;
   // Keep an independent stride clock so changes of speed never reset the gait.
   let last=0,tick=0;

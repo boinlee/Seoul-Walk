@@ -1,3 +1,6 @@
+import {skyMarket} from './parasol.js';
+import {craftFront} from './shoestreet.js';
+import {atWorkshop} from './yeonmu.js';
 import {wangsimniFront,filmCart} from './wangsimni.js';
 import {riverBanks} from './egrets.js';
 import {riverDeck} from './riverfestival.js';
@@ -130,6 +133,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   }
   if(X<6180&&X+width>6030&&Z<2390&&Z+width>2290)stringLights(k,owns);
   if(X+width>12700&&X<13050&&Z+width>3970&&Z<4200)riverBanks(k,owns);
+  if(X<13796&&X+width>13650&&Z<5320&&Z+width>5230)skyMarket(k,owns);
   filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
@@ -188,6 +192,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         continue
       }
       if(wallPicture(k,f,s,angle,owns,occupied))continue;
+      if(craftFront(k,f,s,angle,owns,occupied))continue;
       if(wangsimniFront(k,f,s,angle,owns,occupied))continue;
       if(campusFront(k,f,s,angle,owns,occupied))continue;
       if(historyFront(k,f,s,angle,owns))continue;
@@ -270,7 +275,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
-  const atDoor=(x,z)=>forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

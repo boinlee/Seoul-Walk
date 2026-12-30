@@ -1,3 +1,4 @@
+import {craftWalk} from './districts/yeonmu.js';
 import {bankWalk} from './districts/jungnang.js';
 import {sinchonWalk} from './districts/sinchon.js';
 import {historicWalk} from './districts/saemunan.js';
@@ -69,6 +70,7 @@ export function restoreRoute(courses,saved){
   }
   if(saved.from===7&&['sinchon','sinchonback'].includes(saved.id))return sinchonWalk(courses,saved.id);
   if(saved.from===7&&['yeonnam','yeonnamback'].includes(saved.id))return yeonWalk(saved.id==='yeonnamback');
+  if(saved.from===8&&['yeonmu','yeonmuback'].includes(saved.id))return craftWalk(saved.id==='yeonmuback');
   if(saved.from===8&&['jungnang','jungnangback'].includes(saved.id))return bankWalk(saved.id==='jungnangback');
   if(saved.from===8&&['forest','forestback'].includes(saved.id))return forestWalk(saved.id==='forestback');
   const ride=/^cycle\/([012])\/([012])$/.exec(saved.id);

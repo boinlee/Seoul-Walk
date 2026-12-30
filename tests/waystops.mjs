@@ -50,13 +50,13 @@ for(let from=0;from<points.length;from++)for(let to=0;to<points.length;to++){
   const restored=restoreRoute(courses,{id:trip.id,from});
   assert.deepEqual(wayStops(restored),wayStops(trip))
 }
-for(const [from,id] of [[1,'saemunan'],[1,'saemunanback'],[1,'donuimun'],[7,'sinchon'],[7,'sinchonback'],[7,'yeonnam'],[7,'yeonnamback'],[8,'jungnang'],[8,'jungnangback'],[8,'forest'],[8,'forestback']])
+for(const [from,id] of [[1,'saemunan'],[1,'saemunanback'],[1,'donuimun'],[7,'sinchon'],[7,'sinchonback'],[7,'yeonnam'],[7,'yeonnamback'],[8,'yeonmu'],[8,'yeonmuback'],[8,'jungnang'],[8,'jungnangback'],[8,'forest'],[8,'forestback']])
   check(restoreRoute(courses,{from,id}));
 assert(places.has('을지 활판소')&&places.has('서울역사박물관 앞')&&places.has('자양 온실'));
 assert.deepEqual(wayStops({bike:true}),[]);assert.deepEqual(wayStops({local:true}),[]);
 const outward=wayStops(connect(courses,7,9)).map(s=>s.pin.title);
-assert.equal(outward.length,23);
+assert.equal(outward.length,24);
 assert.deepEqual(wayStops(connect(courses,9,7)).map(s=>s.pin.title),outward.reverse());
-assert.equal(places.size,39);
+assert.equal(places.size,41);
 assert.deepEqual(failures,[]);
-console.log('PASS 90 ordered city pairs and 11 local walks,',places.size,'stops,',unique.size,'distinct branches');
+console.log('PASS 90 ordered city pairs and 13 local walks,',places.size,'stops,',unique.size,'distinct branches');

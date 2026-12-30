@@ -1,3 +1,4 @@
+import {shoeName,pairs,worn} from './shoes.js';
 import {extensions} from './extensions.js';
 import * as T from 'three';
 import {world,V,clamp,mix,land,height,blocked as oldWalls} from './world.js';
@@ -114,8 +115,8 @@ function approach(d){
 function enterStore(stall,actor,offer){
   return transition(async()=>{
     if(room!=='real'||extra.route?.bike||extra.windowRide||!actor)return;
-    const {openStore}=await (stall.store.key==='photostudio'?import('./districts/photostudio.js'):stall.store.entrance?import('./districts/culture.js'):import('./districts/inside.js'));
-    const space=openStore(stall,actor,offer,{modal,toast,close,photo,pos,hero,diary,state:data,setLook,yaw:()=>yaw,pitch:()=>pitch});
+    const {openStore}=await (stall.store.key==='cobbler'?import('./districts/cobbler.js'):stall.store.key==='photostudio'?import('./districts/photostudio.js'):stall.store.entrance?import('./districts/culture.js'):import('./districts/inside.js'));
+    const space=openStore(stall,actor,offer,{modal,toast,close,photo,pos,hero,diary,wearShoes,state:data,setLook,yaw:()=>yaw,pitch:()=>pitch});
     extra.rememberWalk();
     streetVisit={street:extra,x:pos.x,z:pos.z,yaw,pitch,rotation:hero.rotation.y};
     if(extra.host)extra.host.tag.hidden=true;
@@ -204,7 +205,25 @@ function printShop(){
   },b,'main')
 }
 const outfits={};
-function newHero(){const model=person(0,diary.style==='hanbok');attachShadow(model);return model}
+function newHero(){
+  const model=person(0,diary.style==='hanbok',true);
+  model.userData.wear(shoeName(worn(diary)));attachShadow(model);return model
+}
+function wearShoes(id){
+  diary.wearing=id;
+  for(const model of Object.values(outfits))model.userData.wear(shoeName(id));
+  save()
+}
+function shoeRack(){
+  const b=modal('내 신발장','shoes','성수에서 만든 구두를 골라 신어 보세요.');
+  const current=worn(diary);
+  for(const id of [null,...pairs(diary)]){
+    const pair=shoeName(id),title=pair?.title||'처음 신던 갈색 구두';
+    const button=btn(title,()=>{wearShoes(id);close();toast(title+'  ·  갈아 신었어요.')},b,id===current?'main':'');
+    button.setAttribute('aria-pressed',String(id===current));
+    if(pair)button.style.borderLeft='12px solid #'+pair.body.toString(16).padStart(6,'0')
+  }
+}
 
 function attachShadow(root,scale=1){
   let s=new T.Mesh(new T.PlaneGeometry(1.37*scale,.84*scale),w.contact);
@@ -632,6 +651,7 @@ function menu(){
   const b=modal('Seoul Wander','help','내가 기억하고 싶은 서울');
   const row=el('div','','row');b.append(row);
   btn('산책 수첩',()=>book.journal(people),row,'main');btn('여행 앨범',book.album,row);
+  if(pairs(diary).length)btn('내 신발장',shoeRack,b);
   btn('동네별 즐길 거리',()=>plan.activities(),b);
   btn('시간과 날씨',plan.climateMenu,b);
   btn('실제 서울 지도',streetMap,b);

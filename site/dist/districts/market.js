@@ -72,7 +72,8 @@ const booths=[
     ['숲길 초록 매듭','철길처럼 가지런한 초록 실 두 줄을 가방 고리에 걸었어요.']],
   ['사진관','정원','네 장을 찍어 한 장의 사진으로 드릴게요. 혼자 찍어도 좋고, 저랑 나란히 서도 좋아요.'],
   ['책방','연우','마지막 장이 비어 있는 책들이에요. 어떤 결말이 어울릴지 골라 주실래요?'],
-  ['필름','도하','첫차가 지나갈 때부터 막차가 돌아올 때까지 그렸어요. 어느 순간을 간직하고 싶으세요?']
+  ['필름','도하','첫차가 지나갈 때부터 막차가 돌아올 때까지 그렸어요. 어느 순간을 간직하고 싶으세요?'],
+  ['수제화','민재','긴 산책에 어울리는 한 켤레를 만들어 봐요. 가죽을 고르고 좋아하는 색으로 끈을 매면 바로 신고 나갈 수 있어요.']
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -148,7 +149,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }

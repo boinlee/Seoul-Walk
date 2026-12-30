@@ -381,6 +381,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(!view&&pos.z>3125&&pos.z<3488&&Math.abs(pos.x-.637*pos.z-35)<33)space.label='경의선숲길  ·  연남동';
     if(!view&&pos.x>12335&&pos.x<12792&&pos.z>3380&&pos.z<3980)space.label='행당동  ·  '+(space.road||'대학가 골목');
     if(!view&&pos.x>12534&&pos.x<12566&&pos.z>3406&&pos.z<3544)space.label='행당동  ·  필름 산책길';
+    if(!view&&pos.x>13595&&pos.x<13936&&pos.z>5099&&pos.z<5351)space.label='성수  ·  '+(space.road||'공방 골목');
     if(!view&&inSinchon(pos.x,pos.z))space.label='신촌  ·  '+(space.road||'대학가 골목');
     if(!view&&inVillage(pos.x,pos.z))space.label='돈의문  ·  '+(space.road||'새문안 골목');
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
