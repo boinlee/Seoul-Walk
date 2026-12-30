@@ -4,6 +4,35 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 여의도 대여소에서 한강공원까지
+
+[서강 나루에서 소풍길 걷기](https://seoul-walk-pink.vercel.app/?street=sogangpark) · [물빛광장에서 마포대교 아래로](https://seoul-walk-pink.vercel.app/?street=mulbitpark) · [여의나루에서 바람개비 길로](https://seoul-walk-pink.vercel.app/?street=narugate) · [공원에서 여의나루로](https://seoul-walk-pink.vercel.app/?street=narugateback)
+
+![여의나루로 향하는 밤의 바람개비와 색등](yp-evening.jpg)
+
+물빛광장에서 자전거를 빌려 여의나루에 반납하고, **내 주변 → 여기서 이어 걷기**로 공원까지 걸었습니다. 도착하면 홍대와 남산, 대여소 세 곳을 고를 수 있어요. 같은 화면에서 바로 홍대 방향으로 출발하는 것까지 확인했습니다.
+
+| 반납 직후 지도 · 이전 | 반납 직후 지도 · 보완 후 | 공원에서 다음 코스 고르기 | 여름비와 투명 우산 |
+| --- | --- | --- | --- |
+| ![한강으로만 표시된 위치](yp-old-map.jpg) | ![대여소 이름과 공원까지 안내](yp-new-map.jpg) | ![다섯 갈래 안내](yp-park-map.jpg) | ![여름밤 비 오는 산책길](yp-rain.jpg) |
+
+### 같은 위치에서 다시 걷기
+
+여의나루에서 19 m 걸은 곳에서 첫 번째 표지를 단풍나무가 가렸습니다. 표지 앞에 낮은 꽃등을 심고 양방향으로 다시 살펴봤습니다.
+
+| 처음 | 표지 설치 후 | 시야 보완 후 |
+| --- | --- | --- |
+| ![입구의 가로수](yp-19-before.jpg) | ![표지를 가린 단풍나무](yp-19-tree.jpg) | ![공원 쪽 표지와 꽃등](yp-19.jpg) |
+
+| 대여소에서 걸은 거리 | 이전 | 보완 후 |
+| --- | --- | --- |
+| 50 m | ![가로수 사이](yp-50-before.jpg) | ![머리 위 색등과 바람개비](yp-50.jpg) |
+| 69 m | ![공원 입구 노점](yp-69-before.jpg) | ![꽃 화분과 공원 표지](yp-69.jpg) |
+
+![눈 내리는 밤의 여의나루 산책길](yp-snow.jpg)
+
+거리별 전후 비교와 첫 야경은 로컬에서 이동 계산을 가속해 촬영했습니다. 지도, 반납 후 환승, 여름비와 겨울눈은 일반 게임 속도에서 터치와 따라 걷기를 사용했습니다.
+
 ## 뚝섬 나루와 자양 둔치
 
 [건대입구역 → 뚝섬 나루](https://seoul-walk-pink.vercel.app/?street=ttukwalkback) · [강에서 건대입구역으로](https://seoul-walk-pink.vercel.app/?street=ttukwalk) · [자양로 → 자양 둔치](https://seoul-walk-pink.vercel.app/?street=jaybankback) · [강에서 자양로로](https://seoul-walk-pink.vercel.app/?street=jaybank)

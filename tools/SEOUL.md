@@ -484,7 +484,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ## 산책 중 들를 곳
 
 - `waystops.js`는 고정된 상점 입구와 촬영 지점을 현재 경로에 수직으로 투영한다. 투영점까지의 거리를 목록에 표시한다. 본 코스에 정점을 끼우지 않으므로 이전 저장의 구간 번호가 유지된다. 길에서 105 m 이내인 장소만 제안하고, 갈림길에 도착하면 불러온 지도의 실제 충돌 판정을 이용해 진입 경로를 구한다. 지도에서 고른 한 곳을 다녀오면 다음 장소를 고를 수 있다.
-- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 73개에서 경유지 114곳과 서로 다른 갈림길 142개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
+- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 79개에서 경유지 114곳과 서로 다른 갈림길 142개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
 - `node tests/waystops.cjs`는 모바일 Chromium 터치 에뮬레이션으로 청계천에서 잠실 방면을 선택하고, 새로고침 후 을지 활판소까지 따라 걸어 상인에게 말을 걸고 실내에 들어갔다가 원래 구간으로 복귀한다. `FROM=5 TO=8 STOP='을지로 빛마당'` 또는 `FROM=9 TO=7 STOP='롯데월드타워'`로 다른 지점을 고를 수 있다. `AUTO_RETURN=1 node tests/nearby-detour.cjs`는 청계천 반대편에서 복귀 도중 다시 접속하는 경우를 검사한다.
 - `node tests/waystops-pc.cjs`는 서대문역부터 전차 앞까지 키보드와 게임의 따라 걷기를 사용해 이동하고 촬영 구도를 확인한 뒤 새문안길에 복귀한다. 브라우저 검사는 출발 후 좌표를 덮어쓰거나 게임 시계를 가속하지 않는다.
 - `FROM=7 TO=9 STOP='홍대 레드로드' node tests/waystops.cjs`는 홍대에서 출발해 약 424 m를 걷고 공연을 열어 사진 모드와 코스 복귀를 확인한다. 첫 비교 화면까지 약 350 m를 이동하므로 게임에서 달리기를 켜도 30초 이상 걸린다. `tests/ahyeon.mjs`는 마지막 모퉁이의 건물 앞면과 진열창 여유 폭을 확인한다.
@@ -571,7 +571,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 - `python tools/forestbank.py raw.jsonl`로 기존 서울 추출본에서 호수 다리와 한강북자전거길 사이의 보행로를 다시 만든다. 원본 경로를 0.1 m 단위로 압축한 뒤 건물 및 수면과의 여유를 다시 검사한다. 기존 호수 다리의 중간 지점과 성수 대여소 입구를 포함한 게임 내 길이는 1,247.67 m다.
 - 동쪽은 한강북자전거길 59359의 다음 선분과 잠실대교 보행로의 교차점에서 나눈다. 북단 대여소에서 자양로는 1,110.65 m, 남단은 1,079.07 m다. 기존 코스와 저장 지점의 순번은 유지한다. 대여소와 나비 정원, 조명은 게임용 창작물이고 보행교 51360은 도로 위에 데크와 난간을 그리는 평면 처리다. 실제 높이나 길 안내용 측량 자료를 제공하지 않는다.
-- `node tests/forest-bank.mjs`는 대여소 연결길 10개 방향의 시작점과 끝점, 반대 방향, 잘못된 지역 번호, 대여소 네 곳의 접근 범위, 도로 교차점과 지도 충돌 표본 58,674개를 검사한다. `node tests/forest-bank.cjs`는 지도 연결과 복원, 직접 조작과 따라 걷기 전환, 도장, 다음 코스를 검사한다. `ONLY=grovebankback`, `PC=1`, `WIDE=1`로 경로와 화면을 고를 수 있고 `SHORT=1`은 초반 조작까지만 확인한다.
+- `node tests/forest-bank.mjs`는 대여소 연결길 16개 방향의 시작점과 끝점, 반대 방향, 잘못된 지역 번호, 대여소 일곱 곳의 접근 범위, 도로 교차점과 지도 충돌 표본 73,488개를 검사한다. `node tests/forest-bank.cjs`는 지도 연결과 복원, 직접 조작과 따라 걷기 전환, 도장, 다음 코스를 검사한다. `ONLY=grovebankback`, `PC=1`, `WIDE=1`로 경로와 화면을 고를 수 있고 `SHORT=1`은 초반 조작까지만 확인한다.
 - `node tests/grove-ride.cjs`는 호수에서 경유지를 고른 뒤 나비 사진 촬영과 앨범 저장, 재접속, 성수 강변까지 완주와 자전거 대여를 검사한다. `RIDE=1`은 자양 둔치에서 잠실대교 북단으로 달린 뒤 기념표와 남단 방향 도보 전환을 검사한다. `node tests/glasswing.cjs`는 성수 지도에서 정원을 열고 가을 노을, 여름비, 겨울눈 사진을 두 화면 방향으로 확인한다.
 - `RIVER=1 node tests/forest-night.cjs`로 성수에서 호수까지 일반 속도로 달리며 브라우저 프레임 간격과 자바스크립트 힙을 기록한다. [같은 위치에서 비교한 사진](../shots/seoul/README.md#서울숲에서-한강으로)은 로컬에서만 `STREET=grovebank MINUTES=1090 MARKS="195 450 655 1116" node tests/west-walk.cjs`로 이동 계산을 반복해 촬영한다. 위치를 직접 지정하지 않는다.
 
@@ -581,3 +581,10 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - 뚝섬 쪽 88곳, 자양 쪽 11곳은 지도에 빈 공간이 있는지 확인하고 만든 가상 상점이다. 이 가운데 노을빛 크레용, 물비늘 유리공방, 자양 달빵집에서만 새 대화와 선물 선택, 기념 촬영을 제공한다. `node tests/inlet-shops.mjs`로 간판 중복, 출입 위치, 촬영 공간, 여섯 선물과 양방향 표지를 확인한다.
 - `ONLY=ttukwalk,ttukwalkback node tests/forest-bank.cjs`와 `ONLY=jaybank,jaybankback WIDE=1 node tests/forest-bank.cjs`로 양방향 완주와 다음 길 연결을 검사한다. `node tests/inlet-shops.cjs`는 경유지를 골라 따라 걷고 선물을 선택한 뒤 사진과 수첩을 복원한다. `JAY=1`은 자양 달빵집까지 걷는다. `DIRECT=1`은 세 상점의 바로 가기와 다른 선물 세 개를 검사한다.
 - `INLET=1 node tests/forest-night.cjs`로 건대입구역에서 뚝섬 나루까지 게임의 달리기와 따라 걷기를 켜고 일반 속도로 이동한다. 세로에서 가로로 화면을 돌리며 20개 구간의 브라우저 프레임 간격과 자바스크립트 힙을 기록한다. [같은 위치의 전후 사진](../shots/seoul/README.md#뚝섬-나루와-자양-둔치)은 로컬에서 `STREET=ttukwalk MINUTES=1080 MARKS="1263 1531 1756" node tests/west-walk.cjs`와 `STREET=jaybank MINUTES=1080 MARKS="1009 1164" node tests/west-walk.cjs`로 이동 계산을 가속해 촬영한다.
+
+## 여의도 대여소에서 한강공원까지
+
+- `districts/yeouiwalk.js`는 여의도한강공원의 기존 출발점과 대여소 세 곳의 반납 지점을 잇는다. 서강 나루 1,204.92 m와 여의나루 100.42 m는 홍대와 남산 코스의 공원 쪽 선형을 재사용한다. 물빛광장 616.27 m는 한강남자전거길을 따라 마포대교 아래에서 보행로로 빠진다. 반납대 입구를 포함한 게임 속 거리다. 실제 길 안내를 위해 쓰지 않는다.
+- `node tests/forest-bank.mjs`로 같은 추출본의 압축 지도 선분 99837, 181464, 8529와 합류 지점을 비교하고 세 대여소 사이 여섯 가지 자전거 도착 조합을 확인한다. 공원에서 출발할 때 기존 도시 간 경로의 점 순서와 저장한 위치는 바뀌지 않는다.
+- `ONLY=sogangpark,narugateback node tests/forest-bank.cjs`, `WIDE=1 ONLY=mulbitparkback,narugate node tests/forest-bank.cjs`, `PC=1 ONLY=sogangparkback,mulbitpark node tests/forest-bank.cjs`는 각각 세로·가로 터치와 PC 키보드로 일반 게임 속도에서 직접 조작과 따라 걷기를 번갈아 사용한다. `node tests/yeoui-transfer.cjs`는 물빛광장에서 자전거를 빌려 여의나루에 반납한 뒤 공원까지 걷고 홍대 방향 안내를 시작한다. `BEFORE=1`은 변경 전 빌드에서 반납 지점 지도를 촬영한다.
+- `node tests/yeoui-weather.cjs`는 지도에서 여름비와 겨울눈을 선택하고 양방향 완주 뒤 도장 복원을 검사한다. [여의나루 전후 사진](../shots/seoul/README.md#여의도-대여소에서-한강공원까지)은 로컬에서 `STREET=narugate MINUTES=1080 MARKS="19 50 69" node tests/west-walk.cjs`로 이동 계산을 가속해 촬영했다. 바람개비와 꽃등, 표지판은 게임 연출이다.

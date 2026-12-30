@@ -69,6 +69,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
   ['bike','물빛광장 자전거',2503.4,6647,-2.241,.032],
   ['bikeeast','여의나루 자전거',3028,6882.9,-2.268,.032],
+  ...dockStarts(6),
   ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
   ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[

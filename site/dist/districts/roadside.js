@@ -54,7 +54,7 @@ import {craftFront} from './shoestreet.js';
 import {atWorkshop} from './yeonmu.js';
 import {wangsimniFront,filmCart} from './wangsimni.js';
 import {riverBanks} from './egrets.js';
-import {riverDeck} from './riverfestival.js';
+import {riverDeck,parkBreeze,windLane} from './riverfestival.js';
 import {isGate,forecourt} from './historyplots.js';
 import {oldTram} from './history.js';
 import {historyFront,stringLights} from './donuimun.js';
@@ -160,11 +160,11 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   function tree(x,z,size,kind){
     if(railBed(x,z))return;
     if(x>7544&&x<7551&&z>2399&&z<2410)return;
-    if((!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
+    if(!windLane(x,z)&&(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
       k.tree(x,z,size,kind);return
     }
-    // Tree crowns would pierce the swept metal canopy. Fit a low bed of
-    // flower lights here instead, keeping the glazed front and letters clear.
+    // Lower the planting beneath metal canopies and in front of signs so
+    // the lettering and spinning paper vanes remain visible.
     for(let i=0;i<19;i++){
       const a=i*2.4,r=.304*Math.sqrt(i),u=x+r*Math.cos(a),v=z+r*Math.sin(a);
       const h=.523+.167*Math.cos(i*4.32),light=i%3?0xffebd1:0xffb8aa;
@@ -199,6 +199,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<2482&&X+width>2457&&Z<3711&&Z+width>3679)railGarden(k,owns,occupied);
   if(X<5560&&X+width>4780)hillArt(k,owns);
   pageDisplays(k,owns);clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
+  if(X<3033&&X+width>2971&&Z<6890&&Z+width>6816)parkBreeze(k,owns,occupied);
   bicycleStops(k,owns,X,Z,features,width);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if((X<7576&&X+width>7554||X<8679&&X+width>8655)&&Z<2528&&Z+width>2410)marketArt(k,owns);

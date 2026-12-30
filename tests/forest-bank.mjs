@@ -3,12 +3,13 @@ import {readFileSync} from 'node:fs';
 import {restoreRoute,onward} from '../site/dist/courseplan.js';
 import {wayStops} from '../site/dist/waystops.js';
 import {northDocks,northLane,northStop} from '../site/dist/districts/northbank.js';
+import {southDocks,rideWay} from '../site/dist/districts/cyclepath.js';
 import {lake} from '../site/dist/districts/forestpath.js';
 import {southApproach} from '../site/dist/districts/jamsilway.js';
 import {lakeTrail} from '../site/dist/districts/ilgam-data.js';
 import {dockStarts,placeAt} from '../site/dist/districts/forestbank.js';
 import {marketLayer} from '../site/dist/districts/marketplots.js';
-import {decode,slice,segments,lineDistance,obstructed} from '../site/dist/districts/geography.js';
+import {decode,slice,segments,lineDistance,obstructed,unpack} from '../site/dist/districts/geography.js';
 
 const load=id=>JSON.parse(readFileSync(new URL('../site/dist/assets/seoul/'+id+'.json',import.meta.url)));
 const data=load('courses'),cache=new Map(),blocks=new Map(),west=northDocks[0],east=northDocks.at(-1);
@@ -16,6 +17,9 @@ const walk=(from,id)=>restoreRoute(data.courses,{from,id});
 const links=p=>onward(data,...p).map(w=>w.id);
 let tested=0;
 for(const [id,from,length,start,end] of [
+  ['sogangpark',6,1204.92,southDocks[0].door,[2972.8,6817.4]],
+  ['mulbitpark',6,616.27,southDocks[1].door,[2972.8,6817.4]],
+  ['narugate',6,100.42,southDocks[2].door,[2972.8,6817.4]],
   ['ttukwalk',8,2147.97,northDocks[1].door,lakeTrail[0]],
   ['jaybank',8,2026.35,northDocks[2].door,lakeTrail.at(-1)],
   ['grovebank',8,1247.67,lake,west.door],
@@ -58,4 +62,28 @@ for(const [i,d] of northDocks.entries()){
   assert.deepEqual(links([spawn[0]+2*d.c,spawn[1]-2*d.s]),[]);
   assert.deepEqual(links([d.x,d.z]),[])
 }
-console.log('PASS 10 reversible walks, 4 rental forecourts, exact lane crossing,',tested,'collision samples')
+// The raw extract retains a few bends omitted from the compressed tile.
+// Check both the south lane and the short crossing at the bridge.
+const bridge=walk(6,'mulbitpark').points;
+for(const [road,indices] of [[99837,[13,14,15]],[181464,[16]],[8529,[17]]]){
+  const centerline=segments(unpack(load('2-6').find(([type,id])=>type==='r'&&id===road).at(-1)));
+  for(const i of indices)assert(centerline.some(s=>lineDistance(...bridge[i],s)<.16))
+}
+const parkRoutes=['sogangpark','mulbitpark','narugate'];
+assert.equal(placeAt(...data.points[6]),'여의도한강공원');
+assert.equal(placeAt(...walk(6,'mulbitpark').grove.pins[1]),'마포대교 아래');
+assert.equal(placeAt(...walk(6,'sogangpark').grove.pins[1]),'물빛무대 갈림길');
+assert.deepEqual(links(data.points[6]),[...parkRoutes.map(id=>id+'back'),'7-6','3-6']);
+for(const [i,d] of southDocks.entries()){
+  for(const start of southDocks.filter(other=>other!==d)){
+    const r=rideWay(start.id,d.id);
+    assert.deepEqual(links(r.points.at(-1)),[parkRoutes[i]]);
+    assert.deepEqual(r.points.at(-1),walk(6,parkRoutes[i]).points[0])
+  }
+  assert.equal(placeAt(...d.door),d.name+' 대여소');
+  assert.deepEqual(links([d.x,d.z]),[]);
+  assert.equal(walk(8,parkRoutes[i]),null);
+  assert.equal(walk(9,parkRoutes[i]+'back'),null)
+}
+assert.equal(restoreRoute([],{from:6,id:'mulbitpark'}),null);
+console.log('PASS 16 reversible walks, 7 rental forecourts, exact lane crossing,',tested,'collision samples')

@@ -1,7 +1,7 @@
 // A temporary light festival on the modern walkway, and the separate
 // stone road on the older crossing. All moving parts share the lot lifetime.
 import * as T from 'three';
-import {face,brass,cream,iron} from './streets.js';
+import {face,brass,cream,iron,planter,strand} from './streets.js';
 import {railMaterial} from './riverart.js';
 import {diary} from '../journey.js';
 import {wingTints} from './jungnang.js';
@@ -145,4 +145,59 @@ function granite(k,s,owns){
 export function riverDeck(k,f,s,owns){
   if(f.riverWalk==='seongdong')modern(k,s,owns,f.lines.at(-1));
   else granite(k,s,owns)
+}
+
+// Park end first, then the bend toward Yeouinaru. Keep the hubs clear
+// of the walking line and reuse the paper colour chosen in Seongsu.
+const breezes=[
+  [2972.8,6817.4,34.9,45.7,[11,24,38,51]],
+  [3007.7,6863.1,26,24.1,[7,19]]
+].flatMap(([x,z,dx,dz,offsets])=>{
+  const a=atan2(dx,dz);
+  return offsets.map(d=>[x+d*sin(a),z+d*cos(a),a])
+});
+export function windLane(x,z){
+  if(x<2970||x>3035||z<6815||z>6893)return false;
+  return breezes.some(([u,v,a])=>Math.abs((x-u)*cos(a)-(z-v)*sin(a))<3.82&&
+    Math.abs((x-u)*sin(a)+(z-v)*cos(a))<8.1)
+}
+export function parkBreeze(k,owns,occupied){
+  breezes.forEach(([x,z,a],i)=>{
+    const arch=i===0||i===breezes.length-1,p=face(k,x,z,a);
+    // Adjacent tiles reserve the same planting beds before placing carts.
+    for(const side of [-1,1]){
+      const [u,,v]=p.point(2.39*side,0,0);
+      occupied.push([u,v])
+    }
+    if(!owns(x,z))return;
+    const h=arch?4.22:4.45+(i%2)*.37;
+    for(const side of [-1,1]){
+      const u=2.39*side;
+      p.cyl(u,h*.5,0,.067,h,tea);
+      p.cyl(u,.48,0,.137,.96,bronze,.093);
+      for(const y of [.9,1.13,h-.18])p.cyl(u,y,0,.094,.089,brass);
+      p.ball(u,h+.088,0,.136,.152,.136,cream,true);p.glow(u,h+.1,0,1.42,gold);
+      for(const d of [-1,1]){
+        planter(p,u,d*.61,.38,(i+side)%2?0xff8976:0xffc859);
+        p.rod([u,1.51,0],[u,1.87,d*.72],.026,tea);
+        p.rod([u,1.87,d*.72],[u,2.37,d*.72],.028,tea);
+        pinwheel(k,...p.point(u,2.37,d*.72),a+(d===1?0:PI),.574)
+      }
+      if(arch)p.rod([u,2.91,0],[u*.64,h-.24,0],.049,tea)
+    }
+    strand(k,p.point(-2.39,h-.21,0),p.point(2.39,h-.21,0),arch?.44:.69,11,[gold,cream,0xff918b,0x72dfda],.089);
+    if(arch){
+      p.box(0,h,0,4.83,.19,.165,tea);
+      p.box(0,h+.128,0,3.95,.833,.18,brass);
+      for(const side of [-1,1])p.sign(side===1?'여의도한강공원  ↑':'여의나루 대여소  ↑',0,h+.128,.1*side,3.87,.756,
+        side===1?'#195154':'#754335','#fff0c5',true,side===1?0:PI)
+    }else{
+      for(let j=-1;j<=1;j++){
+        const y=h-1.43+j*j*.28;
+        p.rod([j*1.31,h-.57,0],[j*1.31,y,0],.013,brass);
+        pinwheel(k,...p.point(j*1.31,y,0),a,.397)
+      }
+    }
+    k.pool(x,z,a,7.4,8.6,i%2?0xffb252:0x6fdfde)
+  })
 }

@@ -1,3 +1,4 @@
+import {parkLinks} from './districts/yeouiwalk.js';
 import {dockWalk,isDockWalk,atDock} from './districts/forestbank.js';
 import {northDocks} from './districts/northbank.js';
 import {clothWalk,ddpEnd,loomEnd} from './districts/clothwalk.js';
@@ -134,6 +135,8 @@ export function onward(data,x,z){
     for(const id of ids)local.push(restoreRoute(data.courses,{from:district,id}))
   };
   const dock=atDock(x,z);
+  if(from===6)for(const [id] of parkLinks)link(6,id+'back');
+  if(dock?.district===6)link(6,parkLinks[dock.id][0]);
   if(near(lake))link(8,'forestback','grovebank');
   if(dock===northDocks[0])link(8,'grovebankback');
   if(dock===northDocks[1])link(8,'ttukwalk');

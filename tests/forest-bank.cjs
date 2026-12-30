@@ -4,6 +4,12 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/forest-bank-play';
 fs.mkdirSync(dir,{recursive:true});
 const cases=[
+ ['sogangpark','여의도한강공원','sogangpark','물빛광장 대여소','mulbitparkback'],
+ ['sogangparkback','서강 나루 대여소','sogangparkback','여의도한강공원','sogangpark'],
+ ['mulbitpark','여의도한강공원','mulbitpark','여의나루 대여소','narugateback'],
+ ['mulbitparkback','물빛광장 대여소','mulbitparkback','여의도한강공원','mulbitpark'],
+ ['narugate','여의도한강공원','narugate','서강 나루 대여소','sogangparkback'],
+ ['narugateback','여의나루 대여소','narugateback','여의도한강공원','narugate'],
  ['ttukbike','건대입구역','ttukwalk','일감호','ilgam'],
  ['ttukwalkback','뚝섬 나루 대여소','ttukwalkback','건대입구역','ttukwalk'],
  ['jayangbike','자양로','jaybank','일감호','ilgamback'],
