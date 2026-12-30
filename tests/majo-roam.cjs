@@ -6,7 +6,7 @@ const dir=process.env.SHOTS||'/tmp/majo-roam',url=process.env.BASE_URL||'http://
 fs.mkdirSync(dir,{recursive:true});
 (async()=>{
   const browser=await chromium.launch({args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
-  const pc=!!process.env.PC,hit=pc?'click':'tap',width=pc?1280:844,height=pc?720:390;
+  const river=!!process.env.REEDS,pc=!!process.env.PC,hit=pc?'click':'tap',width=pc?1280:844,height=pc?720:390;
   const p=await browser.newPage({viewport:{width,height},hasTouch:!pc,isMobile:!pc,deviceScaleFactor:pc?1:1.5});
   p.setDefaultTimeout(21000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -18,10 +18,11 @@ fs.mkdirSync(dir,{recursive:true});
     const {stage}=await import('../site/dist/districts/majopath.js');
     const {restoreRoute}=await import('../site/dist/courseplan.js');
     const {courses}=JSON.parse(fs.readFileSync(__dirname+'/../site/dist/assets/seoul/courses.json'));
-    const {points}=restoreRoute(courses,{from:5,id:'haengwalk'});
+    const route=river?'reedwalk'+(process.env.REVERSE?'back':''):'haengwalk';
+    const {points}=restoreRoute(courses,{from:river?8:5,id:route});
     const cdp=await p.context().newCDPSession(p);
     const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x==null?[]:[{x,y,id:0,radiusX:2,radiusY:2}]});
-    await p.goto(url+'?street=paperstage');await ready();await p.waitForSelector('#osmCredit');
+    await p.goto(url+'?street='+(river?route:'paperstage'));await ready();await p.waitForSelector('#osmCredit');
     await press('#climateBtn');await button((process.env.HOUR||18)+'시');
     if(process.env.RAIN)await button('비');
     await button('이 풍경으로 걷기');await press('#runBtn');
@@ -45,11 +46,12 @@ fs.mkdirSync(dir,{recursive:true});
     };
     const speed=(await p.locator('#runBtn').getAttribute('aria-pressed'))==='true'?11.2:4.28;
     const pad=pc?null:await p.locator('#joystick').boundingBox();
-    const path=process.env.REVERSE?[points[28],points[27],[12430,3474],points[26]]:
+    const path=river?points.slice(1):process.env.REVERSE?[points[28],points[27],[12430,3474],points[26]]:
       [points[29],[12464,3404.7],...points.slice(30,37)];
-    assert.equal(pos.id,undefined);
+    assert.equal(pos.id,river?route:undefined);
     await shot('start');
-    for(const [n,[tx,tz]] of [...path,...path.slice(0,-1).reverse(),stage.spot].entries()){
+    const itinerary=river?path:[...path,...path.slice(0,-1).reverse(),stage.spot];
+    for(const [n,[tx,tz]] of itinerary.entries()){
       for(let j=0;j<7;j++){
         const dx=tx-pos.x,dz=tz-pos.z,d=Math.hypot(dx,dz);
         if(d<.72)break;
@@ -70,6 +72,12 @@ fs.mkdirSync(dir,{recursive:true});
         console.log(n,j,Math.round(covered),'m',pos.x,pos.z,'gap',Math.hypot(tx-pos.x,tz-pos.z).toFixed(2))
       }
       assert(Math.hypot(tx-pos.x,tz-pos.z)<1.04,'missed turn '+n);await shot('turn-'+n)
+    }
+    if(river){
+      assert(covered>372&&covered<425);
+      assert.deepEqual(errors,[]);
+      console.log('PASS',url,route,pc?'W + mouse':'touch only',covered.toFixed(1),'m');
+      return
     }
     await turn(stage.angle);await shot('return');
     await button(stage.button);await press('.paperAction');await shot('play');await press('#exitPhoto');

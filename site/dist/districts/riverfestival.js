@@ -2,6 +2,7 @@
 // stone road on the older crossing. All moving parts share the lot lifetime.
 import * as T from 'three';
 import {face,brass,cream,iron,planter,strand} from './streets.js';
+import {reedLamp} from './reedlights.js';
 import {railMaterial} from './riverart.js';
 import {diary} from '../journey.js';
 import {wingTints} from './jungnang.js';
@@ -129,6 +130,21 @@ function granite(k,s,owns){
     for(const side of [-1,1]){
       const v=side*2.859;
       p.box(0,.035,v,span-.025,.11,.17,0x8b7771);
+      if(Math.abs(m-100)>11&&Math.abs(m-32.62)>6.8){
+        if(i%5===(side>0?4:2)){
+          // The dry section has no railing to support the lamp.
+          if(old){
+            p.cyl(0,.51,v,.108,.94,tea,.077);
+            for(const y of [.12,.91])p.cyl(0,y,v,.139,.096,brass)
+          }
+          reedLamp(p,v,i)
+        }
+        if(!old){
+          const c=side>0?0x7eddd8:gold;
+          p.box(0,.452,v-.046*side,span-.09,.021,.036,c,0,0,0,true);
+          for(let j=-1;j<=1;j++)p.ball(j*.48,.684+.046*cos(i+j),v-.076*side,.051,.046,.051,j?cream:c,true)
+        }
+      }
       if(old)continue;
       p.box(0,.521,v,.152,.991,.146,0x666573,0,0,0,mat);
       for(const y of [.27,.48,.692,.96])p.box(0,y,v,span+.035,y<.93?.037:.092,.097,y>.93?0x956451:0x505966,0,0,0,mat);

@@ -29,7 +29,7 @@ import {garlands,typewriter} from './bangsan.js';
 import {riverScenes} from './jamsilway.js';
 import {skyViews} from './ilgam.js';
 import {umbrellas} from './yeonmu.js';
-import {riverViews} from './jungnang.js';
+import {riverViews,paperBird} from './jungnang.js';
 import {murals} from './campusart.js';
 import {tramDesk} from './tramline.js';
 import {historicViews} from './historyplots.js';
@@ -45,7 +45,7 @@ import {stage} from './majopath.js';
 import {fox} from './foxpath.js';
 export const landmarks=[
   fox,stage,
-  ...lanterns,tinyTrain,...wordViews,pencilView,spoolCat,flight,whale,windGarden,...threadWalk,...paperScenes,...wildlife,...historicViews,tramDesk,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
+  ...lanterns,tinyTrain,...wordViews,pencilView,spoolCat,flight,whale,windGarden,...threadWalk,...paperScenes,...wildlife,...historicViews,tramDesk,...cats,...murals,...riverViews,paperBird,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
   {name:'을지로 빛마당',spot:lookout,target:orrery,stars:true,
     view:'별이 도는 밤',button:'별빛 고르기',radius:11,pitch:-.16},
   butterfly,

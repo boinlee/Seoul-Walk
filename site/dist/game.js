@@ -481,13 +481,15 @@ function updateCamera(dt){
   for(let s=.28;s<radius;s+=.145){
     const xx=pos.x+s*dx,zz=pos.z+s*dz;
     const hit=(roomKit||streetVisit)?(abs(xx)>5.85||zz< -5.8):blocked(xx,zz,true);
-    // Keep the lens clear of a lantern or hanging sign. A shop fitting at
-    // shoulder height alone shouldn't force first person when passing a door.
-    if(hit||room==='real'&&s>1.82&&extra.underAwning(xx,zz)){d=s-.13;break}
+    // A short orbit passes below a canopy but still intersects the print
+    // on the wall. Leave more clearance than the .145 m sampling stride.
+    if(hit||room==='real'&&extra.underAwning(xx,zz,s<=1.82)){
+      d=s-(room==='real' ? .224 : .13);break
+    }
   }
-  camDist=d<camDist?Math.max(.36,d):mix(camDist,d,1-Math.exp(-10*dt));
+  camDist=d<camDist?Math.max(room==='real' ? .072 : .36,d):mix(camDist,d,1-Math.exp(-10*dt));
   const adj=1-camDist/radius;
-  const closeView=1-T.MathUtils.smoothstep(camDist,1.25,2.18);
+  const closeView=1-T.MathUtils.smoothstep(camDist,1.25,room==='real'&&!data.photo?1.79:2.18);
   hero.visible=!data.hide && camDist>=1.59;
   const elev=clamp(pitch+(theatre?.177:0)+Math.atan(framing*Math.tan(fov*PI/360))+adj*.16,-.42,1.21);
   const r=camDist*cos(elev);

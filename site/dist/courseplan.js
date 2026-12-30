@@ -27,7 +27,7 @@ import {lakeWalk} from './districts/ilgam.js';
 import {craftWalk} from './districts/yeonmu.js';
 import {bankTrail} from './districts/jungnang-data.js';
 import {yeonPath} from './districts/yeonnam-data.js';
-import {bankWalk} from './districts/jungnang.js';
+import {bankWalk,reedWalk,campusBank} from './districts/jungnang.js';
 import {sinchonWalk} from './districts/sinchon.js';
 import {tramView} from './districts/tramline.js';
 import {historicWalk,studio} from './districts/saemunan.js';
@@ -98,6 +98,9 @@ export function restoreRoute(courses,saved){
   if(eastLinks.some(v=>v.id===saved.id))return eastLink(courses,saved.id,saved.from,unpack);
   if(isDockWalk(saved.id))return dockWalk(courses,saved.id,saved.from);
   if(saved.from===8&&/^postwalk(back)?$/.test(saved.id))return postWalk(saved.id==='postwalkback');
+  if(saved.from===8&&/^reedwalk(back)?$/.test(saved.id))return reedWalk(saved.id==='reedwalkback');
+  if(saved.from===5&&/^campusbank(back)?$/.test(saved.id))
+    return campusBank(exhibitTrail(courses,'campuswalk',5,unpack),saved.id==='campusbankback');
   if(saved.from===8&&/^kitewalk(back)?$/.test(saved.id))return kiteWalk(saved.id==='kitewalkback');
   if(saved.from===5&&/^ribbonwalk(back)?$/.test(saved.id))return ribbonWalk(courses,saved.id==='ribbonwalkback',unpack);
   if(saved.from===5&&/^clothwalk(back)?$/.test(saved.id))return clothWalk(saved.id==='clothwalkback');
@@ -172,7 +175,7 @@ export function onward(data,x,z){
   if(near(exitEnd))link(5,'wangwalkback','foxeight','haengwalk');
   if(near(stage.spot))link(5,'majoexit','majohaeng');
   if(near(foxGate))link(5,'foxwalkback','foxeightback');
-  if(near(bankTrail[0]))link(8,'jungnang');
+  if(near(bankTrail[0])){link(8,'jungnang','reedwalkback');link(5,'campusbankback')}
   // The Seongsu share link opens at the pavement turn, 2.60 m from
   // the station exit. Offer the same walk at both real entry points.
   if(Math.hypot(x-aquariumGates[0][0],z-aquariumGates[0][1])<4.4){
@@ -197,8 +200,8 @@ export function onward(data,x,z){
   // by the door, then apply the exact same start-radius check as all walks.
   if(Math.hypot(x-studio.door[0],z-studio.door[1])<3)link(1,'donuimunback');
   if(near(tramView.spot))link(1,'tramwalkback');
-  if(near(haengdang))link(5,'platformback','campuswalk','haengwalkback');
-  if(near(bridge)){link(8,'airmail','kitewalk');link(5,'campuswalkback')}
+  if(near(haengdang))link(5,'platformback','campuswalk','haengwalkback','campusbank');
+  if(near(bridge)){link(8,'airmail','kitewalk','reedwalk');link(5,'campuswalkback')}
   if(near(workshopEnd))link(8,'kitewalkback','postwalk');
   // Each leg keeps its own district for restoration, even at a shared
   // endpoint. In particular Jayang-ro joins a Seongsu and a Jamsil walk.

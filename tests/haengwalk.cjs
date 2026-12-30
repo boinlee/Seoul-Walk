@@ -14,35 +14,41 @@ fs.mkdirSync(dir,{recursive:true});
  const hit=pc?'click':'tap',tap=s=>p.locator(s)[hit](),name=t=>p.getByRole('button',{name:t,exact:true})[hit]();
  const ready=()=>p.waitForSelector('#loader',{state:'hidden',timeout:60000});
  const diary=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
- const back=!!process.env.REVERSE;
- const choose=async label=>{
+ const back=!!process.env.REVERSE,river=!!process.env.REEDS;
+ const origin=river?'행당동':'왕십리역 8번 출구',target=river?'살곶이다리':'행당동';
+ const start=back?target:origin,end=back?origin:target;
+ const destinations={
+   '살곶이다리':[13009.3,4157.8,'성동교 북단','reedwalkback'],
+   '행당동':[12608.4,3541.1,'성동교','campuswalk'],
+   '왕십리역 8번 출구':[11997.8,3223.4,'왕십리 시계탑','wangwalkback']
+ };
+ const choose=async (label,here=end)=>{
    const a=(await diary()).realLast;
    await tap('#openMap');const link=p.locator('.continuations button').filter({hasText:label+' 방면'});
    await link.waitFor();
-   const origin=label==='성동교'?'행당동':'왕십리역 8번 출구';
-   assert((await p.locator('#content small').first().textContent()).includes('내 위치  ·  '+origin));
+   assert((await p.locator('#content small').first().textContent()).includes('내 위치  ·  '+here));
    await shot(label);await link[hit]();await p.waitForSelector('#trail');
    const b=(await diary()).realLast;
    assert(Math.hypot(b.x-a.x,b.z-a.z)<.07)
  };
  try{
-   await p.goto(url+(back?'?map=seoul':'?street=foxeightback'));await ready();
-   if(back){
+   await p.goto(url+(back||river?'?map=seoul':'?street=foxeightback'));await ready();
+   if(back||river){
      await p.locator('.starts button').nth(5)[hit]();
-     await name('행당동 → 종이별 작업실 → 왕십리역 8번 출구')
+     await name(river?start+' → 살곶이길 → '+end:'행당동 → 종이별 작업실 → 왕십리역 8번 출구')
    }
    await p.waitForSelector('#trail',{timeout:70000});await tap('#climateBtn');await name((process.env.HOUR||18)+'시');
    if(process.env.RAIN)await name('비');
    await name('이 풍경으로 걷기');await tap('#runBtn');
-   if(!back){
-     await tap('#trail');await p.waitForSelector('#trail',{state:'hidden',timeout:26000});await choose('행당동')
+   if(!back&&!river){
+     await tap('#trail');await p.waitForSelector('#trail',{state:'hidden',timeout:26000});await choose('행당동',start)
    }
-   const id=back?'haengwalkback':'haengwalk';
+   const id=(river?'campusbank':'haengwalk')+(back?'back':'');
    await tap('#openMap');if(!await p.locator('.wayStops').isVisible())await name('코스 전체');
    const options=await p.locator('.wayStops option').evaluateAll(list=>list.slice(1).map(o=>o.value));
-   const shops=['행당 별빛 재봉소','종이별 작업실','마조로 종이극장','행당동 필름 골목'];
+   const shops=river?['행당동 필름 골목','행당 색연필길','살곶이 종이학 정원','살곶이다리']:['행당 별빛 재봉소','종이별 작업실','마조로 종이극장','행당동 필름 골목'];
    const summary=await p.locator('#content small').first().textContent();
-   assert(summary.includes(back?'행당동   →   왕십리역 8번 출구':'왕십리역 8번 출구   →   행당동'),summary);
+   assert(summary.includes(start+'   →   '+end),summary);
    assert.deepEqual(options,back?shops.reverse():shops);await shot('course');await name('계속 걷기');
    assert.equal((await diary()).realLast.id,id);
    await p.evaluate(()=>{
@@ -52,7 +58,7 @@ fs.mkdirSync(dir,{recursive:true});
    });
    const cdp=await p.context().newCDPSession(p);
    await tap('#trail');
-   for(const m of [1130,1050,970,910,875,824,757,699,652,615,535,475,419,352,287,223,165,103,64,27]){
+   for(const m of [1130,1050,970,910,875,824,757,699,652,615,535,475,419,352,287,223,165,103,64,27].filter(m=>!river||m<897)){
      await p.waitForFunction(m=>{
        const s=document.querySelector('#routeName').textContent.match(/([.\d]+) (k?m)$/);
        return s&&Number(s[1])*(s[2]==='km'?1000:1)<=m
@@ -65,11 +71,11 @@ fs.mkdirSync(dir,{recursive:true});
    await p.waitForSelector('#trail',{state:'hidden',timeout:12000});
    const before=(await diary()).realLast;await shot('finish');
    assert.equal(before.id,undefined);
-   const [x,z]=back?[11997.8,3223.4]:[12608.4,3541.1];
+   const [x,z,label,next]=destinations[end];
    assert(Math.hypot(x-before.x,z-before.z)<.07);
-   assert.equal((await diary()).collection.filter(t=>t.includes('행당 공방길 산책 도장')).length,1);
-   await choose(back?'왕십리 시계탑':'성동교');await tap('#openMap');
-   assert.equal((await diary()).realLast.id,back?'wangwalkback':'campuswalk');await name('계속 걷기');
-   assert.deepEqual(errors,[]);console.log('PASS',url,id,'50 waypoints, four choices, both ends joined')
+   assert.equal((await diary()).collection.filter(t=>t.includes(river?'대학가에서 물새길까지 산책 도장':'행당 공방길 산책 도장')).length,1);
+   await choose(label);await tap('#openMap');
+   assert.equal((await diary()).realLast.id,next);await name('계속 걷기');
+   assert.deepEqual(errors,[]);console.log('PASS',url,id,'four choices, walked and joined')
  }catch(e){await shot('error').catch(()=>{});console.error(errors,(await diary())?.realLast);throw e}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

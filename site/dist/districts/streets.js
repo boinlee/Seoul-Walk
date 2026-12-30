@@ -17,16 +17,37 @@ export function face(k, x, z, angle=0) {
     sign(t,u,y,v,w,h,bg,fg,lit=false,rotation=0){k.sign(t,...point(u,y,v),w,h,angle+rotation,bg,fg,lit)},
     // Projecting decorations can intercept a camera orbit even though the
     // wall itself is clear. Keep this envelope out of foot and NPC collision.
-    shade(u,width,reach){
+    shade(u,width,reach,eye=Math.min(reach,.24)){
       if(!k.awnings)return;
       const [a,,b]=point(u,0,0);
-      k.awnings.push({x:a,z:b,c,s,width:width/2+.072,reach})
+      k.awnings.push({x:a,z:b,c,s,width:width/2+.072,reach,eye})
+    },
+    canopy(u,v,r){
+      if(!k.awnings)return;
+      const [a,,b]=point(u,0,v);
+      k.awnings.push({x:a,z:b,radius:r})
     },
     wall(u,v,w,d,h=3){
       const [a,,b]=point(u,0,v);
       k.wall(a,b,Math.abs(c)*w+Math.abs(s)*d,Math.abs(c)*d+Math.abs(s)*w,h)
     }
   }
+}
+
+// At eye level the lens can pass under a canopy, but not through the
+// parasol post, the print on a wall or the glass front of a display.
+export function lensBlocked(shades,x,z,near){
+  for(const a of shades){
+    const dx=x-a.x,dz=z-a.z;
+    if(a.radius){
+      const radius=near ? .16 : a.radius;
+      if(dx*dx+dz*dz<radius*radius)return true;
+      continue
+    }
+    const v=dx*a.s+dz*a.c;
+    if(v>-.12&&v<(near?a.eye:a.reach)&&Math.abs(dx*a.c-dz*a.s)<a.width)return true
+  }
+  return false
 }
 
 export const ink=0x392d3d, iron=0x414151, wood=0x814836, brass=0xe49546, cream=0xffedc9;
@@ -133,6 +154,9 @@ export function cafeSet(p,x,z,parasol=true){
     p.cyl(x+s*.353,1.226,z,.104,.008,0x6a402a)
   }
   if(parasol){
+    // The umbrella extends beyond both chairs. Only the lens needs
+    // clearance around its rim. Keep pedestrian collision at table height.
+    p.canopy(x,z,1.64);
     p.cyl(x,1.736,z,.037,1.565,brass);
     p.cyl(x,2.535,z,1.52,.445,0xb84638,.129);
     p.cyl(x,2.294,z,1.542,.091,cream);

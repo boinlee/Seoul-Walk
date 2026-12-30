@@ -1,4 +1,5 @@
 import {fox} from './foxpath.js';
+import {lensBlocked} from './streets.js';
 import {nearbyDeck,beneath} from './northbank.js';
 import {marketSpan,stageHit,tiger} from './marketwalk.js';
 import {namSpan} from './namwalk.js';
@@ -209,15 +210,12 @@ export async function createSeoul(ctx,points,origin,saved){
   }catch(err){dispose();throw err}
   // Only test near the camera. A shop edge must not occlude a merchant or
   // count as a solid wall for a walking route, a crossing or a transit stop.
-  function underAwning(x,z){
+  function underAwning(x,z,near=false){
     for(let i=floor((x-4)/lot);i<=floor((x+4)/lot);i++)
       for(let j=floor((z-4)/lot);j<=floor((z+4)/lot);j++){
         const kit=props.get(i+'-'+j);
         if(!kit)continue;
-        for(const a of kit.awnings){
-          const dx=x-a.x,dz=z-a.z,v=dx*a.s+dz*a.c;
-          if(v>-.12&&v<a.reach&&Math.abs(dx*a.c-dz*a.s)<a.width)return true
-        }
+        if(lensBlocked(kit.awnings,x,z,near))return true
       }
     return false
   }

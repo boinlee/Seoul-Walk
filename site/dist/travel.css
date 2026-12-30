@@ -32,6 +32,7 @@
 #content .stampmap{width:100%;margin-top:14px;border:1px solid #cfb297;border-radius:15px;touch-action:pan-y}
 #modal{max-height:calc(100dvh - 32px);scrollbar-width:thin}
 #content>h2{padding-right:37px}
+.save #modalTitle{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 #content .option>small{margin:0}
 #modal,#content,#content *:not(input):not(textarea){touch-action:pan-y}
 #loader p{max-width:85vw;text-align:center}

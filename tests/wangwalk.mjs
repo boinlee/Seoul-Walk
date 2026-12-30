@@ -75,6 +75,6 @@ assert.deepEqual(wayStops(workshops).map(s=>s.pin.title),['행당 별빛 재봉�
 assert.deepEqual(workshops.points,trunk.points.slice(trunk.points.findIndex(([x,z])=>x===exitEnd[0]&&z===exitEnd[1])));
 assert.deepEqual(restoreRoute(courses,{from:5,id:'haengwalkback'}).points,workshops.points.slice().reverse());
 assert.deepEqual(workshops.points.at(-1),restoreRoute(courses,{from:5,id:'campuswalk'}).points[0]);
-assert.deepEqual(onward(data,...workshops.points.at(-1)).map(q=>q.id),['platformback','campuswalk','haengwalkback']);
+assert.deepEqual(onward(data,...workshops.points.at(-1)).map(q=>q.id),['platformback','campuswalk','haengwalkback','campusbank']);
 assert.equal(restoreRoute(courses,{from:8,id:'haengwalk'}),null);
 console.log('PASS 1163 m exit 8 to Haengdang, 50 original points and onward options');

@@ -52,6 +52,30 @@
 | 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
 | 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
 
+## 살곶이 물새길
+
+[성동교 북단에서 출발](https://seoul-walk-pink.vercel.app/?street=reedwalk) · [행당동에서 출발](https://seoul-walk-pink.vercel.app/?street=campusbank) · [종이학 정원 바로 가기](https://seoul-walk-pink.vercel.app/?street=reedgarden)
+
+**종이학에 소원 담기**에서 하나를 골라 찍고, 다리 한가운데에서 **백로 사진 찍기**를 눌러 보세요. 순서에 관계없이 두 장을 모으면 수첩에 **살곶이 물새길 · 백로와 종이학 도장**이 남아요.
+
+| 노을 속 새로운 시작 | 한밤의 편안한 내일 |
+| --- | --- |
+| ![하늘색 종이학](reed-dusk.jpg) | ![보랏빛 종이학](reed-night.jpg) |
+
+| 비 오는 대학가 | 살곶이다리의 백로 |
+| --- | --- |
+| ![조명이 반사되는 골목](reed-rain.jpg) | ![물억새와 백로](reed-birds.jpg) |
+
+**같은 지점에서 카메라를 돌린 모습**입니다. 간판과 파라솔이 렌즈를 가리던 두 지점, 카페를 향한 판화 벽을 비교했습니다. 전후 촬영 때는 이동 계산을 가속해 같은 좌표와 방향에 멈췄습니다. 별도 보행 검증에서는 한 방향은 키보드와 마우스, 반대 방향은 에뮬레이션한 터치 조이스틱으로 조작했습니다.
+
+| 바꾸기 전 | 바꾼 뒤 |
+| --- | --- |
+| ![가까운 벽화가 화면을 덮던 지점](reed-101-before.jpg) | ![건물 옆에서 바라본 거리](reed-101.jpg) |
+| ![파라솔에 가린 인물](reed-232-before.jpg) | ![인물과 판화](reed-232.jpg) |
+| ![카페 앞 벽](reed-321-before.jpg) | ![세 점의 물새 판화](reed-321.jpg) |
+
+길과 건물 외벽은 OpenStreetMap에 수록된 지형을 따릅니다. 상호와 정원, 조명, 판화는 게임에서 만나는 창작물입니다.
+
 ## 마조로 종이극장
 
 [극장 바로 가기](https://seoul-walk-pink.vercel.app/?street=paperstage) · [왕십리역 8번 출구 방면 714 m](https://seoul-walk-pink.vercel.app/?street=majoexit) · [행당동 방면 450 m](https://seoul-walk-pink.vercel.app/?street=majohaeng)

@@ -82,5 +82,5 @@ assert.deepEqual(theatre.restoreStart(...booth),[px,pz]);
 assert.deepEqual(theatre.restoreStart(px,pz),[px,pz]);
 for(let j=0;j<=20;j++)free(px+(booth[0]-px)*j/20,pz+(booth[1]-pz)*j/20);
 const names=shopWalls.flatMap(s=>s.stock.map(t=>t.slice(1)));
-assert.equal(names.length,75);assert.equal(new Set(names).size,names.length);
+assert.equal(names.length,102);assert.equal(new Set(names).size,names.length);
 console.log('PASS',route.length.toFixed(2),'m',{count,rail,water,shops:names.length,frames:frames.reduce((sum,r)=>sum+r[3],0)})
