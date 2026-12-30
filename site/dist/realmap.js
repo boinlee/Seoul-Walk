@@ -1,3 +1,4 @@
+import {resumeArcade} from './districts/euljiwalk.js';
 import {ginkgo} from './districts/ginkgo.js';
 import {bookScene,sewingScene} from './districts/pagewalk.js';
 import {eveningStarts} from './districts/sunsetmarket.js';
@@ -201,7 +202,7 @@ export function realAtlas(ctx){
         const [x,z]=entry.points[step-1],[a,b]=entry.points[step];
         saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step,pottery}
       }
-      saved=resumeCloth(entry,resumePlaza(entry,saved));
+      saved=resumeArcade(entry,resumeCloth(entry,resumePlaza(entry,saved)));
       space=await createSeoul(ctx,data.points,i,saved);
       if(ticket!==request||button&&!button.isConnected){space.dispose();return}
       navigation(ctx,space,data,i,entry,map,saved,boarding);

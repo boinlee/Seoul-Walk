@@ -6,6 +6,7 @@ import networkx as nx
 from shapely import LineString, Point
 from barriers import clear, decode
 from ddp import corner
+from eulji import frontage
 from forest import paths
 from pack_seoul import OUTPUT, osm_credit, quantize
 
@@ -35,6 +36,7 @@ def build(raw):
     points.append(pins[-1])
     coords = list(decode(quantize(LineString(points).simplify(.058).coords)))
     corner(coords)
+    frontage(coords)
     routes = json.loads((OUTPUT/'courses.json').read_text())['courses']
     main = next(LineString(list(decode(p))) for a,b,_,p in routes if (a,b)==(5,8))
     # Finish at the camera point on the last pavement segment.

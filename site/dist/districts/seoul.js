@@ -1,3 +1,4 @@
+import {arcadeSpan} from './euljiwalk.js';
 import {shelfSpan} from './ginkgo.js';
 import {wetReflections,streetRain} from './rainlight.js';
 import {cartExit} from './sunsetmarket.js';
@@ -219,7 +220,7 @@ export async function createSeoul(ctx,points,origin,saved){
   }
   function update(t,cam,night,leaves,sunOffset){
     const {x,z}=pos,street=ctx.extra();
-    const plaza=plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step);
+    const plaza=plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step)||arcadeSpan(street?.route,street?.step);
     if((street?.route?.local||plaza)&&!guide)guide=footlights(scene);
     guide?.update(street?.route,street?.step,pos,t,ctx.state.photo||street?.windowRide,plaza);
     if(hypot(x-prevX,z-prevZ)>5)request(x,z);

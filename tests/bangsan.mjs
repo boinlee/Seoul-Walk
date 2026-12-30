@@ -12,7 +12,7 @@ const {courses}=read('courses');
 const tiles=['7-2','8-2','9-2'].map(id=>[...decode(read(id)),...marketLayer(id)]);
 const all=tiles.flat(),f=marketWalk(false),r=marketWalk(true),main=connect(courses,5,8);
 const lines=segments(f.points),trunk=segments(main.points);
-assert(Math.abs(f.length-2609.27)<.01);
+assert(Math.abs(f.length-2599.49)<.01);
 assert.deepEqual(f.points[0],main.points[0]);assert.deepEqual(f.points.at(-1),[9686.06,2703.99]);
 assert(Math.min(...trunk.map(s=>lineDistance(...f.grove.pins[1],s)))>190);
 assert.deepEqual(f.points.slice().reverse(),r.points);

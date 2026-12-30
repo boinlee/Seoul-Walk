@@ -1,3 +1,4 @@
+import {arcadeCue} from './districts/euljiwalk.js';
 import {ginkgo,poems,poemIndex,shelfCue} from './districts/ginkgo.js';
 import {choosePoem} from './districts/ginkgoreader.js';
 import {openPrint,design} from './districts/folio.js';
@@ -238,7 +239,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function remember(){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
-    diary.realLast={clothVersion:1,plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
+    diary.realLast={arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
@@ -531,7 +532,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
-    const crossing=!cue.offCourse&&(crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining));
+    const crossing=!cue.offCourse&&(crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining));
     const bend=!cue.offCourse&&shelfCue(route,step,remaining,stop);
     const message=bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
     if(hint.textContent!==message)hint.textContent=message;

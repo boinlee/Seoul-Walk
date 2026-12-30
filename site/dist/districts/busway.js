@@ -1,3 +1,4 @@
+import {eastbound} from './euljiwalk.js';
 // Directed carriageways, in metres east and south. Never use a pedestrian
 // route for scenery vehicles. A route is shared by the road view and bus.
 import {avenues} from './avenues.js';
@@ -5,7 +6,7 @@ import {unpack,segments,lineDistance} from './geography.js';
 const {min,max,abs,floor,atan2,hypot}=Math;
 const grid=new Map(),cell=128;
 export const streets=avenues.map(([key,name,flat,offset],id)=>{
-  const spans=segments(unpack(flat));
+  const spans=segments(name==='을지로'?eastbound(unpack(flat)):unpack(flat));
   const last=spans.at(-1);
   const road={id,key,name,offset,spans,length:last.offset+last.l};
   for(const s of spans){

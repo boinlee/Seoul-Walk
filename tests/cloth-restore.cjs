@@ -1,5 +1,5 @@
 // Seed old saves in an isolated browser. These are compatibility fixtures,
-// separate from the continuous, public-controls-only cloth-walk.cjs run.
+// separate from the continuous cloth-walk.cjs and bangsan-walk.cjs runs.
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/ddp-resume';
@@ -14,14 +14,20 @@ fs.mkdirSync(dir,{recursive:true});
  try{
    await p.goto(url+'?street=bangsan');await ready();await p.waitForSelector('#trail');
    const original=await p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
-   for(const back of [false,true]){
+   const corners=[
+     {name:'ddp',point:[9473.7,2639.5],old:[9482.65,2642.25],target:[9481.1,2639.1],
+       stop:'새벽 재봉실',version:'clothVersion',shift:0},
+     {name:'eulji',point:[8439.6,2595.3],old:[8535,2594.325],target:[8534.6571,2589.5245],
+       stop:'을지로 전구 골목',version:'arcadeVersion',shift:1}
+   ];
+   for(const c of corners)for(const back of [false,true]){
      for(const r of [connect(courses,...(back?[9,7]:[7,9])),restoreRoute(courses,{from:5,id:back?'bangsanback':'bangsan'})]){
-       const i=r.points.findIndex(([x,z])=>x===9473.7&&z===2639.5);
+       const i=r.points.findIndex(([x,z])=>x===c.point[0]&&z===c.point[1]);
        const step=i+(back?0:1);
-       const last={from:r.from,id:r.id,x:9482.65,z:2642.25,yaw:back?1.54:-1.54,pitch:.04,step,
-         visitedStops:['새벽 재봉실'],plazaVersion:1};
+       const last={from:r.from,id:r.id,x:c.old[0],z:c.old[1],yaw:back?1.54:-1.54,pitch:.04,step,
+         visitedStops:[c.stop],plazaVersion:1};
        // Insert the fixture after the previous page's normal save-on-hide.
-       const key=String(back)+'-'+r.id;
+       const key=c.name+'-'+String(back)+'-'+r.id;
        await p.addInitScript(({key,fixture})=>{
          if(location.hash.slice(1)===key)localStorage.setItem('wander.v2',JSON.stringify(fixture))
        },{key,fixture:{...original,realLast:last}});
@@ -29,12 +35,12 @@ fs.mkdirSync(dir,{recursive:true});
        await p.waitForTimeout(750);
        const now=await p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')).realLast);
        console.log(r.id,last.step,now.step,now.x,now.z);
-       await p.screenshot({path:dir+'/'+r.from+'-'+(back?'west':'east')+'-'+(r.grove?'market':'city')+'.jpg',quality:93});
-       assert.equal(now.id,r.id);assert.equal(now.step,last.step);assert.equal(now.clothVersion,1);
-       assert(Math.hypot(now.x-9481.1,now.z-2639.1)<.03);
+       await p.screenshot({path:dir+'/'+c.name+'-'+r.from+'-'+(back?'west':'east')+'-'+(r.grove?'market':'city')+'.jpg',quality:93});
+       assert.equal(now.id,r.id);assert.equal(now.step,last.step+(back?-1:1)*c.shift);assert.equal(now[c.version],1);
+       assert(Math.hypot(now.x-c.target[0],now.z-c.target[1])<.03);
        assert.deepEqual(now.visitedStops,last.visitedStops)
      }
    }
-   assert.deepEqual(errors,[]);console.log('PASS',url,'four retired road saves moved to the sidewalk')
+   assert.deepEqual(errors,[]);console.log('PASS',url,'eight retired road saves moved to the sidewalk')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
