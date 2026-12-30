@@ -197,7 +197,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<2482&&X+width>2457&&Z<3711&&Z+width>3679)railGarden(k,owns,occupied);
   if(X<5560&&X+width>4780)hillArt(k,owns);
   pageDisplays(k,owns);clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
-  bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
+  bicycleStops(k,owns,X,Z,features,width);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if((X<7576&&X+width>7554||X<8679&&X+width>8655)&&Z<2528&&Z+width>2410)marketArt(k,owns);
   // Keep the fish-shaped pastry stall on the stream side of the walking line.

@@ -56,8 +56,8 @@ for(const [from,id] of [...trails.flatMap(([key,from])=>[[from,key],[from,key+'b
 assert(places.has('을지 활판소')&&places.has('서울역사박물관 앞')&&places.has('자양 온실'));
 assert.deepEqual(wayStops({bike:true}),[]);assert.deepEqual(wayStops({local:true}),[]);
 const outward=wayStops(connect(courses,7,9)).map(s=>s.pin.title);
-assert.equal(outward.length,76);assert(outward.includes("돈의문 전차 매표소"));assert(outward.includes("잠실 바람꽃 정원"));
+assert.equal(outward.length,77);assert(outward.includes("돈의문 전차 매표소"));assert(outward.includes("잠실 바람꽃 정원"));
 assert.deepEqual(wayStops(connect(courses,9,7)).map(s=>s.pin.title),outward.reverse());
-assert(places.has("남영 빵열차"));assert(places.has("장통교 호작도"));assert(places.has("을지 은하수 사진관"));assert(places.has('북아현의 선물'));assert.equal(places.size,109);
+assert(places.has("남영 빵열차"));assert(places.has("장통교 호작도"));assert(places.has("을지 은하수 사진관"));assert(places.has('북아현의 선물'));assert.equal(places.size,110);
 assert.deepEqual(failures,[]);
 console.log('PASS 90 ordered city pairs and 63 local walks,',places.size,'stops,',unique.size,'distinct branches');

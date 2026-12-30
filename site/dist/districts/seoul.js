@@ -1,3 +1,4 @@
+import {nearbyDeck,beneath} from './northbank.js';
 import {marketSpan,stageHit,tiger} from './marketwalk.js';
 import {namSpan} from './namwalk.js';
 import {jongSpan,atChime} from './jongno.js';
@@ -52,6 +53,7 @@ function around(x,z,s,r){
 export async function createSeoul(ctx,points,origin,saved){
   const {world:w,scene:outdoor,pos,renderer}=ctx;
   const scene=new T.Scene(),sky=w.sky.clone(),horizon=w.horizon.clone();
+  scene.userData.weatherRoof={near:nearbyDeck,contains:beneath,height:7.39};
   scene.fog=outdoor.fog.clone();
   horizon.traverse(m=>{if(m.material?.userData?.skyline)m.scale.set(1.84,.855,1.84)});
   const light=new T.HemisphereLight(0xffeadf,0xe5bcaf,1.68),sun=new T.DirectionalLight(0xffdfac,2.53);

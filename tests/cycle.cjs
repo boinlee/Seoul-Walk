@@ -28,17 +28,31 @@ fs.mkdirSync(dir,{recursive:true});
    await name('앨범에 담기');await p.waitForSelector('#overlay',{state:'hidden'});await tap('#exitPhoto')
  }
  try{
-   await p.goto(url+'?street=bike');await ready();await time(20);await shot('middle');
-   await walk(2260,-1);await shot('near');await name('자전거 빌리기');
-   await name('물빛 민트');await shot('rental');await p.getByRole('button',{name:/여의나루까지 타기/}).tap();
+   const north=!!process.env.NORTH,approach=!!process.env.APPROACH;
+   const ride=north?'잠실대교 북단 → 자양 둔치':'물빛광장 → 여의나루';
+   await p.goto(url+'?street='+(north?approach?'hanwalk':'northbike':'bike'));
+   await ready();await time(20);await shot('middle');
+   if(north&&approach){
+     await tap('#openMap');
+     if(!await p.locator('.wayStops').isVisible())await name('코스 전체');
+     const stop='잠실대교 북단 자전거';
+     await p.selectOption('.wayStops',stop);await shot('course');await name('계속 걷기');
+     await tap('#runBtn');await walk(870,-1);await tap('#trail');
+     await p.waitForFunction(key=>JSON.parse(localStorage.getItem('wander.v2')).realLast.visitedStops?.includes(key),stop,{timeout:127000});
+     await p.waitForTimeout(730)
+   }else if(!north)await walk(2260,-1);
+   await shot('near');await name('자전거 빌리기');
+   await name('물빛 민트');await shot('rental');
+   if(north)assert.equal(await p.getByRole('button',{name:/여의나루까지 타기/}).count(),0);
+   await p.getByRole('button',{name:north?/자양 둔치까지 타기/:/여의나루까지 타기/}).tap();
    await p.waitForSelector('#trail');await shot('mounted');await tap('#trail');await p.waitForTimeout(4100);
    await walk(260,-1);await shot('manual');
    assert((await p.locator('#follow').innerText()).includes('따라 타기'));
    await p.setViewportSize(tall);await shot('portrait');await tap('#openMap');await shot('map');
    await name('계속 타기');await tap('#openPhoto');await name('자전거 구도');await shot('photo');
-   await name('반대편 구도');await shot('other-side');await savePhoto('물빛광장 → 여의나루 · 물빛 민트 자전거');
+   await name('반대편 구도');await shot('other-side');await savePhoto(ride+' · 물빛 민트 자전거');
    const old=(await diary()).realLast;
-   assert.equal(old.id,'cycle/1/2');assert(old.step>=2);
+   assert.equal(old.id,north?'cycle/6/5':'cycle/1/2');assert.equal(old.from,north?9:6);assert(old.step>=2);
    await p.goto(url+'?map=seoul');await ready();await p.getByText(/마지막 위치에서 이어 타기/).tap();
    await p.waitForSelector('#dismount');await shot('restored');
    assert((await p.locator('#follow').innerText()).includes('따라 타기'));
@@ -46,13 +60,13 @@ fs.mkdirSync(dir,{recursive:true});
    await tap('#trail');await p.waitForTimeout(10200);await shot('lamps');
    await p.setViewportSize(wide);await p.waitForTimeout(2900);await shot('bridge');
    await p.waitForSelector('#trail',{state:'hidden',timeout:88000});await shot('arrival');
-   const item='물빛광장 → 여의나루 자전거 기념표';
+   const item=ride+' 자전거 기념표';
    assert((await diary()).collection.includes(item));assert.equal((await diary()).paint,0);
-   await name('자전거 빌리기');await name('동백 빨강');await p.getByRole('button',{name:/서강 나루까지 타기/}).tap();
+   await name('자전거 빌리기');await name('동백 빨강');await p.getByRole('button',{name:north?/뚝섬 나루까지 타기/:/서강 나루까지 타기/}).tap();
    await tap('#trail');await p.waitForTimeout(1400);await tap('#dismount');await shot('returned');
    assert.equal((await diary()).realLast.id,undefined);assert.deepEqual((await diary()).collection.filter(s=>s.includes('자전거 기념표')),[item]);
    await tap('#return');await p.waitForSelector('#osmCredit',{state:'hidden'});
    assert.deepEqual((await diary()).realCourses,[]);assert.deepEqual(errors,[]);
-   console.log('PASS',url,'touch, manual override, album, reload, ride to east and early return')
+   console.log('PASS',url,'touch, manual override, album, reload, completed ride and early return')
  }catch(e){await shot('error');console.error(errors,(await diary())?.realLast);throw e}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

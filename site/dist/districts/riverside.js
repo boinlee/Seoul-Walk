@@ -1,20 +1,27 @@
+import {northBounds,northLane,northDocks,northSegments,northLength,northBridges} from './northbank.js';
+import {northGarden} from './northgreen.js';
 // Park furnishings follow the same metre chainage in every 48 m prop block.
-// The three kiosks, lamps and bridge soffit are game scenery.
+// The kiosks, lamps and bridge soffits are game scenery.
 import {cycleway,stationAccess} from './yeouido-data.js';
 import {segments,docks,paints,underpass} from './cyclepath.js';
 import {face,canopy,iron,wood,cream,brass} from './streets.js';
 
 const jade=0x12635f,mint=0x78e1c3,amber=0xffce76;
-const marks=[];
-for(const s of segments){
-  const a=Math.atan2(-s.dx,-s.dz); // local -v follows the path
-  for(let d=Math.ceil(s.offset/9)*9;d<s.offset+s.l;d+=9){
-    const t=(d-s.offset)/s.l;
-    marks.push({x:s.x+s.dx*t,z:s.z+s.dz*t,d,a,approach:s.approach})
+function placements(lines){
+  const marks=[];
+  for(const s of lines){
+    const a=Math.atan2(-s.dx,-s.dz); // local -v follows the path
+    for(let d=Math.ceil(s.offset/9)*9;d<s.offset+s.l;d+=9){
+      const t=(d-s.offset)/s.l;
+      marks.push({x:s.x+s.dx*t,z:s.z+s.dz*t,d,a,approach:s.approach})
+    }
   }
+  return marks
 }
+const marks=placements(segments),northMarks=placements(northSegments);
 export function bikePaint(g,x,z,size){
-  if(x+size<2018||x>3055||z+size<6280||z>6970)return;
+  const north=northBounds(x,z,size);
+  if(!north&&(x+size<2018||x>3055||z+size<6280||z>6970))return;
   g.save();g.lineCap='round';g.lineJoin='round';
   function path(pts,...layers){
     g.beginPath();for(const [u,v] of pts)g.lineTo(u,v);
@@ -22,9 +29,30 @@ export function bikePaint(g,x,z,size){
       g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke()
     }
   }
-  path(cycleway,[3.81,'#965650'],[3.58,'#ffe2ae'],[3.24,'#b8534c'],[.15,'#ffdc88',[1.38,2.08]]);
-  path(stationAccess,[2.18,'#e4be8e'],[.22,'#27736a',[.8,1.57]]);
-  for(const p of marks){
+  if(north){
+    // The crossing roads run overhead. Cover their flat ground markings
+    // within the underpass before drawing the protected bike lane.
+    for(const b of northBridges){
+      if(b.x<x-52||b.x>x+size+52||b.z<z-52||b.z>z+size+52)continue;
+      g.save();g.translate(b.x,b.z);g.rotate(-b.a);
+      const grad=g.createLinearGradient(-b.w,0,b.w,0);
+      for(const [t,c] of [[0,'#806d64'],[.1,'#635968'],[.5,'#484151'],[.9,'#635968'],[1,'#806d64']])grad.addColorStop(t,c);
+      g.fillStyle=grad;g.fillRect(-b.w,-6.25,2*b.w,12.5);
+      for(let j=-b.w+1;j<b.w;j+=2){
+        g.fillStyle=j%3?'#ffffff28':'#ffd68577';g.fillRect(j,-6.25,.074,12.5)
+      }
+      g.restore()
+    }
+    path(northLane,[4.61,'#655646'],[4.38,'#fff1ce'],[4.03,'#b45248'],[.14,'#ffe7a1',[1.2,1.47]]);
+    for(const d of northDocks){
+      const [u,v]=northLane[d.index];
+      path([[u,v],d.door],[1.74,'#d6a77a'],[.24,'#fff2bd',[.4,.39]])
+    }
+  }else{
+    path(cycleway,[3.81,'#965650'],[3.58,'#ffe2ae'],[3.24,'#b8534c'],[.15,'#ffdc88',[1.38,2.08]]);
+    path(stationAccess,[2.18,'#e4be8e'],[.22,'#27736a',[.8,1.57]]);
+  }
+  for(const p of north?northMarks:marks){
     if(p.approach||p.d%36||p.x<x-3||p.z<z-3||p.x>x+size+3||p.z>z+size+3)continue;
     g.save();g.translate(p.x,p.z);g.rotate(-p.a);
     for(let i=0;i<2;i++){
@@ -61,7 +89,8 @@ function parked(p,u,v,color){
 }
 function kiosk(k,dock){
   const {x,z,a,id,name}=dock,p=face(k,x,z,a);
-  const base=[jade,0x913e53,0x234c6b][id],accent=[0x319588,0xe56a51,0x458aae][id];
+  const base=[jade,0x913e53,0x234c6b,0x2b5d4a,0x973e52,0x285180,0x174555][id];
+  const accent=[0x319588,0xe56a51,0x458aae,0x71a060,0xe66a56,0x689dc0,0xe58842][id];
   p.box(0,.053,-.32,9.29,.108,3.26,wood);
   for(let i=0;i<31;i++)p.box((i-15)*.296,.115,-.32,.279,.033,3.24,0xb47a53);
   p.box(0,1.485,-1.84,9.12,2.88,.17,base);
@@ -110,7 +139,7 @@ function kiosk(k,dock){
     p.ball(u,1.659,v,.151,.16,.158,0x458951);
     p.ball(u,1.786+Math.sin(i*3)*.06,v,.093,.09,.09,i%2?0xffdbc5:0xff7a72)
   }
-  p.sign('한강남자전거길     1.2 km',1.359,1.91,-1.55,5.43,.74,'#fff0cd',base);
+  p.sign(id<3?'한강남자전거길     1.2 km':'한강북자전거길   '+(northLength/1000).toFixed(2)+' km',1.359,1.91,-1.55,5.43,.74,'#fff0cd',base);
   for(let i=0;i<7;i++){
     const u=-1.007+i*.807;
     p.box(u,.224,.03,.135,.237,2.142,iron);
@@ -133,7 +162,7 @@ function kiosk(k,dock){
       p.ball(du,.694+.045*Math.sin(n),v,.095,.097,.095,n%3?0xff9779:cream)
     }
     const [tx,,tz]=p.point(side*5.67,0,-2.92);
-    k.tree(tx,tz,1.17+id*.064,(id+1)%4)
+    if(id<3)k.tree(tx,tz,1.17+id*.064,(id+1)%4)
   }
   k.pool(...dock.door,a,12,12,0xffa25a)
 }
@@ -190,7 +219,12 @@ function bridge(k){
     }
   }
 }
-export function bicycleStops(k,owns,x,z){
+export function bicycleStops(k,owns,x,z,features,width){
+  if(northBounds(x,z,width)){
+    for(const d of northDocks)if(owns(d.x,d.z))kiosk(k,d);
+    northGarden(k,owns,features,northMarks,x,z,width);
+    return
+  }
   if(x>3060||x<1960||z<6230||z>6975)return;
   for(const d of docks)if(owns(d.x,d.z))kiosk(k,d);
   if(owns(underpass.x,underpass.z))bridge(k);

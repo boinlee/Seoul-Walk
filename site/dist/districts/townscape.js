@@ -1,3 +1,4 @@
+import {northGrass} from './northgreen.js';
 import {marketPaving} from './marketart.js';
 import {namPaving} from './namfront.js';
 import {jongPaving} from './jongfront.js';
@@ -50,6 +51,7 @@ function ground(features,x,z,cache,transit,rain){
   for(const f of features)if(f.kind==='p'){
     path(f);g.fillStyle=['#a2af68','#a4ac68','#b4ad74','#94a06b'][f.id%4];g.fill('evenodd')
   }
+  northGrass(g,x,z,cell);
   const textured=f=>isHill(f)||f.id===23001102||f.id===23001249;
   if(features.some(textured)){
     // Union of the visible park rings. Adjacent 128 m cells share a world

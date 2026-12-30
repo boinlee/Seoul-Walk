@@ -103,8 +103,11 @@ export function restoreRoute(courses,saved){
   if(saved.from===8&&['yeonmu','yeonmuback'].includes(saved.id))return craftWalk(saved.id==='yeonmuback');
   if(saved.from===8&&['jungnang','jungnangback'].includes(saved.id))return bankWalk(saved.id==='jungnangback');
   if(saved.from===8&&['forest','forestback'].includes(saved.id))return forestWalk(saved.id==='forestback');
-  const ride=/^cycle\/([012])\/([012])$/.exec(saved.id);
-  if(ride&&saved.from===6)return rideWay(+ride[1],+ride[2]);
+  const ride=/^cycle\/([0-6])\/([0-6])$/.exec(saved.id);
+  if(ride){
+    const route=rideWay(+ride[1],+ride[2]);
+    return route?.from===saved.from?route:null
+  }
   if(!saved.id.startsWith('via/')){
     const entry=courses.find(row=>keyOf(row)===saved.id&&ends(row,saved.from));
     return itinerary(entry,saved.from)

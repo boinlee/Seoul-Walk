@@ -23,7 +23,7 @@ fs.mkdirSync(dir,{recursive:true});
           window.target=0;document.getElementById('trail').click();break
         }
         const {x,z}=pos;
-        move(window.target-window.walked<2?.008:.08);
+        move(window.target-window.walked<2?.005:.08);
         window.walked+=Math.hypot(pos.x-x,pos.z-z)
       }
     }else move(dt);
@@ -38,7 +38,12 @@ fs.mkdirSync(dir,{recursive:true});
     await p.locator('.starts button').nth(Number(process.env.FROM||7)).click();
     await p.locator('.course').filter({hasText:process.env.TO||'광화문'}).click();
   }
-  await p.waitForSelector('#trail');await p.click('#runBtn');await p.waitForTimeout(480);
+  if(process.env.BIKE){
+    await p.waitForTimeout(550);await shoot('dock');
+    await p.getByRole('button',{name:'자전거 빌리기',exact:true}).click();
+    await p.getByRole('button',{name:new RegExp(process.env.BIKE+'.*까지 타기')}).click()
+  }else{await p.waitForSelector('#trail');await p.click('#runBtn')}
+  await p.waitForSelector('#trail');await p.waitForTimeout(480);
   if(process.env.DIRECT==='1'){
     await p.click('#openMap');
     if(!await p.locator('.wayStops').isVisible())await p.getByRole('button',{name:'코스 전체',exact:true}).click();

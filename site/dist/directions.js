@@ -178,6 +178,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   function rent(dock){
     pause();
     const panel=ctx.modal(dock.name+' 자전거','rental','색과 도착지를 고르세요. 직접 운전하거나 화면 위의 따라 타기를 누르면 돼요.');
+    if(dock.id>=3)panel.append(el('p','한강북자전거길  ·  성수 강변 ↔ 뚝섬 나루 ↔ 자양 둔치 ↔ 잠실대교 북단'));
     let paint=paints[diary.paint]?diary.paint:0;
     const row=el('div','','row');panel.append(row);
     const options=paints.map(([name,color],i)=>{
@@ -264,7 +265,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function remember(){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
-    diary.realLast={marketVersion:1,namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
+    diary.realLast={marketVersion:1,namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?route.from:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       threadTour:guidedThread((paused?.route||route)?.id)?tour===threadStops:undefined,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
@@ -590,7 +591,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(!view&&inSinchon(pos.x,pos.z))space.label='신촌  ·  '+(space.road||'대학가 골목');
     if(!view&&inVillage(pos.x,pos.z))space.label='돈의문  ·  '+(space.road||'새문안 골목');
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
-    if(route?.bike)space.label='한강 자전거길';
+    if(route?.bike)space.label=route.bike.start>=3?'한강북자전거길':'한강 자전거길';
     else if(dock)space.label=dock.name+' 대여소';
     else if(space.stall?.title)space.label=space.stall.title;
     if(t>=record){record=t+4;remember()}

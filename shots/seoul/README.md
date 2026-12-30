@@ -4,6 +4,30 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 한강북자전거길과 자양로
+
+[잠실대교 북단에서 대여](https://seoul-walk-pink.vercel.app/?street=northbike) · [성수 강변에서 대여](https://seoul-walk-pink.vercel.app/?street=seongsubike) · [자양로에서 걸어서 출발](https://seoul-walk-pink.vercel.app/?street=hanwalk)
+
+자양로에서 ‘들를 곳’으로 **잠실대교 북단 자전거**를 선택하면 약 1.10 km를 걸어 [대여소 앞](nb-near.jpg)에 도착해요. 가까운 자양 둔치까지는 871 m, [성수 강변까지](nb-arrival.jpg)는 4.45 km예요. [자전거 구도로 기념사진](nb-portrait.jpg)을 찍거나 중간에 나갔다가 **마지막 위치에서 이어 타기**로 돌아올 수 있어요.
+
+| 바꾸기 전 | 같은 위치에서 다시 촬영한 화면 |
+| --- | --- |
+| ![자양로 옆벽](nb-shop-267-before.jpg) | ![보름달 수선의 원피스 간판](nb-shop-267.jpg) |
+| ![같은 글자의 상점들](nb-shop-645-before.jpg) | ![돌담 사진실 카메라 그림](nb-shop-645.jpg) |
+| ![골목 입구의 반복 간판](nb-shop-682-before.jpg) | ![아침 필름의 필름통](nb-shop-682.jpg) |
+| ![돌바닥이 이어지던 둔치](nb-180-before.jpg) | ![자양 초롱길 입구](nb-180.jpg) |
+| ![산책로 옆 광장](nb-1260-before.jpg) | ![한강 옆 가로수와 꽃길](nb-1260.jpg) |
+| ![분당수서로 차선이 보이던 곳](nb-2071-before.jpg) | ![노을 무지개길 교각과 천장 조명](nb-2071.jpg) |
+| ![동일로와 평면으로 겹치던 구간](nb-2798-before.jpg) | ![물빛 고래길의 움직이는 고래등](nb-2798.jpg) |
+
+| 비 오는 밤 | 눈 내리는 저녁 |
+| --- | --- |
+| ![물빛 고래길 반사광](nb-rain.jpg) | ![무지개길 입구](nb-snow.jpg) |
+
+길의 선형과 교량 교차 위치는 OpenStreetMap을 따랐습니다. 대여소와 간판, 정원, 교각 모양과 높이, 조명은 게임용으로 만들었습니다. 강변 사진은 코스를 연결한 뒤 조경 전후를, 다리 사진은 상판을 올리기 전후를 비교했습니다. 비교용 화면만 이동을 가속했습니다.
+
+별도의 일반 속도 검사에서 PC 키보드 입력 후 **따라 타기**로 4.45 km를 달렸습니다. 터치 에뮬레이션에서는 조이스틱으로 출발해 **따라 걷기**로 대여소에 들른 뒤 자전거를 빌려 자양 둔치까지 달렸습니다. 중간에 수동 조작으로 바꾸고 사진을 저장한 다음 다시 접속해 완주 기념표와 조기 반납도 확인했습니다.
+
 ## 건대입구역 고래극장
 
 [고래극장 앞에서 시작](https://seoul-walk-pink.vercel.app/?street=orca) · [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=aquarium) · [건대입구역에서 출발](https://seoul-walk-pink.vercel.app/?street=ilgam)

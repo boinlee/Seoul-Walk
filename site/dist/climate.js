@@ -35,12 +35,16 @@ function precipitation(scene,mode,count){
     if(mode==='petals')m.material.color.setHex(season===2?0xffc839:0xffbfcb);
     if(root!==m.parent)root.add(m);
     m.visible=enabled;if(!enabled)return;
+    // Preserve rain beyond the bridge openings while sheltering the rider.
+    const roof=root.userData.weatherRoof,deck=roof?.near(p.x,p.z);
     let offset=0;
     for(const [x,y,z,k] of particles){
       const X=x+Math.sin(k*29+t*.76)*(rain?.4:1.64),Y=(15+y-(t*(rain?12+k*4:.9+k*.79))%15)%15-2;
+      if(deck&&Y+p.y<roof.height&&roof.contains(deck,X+p.x,z+p.z))continue;
       a[offset++]=X;a[offset++]=Y;a[offset++]=z;
       if(rain){a[offset++]=X+.056;a[offset++]=Y+.32;a[offset++]=z}
     }
+    geo.setDrawRange(0,offset/3);
     m.position.copy(p);geo.attributes.position.needsUpdate=true
   }
 }

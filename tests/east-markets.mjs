@@ -14,17 +14,30 @@ for(let x=9;x<=16;x++)for(let y=2;y<=6;y++){
 }
 const features=[...featureMap.values()],shops=features.filter(f=>f.booth?.east);
 assert.equal(shops.length,eastRows.length);
-const signs=new Set(),stalls=[];
-const k=new Proxy({stalls,awnings:[],rainSources:[],sign:t=>signs.add(t)},{get:(p,key)=>p[key]||((...args)=>{
+const signs=new Set(),stalls=[],panels=[];
+function sign(t,x,y,z,w,h,angle,bg,fg,lit,paint){
+  signs.add(t);
+  if(paint&&h===2.582)panels.push({t,x,y,z,w,h,angle,paint})
+}
+const k=new Proxy({stalls,awnings:[],rainSources:[],sign},{get:(p,key)=>p[key]||((...args)=>{
   assert(args.flat().every(v=>typeof v==='boolean'||Number.isFinite(v)),key+' rendered with invalid geometry')
 })});
 for(const f of shops){
   const local=slice(features,f.cx-11,f.cz-11,22);
   assert(obstructed(local,f.cx,f.cz));assert(!obstructed(local,...shopExit(f)),'save blocked at '+f.id);
   for(const [x,z] of f.p)assert(!obstructed(local.filter(g=>g!==f),x,z),'overlap at '+f.id);
-  values.add(f.booth.zone);marketFront(k,f)
+  const before=panels.length;
+  values.add(f.booth.zone);marketFront(k,f);
+  if(f.booth.zone===2){
+    const [a,b]=panels.slice(before);
+    assert.equal(panels.length-before,2);
+    assert(a.t===b.t&&a.t.includes(' · ')&&!a.t.includes('undefined'));
+    assert(Math.abs(Math.abs(a.angle-b.angle)-Math.PI)<1e-6);
+    assert(a.w<f.booth.depth&&a.y+a.h/2<f.h)
+  }
 }
 assert.deepEqual(stalls.map(s=>s.title).sort(),destinations.map(s=>s.title).sort());
+assert.equal(panels.length,126);assert(!signs.has('자양 나루길'));
 assert.equal(values.size,3);assert(signs.size>125);
 let checks=0;
 for(const [i,d] of destinations.entries()){

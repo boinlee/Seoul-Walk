@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {docks,rideWay,segments,rackHit,clearCyclePath,underpass} from '../site/dist/districts/cyclepath.js';
+import {southDocks as docks,rideWay,segments,rackHit,clearCyclePath,underpass} from '../site/dist/districts/cyclepath.js';
 import {decode,slice,obstructed} from '../site/dist/districts/geography.js';
 import {marketLayer} from '../site/dist/districts/marketplots.js';
 import {restoreRoute} from '../site/dist/courseplan.js';

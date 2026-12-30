@@ -1,3 +1,4 @@
+import {northStop} from './districts/northbank.js';
 import {fair} from './districts/redfair.js';
 import {eveningVendors} from './districts/sunsetmarket.js';
 import {rest} from './districts/wildpath.js';
@@ -26,6 +27,7 @@ function vendor(rows,m,d,title,story){
   return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
 }
 const sites=[
+  northStop,
   ...fair.map(f=>f.pin),
   ...eveningVendors.map(t=>shop(t.title,t.door,t.story)),
   shop(rest.name,rest.door,'솔바람 고개에서 하람과 꽃차를 우리고 숲 도감에 꽃잎 붙이기'),

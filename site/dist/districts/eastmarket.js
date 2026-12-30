@@ -1,3 +1,4 @@
+import {jaySign} from './jayangprints.js';
 // Fictional street names and displays. A nearby OSM category influences the
 // type of window, but does not identify the real shop or its owner.
 import {eastRows} from './east-data.js';
@@ -177,9 +178,11 @@ export function marketFront(k,f){
   const p=face(k,x,z,angle),base=roots[zone][(i*7+Math.floor(i/13))%15];
   const food=trade==='meal'&&(i%3===0||zone===0&&i%3===2)||trade==='grocery'&&i%2;
   const type=vendor?.type||(food?'snack':null);
+  let panel;
   if(type){
     const n=type==='picnic'?5:vendor?0:(i*5+Math.floor(m/70))%6;
-    specialty(k,f,b,vendor?.title||base+' '+counters[n],type,n)
+    panel={name:vendor?.title||base+' '+counters[n],item:type,caption:type==='flower'?'오늘의 꽃':special[n]};
+    specialty(k,f,b,panel.name,type,n)
   }else{
     const n=trade==='coffee'?3:zone===2&&m===3100?4:(i*7+Math.floor(i/11))%12;
     const stock=eastShop(x,z,n);
@@ -187,6 +190,7 @@ export function marketFront(k,f){
       const suffix=zone===2?tag[n]:stock.blade;
       stock.name=base+' '+suffix;
       if(trade==='coffee')Object.assign(stock,{name:base+' 커피',blade:'커피',caption:'오늘의 원두',item:'coffee',n:undefined});
+      panel=stock;
       shop(k,x,z,angle,w,n,zone===0?5:8,true,stock)
     }else shop(k,x,z,angle,w,n,8)
   }
@@ -199,6 +203,7 @@ export function marketFront(k,f){
   }
   // Printed end panels are visible through gaps in the frontage.
   for(const side of [-1,1]){
+    if(zone===2&&panel){jaySign(k,p,b,side,panel);continue}
     const u=side*(w*.5+.102);
     p.sign(vendor?.title||['신당 골목장','행당 예술길','자양 나루길'][zone],u,2.843,-b.depth*.44,b.depth*.71,.72,
       ['#803d30','#284451','#13483f'][zone],'#ffdd99',true,Math.sign(u)*Math.PI/2)
