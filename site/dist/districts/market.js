@@ -114,29 +114,30 @@ export function streetMarket(ctx,space,pause){
     ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
     space.portrait={stall,caption};
     const release=stall.nightMarket&&souvenir(hero,stall.nightMarket,choice);
-    if(stall.maker||stall.baker||stall.nightMarket||stall.fair){
-      const m=stall.maker||stall.baker||stall.nightMarket||stall.fair;
+    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden;
+    if(m){
       ctx.setLook(m.angle,0);hero.rotation.y=m.angle;
       space.lens=camera=>{
         // Pose for the picture beside the maker. Only move the displayed
         // model while the shutter is open, never the walk or its saved point.
-        const [hx,hz]=m.at(.975,2.133);
+        const [hx,hz]=m.at(m.walker??.975,2.133);
         hero.position.set(hx,0,hz);
         const portrait=camera.aspect<.79;
         const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle)),radius=stall.fair?6.6:stall.baker?12.03:m.index===2?7.19:8.03;
         const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle)),[u,v]=m.at(0,0);
         camera.position.set(x,Math.max(.32,(stall.baker?2.95:1.334)+ctx.pitch()*radius),z);
         hero.visible=!ctx.state.hide;
-        if(stall.nightMarket||stall.fair)camera.fov=Math.min(104,Math.atan(Math.max(3.12,2.832/camera.aspect)/radius)*360/Math.PI);
+        if(stall.garden)camera.fov=Math.min(105,Math.atan(Math.max(2.745,m.halfWidth/camera.aspect)/radius)*360/Math.PI);
+        else if(stall.nightMarket||stall.fair)camera.fov=Math.min(104,Math.atan(Math.max(3.12,2.832/camera.aspect)/radius)*360/Math.PI);
         else if(stall.baker)camera.fov=Math.min(104,Math.atan(Math.max(4.42,5.19/camera.aspect)/radius)*360/Math.PI);
         else camera.fov=portrait?Math.min(99,Math.max(79,2*Math.atan(3.27/(camera.aspect*(radius-.5)))*180/Math.PI)):54;
-        camera.lookAt(u,stall.nightMarket||stall.fair?1.699:stall.baker?3:2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+        camera.lookAt(u,stall.nightMarket||stall.fair||stall.garden?1.699:stall.baker?3:2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
         return true
       }
     }
     space.photoClosed=()=>{
       release?.();ctx.setLook(yaw,pitch);hero.rotation.y=rotation;
-      if(stall.maker||stall.baker||stall.nightMarket||stall.fair){space.lens=null;hero.position.copy(pos)}
+      if(m){space.lens=null;hero.position.copy(pos)}
       space.portrait=null;space.photoClosed=null
     };
     ctx.photo(true)
@@ -225,7 +226,7 @@ export function streetMarket(ctx,space,pause){
     if(s.fair){
       space.stall={title:s.title,label:s.fair.name+' 도장',open:()=>greet(s)};return
     }
-    space.stall={title:s.nightMarket?.title||s.tea?.name||s.festival?.name||s.post?.title||s.store?.title||s.maker?.title||s.baker?.title||s.printshop?.title,label:s.tea?'하람과 차 우리기':s.festival?'윤슬의 필름상회':s.post?'밤우편 창구':s.printshop?'은호의 등불 사진관':s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
+    space.stall={title:s.garden?s.title:s.nightMarket?.title||s.tea?.name||s.festival?.name||s.post?.title||s.store?.title||s.maker?.title||s.baker?.title||s.printshop?.title,label:s.tea?'하람과 차 우리기':s.festival?'윤슬의 필름상회':s.post?'밤우편 창구':s.printshop?'은호의 등불 사진관':s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
   }
   return t=>{
     if(t>=next){next=t+.12;scan()}

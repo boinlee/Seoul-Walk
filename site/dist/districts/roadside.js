@@ -1,3 +1,4 @@
+import {railGarden} from './railgarden.js';
 import {fairWall} from './fairwalls.js';
 import {namCounter,namArt,namWindow} from './namfront.js';
 import {namSpace} from './namwalk.js';
@@ -189,6 +190,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<6050&&X+width>5608&&Z<2900&&Z+width>2260)festivalArt(k,owns);
   if(X<13550&&X+width>12750&&Z<5000&&Z+width>4350)mailArt(k,owns);
   if(X<3120&&X+width>2060&&Z<3990&&Z+width>3530)wausanArt(k,owns);
+  if(X<2482&&X+width>2457&&Z<3711&&Z+width>3679)railGarden(k,owns,occupied);
   if(X<5560&&X+width>4780)hillArt(k,owns);
   pageDisplays(k,owns);clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
