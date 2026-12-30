@@ -1,3 +1,4 @@
+import {exitEnd} from './wangwalk.js';
 import {fox,foxClear} from './foxpath.js';
 import {haechi,sail} from './wordwalk.js';
 import {spoolCat,sindangGate} from './sindang.js';
@@ -34,7 +35,8 @@ export const aquariumGates=[[13864.7,5093.1],[16339.4,6355.6]];
 const trips=[
   ['platform',5,8,sindangGate,haengdang,['신당','왕십리','행당동'],'꽃열차와 시계탑'],
   ['aquarium',8,9,...aquariumGates,['성수역','건대입구','자양로'],'하늘 수족관'],
-  ['campuswalk',5,8,haengdang,bridge,['행당동','대학가 골목','성동교'],'행당 대학가',[12723.1,3746.6]]
+  ['campuswalk',5,8,haengdang,bridge,['행당동','대학가 골목','성동교'],'행당 대학가',[12723.1,3746.6]],
+  ['haengwalk',5,8,exitEnd,haengdang,['왕십리역 8번 출구','종이별 작업실','행당동'],'행당 공방길',[12346.9,3547.1]]
 ];
 export function exhibitStarts(n){
   const [key,,,,,labels]=trips[n];
@@ -50,7 +52,10 @@ export function exhibitTrail(rows,id,from,unpack){
   const all=unpack(row[3]),index=p=>all.findIndex(q=>p[0]===q[0]&&p[1]===q[1]);
   const first=index(start),last=index(end);
   if(first<0||last<=first)return null;
-  return parkWalk(all.slice(first,last+1),[...labels],middle??exhibits[from===5?1:2].spot,from,key,name,id!==key)
+  const walk=parkWalk(all.slice(first,last+1),[...labels],middle??exhibits[from===5?1:2].spot,from,key,name,id!==key);
+  // The clock on the other side of the square has its own crossing walk.
+  if(key==='haengwalk')walk.maxStopGap=15;
+  return walk
 }
 export const ticketStamp='왕십리에서 건대까지 · 네 장의 풍경';
 export const tunnelAngle=-.2902;

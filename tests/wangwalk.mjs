@@ -1,3 +1,4 @@
+import {wayStops} from '../site/dist/waystops.js';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {connect,restoreRoute,onward} from '../site/dist/courseplan.js';
@@ -21,7 +22,7 @@ assert(Math.hypot(station.x-exitEnd[0],station.z-exitEnd[1])<7);
 const walk=restoreRoute(courses,{from:5,id:'wangwalk'});
 assert.equal(Math.round(walk.length),104);
 assert.deepEqual(walk.points,[clockEnd,...crossings.flat(),exitEnd]);
-assert.deepEqual(onward(data,...exitEnd).map(r=>r.id),['wangwalkback','foxeight']);
+assert.deepEqual(onward(data,...exitEnd).map(r=>r.id),['wangwalkback','foxeight','haengwalk']);
 assert.deepEqual(onward(data,...clockEnd).map(r=>r.id),['wangwalk','globewalkback','foxwalk']);
 assert.equal(restoreRoute(courses,{from:8,id:'wangwalk'}),null);
 assert.equal(restoreRoute([],{from:5,id:'wangwalk'}),null);
@@ -63,3 +64,17 @@ for(const back of [false,true]){
   }
 }
 console.log('PASS 4 complete mapped crossings, 3 islands, 8 routes,',checked,'legacy resumes');
+
+// A walker can leave the plaza for the university, then walk all the
+// way back. Keep both ends on the existing Sindang–Haengdang course.
+const workshops=restoreRoute(courses,{from:5,id:'haengwalk'});
+const trunk=restoreRoute(courses,{from:5,id:'platform'});
+assert.equal(Math.round(workshops.length),1163);
+assert.equal(workshops.points.length,50);
+assert.deepEqual(wayStops(workshops).map(s=>s.pin.title),['행당 별빛 재봉소','종이별 작업실','행당동 필름 골목']);
+assert.deepEqual(workshops.points,trunk.points.slice(trunk.points.findIndex(([x,z])=>x===exitEnd[0]&&z===exitEnd[1])));
+assert.deepEqual(restoreRoute(courses,{from:5,id:'haengwalkback'}).points,workshops.points.slice().reverse());
+assert.deepEqual(workshops.points.at(-1),restoreRoute(courses,{from:5,id:'campuswalk'}).points[0]);
+assert.deepEqual(onward(data,...workshops.points.at(-1)).map(q=>q.id),['platformback','campuswalk','haengwalkback']);
+assert.equal(restoreRoute(courses,{from:8,id:'haengwalk'}),null);
+console.log('PASS 1163 m exit 8 to Haengdang, 50 original points and onward options');

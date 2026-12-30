@@ -102,7 +102,7 @@ export function restoreRoute(courses,saved){
   if(saved.from===5&&/^clothwalk(back)?$/.test(saved.id))return clothWalk(saved.id==='clothwalkback');
   if(saved.from===5&&/^(foxwalk|foxeight)(back)?$/.test(saved.id))return foxWalk(saved.id);
   if(saved.from===5&&/^wangwalk(back)?$/.test(saved.id))return plazaWalk(courses,saved.id==='wangwalkback',unpack);
-  if(/^(platform|aquarium|campuswalk)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
+  if(/^(platform|aquarium|campuswalk|haengwalk)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
   if(saved.from===5&&['bangsan','bangsanback'].includes(saved.id))return marketWalk(saved.id==='bangsanback');
   if(/^(hanwalk|eastramble)(back)?$/.test(saved.id)||sectionStarts.some(([id])=>saved.id===id))return jamsilWalk(courses,saved.id,saved.from);
   if(saved.from===1){
@@ -166,7 +166,7 @@ export function onward(data,x,z){
   if(near(ddpEnd))link(5,'clothwalkback','bangsanback','ribbonwalk');
   if(near(sindangGate))link(5,'ribbonwalkback','platform','globewalk');
   if(near(clockEnd))link(5,'wangwalk','globewalkback','foxwalk');
-  if(near(exitEnd))link(5,'wangwalkback','foxeight');
+  if(near(exitEnd))link(5,'wangwalkback','foxeight','haengwalk');
   if(near(foxGate))link(5,'foxwalkback','foxeightback');
   if(near(bankTrail[0]))link(8,'jungnang');
   // The Seongsu share link opens at the pavement turn, 2.60 m from
@@ -193,7 +193,7 @@ export function onward(data,x,z){
   // by the door, then apply the exact same start-radius check as all walks.
   if(Math.hypot(x-studio.door[0],z-studio.door[1])<3)link(1,'donuimunback');
   if(near(tramView.spot))link(1,'tramwalkback');
-  if(near(haengdang))link(5,'platformback','campuswalk');
+  if(near(haengdang))link(5,'platformback','campuswalk','haengwalkback');
   if(near(bridge)){link(8,'airmail','kitewalk');link(5,'campuswalkback')}
   if(near(workshopEnd))link(8,'kitewalkback','postwalk');
   // Each leg keeps its own district for restoration, even at a shared

@@ -1,3 +1,4 @@
+import {print,periods,phaseOf} from './haengfilm.js';
 import {screenEdge,cinemaFront} from './marquee.js';
 // Each row identifies the start of a measured wall, not a real business.
 // Keep the narrow paths against the long campus walls entirely flush.
@@ -46,41 +47,6 @@ for(const r of [...shopWalls,...frames.map(([id,x,z,count])=>({id,x,z,count}))])
   indexed.get(r.id).push(r)
 }
 
-// A traveller follows the elevated train past different skylines over a day.
-function print(g,w,h,i,n){
-  g.save();g.scale(w/800,h/400);
-  const phase=i/(n-1),ink='#322636',cream='#ffeabc';
-  const box=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(x,y,a,b)};
-  const disc=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()};
-  const ramp=g.createLinearGradient(0,0,0,360);
-  const colors=[['#403568','#ef9889'],['#44769c','#ffe6a6'],['#a46388','#ff9e64'],['#292655','#bf6583']][Math.min(3,Math.floor(phase*4))];
-  ramp.addColorStop(0,colors[0]);ramp.addColorStop(1,colors[1]);
-  box(0,0,800,400,ink);box(14,30,772,340,ramp);
-  for(let j=0;j<21;j++)for(const y of [8,378])box(18+j*37,y,21,13,cream);
-  const sun=110+phase*562;
-  disc(sun,183-77*Math.sin(phase*Math.PI),68,cream);
-  if(phase>.67)for(let j=0;j<45;j++)disc(24+(j*97)%737,47+(j*17)%119,j%3+1,cream);
-  for(let j=0;j<30;j++){
-    const x=15+j*25,y=240-((i*13+j*43)%117);
-    box(x,y,24,276-y,j%3?'#60445f':'#453556');
-    for(let q=0;q<6;q++)if(q%3!==j%3)box(x+7,y+9+q*14,9,5,'#ffbc80')
-  }
-  box(15,277,770,92,'#654960');
-  for(let j=0;j<95;j++)box(20+j*101%733,283+j*31%80,9+j%21,3,j%3?'#a26875':cream);
-  for(let j=0;j<5;j++)box(78+j*152,252,18,64,ink);
-  box(15,254,770,14,ink);box(15,269,770,3,cream);
-  for(let j=0;j<3;j++){
-    const x=30+j*124+phase*363;
-    box(x,198,120,52,ink);box(x+3,201,114,42,cream);
-    box(x+3,232,114,9,'#287968');
-    for(let q=0;q<5;q++)box(x+9+21*q,207,16,19,ink);
-    disc(x+18,250,6,ink);disc(x+99,250,6,ink)
-  }
-  g.fillStyle=cream;g.textAlign='left';g.font='bold 32px sans-serif';
-  g.fillText(['첫차','한낮','노을','막차'][Math.min(3,Math.floor(phase*4))]+'  /  행당동',42,80);
-  g.textAlign='right';g.fillText(String(i+1).padStart(2,'0'),757,80);
-  g.restore()
-}
 function screening(k,p,angle,w,i,n){
   p.box(0,1.692,.012,w,3.384,.098,0x483540);
   p.box(0,1.731,.084,w-.18,2.691,.058,brass);
@@ -122,7 +88,7 @@ export function wangsimniFront(k,f,s,angle,owns,occupied){
 }
 
 export const filmStand={name:'행당동 필름 골목',door:[12583.62,3546.4],spawn:[12574.2,3544.23,-1.647,.025]};
-export const frameTitle=i=>['첫차','한낮','노을','막차'][Math.min(3,Math.floor(i*.4))];
+export const frameTitle=i=>periods[phaseOf(i)];
 export function framePrint(canvas,i){
   canvas.width=1440;canvas.height=720;
   print(canvas.getContext('2d'),canvas.width,canvas.height,i,11)

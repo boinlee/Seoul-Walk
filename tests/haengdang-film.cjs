@@ -5,7 +5,7 @@ const dir=process.env.SHOTS||'/tmp/hangfilm-touch',url=process.env.BASE_URL||'ht
 fs.mkdirSync(dir,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
- const wide={width:844,height:390},tall={width:390,height:844};
+ const wide=process.env.SMALL?{width:568,height:320}:{width:844,height:390},tall={width:wide.height,height:wide.width};
  const p=await browser.newPage({viewport:tall,hasTouch:true,isMobile:true,deviceScaleFactor:1.6});
  p.setDefaultTimeout(14000);
  const errors=[];p.on('pageerror',e=>{console.error(e.stack);errors.push(e.message)});p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,420))});
@@ -32,7 +32,22 @@ fs.mkdirSync(dir,{recursive:true});
    for(const [i,t] of ['첫차','한낮','노을','막차'].entries()){
      if(i===2)await p.setViewportSize(wide);
      await name('필름 구경하기');if(!i)await shot('hello');await name('필름 펼치기');
-     await name(t);await shot('frame-'+i);await name('앨범에 인화하기');
+     const track=p.getByLabel('필름 넘기기');
+     if(i===0){
+       await name('필름 재생');await p.waitForFunction(()=>document.querySelector('.filmControl input').value==='1');
+       await name('필름 일시 정지');const saved=await track.inputValue();
+       await p.waitForTimeout(1075);assert.equal(await track.inputValue(),saved);
+       await name('필름 재생');await p.waitForFunction(()=>document.querySelector('.filmControl input').value==='10');
+       await p.getByRole('button',{name:'필름 재생'}).waitFor()
+     }
+     if(i===2){await name('필름 재생');await shot('playing')}
+     await name(t);await shot('frame-'+i);
+     assert.equal(Number(await track.inputValue()),[0,4,6,10][i]);
+     assert((await track.getAttribute('aria-valuetext')).includes(t));
+     assert(await p.getByRole('button',{name:'필름 재생'}).isVisible());
+     const src=await p.locator('#shot').evaluate(c=>c.toDataURL('image/png'));
+     fs.writeFileSync(dir+'/print-'+i+'.png',Buffer.from(src.split(',')[1],'base64'));
+     await name('앨범에 인화하기');
      await p.waitForSelector('#overlay',{state:'hidden'});assert((await diary()).collection.includes('행당 필름 · '+t))
    }
    assert((await diary()).collection.includes('행당동의 하루 · 네 장면 기념표'));

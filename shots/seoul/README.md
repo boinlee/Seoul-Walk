@@ -52,6 +52,29 @@
 | 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
 | 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
 
+## 행당 공방길과 필름 골목
+
+[왕십리역 8번 출구에서 출발](https://seoul-walk-pink.vercel.app/?street=haengwalk) · [행당동에서 출발](https://seoul-walk-pink.vercel.app/?street=haengwalkback) · [인화대 앞에서 시작](https://seoul-walk-pink.vercel.app/?street=hangfilm)
+
+**왕십리 별빛정원 → 8번 출구 → 행당동 → 성동교** 순서로 걸을 수 있어요. 8번 출구와 행당동 사이는 약 1.16 km예요. 지도에서 **코스 전체 → 산책 중 들를 곳**을 열면 [별빛 재봉소](https://seoul-walk-pink.vercel.app/?street=moonstitch), [종이별 작업실](https://seoul-walk-pink.vercel.app/?street=haengdang), 필름 골목을 고를 수 있어요.
+
+인화대 앞에서 **필름 구경하기 → 필름 펼치기**를 누르세요. 재생 버튼으로 첫차부터 막차까지 열한 컷을 보거나, 슬라이더로 사진을 고른 뒤 **앨범에 인화하기**를 누르세요. 네 시간대를 모두 모으면 수첩에 기념표가 남아요.
+
+| 첫차 · 벚꽃 사이로 | 한낮 · 바람에 실린 종이새 |
+| --- | --- |
+| ![첫차 인화 원본](haeng-frame-0.png) | ![한낮 인화 원본](haeng-frame-1.png) |
+| 노을 · 기와 위로 지는 해 | 막차 · 별이 쏟아지는 강 |
+| ![노을 인화 원본](haeng-frame-2.png) | ![막차 인화 원본](haeng-frame-3.png) |
+
+![작은 가로 화면에서 필름 재생](haeng-playing.jpg)
+
+| 같은 위치에서 본 필름 벽화 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 8번 출구에서 1,013 m | ![기존 전철 벽화](haeng-1013-before.jpg) | ![기와와 해가 있는 전철 벽화](haeng-1013.jpg) |
+| 행당동에서 72 m | ![밤의 필름 골목](haeng-72-before.jpg) | ![은행잎과 기와 그림이 있는 밤거리](haeng-72.jpg) |
+
+벽화 비교 장면은 이동 계산을 가속하고 같은 위치와 방향에서 촬영했어요. 두 방향의 완주 검사는 게임 속 **따라 걷기**로 진행했어요. 인화대 접근은 Chromium의 모바일 터치 조이스틱으로 확인했어요.
+
 ## 왕십리 별빛정원
 
 [시계탑에서 출발](https://seoul-walk-pink.vercel.app/?street=foxwalk) · [8번 출구에서 출발](https://seoul-walk-pink.vercel.app/?street=foxeight) · [정원 바로 가기](https://seoul-walk-pink.vercel.app/?street=starfox)
