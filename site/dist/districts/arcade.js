@@ -1,3 +1,5 @@
+import {stationGallery} from './stationgallery.js';
+import {trainWindow} from './littlerail.js';
 // A fitted art lightbox for paths too close to a wall for a shop awning.
 // All of the fittings stay within 15 cm of the footprint.
 import {aquariumBay} from './whaletheatre.js';
@@ -131,7 +133,11 @@ export function stationBay(k,x,z,angle,w,i,s){
   for(let j=-2;j<=2;j++)p.box(0,6.554+.31*j,.304,w+.01,.093,.097,0x667982);
   for(let j=0;j<6;j++)p.box(w*((j+.5)/6-.5),2.05,.264,.062,3.88,.123,0x293f54);
   p.box(-w/2+.143,2.014,.311,.394,4.018,.38,0x9a9696);
-  if(i%4===1&&w>3.2){
+  if(s.i===1&&i===19&&Math.abs(x-13820.85)<.5&&Math.abs(z-5067.48)<.5){
+    trainWindow(k,p,angle)
+  }else if(s.i===1&&w>6.7&&angle>-.38&&angle<-.32&&stationGallery(k,p,angle,w,i)){
+    return
+  }else if(i%4===1&&w>3.2){
     p.box(0,2.121,.333,w*.779,1.732,.135,ink);
     p.sign(s.name,0,2.321,.412,w*.747,1.056,'#0a6d4e','#fff9e2',true);
     p.sign(latin[s.i],0,1.593,.411,w*.747,.397,'#f5e8c6','#264c5b');

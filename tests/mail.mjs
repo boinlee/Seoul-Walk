@@ -18,7 +18,7 @@ assert.deepEqual(short.points.slice(1),whole.points.slice(1-short.points.length)
 assert.deepEqual(short.points[0],ttukseom);
 assert(Math.min(...lines.map(s=>lineDistance(...ttukseom,s)))<.055);
 assert.deepEqual(onward(data,...ttukseom).map(w=>w.id),['forest','jungnangback','railwalk','postwalkback']);
-assert.deepEqual(onward(data,...data.points[8]).filter(w=>w.grove).map(w=>w.id),['railwalkback','airmailback','yeonmu','eastramble']);
+assert.deepEqual(onward(data,...data.points[8]).filter(w=>w.grove).map(w=>w.id),['railwalkback','airmailback','yeonmu','eastramble','stationwalk']);
 for(const walk of [row,short]){
   assert.deepEqual(walk.points,route(walk.id+'back').points.slice().reverse());
   assert.equal(restoreRoute(courses,{id:walk.id,from:5}),null);

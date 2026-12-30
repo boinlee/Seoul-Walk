@@ -4,6 +4,32 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 성수역 작은 기차
+
+[공방길에서 출발](https://seoul-walk-pink.vercel.app/?street=stationwalk) · [기차 앞에서 출발](https://seoul-walk-pink.vercel.app/?street=littleline) · [잠실대교 건너기](https://seoul-walk-pink.vercel.app/?street=naruspan)
+
+연무장7길 끝에서 오른쪽으로 꺾으면 맞은편에 큰 시계가 보입니다. 역을 왼쪽에 두고 걸어가면 고가 아래 꽃과 기차가 그려진 전시장이 나옵니다. **모형 기차 출발시키기 → 행선지 → 기차와 사진 찍기**를 누르고 셔터를 눌러 보세요. 세 행선지의 사진을 모두 찍으면 수첩에 ‘세 장의 승차권’ 도장이 남습니다.
+
+| 서울숲행 | 한강행 | 잠실행 |
+| --- | --- | --- |
+| ![꽃나무 사이를 달리는 기차](ss-grove.jpg) | ![한강의 노을과 주황색 기차](ss-river.jpg) | ![달과 잠실 야경이 보이는 승강장](ss-moon.jpg) |
+
+**지도 → 코스 전체 → 들를 곳**에서 세 가게와 기차 전시를 찾을 수 있습니다. 상인과 함께 찍을 때 줌을 움직이면 손에 든 물건에 맞춰 카메라가 내려갑니다.
+
+| [반달 시계점](https://seoul-walk-pink.vercel.app/?street=watchmaker) | [여행자 가방점](https://seoul-walk-pink.vercel.app/?street=caseshop) | [세 칸 사진관](https://seoul-walk-pink.vercel.app/?street=threeframes) |
+| --- | --- | --- |
+| ![황동 회중시계와 솔비](ss-dial.jpg) | ![버찌색 여행 가방과 태오](ss-bag.jpg) | ![노을 세 컷과 채리](ss-camera.jpg) |
+
+사진 속 도로와 건물 윤곽은 OpenStreetMap 자료를 사용했습니다. 상호와 인물, 기차 전시는 게임을 위해 만들었습니다. 아래 세 장소는 같은 위치에서 같은 방향을 바라보며 비교했습니다. 지점 사이에는 이동 계산을 가속했습니다.
+
+| 장소 | 이전 | 수정 후 |
+| --- | --- | --- |
+| 연무장7길 19 m | ![벽돌 외벽](ss-19-before.jpg) | ![제본소와 차양](ss-19.jpg) |
+| 아차산로 90 m | ![반복되던 전시](ss-90-before.jpg) | ![서울숲 판화와 시계점](ss-90.jpg) |
+| 역 앞 175 m | ![전시 전 역 벽면](ss-175-before.jpg) | ![기차 전시와 길 건너 가게](ss-175.jpg) |
+
+[야간 거리](ss-night.jpg) · [사진 구도 수정 전](ss-moon-before.jpg) · [잠실행 앨범](ss-ticket.jpg) · [성수역에서 자양로 이어 걷기](ss-join.jpg) · [잠실대교 방면으로 출발](ss-bridge.jpg)
+
 ## 도착한 자리에서 돌아가기
 
 [서대문 사진관으로 걷기](https://seoul-walk-pink.vercel.app/?street=donuimun) · [돈의문으로 돌아가기](https://seoul-walk-pink.vercel.app/?street=donuimunback) · [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=aquarium)

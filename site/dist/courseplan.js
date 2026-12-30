@@ -14,6 +14,7 @@ import {creekWalk,plazaGate} from './districts/creekpath.js';
 import {nextTrails} from './districts/hillpath.js';
 import {wausanWalk} from './districts/wausan.js';
 import {hillWalk} from './districts/hillpath.js';
+import {eastLinks,eastLink} from './districts/eastlinks.js';
 import {exhibitTrail,haengdang,aquariumGates} from './districts/transfer.js';
 import {marketWalk} from './districts/bangsan.js';
 import {jamsilWalk,jamsilCrossing,southApproach,sectionStarts} from './districts/jamsilway.js';
@@ -87,6 +88,7 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  if(eastLinks.some(v=>v.id===saved.id))return eastLink(courses,saved.id,saved.from,unpack);
   if(isDockWalk(saved.id))return dockWalk(courses,saved.id,saved.from);
   if(saved.from===8&&/^postwalk(back)?$/.test(saved.id))return postWalk(saved.id==='postwalkback');
   if(saved.from===8&&/^kitewalk(back)?$/.test(saved.id))return kiteWalk(saved.id==='kitewalkback');
@@ -165,7 +167,10 @@ export function onward(data,x,z){
       local.push(aquarium)
     }
   }
-  if(near(aquariumGates[1]))link(8,'aquariumback');
+  if(near(aquariumGates[0]))link(8,'stationwalkback');
+  if(near(aquariumGates[1]))link(8,'aquariumback','jayanglinkback','naruspan');
+  if(near(lakeTrail.at(-1)))link(8,'jayanglink');
+  if(near(southApproach))link(9,'naruspanback');
   if(near(ttukseom))link(8,'forest','jungnangback','railwalk','postwalkback');
   if(from===5)link(5,'pildong','bangsan');
   if(near(foot)){link(3,'wildwalk','wildnorth');link(5,'pildongback')}
@@ -186,7 +191,7 @@ export function onward(data,x,z){
   if(near(lakeTrail.at(-1))){link(9,'hanwalk','otterwalkback');link(8,'ilgamback','jaybankback');link(9,'dockstreetback')}
   if(near(jamsilCrossing))link(9,'songpawalk','postcardwalkback');
   if(near(southApproach))link(9,'otterwalk','songpawalkback','dockbridgeback');
-  if(from===8)link(8,'railwalkback','airmailback','yeonmu','eastramble');
+  if(from===8)link(8,'railwalkback','airmailback','yeonmu','eastramble','stationwalk');
   if(from===9)link(9,'hanwalkback','eastrambleback','postcardwalk');
   if(from===2)link(2,'lanternsback');
   if(from===1)link(1,'saemunanback','wordwalk');

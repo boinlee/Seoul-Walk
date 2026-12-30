@@ -146,6 +146,14 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
 
+## 성수역에서 자양로와 잠실대교까지
+
+- `districts/eastlinks.js`는 기존 OSM 성수–잠실 보행선에서 성수 공방길–성수역 227.89 m, 자양로 북쪽–남쪽 423.52 m, 자양로 남쪽–잠실대교 남단 1,743.30 m를 양방향으로 나눈다. 자양로라는 이름을 공유하는 두 도착점은 원본 점열의 43번과 49번이다. 일감호 쪽에서 하늘 수족관 끝까지는 마실길을 걸어서 연결한다.
+- `node tests/eastlinks.mjs`는 모형기차길, 하늘 수족관, 나루길, 송파대로, 석촌호수 구간을 연결한 점열이 6.31 km 본선과 일치하는지 비교한다. 보행선 63,293곳에서 약 10 cm 간격으로 충돌을 검사하고, 건물 다섯 면에 붙인 상점 26곳의 이름, 상인 세 명의 위치와 진입선, 성수역 남쪽 19번 칸의 전시 위치를 확인한다. 일감호를 들르는 기존 코스도 유지한다.
+- `ONLY=stationwalk,stationwalkback,jayanglink,jayanglinkback,naruspan,naruspanback node tests/forest-bank.cjs`는 저장한 위치에서 이어 걷고, 조이스틱 또는 `PC=1`의 W 키로 따라 걷기를 멈췄다가 재개해 도착 도장과 다음 코스를 검사한다. `STATION=1 node tests/forest-night.cjs`는 지점 15곳에서 화면 갱신 간격과 자바스크립트 힙을 기록한다.
+- `node tests/station-roam.cjs`는 따라 걷기를 사용하지 않는다. 브라우저 터치로 조이스틱과 시점을 조작하며 지도에서 갱신한 저장 위치를 읽는다. `node tests/station-shops.cjs`는 경유지와 기념사진, 확대, 복귀, 수첩을 확인한다. `ALT=1 SNOW=1`로 다른 세 기념품과 눈 오는 풍경을 검사한다.
+- `node tests/littleline.cjs`는 지도 진입부터 세 가지 행선지, 앨범, 도장, 새로고침, 자양로 방면 이어 걷기까지 확인한다. `DIRECT=1`은 전시 앞에서 시작한다. [거리 전후와 기념사진](../shots/seoul/README.md#성수역-작은-기차)의 촬영 방법을 구분해 두었다.
+
 ## 광화문에서 청계광장까지
 
 - `districts/creekpath.js`는 광화문–청계천의 원래 점열에서 청계광장 지점 `[6854.2, 2292]`을 공유한다. `wordwalk`와 `lanterns`를 합치면 원래 점열과 같다. 광화문에서 출발하는 낱말길의 기본 경유지는 해치와 달빛배다. 사용자가 직접 경유지를 바꾸면 `wordTour: false`를 저장한다.

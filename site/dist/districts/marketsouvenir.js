@@ -7,7 +7,43 @@ export function souvenir(hero,market,choice){
   const prop=new T.Group(),k=makeKit(prop);
   hero.add(prop);
   const second=choice===1;
-  if(market.goods?.dialog){
+  if(market.key==='watchmaker'){
+    const x=.369,y=.493;
+    if(second)k.box(x,y,.192,.199,.553,.067,0x44aff0);
+    else{
+      k.rod([x,.59,.162],[x,.748,.162],.034,0xe49c45);
+      k.ball(x,.742,.168,.072,.063,.019,0xf6bd54)
+    }
+    k.ball(x,y,.217,.203,.203,.065,second?0x3068ac:0xf9b337);
+    k.ball(x,y,.261,.174,.174,.028,0xfff5cf,true);
+    k.rod([x,y,.297],[x-.089,y+.06,.297],.013,0x3a303d);
+    k.rod([x,y,.297],[x+.059,y+.114,.297],.012,0x3a303d);
+    k.ball(x,y,.305,.025,.025,.016,0xba3847)
+  }else if(market.key==='caseshop'){
+    const x=.365;
+    if(second){
+      k.box(x,.505,.197,.323,.413,.065,0x1b926e);
+      k.box(x,.536,.232,.269,.236,.021,0xffedbc);
+      k.sign('성수',x,.548,.251,.223,.137,0,'#ffedad','#22465b',true);
+      k.box(x,.38,.246,.217,.018,.023,0xffb654)
+    }else{
+      k.box(x,.543,.172,.197,.173,.067,0x592d37);
+      k.box(x,.366,.187,.524,.348,.236,0xd1314c);
+      k.box(x,.436,.305,.531,.167,.027,0xfa5861);
+      for(const d of [-1,1]){
+        k.box(x+d*.157,.366,.325,.052,.356,.037,0x76374b);
+        k.box(x+d*.157,.38,.352,.072,.063,.026,0xffde72,true)
+      }
+    }
+  }else if(market.key==='threeframes'){
+    k.box(.38,.475,.205,.286,.569,.052,0xffeacd);
+    for(let i=0;i<3;i++){
+      const y=.311+i*.164;
+      k.box(.38,y,.239,.241,.141,.018,second?0x295294:0xec7241);
+      k.ball(.32+.057*i,y+.024,.257,.029,.029,.012,0xffed95,true);
+      k.box(.38,y-.038,.262,.24,.041,.01,0x442b57)
+    }
+  }else if(market.goods?.dialog){
     // The free arm waves toward the chosen book, print or ceramic.
     const x=second?-.359:.359;
     if(market.type===0){

@@ -4,6 +4,12 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/forest-bank-play';
 fs.mkdirSync(dir,{recursive:true});
 const cases=[
+ ['stationwalk','성수역','stationwalk','자양로','aquarium'],
+ ['stationwalkback','성수 공방길','stationwalkback','성동교','airmailback'],
+ ['jayanglink','자양로 남쪽','jayanglink','잠실대교 남단','naruspan'],
+ ['jayanglinkback','자양로 북쪽','jayanglinkback','자양로 남쪽','jayanglink'],
+ ['naruspan','잠실대교 남단','naruspan','잠실역','songpawalkback'],
+ ['naruspanback','자양로 남쪽','naruspanback','성수역','aquariumback'],
  ['wordwalk','청계광장','wordwalk','소원등','lanterns'],
  ['wordwalkback','광화문','wordwalkback','서대문역','saemunanback'],
  ['lanternsback','청계광장','lanternsback','광화문','wordwalkback'],

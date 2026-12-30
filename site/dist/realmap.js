@@ -1,3 +1,5 @@
+import {littleStart,railShops} from './districts/littleline.js';
+import {eastStarts} from './districts/eastlinks.js';
 import {pencilStart} from './districts/pencils.js';
 import {stitchStarts} from './districts/sindang.js';
 import {northEnd,flightStart,iceStart} from './districts/sogang.js';
@@ -85,7 +87,7 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
-  longStarts[0],...kiteStarts,...mailStarts,...craftStarts,...exhibitStarts(1),whaleStart,workshopStart,...lakeStarts,...forestStarts,...bankStarts,
+  longStarts[0],...eastStarts(8),littleStart,...railShops.map(q=>q.start),...kiteStarts,...mailStarts,...craftStarts,...exhibitStarts(1),whaleStart,workshopStart,...lakeStarts,...forestStarts,...bankStarts,
   ...northDocks.slice(0,3).map(d=>d.start),...dockStarts(8),
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
@@ -98,7 +100,7 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
   ['guui','구의역 4번 출구',16357.3,5912.6,-1.225,-.064],
   ['greenline','아차산로 고가길',14118.33,5181.88,-1.925,-.109]
 ],9:[
-  ...bowStarts,northDocks[3].start,...dockStarts(9),longStarts[1],...sectionStarts,windStart,ginkgo.start,...riverStarts,...studioStarts,
+  ...bowStarts,...eastStarts(9),northDocks[3].start,...dockStarts(9),longStarts[1],...sectionStarts,windStart,ginkgo.start,...riverStarts,...studioStarts,
   ...[3,1,4].map(i=>callsAlongRiver[i].start),
   ['jamsilbridge','잠실대교 야경길',16854,7191.5,-2.50,-.107],
   ['songpa','송파대로 산책로',17528.4,8326.1,-2.58,-.077],
