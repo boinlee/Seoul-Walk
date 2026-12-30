@@ -1,4 +1,5 @@
 import {wordCart,displayLetters} from './wordmarket.js';
+import {cartCrown} from './cartportrait.js';
 import {cartGoods} from './sindang.js';
 // Small-shop frontage in local coordinates, shared by illustrated and OSM streets.
 import {craftShop,craftWindow} from './northshops.js';
@@ -230,7 +231,10 @@ export function cart(k,x,z,a,n=0,stand=null){
   k.pool(x,z,a,5.58,5.58,0xffb861);
   p.wall(0,0,2.77,1.41,2.4);
   if(stand)k.stalls.push({x:stand.door[0],z:stand.door[1],kind:stand.kind,y:0,goods:stand.goods,title:stand.title,hillside:stand,wall:k.walls.at(-1)});
-  else k.stalls?.push({x,z,kind:goods?.kind??kind,goods,wall:k.walls.at(-1)})
+  else if(goods?.i!==undefined&&goods.word===undefined){
+    const streetCart=cartCrown(k,x,z,a,goods);
+    k.stalls?.push({x,z,kind:goods.kind,goods,title:goods.dialog[0],streetCart,wall:k.walls.at(-1)})
+  }else k.stalls?.push({x,z,kind:goods?.kind??kind,goods,wall:k.walls.at(-1)})
 }
 
 export function lightWalk(k,x,z,dx,dz,width,n=0,flag=false){

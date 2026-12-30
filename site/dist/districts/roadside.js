@@ -17,7 +17,7 @@ import {sewingFront} from './sewingfront.js';
 import {wordArt,bookWall} from './wordart.js';
 import {wordClear} from './wordwalk.js';
 import {pencilLane,pencilSight} from './pencils.js';
-import {sewingClear} from './sindang.js';
+import {cartSight,sewingClear} from './sindang.js';
 import {paperLights} from './paperbirds.js';
 import {riverShop} from './sogangshop.js';
 import {inletFront,inletSpan,spanArt} from './inletfront.js';
@@ -201,7 +201,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   function tree(x,z,size,kind){
     if(railBed(x,z)||workClear(x,z)||postSpace(x,z)||reedSight(x,z))return;
     if(x>7544&&x<7551&&z>2399&&z<2410)return;
-    const flowers=pencilSight(x,z)||fairSight(x,z);
+    const flowers=cartSight(x,z)||pencilSight(x,z)||fairSight(x,z);
     if(!flowers&&!windLane(x,z)&&(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
       k.tree(x,z,size,kind);return
     }
@@ -551,7 +551,10 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(!fits(r,t))continue;
       const p=face(k,r,t,a+(side>0?Math.PI:0));
       if(f.name&&!markers.has(f.name)&&n%4===0){board(p,f.name.slice(0,14));markers.add(f.name)}
-      else if(n%5===1||n%5===3)k.lamp(r,t);
+      else if(n%5===1||n%5===3){
+        if(cartSight(r,t))tree(r,t,.7,0);
+        else k.lamp(r,t)
+      }
       else if(n%9===0)bench(p);
       else if(n%8===4&&f.type!==0)cart(k,r,t,a+(side>0?Math.PI:0),(floor(n/8)+theme)%4);
       else tree(r,t,.68+rand(0,.32),n%4);

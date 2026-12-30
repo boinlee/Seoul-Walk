@@ -4,6 +4,26 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 퇴계로의 세 노점
+
+[신당에서 DDP로 걷기](https://seoul-walk-pink.vercel.app/?street=ribbonwalkback) · [DDP에서 신당으로 걷기](https://seoul-walk-pink.vercel.app/?street=ribbonwalk)
+
+**지도 → 코스 전체 → 들를 곳**에서 노점을 하나 고르고 **계속 걷기 → 따라 걷기**를 누르세요. 신당에서 출발하면 정재의 꼬치 어묵, 찬미의 찹쌀떡, 미림의 조각보 순서예요. 각 노점에서 하나씩 고르면 **퇴계로 노점 · 조각보에 담은 간식** 도장이 찍혀요. 다음 노점은 지도에서 고를 수 있어요. DDP에서 출발해 달단추 수예점과 고양이로 가는 자동 안내도 그대로 이용할 수 있어요.
+
+| 노점 위치 선택 | 저장한 기념사진 |
+|---|---|
+| ![꼬치 어묵까지 남은 거리와 지도](snack-stops.jpg) | ![선물을 든 채 찍은 사진 세 장](snack-book.jpg) |
+
+| 촬영 위치 | 수정 전 | 수정 후 |
+|---|---|---|
+| DDP에서 359 m 지점 | ![가로등에 가려진 찹쌀떡 노점](snack-4-before.jpg) | ![낮은 꽃과 딸기 찹쌀떡 간판](snack-4.jpg) |
+| 찬미와의 기념사진 | ![렌즈 앞에 선 가로등 기둥](snack-0-before.jpg) | ![딸기 찹쌀떡을 들고 찍은 사진](snack-0.jpg) |
+| 미림과의 기념사진 | ![카메라 앞을 가린 나무](snack-1-before.jpg) | ![봄빛 조각보를 들고 미림과 찍은 사진](snack-1.jpg) |
+
+첫 줄은 [8bcb4b1](https://github.com/boinlee/Seoul-Walk/commit/8bcb4b1b0b524160511b21c8e344eb5aff10b007)과 수정본에서 게임 이동을 가속해 DDP로부터 359 m 지점에서 본 모습이에요. 아래 두 쌍은 기념사진 기능을 개발할 때 발견한 문제를 수정하기 전후예요. 터치 화면에서 직접 노점을 선택했고 이동은 게임의 따라 걷기를 이용했어요.
+
+[정재와 가래떡 꼬치 사진](snack-skewer.jpg) · [세로 화면의 봄빛 조각보](snack-tall.jpg)
+
 ## 고가길 세 컷
 
 [뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=railframes) · [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=railframesback) · [가게에 멈추지 않고 걷기](https://seoul-walk-pink.vercel.app/?street=railwalk)

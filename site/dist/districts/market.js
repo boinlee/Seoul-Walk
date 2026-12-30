@@ -1,3 +1,4 @@
+import {cartRecord} from './sindang.js';
 import {workRecord} from './railwork.js';
 import {glassStudio} from './glassstudio.js';
 import {openCounter} from './charmcase.js';
@@ -122,9 +123,9 @@ export function streetMarket(ctx,space,pause){
     ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
     space.portrait={stall,caption};
     const shopHost=stall.station||stall.hillside;
-    const item=stall.nightMarket||stall.letterStand||shopHost;
+    const item=stall.nightMarket||stall.letterStand||stall.streetCart||shopHost;
     const release=item&&souvenir(hero,item,choice);
-    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden||stall.ribbon||stall.letterStand||shopHost;
+    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden||stall.ribbon||stall.letterStand||stall.streetCart||shopHost;
     if(m){
       ctx.setLook(m.angle,0);hero.rotation.y=m.angle;
       space.lens=camera=>{
@@ -148,6 +149,17 @@ export function streetMarket(ctx,space,pause){
           // Tighten the framing on the souvenir as the user zooms in.
           const zoom=Math.max(0,ctx.state.zoom-1);
           camera.lookAt(m.x,short?2.29-1.62*zoom:m.book===3?2.032-1.593*zoom:2.59-1.785*zoom,m.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();return true
+        }
+        if(stall.streetCart){
+          const [u,v]=m.at(-.81,1.694);
+          hero.position.set(u,0,v);hero.visible=!ctx.state.hide;hero.userData.portraitPose(1,-1);
+          const seller=active.get(stall);
+          if(seller){seller.rotation.y=m.angle;seller.userData.portraitPose(1,-1)}
+          const radius=6.24,[x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle));
+          camera.position.set(x,Math.max(.37,1.77+radius*ctx.pitch()),z);
+          camera.fov=Math.min(102,Math.atan(Math.max(2.714,2.252/camera.aspect)/radius)*360/Math.PI);
+          camera.lookAt(stall.x,1.708-Math.max(0,ctx.state.zoom-1)*.73,stall.z);
+          camera.updateProjectionMatrix();camera.updateMatrixWorld();return true
         }
         if(stall.letterStand){
           // The two wares flank the merchant. Stand beside the chosen one.
@@ -256,8 +268,8 @@ export function streetMarket(ctx,space,pause){
       }else collect(item);
       const receipt=ctx.modal(item,'dialog',place);
       receipt.append(el('p',line),el('small',stall.ribbon?'머리에 달았어요. 메뉴의 내 리본 상자에서 바꿀 수 있어요.':fresh?'산책 수첩에 기념품을 담았어요.':'산책 수첩에 이미 담아 둔 기념품이에요.'));
-      if(stall.hillside||stall.station?.sea!==undefined||stall.station?.craft!==undefined){
-        const {stamp,total,count,next}=stall.hillside?shopRecord(stall.hillside.book,diary.collection):
+      if(stall.streetCart||stall.hillside||stall.station?.sea!==undefined||stall.station?.craft!==undefined){
+        const {stamp,total,count,next}=stall.streetCart?cartRecord(diary.collection):stall.hillside?shopRecord(stall.hillside.book,diary.collection):
           stall.station?.craft!==undefined?workRecord(diary.collection):seaRecord(diary.collection);
         if(!next)collect(stamp);
         receipt.append(el('p',stamp+'  '+count+' / '+total+(next?' · 다음 가게  '+next:' · 모두 모았어요!')))

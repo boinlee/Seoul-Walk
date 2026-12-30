@@ -6,7 +6,7 @@ import {seaBays} from './districts/seabays.js';
 import {allShops} from './districts/yongsanwalk.js';
 import {railShops} from './districts/littleline.js';
 import {bookStops} from './districts/wordmarket.js';
-import {needleShop} from './districts/sindang.js';
+import {cartPins,needleShop} from './districts/sindang.js';
 import {picnicVendors,iceShop} from './districts/sogang.js';
 import {inletVendors} from './districts/inletwalk.js';
 import {northStop} from './districts/northbank.js';
@@ -39,6 +39,7 @@ function vendor(rows,m,d,title,story){
   return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
 }
 const sites=[
+  ...cartPins,
   ...glassShops.map(b=>b.pin),
   ...charmShops.map(b=>b.pin),
   ...storyShops.map(s=>s.pin),

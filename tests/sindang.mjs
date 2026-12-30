@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {restoreRoute,connect,onward} from '../site/dist/courseplan.js';
 import {marketLayer,shopExit} from '../site/dist/districts/marketplots.js';
 import {decode,obstructed,segments,lineDistance,slice} from '../site/dist/districts/geography.js';
-import {cartGoods,needleShop,spoolCat,sewingRows,stitchStarts,sewingClear,pair} from '../site/dist/districts/sindang.js';
+import {cartPins,cartGoods,cartRecord,cartSight,snackStamp,needleShop,spoolCat,sewingRows,stitchStarts,sewingClear,pair} from '../site/dist/districts/sindang.js';
 import {wayStops} from '../site/dist/waystops.js';
 import {pinnedRibbon,fasten} from '../site/dist/ribbons.js';
 const load=k=>JSON.parse(readFileSync(new URL('../site/dist/assets/seoul/'+k+'.json',import.meta.url)));
@@ -32,7 +32,7 @@ assert.deepEqual(onward(data,...r.points.at(-1)).map(v=>v.id),['ribbonwalkback',
 assert.equal(restoreRoute(courses,{id:r.id,from:8}),null);
 assert.equal(restoreRoute([],{id:r.id,from:5}),null);
 assert(Math.abs(r.length-833.279)<.001);
-const names=[needleShop.title,spoolCat.name];
+const names=[needleShop.title,spoolCat.name,...cartPins.map(p=>p.title)];
 for(const path of [r,trunk,connect(courses,7,9)])assert.deepEqual(wayStops(path).map(q=>q.pin.title).filter(t=>names.includes(t)),names);
 assert.deepEqual(wayStops(s).map(q=>q.pin.title),[...names].reverse());
 for(const id of ['clothwalk','clothwalkback','bangsan','bangsanback']){
@@ -42,6 +42,22 @@ const goods=[[9976.11,2762.6],[10017.29,2756.31],[10427.86,2696.62]].map(([x,z])
 assert.deepEqual(goods.map(g=>g.dialog[0]),['조각보','찹쌀떡','꼬치 어묵']);
 assert.equal(cartGoods(10427.86,2696.62,0),undefined);
 assert.equal(cartGoods(10426,2696.62,1),undefined);
+for(const [i,pin] of cartPins.entries()){
+  assert.equal(cartGoods(pin.x,pin.z,1).dialog[0],pin.title);
+  assert.equal(cartSight(pin.x,pin.z),false);
+  const entry=wayStops(r).find(s=>s.pin.title===pin.title);
+  assert(entry.gap<4&&entry.gap>2);
+  assert.equal(cartRecord(goods.slice(0,i).map(g=>g.dialog[3][0])).next,pin.title)
+}
+for(const [x,z] of [[9976.5636,2768.4584],[10018.1491,2762.127]])assert(cartSight(x,z));
+for(let i=0;i<8;i++){
+  const found=goods.map((g,j)=>g.dialog[3+((i>>j)&1)][0]);
+  for(let n=0;n<=3;n++){
+    const record=cartRecord(found.slice(0,n).flatMap(item=>[item,item]));
+    assert.deepEqual(record,{stamp:snackStamp,total:3,count:n,next:cartPins[n]?.title})
+  }
+}
+assert.equal(cartRecord(goods[1].dialog.slice(3).map(row=>row[0])).count,1);
 let n=0;
 for(const seg of segments(r.points)){
   const area=slice(all,Math.min(seg.x,seg.x+seg.dx)-2,Math.min(seg.z,seg.z+seg.dz)-2,seg.l+4);

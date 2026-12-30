@@ -75,3 +75,22 @@ export function cartGoods(x,z,n){
   const i=specials.findIndex(([a,b])=>Math.hypot(x-a,z-b)<.07);
   if(i>=0)return {i,kind:46+i,color:specials[i][2],dialog:specials[i][3]}
 }
+
+// These three stalls have fixed pitches on the north pavement. Keep tour
+// pins independent of the streamed models and of other flower carts.
+export const snackStamp='퇴계로 노점 · 조각보에 담은 간식';
+export const cartPins=specials.map(([x,z,,[title,who]],i)=>({
+  x,z,title,range:3.41,maxGap:4.2,
+  story:who+'와 '+['비단 조각을 이은 보자기 고르기','딸기와 쑥 찹쌀떡 맛보기','어묵과 가래떡 꼬치 들고 사진 찍기'][i]
+}));
+export function cartRecord(collection){
+  const missing=specials.filter(([,,,dialog])=>!dialog.slice(3).some(([item])=>collection.includes(item)));
+  return {stamp:snackStamp,total:specials.length,count:specials.length-missing.length,next:missing[0]?.[3][0]}
+}
+
+// Street sampling pairs two of the carts with furniture on the opposite
+// curb. Leave room for the portrait lens without moving either stall.
+export function cartSight(x,z){
+  return z>2760&&z<2770&&x>9975&&x<10020&&
+    (Math.hypot(x-9976.56,z-2768.46)<.08||Math.hypot(x-10018.15,z-2762.13)<.08)
+}

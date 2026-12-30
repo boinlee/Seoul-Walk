@@ -1,3 +1,4 @@
+import {cartGift} from './cartportrait.js';
 import {railGift} from './railart.js';
 import {glassModel} from './glassmodel.js';
 import {heldPlush} from './plush.js';
@@ -18,6 +19,7 @@ export function souvenir(hero,market,choice){
     toy.position.set(.386,.59,.264);toy.scale.setScalar(.149);prop.add(toy)
   }else if(market.styles)heldPlush(prop,market.styles[choice]);
   else if(market.scene!==undefined)boriGift(k,market,second);
+  else if(market.cart!==undefined)cartGift(k,market.cart,second);
   else if(market.craft!==undefined)railGift(k,market.craft,second);
   else if(market.sea!==undefined)seaGift(k,market.sea,second);
   else if(market.book!==undefined)hillGift(k,market,second);
