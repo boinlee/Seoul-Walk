@@ -762,3 +762,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/ringfair.mjs`로 길 중앙과 양옆, 표지 기둥과 부스의 여유 공간, 외벽, 고리 판정과 수첩 저장 실패 시 복구를 검사한다. `node tests/waystops.mjs`는 동네 간 90방향, 지역 산책 134방향에서 경유지 181곳과 분기점 215개를 확인한다.
 - 로컬 서버가 8945 포트에서 실행 중일 때 `WALK=campuswalk PC=1 node tests/ringfair.cjs`와 `WALK=campuswalkback NIGHT=1 node tests/ringfair.cjs`로 지도에서 경유지를 고른다. 따라 걷기로 부스에 도착한 뒤 실패, 명중, 중복, 재접속, 사진과 수첩을 확인한다. WALK를 생략하면 부스 앞에서 시작한다.
 - `CAMPUS=1 RAIN=1 HOUR=22 PROFILE=1 node tests/majo-roam.cjs`는 조이스틱으로 이동한다. `CAMPUS=1 PC=1 REVERSE=1 node tests/majo-roam.cjs`는 마우스와 W 키로 반대 방향을 걷는다. 지도에서 현재 좌표를 읽어 보행 방향을 잡고 게임 안의 달리기를 사용한다.
+
+### 홍대에서 잠실까지 거리 확인
+
+- `tests/city-length.cjs`는 지도에 저장된 홍대, 광화문, 청계천, 을지로, 성수, 잠실 사이의 다섯 구간을 합산한다. 구간 번호는 테스트에서 지정하고 지도에 표시되는 거리와 비교한다. 측량값이 바뀌어도 브라우저 검사마다 이전 거리 문자열을 따로 수정할 필요가 없다.
+- `node tests/through.cjs`는 양방향 경로 미리보기, 실제 입력, 재접속과 안내 종료를 확인한다. `node tests/local-pass.cjs`는 첫 구간에서 단거리 보행을 검사한다. `OFFLINE=1`은 이웃 경로 파일만 불러올 수 없는 상황을 재현한다.
+- `node tests/across-seoul.cjs`는 출발할 때 조이스틱을 움직인 뒤 달리기와 따라 걷기를 켜고, 다섯 구간의 도장 순서와 최종 수첩의 방향·거리까지 검사한다. 화면과 성능 표본은 `SHOTS`로 지정한 폴더에 쌓인다. `REVERSE=1`로 잠실에서 시작할 수 있다.

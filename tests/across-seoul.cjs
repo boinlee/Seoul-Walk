@@ -1,5 +1,6 @@
 /* Touch input then follow across all five legs. No changes to the game,
    player coordinates, clock or animation frame scheduling. */
+const {checkPreview,legs,distance}=require('./city-length.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/seoul-across';
@@ -17,7 +18,7 @@ fs.mkdirSync(dir,{recursive:true});
  try{
    await p.goto(url+'?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:65000});
    await p.locator('.starts button').nth(back?9:7).tap();await p.selectOption('.destination',back?'7':'9');
-   await shot('plan');assert.match(await p.locator('.depart').innerText(),/23\.67 km/);
+   await shot('plan');await checkPreview(p);
    await tap('.depart');await p.waitForSelector('#trail');
    if(weather){
      const snow=weather==='snow';assert(snow||weather==='rain');
@@ -29,7 +30,7 @@ fs.mkdirSync(dir,{recursive:true});
    const drag=(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x,y,id:0}]:[]});
    await drag('touchStart',y);await drag('touchMove',y-42);await p.waitForTimeout(940);await shot('joystick');await drag('touchEnd');
    await tap('#runBtn');await tap('#trail');
-   const start=Date.now(),stamps=['7-1','1-2','2-5','5-8','8-9'];
+   const start=Date.now(),stamps=legs.slice();
    if(back)stamps.reverse();
    await p.evaluate(()=>{
      let prev;window.acrossFrames=[];
@@ -57,7 +58,7 @@ fs.mkdirSync(dir,{recursive:true});
      assert(stuck<4,'no movement for 13 seconds');assert.deepEqual(errors,[])
    }
    assert(finished);await p.waitForSelector('#trail',{state:'hidden'});await shot('arrival');
-   const d=await state();assert.deepEqual(d.realCourses,stamps);assert(d.collection.some(q=>q.includes(back?'잠실 → 홍대':'홍대 → 잠실')));
-   assert.deepEqual(errors,[]);console.log('PASS',url,'23.67 km in',Math.round((Date.now()-start)/1000),'s')
+   const d=await state();assert.deepEqual(d.realCourses,stamps);assert(d.collection.includes((back?'잠실 → 홍대':'홍대 → 잠실')+' · '+distance));
+   assert.deepEqual(errors,[]);console.log('PASS',url,distance,'in',Math.round((Date.now()-start)/1000),'s')
  }catch(e){await shot('error').catch(()=>{});console.error(errors);throw e}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

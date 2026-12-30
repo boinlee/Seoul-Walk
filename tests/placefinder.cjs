@@ -1,4 +1,5 @@
 // Search, dismiss, and start through the same atlas controls used on phones.
+const {checkPreview}=require('./city-length.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const dir=process.env.SHOTS||'/tmp/atlas-search',url=process.env.BASE_URL||'http://127.0.0.1:8945/';
@@ -37,7 +38,7 @@ fs.mkdirSync(dir,{recursive:true});
    await query('ㅂㄱㄹ ㅁㄷ');assert.match(await first.innerText(),/행당 별고리 마당/);await shot('ring-search');
    await query('홍대에서 잠실까지');await shot('pair');await tap('.pairPreview');
    assert.equal(await p.locator('.destination').inputValue(),'9');
-   assert.match(await p.locator('.depart').innerText(),/23\.68 km/);
+   await checkPreview(p);
    assert.equal(await p.locator('.wayStops option').count(),121);await shot('preview');
    await press('장소 찾기');await query('잠실 홍대');await tap('.pairPreview');
    assert.equal(await p.locator('.destination').inputValue(),'7');

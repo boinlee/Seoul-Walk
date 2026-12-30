@@ -1,5 +1,6 @@
 /* Enter from Hongdae with the joystick, then follow the route. No changes to the game,
    player coordinates, clock or animation frame scheduling. */
+const {checkPreview,legs}=require('./city-length.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/seoul-local-pass';
@@ -17,13 +18,13 @@ fs.mkdirSync(dir,{recursive:true});
    if(process.env.OFFLINE)await p.route('**/promenades.json',r=>{misses++;return r.abort()});
    await p.goto(url+'?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:65000});
    await p.locator('.starts button').nth(7).tap();await p.selectOption('.destination','9');
-   await shot('plan');assert.match(await p.locator('.depart').innerText(),/23\.67 km/);
+   await shot('plan');await checkPreview(p);
    await tap('.depart');await p.waitForSelector('#trail');
    const r=await p.locator('#joystick').boundingBox(),x=r.x+r.width/2,y=r.y+r.height/2;
    const drag=(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x,y,id:0}]:[]});
    await drag('touchStart',y);await drag('touchMove',y-42);await p.waitForTimeout(940);await shot('joystick');await drag('touchEnd');
    await tap('#runBtn');await tap('#trail');
-   const start=Date.now(),stamps=['7-1','1-2','2-5','5-8','8-9'];
+   const start=Date.now(),stamps=legs.slice();
    await p.evaluate(()=>{
      let prev;window.acrossFrames=[];
      const sample=t=>{if(prev)window.acrossFrames.push(t-prev);prev=t;requestAnimationFrame(sample)};
