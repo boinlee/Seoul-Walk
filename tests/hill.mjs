@@ -29,7 +29,7 @@ for(const [walk,other] of [[prev,a],[a,next],[trail('saemunanback',1),b],[b,trai
 const joined=prev.points.slice(0,-1).concat(a.points.slice(0,-1),next.points);
 assert.deepEqual(joined,complete.points.slice(-joined.length));
 const pins=wayStops(a);
-assert.deepEqual(pins.map(s=>s.pin.title),['옷장길의 실타래','배꽃 리본 가게','담장 위의 나비','지붕 위의 초승달','북아현의 선물','북아현 팝업북','북아현 그림방','충정로 고양이 열기구','충정로 필름상회','서대문역 회전목마']);
+assert.deepEqual(pins.map(s=>s.pin.title),['옷장길의 실타래','배꽃 리본 가게','담장 위의 나비','지붕 위의 초승달','북아현의 선물','북아현 팝업북','북아현 그림방','북아현 달토끼','고갯길 단풍여우','경기대 구름고래','충정로 고양이 열기구','충정로 필름상회','서대문역 회전목마']);
 assert.deepEqual(pins.map(s=>s.pin.title).reverse(),wayStops(b).map(s=>s.pin.title));
 const blocks=['3-3','4-3','4-2','5-3','5-2'].flatMap(id=>[...decode(read(id)),...marketLayer(id)]);
 const walls=new Map();

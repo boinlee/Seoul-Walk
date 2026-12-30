@@ -1,3 +1,5 @@
+import {skyLamps,lampRoute,lampTitle,lampStops,lampStamp} from './districts/lanternpath.js';
+import {lampPhoto} from './districts/lanternphoto.js';
 import {frameRoute,frameStops,frameTitle} from './districts/railwork.js';
 import {sangwonCue} from './districts/sangwon.js';
 import {playPaper} from './districts/majophoto.js';
@@ -117,7 +119,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const tramWindow=()=>upcomingStops(route,step).find(s=>s.pin.title===tramDesk.name);
   if(onTramWalk(route?.id)&&!saved?.id)stop=tramWindow();
   // Opt-in only. An ordinary Bukchon walk keeps its single chosen stop.
-  let tour=frameRoute(route?.id)&&saved?.framesTour!==false?frameStops:
+  let tour=lampRoute(route?.id)&&saved?.lampTour!==false?lampStops:
+    frameRoute(route?.id)&&saved?.framesTour!==false?frameStops:
     route?.id==='0-4'&&saved?.pottery?craftStops:guidedMail(route?.id)&&saved?.mailTour!==false?mailStops:guidedFilm(route?.id)&&saved?.filmTour!==false?filmStops:
     route?.id==='wordwalk'&&saved?.wordTour!==false?wordStops:
     route?.id==='ribbonwalk'&&saved?.ribbonTour!==false?ribbonStops:
@@ -128,7 +131,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const nextTourStop=()=>upcomingStops(route,step).find(s=>tour.includes(s.pin.title)&&!visitedStops.has(s.pin.title));
   if(tour&&!stop)stop=nextTourStop();
   space.tourCount=()=>tour===glassStops||tour===charmStops||tour===storyStops||tour===wordStops||tour===ribbonStops||tour===threadStops?tour.length:tour===wildStops?upcomingStops(paused?.route||route).filter(s=>wildStops.includes(s.pin.title)).length:3;
-  space.tourName=()=>tour===frameStops?frameTitle:tour===glassStops?glassTitle:tour===charmStops?charmTitle:tour===storyStops?bookTitle:tour===wordStops?'해치의 낱말길':tour===ribbonStops?'퇴계로 수예길':tour===threadStops?'고양이의 실타래':tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
+  space.tourName=()=>tour===lampStops?lampTitle:tour===frameStops?frameTitle:tour===glassStops?glassTitle:tour===charmStops?charmTitle:tour===storyStops?bookTitle:tour===wordStops?'해치의 낱말길':tour===ribbonStops?'퇴계로 수예길':tour===threadStops?'고양이의 실타래':tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
   space.chooseStop=selection=>{
     tour=null;
     stop=selection;last=-1;refresh(ctx.now());remember()
@@ -253,6 +256,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(guidedThread(trip.id)){tour=threadStops;stop=nextTourStop()}
     if(guidedWild(trip.id)){tour=wildStops;stop=nextTourStop()}
     if(guidedFilm(trip.id)){tour=filmStops;stop=nextTourStop()}
+    if(lampRoute(trip.id)){tour=lampStops;stop=nextTourStop()}
     if(frameRoute(trip.id)){tour=frameStops;stop=nextTourStop()}
     if(guidedMail(trip.id)){tour=mailStops;stop=nextTourStop()}
     last=record=-1;auto=false;stall=0;rerouted=false;hud.hidden=false;
@@ -318,6 +322,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       threadTour:guidedThread((paused?.route||route)?.id)?tour===threadStops:undefined,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
+      lampTour:lampRoute((paused?.route||route)?.id)?tour===lampStops:undefined,
       framesTour:frameRoute((paused?.route||route)?.id)?tour===frameStops:undefined,
       pottery:tour===craftStops||undefined,mailTour:guidedMail((paused?.route||route)?.id)?tour===mailStops:undefined,
       stopName:stop?.pin.title,visitedStops:route&&!route.bike&&visitedStops.size?[...visitedStops]:undefined};
@@ -651,7 +656,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(away>26)stopShow();
       else concert.volume=.67*Math.min(1,(26-away)/11)
     }
-    if(fresh&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
+    if(fresh&&!skyLamps.includes(scene)&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
     space.subject=view===stampGarden?gardenFrame:view?.span?view:null;
     if(scene?.train&&ctx.state.photo&&!space.windowRide){
@@ -706,6 +711,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(creekScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();creekPhoto(ctx,space,scene,remember)}};
     if(scene?.paper)space.viewpoint={label:scene.button,open:()=>{pause();openPrint(ctx,space,scene,remember)}};
     if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
+    if(skyLamps.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();lampPhoto(ctx,space,scene,remember)}};
     if(threadWalk.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();threadPortrait(ctx,space,scene,remember)}};
     if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
     if(scene===stage)space.viewpoint={label:stage.button,open:()=>{pause();playPaper(ctx,space,remember)}};
@@ -905,6 +911,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if((view.wind||view.egret)&&riverViews.every(c=>visited.includes(c.name)))collect('중랑천 두 다리 · 백로와 바람개비 도장');
       if((view.otters||view.flotilla)&&riverScenes.every(v=>visited.includes(v.name)))collect('잠실대교 · 한강 물빛 사진 도장');
       if(garlands.includes(view)&&garlands.every(v=>visited.includes(v.name)))collect('을지로에서 동대문까지 · 세 골목 사진 도장');
+      if(skyLamps.includes(view)){
+        if(lampStops.every(n=>visited.includes(n)))collect(lampStamp);
+        return view.name+' · '+(space.lampCaption?.()||view.view)
+      }
       if(threadWalk.includes(view)&&threadWalk.every(e=>visited.includes(e.name)))collect(threadStamp);
       if(hillScenes.includes(view)&&hillScenes.every(e=>visited.includes(e.name)))collect(hillStamp);
       if(view===bakery&&ticketIndex(diary.breadOrder))return view.name+' · '+flavours[diary.breadOrder][0];

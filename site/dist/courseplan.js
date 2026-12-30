@@ -1,3 +1,4 @@
+import {lampWalk,lampRoute} from './districts/lanternpath.js';
 import {fromTheatre,stage} from './districts/majopath.js';
 import {foxGate,foxWalk} from './districts/foxpath.js';
 import {glassWalk,onGlassWalk} from './districts/glasswalk.js';
@@ -16,7 +17,7 @@ import {guidedFilm,filmWalk,westGate,eastGate} from './districts/filmwalk.js';
 import {lakeTrail} from './districts/ilgam-data.js';
 import {mailWalk,ttukseom,bridge,stampGarden} from './districts/airmail.js';
 import {creekWalk,plazaGate} from './districts/creekpath.js';
-import {nextTrails} from './districts/hillpath.js';
+import {nextTrails,hillScenes} from './districts/hillpath.js';
 import {wausanWalk} from './districts/wausan.js';
 import {hillWalk} from './districts/hillpath.js';
 import {eastLinks,eastLink} from './districts/eastlinks.js';
@@ -122,6 +123,7 @@ export function restoreRoute(courses,saved){
   if(saved.from===7&&/^wausan(back)?$/.test(saved.id))return wausanWalk(courses,saved.id,unpack);
   if(/^(wildwalk|wildnorth|wildsouth|pildong)(back)?$/.test(saved.id))return wildWalk(courses,saved.id,saved.from,unpack);
   if(guidedFilm(saved.id))return filmWalk(courses,saved.id,saved.from,unpack);
+  if(saved.from===7&&lampRoute(saved.id))return lampWalk(courses,saved.id,unpack);
   if(saved.from===7&&/^(hillwalk|threadwalk)(back)?$/.test(saved.id))return hillWalk(courses,saved.id,unpack);
   if(saved.from===7&&['sinchon','sinchonback'].includes(saved.id))return sinchonWalk(courses,saved.id);
   if(saved.from===7&&['yeonnam','yeonnamback'].includes(saved.id))return yeonWalk(saved.id==='yeonnamback');
@@ -195,7 +197,8 @@ export function onward(data,x,z){
   if(near(foot)){link(3,'wildwalk','wildnorth');link(5,'pildongback')}
   if(near(fork))link(3,'wildsouth','wildnorthback');
   if(from===3)link(3,'wildwalkback','wildsouthback');
-  if(near(westGate))link(7,'cinemawalk');
+  if(near(hillScenes[0].spot))link(7,'lanternwalk');
+  if(near(westGate))link(7,'cinemawalk','lanternwalkback');
   if(near(eastGate))link(1,'donuimun','tramwalk','cinemawalkback');
   // The shop door is 1.23 m from the walk's projected endpoint. Prefilter
   // by the door, then apply the exact same start-radius check as all walks.

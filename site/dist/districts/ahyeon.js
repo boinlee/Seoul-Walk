@@ -1,3 +1,4 @@
+import {lanternShops,lanternFront} from './lanternshops.js';
 // A student shopping street gives way to a residential hill and an art lane.
 // These little houses are game scenery in gaps, never replacements for OSM.
 import {face,ink,iron,brass,cream,wood,planter,blade,storefront,display,strand} from './streets.js';
@@ -96,19 +97,19 @@ function art(p,w,i){
 export function westFrontage(k,f){
   const {x,z,angle,width:w,depth:d,index:i,metres:m}=f.booth,p=face(k,x,z,angle);
   const ewha=m<2730,residential=m>=2730&&m<3500;
-  const host=hosts.get(m);
+  const host=hosts.get(m),lamp=!residential&&!ewha&&lanternShops.get(x);
   mountThread(k,f);
   if(residential&&i%4!==1){
     home(p,w,d,f.h,i);
     k.pool(x,z,angle,5.1,6.24,0xffba63);
     return
   }
-  if(!host&&!residential&&i%7===1){
+  if(!host&&!lamp&&!residential&&i%7===1){
     salon(p,w,i,ewha);k.pool(x,z,angle,6.92,7,0xff6a80)
   }else{
     const themes=ewha?[6,3,7,8,10,5,6,4,9,7,8,11,3]:residential?[8,4,3,10,5]:[9,0,11,5,8,4,10,3,1,7,6,2,4];
-    const n=host?host[0]:themes[(i+Math.floor(i/14))%themes.length];
-    const stock=westShop(x,z,n);
+    const n=lamp?lamp.n:host?host[0]:themes[(i+Math.floor(i/14))%themes.length];
+    const stock=lamp||westShop(x,z,n);
     if(host){
       stock.name=host[2];stock.blade=ewha?'리본':'그림';stock.ribbon=ewha;
       stock.caption=ewha?'배꽃 리본':'그림 엽서';
@@ -121,8 +122,9 @@ export function westFrontage(k,f){
       }
     }
     shop(k,x,z,angle,w,n,7,i%4!==0||!!host,stock);
-    if(!ewha&&!residential&&i%3)art(p,w,i)
+    if(lamp)lanternFront(k,p,angle,w,lamp,d);
+    else if(!ewha&&!residential&&i%3)art(p,w,i)
   }
-  if(!host&&i%3!==0)strand(k,p.point(-w*.48,4.326,.717),p.point(w*.48,4.326,.717),.481,10,
+  if(!host&&!lamp&&i%3!==0)strand(k,p.point(-w*.48,4.326,.717),p.point(w*.48,4.326,.717),.481,10,
     ewha?[0xff95be,cream,0xf6ad59]:[0x82efe0,0xffad5d,cream],.063)
 }

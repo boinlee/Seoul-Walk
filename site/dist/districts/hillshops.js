@@ -1,3 +1,4 @@
+import {lanternFront} from './lanternshops.js';
 import {hillFronts} from './hillfronts.js';
 import {face,brass,cream,ink,wood,strand} from './streets.js';
 import {shop} from './streetlife.js';
@@ -17,9 +18,14 @@ const stock=[
 ];
 const choices=[[0,2,5,4,8,6,1,3,7],[5,3,9,1,0,2,6,4,7],[4,7,1,3,10,2,6,9,5],[1,11,10,4,6,2,3,8,9]];
 const next=[0,0,0,0];
+const whaleShops=new Map([
+  [5302.1,['아침물결 문구',5]],[5334.8,['고래빛 과자점',3]],[5343,['구름의 서재',4]],
+  [5368.6,['바닷바람 사진관',10]],[5393.7,['물보라 꽃집',8]]
+].map(([x,[name,n]],j)=>[x,{name,n,j,i:2,customSign:true}]));
 export const hillWalls=new Map(hillFronts.map(([id,x,z,count,zone])=>{
-  const goods=Array.from({length:count},()=>{
+  const goods=Array.from({length:count},(_,goodsIndex)=>{
     const seed=next[zone]++,i=choices[zone][seed%9],[item,blade,caption,n]=stock[i];
+    if(!goodsIndex&&whaleShops.has(x))return {item,blade,caption,seed,...whaleShops.get(x)};
     return {name:words[zone][seed%20]+' '+blade,item,blade,caption,seed,n}
   });
   return [[id,x,z].join(':'),{goods,zone}]
@@ -85,6 +91,7 @@ export function hillShop(k,f,s,angle,owns,occupied){
     if(!owns(x,z))continue;
     const p=face(k,x,z,angle),n=info.seed;
     shop(k,x,z,angle,w,info.n??((n*5+zone)%12),zone===3?5:7,f.h>5.56&&n%5!==1,info);
+    if(info.customSign)lanternFront(k,p,angle,w,info);
     occupied.push([x,z]);
     if(f.h<6.46)continue;
     if(zone!==3)atelier(k,p,w,zone,n);

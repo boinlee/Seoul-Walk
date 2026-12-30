@@ -1,3 +1,4 @@
+import {lanternArt} from './lanternart.js';
 import {workClear} from './railwork.js';
 import {foxGarden,stationArch} from './foxgarden.js';
 import {plushCounter} from './charmfront.js';
@@ -249,6 +250,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<3120&&X+width>2060&&Z<3990&&Z+width>3530)wausanArt(k,owns);
   if(X<2482&&X+width>2457&&Z<3711&&Z+width>3679)railGarden(k,owns,occupied);
   if(X<5560&&X+width>4780)hillArt(k,owns);
+  if(X<5460&&X+width>4930&&Z<3060&&Z+width>2790)lanternArt(k,owns);
   pageDisplays(k,owns);clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   if(X<2435&&X+width>1950&&Z<6325&&Z+width>5440)paperLights(k,owns);
   if(X<2036&&X+width>2020&&Z<6320&&Z+width>6304)riverShop(k,owns,occupied);

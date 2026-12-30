@@ -738,3 +738,12 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ### 진행 방향에 맞는 기념품 안내
 
 `districts/shoprecord.js`는 같은 가게의 두 선물을 한 번으로 세고, 아직 모으지 않은 가게 중 현재 산책 방향으로 가장 가까운 곳을 찾는다. 해당하는 가게가 앞에 없을 때는 수첩 순서로 하나를 골라 **남은 가게**로 표시한다. 지도의 선택과 길 안내는 바꾸지 않는다. `node tests/shoprecord.mjs`로 기념품 모음 7개의 방향, 이동 지점, 수집 상태를 조합한 600가지 경우를 검사한다.
+
+### 북아현 팝업북에서 충정로까지 걸으며 등불 내리기
+
+- `districts/lanternpath.js`는 기존 7 → 1 경로에서 팝업북의 보행선 투영점과 영화제 입구 사이 841.95 m를 잘라 쓴다. 원래 보행점 배열과 장거리 산책 저장 인덱스는 바꾸지 않는다. 북아현로14길과 경기대로9길의 도로는 지도 자료를 따르며, 동물 등불과 가게 29곳의 이름과 상품은 게임용으로 만들었다.
+- Blender 4.5의 `bpy` 환경에서 `python blender/lanterns.py`를 실행하면 원본 장면과 `site/dist/assets/lanterns.glb`를 함께 만든다. 한지와 살대의 명암은 정점 색으로 굽는다. 등불이 있는 구역에서 처음 한 번 불러오며, 구역을 비울 때 공용 메시를 분리한다. 등불을 내릴 때도 저장되는 보행 좌표는 바꾸지 않는다.
+- `node tests/lanterns.mjs`는 두 끝점, 세 경유지, 길 중앙과 양옆 25,368개 지점, 촬영 카메라 위치 801곳, 모델의 색과 높이, 사진 분류를 검사한다. `node tests/waystops.mjs`는 열 동네 사이 90개 방향과 지역 산책 134개, 들를 곳 180곳, 분기점 214곳을 검사한다.
+- `node tests/hill-joins.cjs`로 인접 코스와 재접속을 확인한다. `PC=1 node tests/lanterns.cjs`와 `REVERSE=1 NIGHT=1 node tests/lanterns.cjs`는 게임의 따라 걷기로 세 정거장을 방문하고, 수첩과 앨범을 다시 열어 엽서 세 가지의 다운로드와 앨범 저장을 확인한다.
+- `LAMPS=1 HOUR=22 RAIN=1 PROFILE=1 node tests/majo-roam.cjs`는 Chromium에서 조이스틱으로, `LAMPS=1 REVERSE=1 PC=1 node tests/majo-roam.cjs`는 키보드와 마우스로 24개 구간을 걷는다. 좌표를 쓰거나 시간 계산을 바꾸지 않는다. 성능 기록은 이동 중 브라우저의 애니메이션 프레임 간격과 JS 힙에 한정된다.
+- [비교 화면](../shots/seoul/README.md#북아현-별동물-등불길)은 `hillwalk`에서 18시 02분에 1,265, 1,395, 1,436 m, `hillwalkback`에서 20시 11분에 715 m를 걸은 자리다. 이 비교 촬영만 화면당 이동 계산 횟수를 늘렸다.

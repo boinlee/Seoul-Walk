@@ -154,7 +154,7 @@ export async function createSeoul(ctx,points,origin,saved){
   function build(q,front){
     if(front){
       const k=makeKit(new T.Group(),w.models,w.cache,navigator.maxTouchPoints||ctx.state.quality==='low'?320:512,true);
-      k.climate=ctx.climate;k.stalls=[];k.awnings=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
+      k.viewer=pos;k.climate=ctx.climate;k.stalls=[];k.awnings=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
       furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points,transit(q.x,q.z,lot));
       k.finish();k.green=[];
       k.group.traverse(o=>{if(o.material?.userData?.foliage!==undefined)k.green.push(o.material)});

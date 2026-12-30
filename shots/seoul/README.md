@@ -4,6 +4,27 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 북아현 별동물 등불길
+
+[북아현 팝업북에서 출발](https://seoul-walk-pink.vercel.app/?street=lanternwalk) · [충정로에서 출발](https://seoul-walk-pink.vercel.app/?street=lanternwalkback)
+
+화면 위의 **따라 걷기**를 누르면 등불마다 한 번씩 멈춰요. **등불 내리기**를 누르고 **하늘로 올리기**와 **곁으로 내리기**로 구도를 바꿔 보세요. 사진을 찍은 뒤 **앨범에 담기**를 눌러야 여행 앨범에서 엽서에 넣을 원본을 고를 수 있어요.
+
+| 기존 골목 | 등불과 새 가게 |
+|---|---|
+| ![북아현로14길](hill-lights-0-old.jpg) | [![달토끼와 떡방](hill-lights-0.jpg)](https://seoul-walk-pink.vercel.app/?street=moonrabbit) |
+| ![고개를 돌아서](hill-lights-3-old.jpg) | [![단풍여우와 기타 가게](hill-lights-3.jpg)](https://seoul-walk-pink.vercel.app/?street=maplefox) |
+| ![갈림길](hill-lights-4-old.jpg) | ![경기대로9길을 가리키는 등불 표지](hill-lights-4.jpg) |
+| ![서대문에서 온 밤길](hill-lights-6-old.jpg) | [![구름고래와 바닷바람 사진관](hill-lights-6.jpg)](https://seoul-walk-pink.vercel.app/?street=cloudlamp) |
+
+위 비교는 이전 공개판 `85c50c3`과 같은 좌표와 시선에서 촬영했어요. 비교할 때는 따라 걷기의 이동 계산을 가속했어요. 별도로 코스 양방향을 터치 조이스틱과 키보드로 직접 걸었어요.
+
+![눈 오는 날 여우와 기념사진](hill-lights-fox.jpg)
+
+| 노을 무렵에 만든 살구빛 엽서 | 눈 내리는 밤에 만든 남빛 엽서 |
+|---|---|
+| ![살구빛](hill-lights-peach.jpg) | ![남빛](hill-lights-indigo.jpg) |
+
 ## 퇴계로의 세 노점
 
 [신당에서 DDP로 걷기](https://seoul-walk-pink.vercel.app/?street=ribbonwalkback) · [DDP에서 신당으로 걷기](https://seoul-walk-pink.vercel.app/?street=ribbonwalk)

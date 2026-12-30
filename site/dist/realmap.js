@@ -1,3 +1,4 @@
+import {lampStarts,lampRoute,lampTitle} from './districts/lanternpath.js';
 import {railWork,frameStarts,frameRoute,frameTitle} from './districts/railwork.js';
 import {restoreSangwon} from './districts/sangwon.js';
 import {stageStart,majoStarts} from './districts/majopath.js';
@@ -92,7 +93,7 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
 ],7:[
   ...dockStarts(7),...wausanStarts,
   ...companionStarts,
-  ...charmShops.map(b=>b.start),fairStart,flowerStart,...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...filmStarts[0],...muralStarts,
+  ...charmShops.map(b=>b.start),fairStart,flowerStart,...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...lampStarts,...filmStarts[0],...muralStarts,
   ['sangsu','상수 음반 골목',2317.82,4688.22,-1.617,.011],
   ['dokmak','독막로 찻집 거리',2713.8,4856.75,2.774,.018],
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],
@@ -538,7 +539,7 @@ export function realAtlas(ctx){
             // The river crossing and the lake walk share their endpoints
             // with the city course. Show which way each one goes.
             const via=next.grove&&/^(yeonmu|ilgam|hanwalk|eastramble)(back)?$/.test(next.id);
-            const label=frameRoute(next.id)?frameTitle+' → '+next.title:via?next.grove.labels.slice(1).join(' → '):(next.title||names[next.to])+' 방면';
+            const label=lampRoute(next.id)?lampTitle+' → '+next.title:frameRoute(next.id)?frameTitle+' → '+next.title:via?next.grove.labels.slice(1).join(' → '):(next.title||names[next.to])+' 방면';
             btn(label+'\n'+metres(next.length),()=>{
               if(active.continueOn(next))ctx.close();
               else ctx.toast('출발 지점에서만 길을 이을 수 있어요.')

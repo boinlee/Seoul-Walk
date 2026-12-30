@@ -6,7 +6,7 @@ const dir=process.env.SHOTS||'/tmp/majo-roam',url=process.env.BASE_URL||'http://
 fs.mkdirSync(dir,{recursive:true});
 (async()=>{
   const browser=await chromium.launch({args:['--no-sandbox','--enable-precise-memory-info','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
-  const rail=!!process.env.RAIL,post=!!process.env.POST,river=!!process.env.REEDS||post||rail,pc=!!process.env.PC,hit=pc?'click':'tap',width=pc?1280:844,height=pc?720:390;
+  const lamps=!!process.env.LAMPS,rail=!!process.env.RAIL,post=!!process.env.POST,river=!!process.env.REEDS||post||rail||lamps,pc=!!process.env.PC,hit=pc?'click':'tap',width=pc?1280:844,height=pc?720:390;
   const p=await browser.newPage({viewport:{width,height},hasTouch:!pc,isMobile:!pc,deviceScaleFactor:pc?1:1.5});
   p.setDefaultTimeout(21000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -18,8 +18,8 @@ fs.mkdirSync(dir,{recursive:true});
     const {stage}=await import('../site/dist/districts/majopath.js');
     const {restoreRoute}=await import('../site/dist/courseplan.js');
     const {courses}=JSON.parse(fs.readFileSync(__dirname+'/../site/dist/assets/seoul/courses.json'));
-    const route=river?(rail?'railwalk':post?'postwalk':'reedwalk')+(process.env.REVERSE?'back':''):'haengwalk';
-    const {points}=restoreRoute(courses,{from:river?8:5,id:route});
+    const route=river?(lamps?'lanternwalk':rail?'railwalk':post?'postwalk':'reedwalk')+(process.env.REVERSE?'back':''):'haengwalk';
+    const {points}=restoreRoute(courses,{from:lamps?7:river?8:5,id:route});
     const cdp=await p.context().newCDPSession(p);
     const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x==null?[]:[{x,y,id:0,radiusX:2,radiusY:2}]});
     await p.goto(url+'?street='+(river?route:'paperstage'));await ready();await p.waitForSelector('#osmCredit');
@@ -99,7 +99,7 @@ fs.mkdirSync(dir,{recursive:true});
     }
     if(river){
       if(process.env.PROFILE)console.log('PROFILE',JSON.stringify(await p.evaluate(()=>window.walkStats())));
-      assert(rail?covered>897&&covered<948:post?covered>402&&covered<450:covered>372&&covered<425);
+      assert(lamps?covered>836&&covered<872:rail?covered>897&&covered<948:post?covered>402&&covered<450:covered>372&&covered<425);
       assert.deepEqual(errors,[]);
       console.log('PASS',url,route,pc?'W + mouse':'touch only',covered.toFixed(1),'m');
       return

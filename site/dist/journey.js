@@ -1,3 +1,5 @@
+import {showLampPrint} from './districts/lanternprint.js';
+import {skyLamps,lampTitle} from './districts/lanternpath.js';
 import {showRailPrint} from './districts/trainprint.js';
 import {papers,postmark,validPaper,ownedPapers} from './districts/cloudstamps.js';
 import {glassParts,assembled,glassTitle} from './districts/glasswalk.js';
@@ -215,7 +217,9 @@ export function makeDiary({modal,showGlobe,toast,close,go,showMap,capture}){
     try{
       const photos=await albumPrints();
       if(!grid.isConnected)return;
-      showRailPrint({modal,el,btn,addPrint,toast,album},photos,b,grid);
+      const tools={modal,el,btn,addPrint,toast,album};
+      showLampPrint(tools,photos,b,grid);
+      showRailPrint(tools,photos,b,grid);
       if(!photos.length)b.append(el('p','카메라로 사진을 찍고 ‘앨범에 담기’를 누르면 여기에 모여요.'));
       for(const item of photos){
         const button=el('button');button.onclick=()=>view(item);button.append(image(item.src,item.place),el('span',item.place),el('small',item.label));grid.append(button)
@@ -310,6 +314,13 @@ export function makeDiary({modal,showGlobe,toast,close,go,showMap,capture}){
         btn('산책 수첩으로',()=>journal(people),actions)
       }
       show(stock.find(p=>p.ink===diary.tramInk)||stock[0])
+    },b,'main');
+    const lit=skyLamps.filter(e=>diary.landmarkPhotos.includes(e.name));
+    if(lit.length)btn(lampTitle+'  ·  '+lit.length+'/3',()=>{
+      const panel=modal(lampTitle,'card',lit.length===3?'세 등불을 모두 담아 등불 세 송이 도장을 받았어요.':'북아현 팝업북과 충정로 사이에서 등불을 내려 함께 찍어 보세요.');
+      for(const e of skyLamps)panel.append(el('p',(lit.includes(e)?'★  ':'☆  ')+e.name+'  ·  '+e.view));
+      btn('여행 앨범에서 엽서 만들기',album,panel,'main');
+      btn('산책 수첩으로',()=>journal(people),panel)
     },b,'main');
     const yarn=threadCount(diary);
     if(yarn)btn('고양이의 실타래  ·  '+yarn+'/4',()=>{
