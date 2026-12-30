@@ -27,7 +27,16 @@ fs.mkdirSync(dir,{recursive:true});
      await select(start,area);
      await p.click('#climateBtn');await click(key==='sindang'||key==='naru'?'20시':'18시');await click('이 풍경으로 걷기');
      await p.waitForTimeout(550);await shot(key+'-street');
-     await p.keyboard.down('w');await p.waitForSelector('#nearby.market',{timeout:6500});await p.keyboard.up('w');
+     // A passing neighbour uses the same button as the shopkeeper.
+     // Keep walking until this shop's interaction is actually offered.
+     const trade={sindang:'떡볶이',haengdang:'종이 공방',jayang:'꽃다발',naru:'소풍 도시락'}[key];
+     await p.keyboard.down('w');
+     try{
+       await p.waitForFunction(label=>{
+         const b=document.getElementById('nearby');
+         return !b.hidden&&b.textContent===label
+       },trade+' 구경하기',{timeout:7600,polling:'raf'})
+     }finally{await p.keyboard.up('w')}
      await shot(key+'-near');await p.keyboard.press('e');await p.waitForSelector('.dialog');
      assert.equal((await p.locator('#modalTitle').innerText()).split('\n')[0],owner);
      await shot(key+'-dialog');await click('가게 안으로 들어가기');await p.getByText('골목으로 나가기').waitFor();
