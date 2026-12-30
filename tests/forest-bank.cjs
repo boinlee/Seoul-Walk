@@ -4,6 +4,18 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/forest-bank-play';
 fs.mkdirSync(dir,{recursive:true});
 const cases=[
+ ['namsanwalk','해방촌','namsanwalk','남영역','huamwalk'],
+ ['namsanwalkback','남산서울타워','namsanwalkback','해방촌','namsanwalk'],
+ ['huamwalk','남영역','huamwalk','새창로','hyochangwalk'],
+ ['huamwalkback','해방촌','huamwalkback','남산서울타워','namsanwalkback'],
+ ['hyochangwalk','새창로','hyochangwalk','원효대교 북단','pixelwalk'],
+ ['hyochangwalkback','남영역','hyochangwalkback','해방촌','huamwalkback'],
+ ['pixelwalk','원효대교 북단','pixelwalk','원효대교 남단','wonhyowalk'],
+ ['pixelwalkback','새창로','pixelwalkback','남영역','hyochangwalkback'],
+ ['wonhyowalk','원효대교 남단','wonhyowalk','여의도한강공원','yeouiwalk'],
+ ['wonhyowalkback','원효대교 북단','wonhyowalkback','새창로','pixelwalkback'],
+ ['yeouiwalk','여의도한강공원','yeouiwalk','원효대교 남단','yeouiwalkback'],
+ ['yeouiwalkback','원효대교 남단','yeouiwalkback','원효대교 북단','wonhyowalkback'],
  ['stationwalk','성수역','stationwalk','자양로','aquarium'],
  ['stationwalkback','성수 공방길','stationwalkback','성동교','airmailback'],
  ['jayanglink','자양로 남쪽','jayanglink','잠실대교 남단','naruspan'],

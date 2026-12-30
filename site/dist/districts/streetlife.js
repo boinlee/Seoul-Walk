@@ -179,7 +179,7 @@ function counter(p,kind){
     }
   }
 }
-export function cart(k,x,z,a,n=0){
+export function cart(k,x,z,a,n=0,stand=null){
   const goods=cartGoods(x,z,n)??wordCart(x,z,n);
   const kind=n%4,p=face(k,x,z,a),c=goods?.color??[0xd75c42,0x28706a,0xc25468,0xbe7829][kind];
   p.box(0,.63,0,2.671,.766,1.326,c);
@@ -192,7 +192,7 @@ export function cart(k,x,z,a,n=0){
       p.rod([side*.982,.256,.726*d],[side*.982,.256,.742*d],.119,brass)
     }
     p.box(0,2.48,side*.36,2.98,.14,.917,c,0,.293*side);
-    p.sign(goods?.dialog[0]??['붕 어 빵','계 절 꽃','과 일 청','군 밤'][kind],0,.685,side*.676,2.36,.48,'#ffdea4','#60312c',false,side>0?0:Math.PI);
+    p.sign(stand?.title??goods?.dialog[0]??['붕 어 빵','계 절 꽃','과 일 청','군 밤'][kind],0,.685,side*.676,2.36,.48,'#ffdea4','#60312c',false,side>0?0:Math.PI);
     for(let i=-4;i<=4;i++)p.box(i*.332,2.274,side*.801,.321,.24,.086,i%2?cream:c);
     for(let j=-2;j<=2;j++)p.ball(.392*j,2.124,.685*side,.042,.052,.042,0xffedaa,true);
     lantern(p,side*1.238,1.786,side*.744,kind%2?0xffc979:0xff8d42)
@@ -226,7 +226,8 @@ export function cart(k,x,z,a,n=0){
   }else counter(p,kind);
   k.pool(x,z,a,5.58,5.58,0xffb861);
   p.wall(0,0,2.77,1.41,2.4);
-  k.stalls?.push({x,z,kind:goods?.kind??kind,goods,wall:k.walls.at(-1)})
+  if(stand)k.stalls.push({x:stand.door[0],z:stand.door[1],kind:stand.kind,y:0,goods:stand.goods,title:stand.title,hillside:stand,wall:k.walls.at(-1)});
+  else k.stalls?.push({x,z,kind:goods?.kind??kind,goods,wall:k.walls.at(-1)})
 }
 
 export function lightWalk(k,x,z,dx,dz,width,n=0,flag=false){

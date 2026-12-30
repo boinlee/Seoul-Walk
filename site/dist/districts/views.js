@@ -1,3 +1,4 @@
+import {lanterns} from './wonhyo.js';
 import {tinyTrain} from './littleline.js';
 import {wordViews} from './wordwalk.js';
 import {pencilView} from './pencils.js';
@@ -41,7 +42,7 @@ import {floatingStage} from './mapo-data.js';
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
-  tinyTrain,...wordViews,pencilView,spoolCat,flight,whale,windGarden,...threadWalk,...paperScenes,...wildlife,...historicViews,tramDesk,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
+  ...lanterns,tinyTrain,...wordViews,pencilView,spoolCat,flight,whale,windGarden,...threadWalk,...paperScenes,...wildlife,...historicViews,tramDesk,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
   {name:'을지로 빛마당',spot:lookout,target:orrery,stars:true,
     view:'별이 도는 밤',button:'별빛 고르기',radius:11,pitch:-.16},
   butterfly,

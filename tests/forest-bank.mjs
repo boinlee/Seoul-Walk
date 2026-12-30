@@ -75,7 +75,7 @@ const parkRoutes=['sogangpark','mulbitpark','narugate'];
 assert.equal(placeAt(...data.points[6]),'여의도한강공원');
 assert.equal(placeAt(...walk(6,'mulbitpark').grove.pins[1]),'마포대교 아래');
 assert.equal(placeAt(...walk(6,'sogangpark').grove.pins[1]),'물빛무대 갈림길');
-assert.deepEqual(links(data.points[6]),[...parkRoutes.map(id=>id+'back'),'7-6','3-6']);
+assert.deepEqual(links(data.points[6]),[...parkRoutes.map(id=>id+'back'),'yeouiwalkback','7-6','3-6']);
 for(const [i,d] of southDocks.entries()){
   for(const start of southDocks.filter(other=>other!==d)){
     const r=rideWay(start.id,d.id);

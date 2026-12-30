@@ -4,6 +4,54 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 남산에서 여의도까지
+
+[원효대교 북단에서 출발](https://seoul-walk-pink.vercel.app/?street=wonhyowalk) · [남단에서 용산 쪽으로](https://seoul-walk-pink.vercel.app/?street=wonhyowalkback) · [여의도 강변 산책](https://seoul-walk-pink.vercel.app/?street=yeouiwalk)
+
+**지도 → 남산 → 한강**에서 8.55 km를 한 번에 걸을 수 있습니다. 짧게 걷고 싶다면 아래 표에서 출발점을 고르세요. 구간 끝에서 **지도 → 내 주변 → 여기서 이어 걷기**를 누르면 그 자리에서 다른 길로 갈 수 있습니다.
+
+| 가는 길 | 거리 | 돌아오는 길 |
+| --- | ---: | --- |
+| [남산서울타워 → 해방촌](https://seoul-walk-pink.vercel.app/?street=namsanwalk) | 1,659 m | [해방촌 → 남산서울타워](https://seoul-walk-pink.vercel.app/?street=namsanwalkback) |
+| [해방촌 → 남영역](https://seoul-walk-pink.vercel.app/?street=huamwalk) | 1,974 m | [남영역 → 해방촌](https://seoul-walk-pink.vercel.app/?street=huamwalkback) |
+| [남영역 → 새창로](https://seoul-walk-pink.vercel.app/?street=hyochangwalk) | 1,282 m | [새창로 → 남영역](https://seoul-walk-pink.vercel.app/?street=hyochangwalkback) |
+| [새창로 → 원효대교 북단](https://seoul-walk-pink.vercel.app/?street=pixelwalk) | 1,474 m | [북단 → 새창로](https://seoul-walk-pink.vercel.app/?street=pixelwalkback) |
+| [북단 → 남단](https://seoul-walk-pink.vercel.app/?street=wonhyowalk) | 1,216 m | [남단 → 북단](https://seoul-walk-pink.vercel.app/?street=wonhyowalkback) |
+| [남단 → 여의도한강공원](https://seoul-walk-pink.vercel.app/?street=yeouiwalk) | 945 m | [공원 → 남단](https://seoul-walk-pink.vercel.app/?street=yeouiwalkback) |
+
+### 비단잉어와 나란히
+
+북단에서 211 m와 895 m 지점에 다다르면 **등 밝히기**가 나타납니다. 빛깔을 고르고 **잉어와 사진 찍기**에서 셔터를 누르세요. 두 곳에서 모두 촬영하면 수첩에 ‘두 마리의 비단잉어’ 도장이 생깁니다. [세로 사진](ny-tall.jpg)과 [다리 끝 지도](ny-join.jpg)도 확인할 수 있습니다.
+
+| [용산 쪽](https://seoul-walk-pink.vercel.app/?street=apricotfin) | [여의도 쪽](https://seoul-walk-pink.vercel.app/?street=bluefin) |
+| --- | --- |
+| ![밤에 촬영한 진달래빛 잉어](ny-night.jpg) | ![노을과 쪽빛 잉어](ny-blue.jpg) |
+
+### 네 권의 동네 수첩
+
+한 줄에 있는 가게를 모두 방문해 가게마다 기념품을 한 가지 이상 고르면 해당 구간 도장을 받습니다. 영수증에 아직 들르지 않은 가게가 표시됩니다. [마지막 영수증](ny-stamp.jpg)에서 도장을 확인해 보세요.
+
+- 후암동 언덕에서 [구름실 뜨개방](https://seoul-walk-pink.vercel.app/?street=stitchcloud), [두텁길 서가](https://seoul-walk-pink.vercel.app/?street=hillbook), [소월 과일집](https://seoul-walk-pink.vercel.app/?street=sowolfruit)을 찾아보세요.
+- 효창 골목에는 [효창 한 송이](https://seoul-walk-pink.vercel.app/?street=hyochangflower)와 [나무판 그림방](https://seoul-walk-pink.vercel.app/?street=baekbeomprint)이 있습니다.
+- 원효로에서 [은하 오락실](https://seoul-walk-pink.vercel.app/?street=pixelbox), [초저녁 전파사](https://seoul-walk-pink.vercel.app/?street=waveband), [한강 필름실](https://seoul-walk-pink.vercel.app/?street=bitfilm), [물고기 전구사](https://seoul-walk-pink.vercel.app/?street=finlamp)의 전광판을 따라가 보세요.
+- 강변 소풍길에서 [달빛 과일청](https://seoul-walk-pink.vercel.app/?street=lemonfloat), [한강 붕어빵](https://seoul-walk-pink.vercel.app/?street=carpcake), [여의도 꽃바람](https://seoul-walk-pink.vercel.app/?street=breezevase)을 만날 수 있습니다.
+
+| [효창 꽃집](ny-flowers.jpg) | [손 안의 라디오](ny-radio.jpg) | [강변 에이드](ny-soda.jpg) |
+| --- | --- | --- |
+| ![은하 오락실 앞 인물 사진](ny-pixel.jpg) | ![비단잉어 조명 가게](ny-lamp.jpg) | ![노점에서 붕어빵을 들고 찍은 사진](ny-park.jpg) |
+
+### 같은 자리에서 본 변화
+
+첫 세 줄은 지점 사이의 이동 계산을 가속해 같은 위치와 방향에서 촬영했습니다. 마지막 두 줄은 개발 중인 기념사진 구도를 고친 전후입니다. 도로와 보도 배치에는 OpenStreetMap 자료를 사용했습니다. 가게, 노점과 빛 전시는 게임 속 창작물입니다.
+
+| 장소 | 이전 | 수정 후 |
+| --- | --- | --- |
+| 원효로 전자 골목 | ![일반 상가](ny-5100-before.jpg) | ![모자이크 간판과 상인](ny-5100.jpg) |
+| 원효대교 노을 | ![노을과 난간](ny-6750-before.jpg) | ![물비늘 조명](ny-6750.jpg) |
+| 여의도에서 용산 쪽으로 | ![야간 보도](ny-1390-before.jpg) | ![쪽빛 등과 아치](ny-1390.jpg) |
+| 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
+| 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
+
 ## 성수역 작은 기차
 
 [공방길에서 출발](https://seoul-walk-pink.vercel.app/?street=stationwalk) · [기차 앞에서 출발](https://seoul-walk-pink.vercel.app/?street=littleline) · [잠실대교 건너기](https://seoul-walk-pink.vercel.app/?street=naruspan)

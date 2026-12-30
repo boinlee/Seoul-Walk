@@ -1,3 +1,5 @@
+import {hillShops,riverStands} from './districts/yongsanwalk.js';
+import {southStarts,lanterns} from './districts/wonhyo.js';
 import {littleStart,railShops} from './districts/littleline.js';
 import {eastStarts} from './districts/eastlinks.js';
 import {pencilStart} from './districts/pencils.js';
@@ -64,7 +66,7 @@ import {onward,connect,ends,other,keyOf,restoreRoute,itinerary} from './coursepl
 // Street starts, including the guided spur. No city stamp on entry.
 const marketStarts=destinations.map(d=>[d.key,d.label,...d.spawn]);
 const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...districtStarts,bookScene.start,...filmStarts[1]],2:[...creekStarts,tiger.start,[lanternStudio.key,lanternStudio.title,...lanternStudio.spawn]],3:[
-  ...wildStarts(3),...animalStarts,
+  ...southStarts(3),...hillShops.map(v=>v.start),lanterns[0].start,...wildStarts(3),...animalStarts,
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   bakery.start,
@@ -76,7 +78,7 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
   ['bike','물빛광장 자전거',2503.4,6647,-2.241,.032],
   ['bikeeast','여의나루 자전거',3028,6882.9,-2.268,.032],
-  ...dockStarts(6),
+  ...southStarts(6),lanterns[1].start,...riverStands.map(v=>v.start),...dockStarts(6),
   ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
   ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[

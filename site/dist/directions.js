@@ -1,3 +1,5 @@
+import {lanterns} from './districts/wonhyo.js';
+import {lightKoi,koiCaption} from './districts/koiphoto.js';
 import {tinyTrain} from './districts/littleline.js';
 import {littleTrip,littleCaption} from './districts/littlephoto.js';
 import {visitWord,wordCaption} from './districts/wordphoto.js';
@@ -620,6 +622,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const onward=route?.id==='tramwalk'?()=>{space.chooseStop(null);toggle()}:museum?()=>space.followTo(museum):null;
       issueTicket(ctx,onward)
     }};
+    if(lanterns.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();lightKoi(ctx,space,remember,scene)}};
     if(scene===tinyTrain)space.viewpoint={label:scene.button,open:()=>{pause();littleTrip(ctx,space,remember)}};
     if(wordViews.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();visitWord(ctx,space,scene,remember)}};
     if(scene===spoolCat)space.viewpoint={label:scene.button,open:()=>{pause();catPortrait(ctx,space,remember)}};
@@ -848,6 +851,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(view===comic&&diary.comicPanel)return view.name+' · '+diary.comicPanel.line;
       if(view===typewriter&&diary.skyLine)return view.name+' · '+diary.skyLine;
       if(view.flotilla)return view.name+' · '+sails[sailIndex(diary.paperBoat)][0]+(diary.boatLine?' · '+diary.boatLine:'');
+      if(lanterns.includes(view))return koiCaption(view,!!space.lens);
       if(view===tinyTrain)return littleCaption(!!space.lens);
       if(wordViews.includes(view))return wordCaption(view,!!space.lens);
       if(view===spoolCat){

@@ -1,3 +1,4 @@
+import {shopRecord} from './yongsanwalk.js';
 import {ribbons} from '../ribbons.js';
 import {pondGifts} from './pondgifts.js';
 import {openFair} from './redcollect.js';
@@ -115,9 +116,10 @@ export function streetMarket(ctx,space,pause){
     const a=Math.atan2(pos.x-stall.x,pos.z-stall.z)+.372;
     ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
     space.portrait={stall,caption};
-    const item=stall.nightMarket||stall.letterStand||stall.station;
+    const shopHost=stall.station||stall.hillside;
+    const item=stall.nightMarket||stall.letterStand||shopHost;
     const release=item&&souvenir(hero,item,choice);
-    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden||stall.ribbon||stall.letterStand||stall.station;
+    const m=stall.maker||stall.baker||stall.nightMarket||stall.fair||stall.garden||stall.ribbon||stall.letterStand||shopHost;
     if(m){
       ctx.setLook(m.angle,0);hero.rotation.y=m.angle;
       space.lens=camera=>{
@@ -126,16 +128,18 @@ export function streetMarket(ctx,space,pause){
         const [hx,hz]=m.at(m.walker??.975,2.133);
         hero.position.set(hx,0,hz);
         const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle));
-        if(stall.station){
-          const [hx,hz]=m.at(-1.3,2.52),[x,z]=m.at(8.348*Math.sin(angle),8.348*Math.cos(angle));
+        if(shopHost){
+          // The bookshop's opposite awning extends into this narrow lane.
+          const radius=m.key==='hillbook'?6.825:m.book===3?7.19:8.348;
+          const [hx,hz]=m.at(-1.3,2.52),[x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle));
           hero.position.set(hx,0,hz);hero.visible=!ctx.state.hide;hero.userData.portraitPose(1,-1);
           const seller=active.get(stall);
           if(seller){seller.rotation.y=m.angle;seller.userData.portraitPose(1,-1)}
-          camera.position.set(x,Math.max(.32,2.296+ctx.pitch()*8.348),z);
-          camera.fov=Math.min(108,Math.atan(Math.max(4.152,4.224/camera.aspect)/8.348)*360/Math.PI);
+          camera.position.set(x,Math.max(.32,2.296+ctx.pitch()*radius),z);
+          camera.fov=Math.min(108,Math.atan(Math.max(m.book===3?3.664:4.152,4.224/camera.aspect)/radius)*360/Math.PI);
           // Tighten the framing on the souvenir as the user zooms in.
           const zoom=Math.max(0,ctx.state.zoom-1);
-          camera.lookAt(m.x,2.59-1.785*zoom,m.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();return true
+          camera.lookAt(m.x,m.book===3?2.032-1.593*zoom:2.59-1.785*zoom,m.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();return true
         }
         if(stall.letterStand){
           // The two wares flank the merchant. Stand beside the chosen one.
@@ -234,6 +238,11 @@ export function streetMarket(ctx,space,pause){
       }else collect(item);
       const receipt=ctx.modal(item,'dialog',place);
       receipt.append(el('p',line),el('small',stall.ribbon?'머리에 달았어요. 메뉴의 내 리본 상자에서 바꿀 수 있어요.':fresh?'산책 수첩에 기념품을 담았어요.':'산책 수첩에 이미 담아 둔 기념품이에요.'));
+      if(stall.hillside){
+        const {stamp,total,count,next}=shopRecord(stall.hillside.book,diary.collection);
+        if(!next)collect(stamp);
+        receipt.append(el('p',stamp+'  '+count+' / '+total+(next?' · 다음 가게  '+next:' · 모두 모았어요!')))
+      }
       if(stall.title)btn('같이 사진 찍기',()=>pose(stall,place+' · '+merchant+' · '+item,i),receipt);
       btn('산책 계속하기',ctx.close,receipt,'main')
     },row,i?'':'main'))

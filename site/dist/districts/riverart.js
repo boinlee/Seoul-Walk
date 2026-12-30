@@ -1,3 +1,4 @@
+import {quietWater,waterOffset,koiLens} from './wonhyo.js';
 import {flight} from './sogang.js';
 import {clearPhoto} from './riverlights.js';
 import * as T from 'three';
@@ -77,14 +78,24 @@ export function deck(k,x,z,a,length){
   p.box(0,-.058,-12.19,length+.397,.042,25.18,0x716473)
 }
 export function handrail(k,p,crossing,length,phase){
-  const mat=railMaterial(k),color=crossing.color;
+  const [x,,z]=p.point(0,0,0);
+  const portrait=crossing.name==='원효대교'&&quietWater(x,z);
+  let mat=railMaterial(k);
+  if(portrait&&waterOffset(x,z)<0){
+    if(!k.innerRail){
+      k.innerRail=mat.clone();k.innerRail.onBeforeCompile=mat.onBeforeCompile;
+      k.tick(()=>{k.innerRail.visible=!koiLens.active})
+    }
+    mat=k.innerRail
+  }
+  const color=crossing.color;
   const metal=color===0x72dfdb?0x28505a:iron;
   p.box(0,.109,0,length+.066,.219,.244,0x957f75,0,0,0,mat);
   p.box(0,.578,0,.105,1.16,.12,metal,0,0,0,mat);
   p.box(0,1.143,0,.159,.092,.158,color,0,0,0,mat);
   for(const y of [.357,.58,.808,1.071])p.box(0,y,0,length+.076,y>1?.089:.037,.079,y>1?0xb79a75:metal,0,0,0,mat);
   for(const u of [-.28,.28])p.box(u*length,.599,0,.032,.947,.043,metal,0,0,0,mat);
-  const [x,,z]=p.point(0,0,0);
+  if(portrait)return;
   // The camera looks back through the carriageway rail at the origami
   // lookout. Keep both rails there free of opaque lights on either approach.
   if(crossing.name==='서강대교'&&Math.hypot(x-flight.spot[0],z-flight.spot[1])<flight.radius+6)return;
@@ -99,6 +110,7 @@ export function handrail(k,p,crossing,length,phase){
   }
 }
 export function bridgeLamp(k,x,z,angle,profile,no,side){
+  if(profile.name==='원효대교'&&quietWater(x,z))return;
   if(profile.name==='잠실대교'&&(clearPhoto(x,z)||Math.hypot(x-16857.93,z-7198)<14.23))return;
   const p=face(k,x,z,angle);
   k.lamp(x,z);

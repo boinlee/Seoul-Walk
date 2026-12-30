@@ -1,3 +1,6 @@
+import {hillFront,standLights} from './bitfront.js';
+import {shopClear} from './yongsanwalk.js';
+import {fishLights} from './koi.js';
 import {stationFront} from './stationfront.js';
 import {trainSight,shopSight} from './littleline.js';
 import {sewingFront} from './sewingfront.js';
@@ -198,6 +201,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<7980&&X+width>7460&&Z<1790&&Z+width>774)chimeWalk(k,owns);
   if(X<9210&&X+width>8340&&Z<2695&&Z+width>2330)awningWalk(k,owns);
   if(X<17300&&X+width>17200&&Z<7925&&Z+width>7795)windFlowers(k,owns,occupied);
+  if(X<3315&&X+width>3052&&Z<7377&&Z+width>6926)standLights(k,owns,occupied);
+  if(X<4505&&X+width>3500&&Z<7340&&Z+width>6650)fishLights(k,owns);
   if(X<17110&&X+width>16724&&Z<7600&&Z+width>6995)spanLights(k,owns);
   if(X<15742&&X+width>15370&&Z<5651&&Z+width>5255)starWalk(k,features,owns,occupied);
   if(X<2410&&X+width>2010&&Z<3480&&Z+width>3050){
@@ -282,7 +287,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         else if(f.booth.east)marketFront(k,f);
         else if(f.booth.mapo)mapoShop(k,f);
         else if(f.booth.ahyeon)westFrontage(k,f);
-        else if(!namCounter(k,f)){
+        else if(!hillFront(k,f)&&!namCounter(k,f)){
           const n=(index*7+floor(index/13))%12;
           const local=f.booth.songpa?songpaShop(k,f):null;
           shop(k,x,z,angle,width,local?.n??n,local?9:5,index%3!==0,local?.stock)
@@ -422,7 +427,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
-  const atDoor=(x,z)=>trainSight(x,z)||shopSight(x,z)||fairSpace(x,z)||wordClear(x,z)||sewingClear(x,z)||marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>shopClear(x,z)||trainSight(x,z)||shopSight(x,z)||fairSpace(x,z)||wordClear(x,z)||sewingClear(x,z)||marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

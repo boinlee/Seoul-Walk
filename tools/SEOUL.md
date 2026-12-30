@@ -178,6 +178,15 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/summit.mjs`는 지도에 연결한 세 지물과 Blender 모델 크기, 사진 지점 접근로 440점을 확인한다. `node tests/namsan.cjs`는 휴대폰 브라우저를 에뮬레이션해 시간 변경, 조이스틱과 카메라 회전, 두 장소의 사진 촬영, 주변 지도, 재접속, 수첩과 앨범, 원래 월드 복귀를 검사한다. 공개판도 `BASE_URL`로 지정할 수 있다.
 - `NAMSAN=1 node tests/mobile-render.cjs`는 을지로에서 남산 방향 33곳과 남산에서 한강 방향 8곳을 촬영하고 캐릭터의 가슴과 얼굴 앞을 가린 물체가 있는지 검사한다. `MOBILE=1 COURSES='5-3 3-6' FAST_STEPS=15 node tests/streets.cjs`는 두 코스 4,770m와 8,543m의 도착까지 검사한다. 두 검사는 로컬에서 이동 계산을 가속한다.
 
+## 원효대교 물고기길과 여섯 구간
+
+`districts/wonhyo.js`는 남산–한강 원본 보행선 304개 점 중 일곱 지점을 경계로 쓴다. 원래의 점과 저장 단계는 그대로 둔다. 폭 2.4 m인 원효대교 보도의 직선 부분에서 보행 방향과 수직인 강 쪽이 양수다. 전시의 카메라가 켜진 동안에만 인물 앞 차도 쪽 난간을 숨긴다. 양쪽의 난간 충돌과 강물 판정은 그대로 유지한다. `districts/yongsanwalk.js`에서 아홉 상가의 실제 게임 내 전면 좌표와 기존 노점 세 곳을 방문지로 연결한다. [여섯 구간과 제작 전후 사진](../shots/seoul/README.md#남산에서-여의도까지)을 참고한다.
+
+- `node tests/wonhyo.mjs`는 본선과 왕복 경로의 점열, 각 구간의 경유지와 연결점, 보행선 85,962개 표본, 난간 22,132개 표본, 열두 상점 접근과 기념품 중복을 확인한다.
+- `ONLY=namsanwalk,huamwalk,hyochangwalk,pixelwalk,wonhyowalk,yeouiwalk node tests/forest-bank.cjs`는 지도를 이용한 복원, 따라 걷기 해제와 재개, 도장 및 다음 코스 선택을 확인한다. 역방향은 각 키 끝에 `back`을 붙인다. `PC=1`은 키보드와 마우스를 쓴다.
+- `node tests/wonhyo-roam.cjs`는 좌표를 바꾸거나 따라 걷기를 켜지 않고 터치 조이스틱과 시점 드래그로 북단에서 1,108 m를 이동한다. 정차할 때 지도를 열어 갱신된 저장값을 읽고 두 전시에서 셔터를 누른다. `WONHYO=1 node tests/forest-night.cjs`는 별도로 일반 속도에서 화면 갱신 간격과 JS 힙을 측정한다.
+- `SNOW=1 node tests/koi.cjs`는 지도 경유지로 두 잉어를 선택해 색상 변경, 세로·가로 사진, 인물 숨김, 도장과 저장 복원, 강변 진입을 확인한다. `BOOK=2 node tests/yongsan-shops.cjs`는 전자 골목, `BOOK=3`은 여의도 장터를 걷는다. `DIRECT=1 ALT=1`을 쓰면 각 가게의 바로 가기에서 두 번째 상품을 검증한다.
+
 ## 남산에서 한강으로 내려가는 용산 구간
 
 [생성 도구](yongsan.py)가 남산에서 한강으로 가는 코스 양옆 62m 안의 OSM 점 95개에서 좌표와 가게 종류만 남긴다. [파생 데이터](../site/dist/districts/yongsan-data.js)에는 ODbL 1.0이 적용된다. 상호, 진열품과 외관은 창작했다. 원본 건물은 그대로 두고 도로 폭, 횡단보도, 승강장, 공원, 물과 기존 건물에 겹치지 않는 빈 땅에 게임용 상가 477채를 배치했다. 주변 지도에서 붉은 건물로 구별한다.

@@ -1,3 +1,4 @@
+import {southLinks,southLink} from './districts/wonhyo.js';
 import {ribbonWalk,sindangGate} from './districts/sindang.js';
 import {northEnd} from './districts/sogang.js';
 import {parkLinks} from './districts/yeouiwalk.js';
@@ -88,6 +89,8 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  const south=southLinks.find(v=>v.id===saved.id&&v.from===saved.from);
+  if(south)return southLink(courses,south,unpack);
   if(eastLinks.some(v=>v.id===saved.id))return eastLink(courses,saved.id,saved.from,unpack);
   if(isDockWalk(saved.id))return dockWalk(courses,saved.id,saved.from);
   if(saved.from===8&&/^postwalk(back)?$/.test(saved.id))return postWalk(saved.id==='postwalkback');
@@ -146,6 +149,7 @@ export function onward(data,x,z){
   if(from===7)link(7,'mapowalk');
   if(dock?.id===0)link(6,'wingwalkback');
   if(from===6)for(const [id] of parkLinks)link(6,id+'back');
+  for(const r of southLinks)if(near(r.gate))link(r.from,r.id);
   if(dock?.district===6)link(6,parkLinks[dock.id][0]);
   if(near(lake))link(8,'forestback','grovebank');
   if(dock===northDocks[0])link(8,'grovebankback');
