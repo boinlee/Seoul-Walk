@@ -1,3 +1,4 @@
+import {localPath,validPin} from './nearby.js';
 import {lights} from './districts/downtown.js';
 import {lotusColors} from './districts/forestpath.js';
 import {docks,paints,rideWay} from './districts/cyclepath.js';
@@ -30,9 +31,41 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   space.points=data.points;
   const spots=data.points.map((_,i)=>photoPoint(data.courses,i));
   const hint=$('turnHint'),hud=$('trail'),arrow=$('bearing'),label=$('routeName'),follow=$('follow');
+  const streetTitle=el('span','','streetTitle'),measure=document.createTextNode('');
   let step=route&&Number.isInteger(saved?.step)&&saved.step>0&&saved.step<route.points.length?saved.step:1,auto=false,last=-2,record=-1,wasNear=false;
   let leg=route?.legs.findIndex(l=>step<=l.end),view=null;
-  let anchorX,anchorZ,stall=0;
+  let anchorX,anchorZ,stall=0,paused=null,rerouted=false;
+  // The detour has no course ID. Suspend the exact leg and step, so a
+  // visit to a shop cannot award stamps or reset a long walk.
+  const planTo=space.planTo=pin=>{
+    const stall=space.stalls().find(s=>s.x===pin.x&&s.z===pin.z);
+    // The sides of a bookcase are solid. Prefer the nearest open counter
+    // so the merchant is visible at the end of the walk.
+    if(stall?.counters&&distance([pin.x,pin.z])>pin.range+.16){
+      for(const [x,z] of [...stall.counters].sort((a,b)=>distance(a)-distance(b))){
+        const path=localPath(space.blocked,[pos.x,pos.z],{x,z,title:pin.title,range:0,aim:[pin.x,pin.z]});
+        if(path){path.local=pin;return path}
+      }
+    }
+    const own=stall?.wall;
+    const blocked=own?(x,z,cam)=>space.blocked(x,z,cam,cam?own:null):space.blocked;
+    return localPath(blocked,[pos.x,pos.z],pin)
+  };
+  space.walkTo=(near,followNow=false)=>{
+    if(!near?.local||route?.bike)return;
+    if(route&&!route.local)paused={route,leg,step};
+    route=space.route=near;leg=0;step=1;auto=followNow;
+    last=record=-1;stall=0;rerouted=false;hud.hidden=false;
+    if(followNow)focus();
+    refresh(ctx.now())
+  };
+  function endNearby(){
+    const previous=paused;paused=null;
+    route=space.route=previous?.route||null;
+    leg=previous?.leg??0;step=previous?.step??1;
+    auto=space.following=false;stall=0;hud.hidden=!route;
+    last=record=-1;refresh(ctx.now())
+  }
   const next=()=>route?.points[step];
   const distance=([x,z])=>hypot(pos.x-x,pos.z-z);
   function focus(){
@@ -42,6 +75,15 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function toggle(){
     if(!space.route)return;
+    if(!auto&&route.local){
+      const updated=planTo(route.local);
+      if(!updated){
+        if(distance([route.local.x,route.local.z])<route.local.range+.32)arrive();
+        else toast('현재 위치에서 길을 찾지 못했어요. 지도에서 가까운 곳을 다시 골라 주세요.');
+        return
+      }
+      space.walkTo(updated,true);return
+    }
     auto=!auto;stall=0;
     if(auto)focus();last=-1;refresh(ctx.now())
   }
@@ -67,20 +109,31 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(!ride)continue;
       btn(dest.name+'까지 타기  ·  '+metres(ride.length),()=>{
         ctx.close();diary.paint=paint;
-        route=space.route=ride;leg=0;step=1;auto=false;stall=0;last=record=-1;
+        paused=null;route=space.route=ride;leg=0;step=1;auto=false;stall=0;last=record=-1;
         ctx.cycle(true,paint);space.viewpoint=null;hud.hidden=false;
         focus();refresh(ctx.now())
       },panel,'main')
     }
     panel.append(el('small',(space.route?'기존 걷기 안내는 종료돼요. ':'')+'도착하면 수첩에 기념표가 남아요. 중간 반납도 가능해요.'))
   }
-  space.stopRoute=()=>{
+  space.stopRoute=(resume=false)=>{
+    if(resume&&route?.local){endNearby();return}
+    paused=null;
     if(space.route?.bike)ctx.cycle(false);
     route=null;last=-1;
     space.route=null;space.following=auto=false;hud.hidden=true;
     remember()
   };
   function arrive(){
+    if(route.local){
+      const pin=route.local;
+      if(pin.aim||pin.range>2.5){
+        const [x,z]=pin.aim||[pin.x,pin.z];
+        ctx.setLook(atan2(pos.x-x,pos.z-z),.015)
+      }
+      toast(pin.title+' 도착'+(paused?'  ·  원래 코스를 다시 안내해요.':''),2600);
+      endNearby();return true
+    }
     if(route.grove){
       collect(route.grove.labels[0]+' → '+route.title+' · 서울숲 산책 도장');
       toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  서울숲 도장을 찍었어요.',3200);
@@ -108,7 +161,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function remember(){
     if(ctx.room()==='store'||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
-    diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),step,id:space.route?.id};
+    diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
+      step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local};
     save()
   }
   space.rememberWalk=remember;
@@ -257,7 +311,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const remaining=route.remaining[step]+distance(next());
     const [x,z]=next();
     arrow.style.transform='rotate('+(ctx.viewYaw()-atan2(pos.x-x,pos.z-z))+'rad)';
-    label.textContent=(route.title||names[route.to])+'  '+metres(remaining);
+    streetTitle.textContent=route.title||names[route.to];measure.data='  '+metres(remaining);
     const nextLeg=route.legs[leg];
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
@@ -274,7 +328,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(manual){auto=false;last=-1}
     // Pausing just before a corner is not a shortcut. Only widen the
     // waypoint tolerance while the player is actively steering by hand.
-    while(distance(next())<(manual?1.65:.03)){
+    const tolerance=manual?(route.local?.range>2.5 ? .72 : 1.65):.03;
+    while(distance(next())<tolerance){
       if(step===route.legs[leg].end&&arrive())return
       step++;stall=0
     }
@@ -292,6 +347,13 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(hypot(pos.x-anchorX,pos.z-anchorZ)<.005)stall+=dt;
     else{anchorX=pos.x;anchorZ=pos.z;stall=0}
+    // A new block of street furniture can load after the map was opened.
+    // Replan once against the live scene, never step through a new obstacle.
+    if(stall>.48&&route.local&&!rerouted){
+      const updated=planTo(route.local);
+      if(updated)space.walkTo(updated,true);
+      rerouted=true;return
+    }
     if(stall>1.4){auto=false;toast('길이 막혔어요. 화살표 쪽으로 조금 이동해 보세요.');return}
     return {x:dx*fraction,z:dz*fraction}
   };
@@ -332,7 +394,12 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(!paints[diary.paint])diary.paint=0;
       ctx.cycle(true,diary.paint)
     }
+    label.replaceChildren(streetTitle,measure);
     hud.hidden=!route;hud.onclick=toggle;
+    if(!route?.bike&&validPin(saved?.nearby)){
+      const near=planTo(saved.nearby);
+      if(near)space.walkTo(near)
+    }
     if(route&&!saved)focus();
     refresh(ctx.now());window.addEventListener('pagehide',remember)
   }

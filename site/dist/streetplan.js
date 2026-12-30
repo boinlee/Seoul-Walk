@@ -69,10 +69,19 @@ function arrow(g,x,y,rotation,color,size){
   g.beginPath();g.moveTo(0,-1.28);g.lineTo(.79,.86);g.lineTo(0,.49);g.lineTo(-.79,.86);g.closePath();
   g.fillStyle=color;g.fill();g.lineWidth=.17;g.strokeStyle='#fff9ea';g.stroke();g.restore()
 }
-export function streetPlan(canvas,active,here,yaw,destination){
+export function streetPlan(canvas,active,here,yaw,destination,choose,preview){
   const g=canvas.getContext('2d');canvas.width=W;canvas.height=H;
   const [x,z]=here,features=active.mapFeatures(x,z,W/(2*SCALE)+8);
   const xy=([a,b])=>[W/2+(a-x)*SCALE,H/2+(b-z)*SCALE];
+  const targets=[],hits=[];
+  function pin(title,[x,z],range,aim){
+    const point={title,x,z,range};
+    if(aim)point.aim=aim;
+    targets.push(point);return point
+  }
+  function hit(point,u,v,a,b,w){
+    hits.push([point,a,b,w/2,33],[point,u,v,22,22])
+  }
   g.lineCap=g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
   g.fillStyle='#eddfc8';g.fillRect(0,0,W,H);
   function line(pts){
@@ -114,8 +123,9 @@ export function streetPlan(canvas,active,here,yaw,destination){
   for(const f of features)if(f.kind==='w'){path(f);pen('#805d4b',6)}
   const occupied=[[W/2,H/2,71,58],[W-56,62,48,54],[77,H-37,80,42]];
   let instruction='',photoLabel='';
-  if(active.route){
-    const {route,step}=active,pts=route.points;
+  const route=preview||active.route;
+  if(route){
+    const step=preview?1:active.step,pts=route.points;
     const {onLine,i,message,offCourse}=cueAt(route,step,x,z);
     if(offCourse){
       g.save();g.setLineDash([10,13]);g.beginPath();line([here,onLine]);pen('#157390',6);g.restore()
@@ -127,7 +137,7 @@ export function streetPlan(canvas,active,here,yaw,destination){
       g.beginPath();g.arc(u,v,14,0,Math.PI*2);g.fillStyle='#fff1b8';g.fill();pen('#9e3d30',6);
       occupied.push([u,v,19,22])
     }
-    instruction=message||destination+' 방면';
+    instruction=preview?Math.ceil(route.length)+' m 걸어서 이동':message||destination+' 방면';
     g.font='bold 29px sans-serif';
     const w=badge(g,19,17,instruction,'#733c3b','#fff8db');occupied.push([19+w/2,44,w/2,30])
   }
@@ -135,13 +145,14 @@ export function streetPlan(canvas,active,here,yaw,destination){
     const [u,v]=xy(c.spot);
     if(u<36||u>W-36||v<42||v>H-40)continue;
     g.font='bold 27px sans-serif';
+    const target=pin(c.name,c.spot,1.05,c.target||c.aim);
     const text=c.name+' 사진',width=g.measureText(text).width+36;
     const where=[[-206,-78],[206,-78],[-206,78],[206,78],[0,-107],[0,107]]
       .map(([dx,dy])=>[min(W-width/2-8,max(width/2+8,u+dx)),v+dy])
       .find(([a,b])=>b>32&&b<H-32&&!occupied.some(([x,y,w,h])=>abs(x-a)<w+width/2&&abs(y-b)<h+29));
     if(!where)continue;
     const [x0,y0]=where;
-    photoLabel+=' · '+text+' 지점';
+    photoLabel+=' · '+text+' 지점';hit(target,u,v,x0,y0,width);
     g.beginPath();g.moveTo(u,v);g.lineTo(x0,y0);
     pen('#126465',5);
     g.beginPath();g.arc(u,v,12,0,Math.PI*2);g.fillStyle='#ffdb7d';g.fill();pen('#126465',5);
@@ -150,19 +161,35 @@ export function streetPlan(canvas,active,here,yaw,destination){
   // One short label per stop. Anchor the dot to the source node. Above
   // the player, tuck the label to one side so the direction arrow stays clear.
   const creek=[];
-  const featuresAlongWater=roads.filter(f=>f.stream).map(f=>[f.name,[f.cx,f.cz]]);
-  featuresAlongWater.unshift(...venues.map(d=>[d.title,d.door]),...destinations.map((d,i)=>[d.title,eastDoors[i]]),['소원등',launch],...docks.map(d=>[d.name+' 자전거',[d.x,d.z]]));
-  for(const [title,pt] of featuresAlongWater){
+  const featuresAlongWater=roads.filter(f=>f.stream).map(f=>[f.name,[f.cx,f.cz],0]);
+  const entries=[...venues.map(d=>[d.title,d.door,2.82]),...destinations.map((d,i)=>[d.title,eastDoors[i],2.82])];
+  const sellers=active.stalls().filter(s=>s.title&&!entries.some(([name])=>s.title===name))
+    .sort((a,b)=>hypot(a.x-x,a.z-z)-hypot(b.x-x,b.z-z));
+  featuresAlongWater.unshift(...entries,['소원등',launch,1.1],...docks.map(d=>[d.name+' 자전거',d.door,1]),
+    ...sellers.filter(s=>!s.wall).map(s=>[s.title,[s.x,s.z],2.92]));
+  // Reserve label space for stations and crossings. The picker can show
+  // more shops than will fit on a phone-sized map.
+  const extras=sellers.filter(s=>s.wall);
+  const shown=new Set();
+  for(const s of extras){
+    const [u,v]=xy([s.x,s.z]);
+    if(u<20||u>W-20||v<20||v>H-20)continue;
+    if(shown.size<2&&!shown.has(s.title)){
+      featuresAlongWater.push([s.title,[s.x,s.z],3.14]);shown.add(s.title)
+    }else pin(s.title,[s.x,s.z],3.14)
+  }
+  for(const [title,pt,range] of featuresAlongWater){
     const [u,v]=xy(pt);
     if(u<20||u>W-20||v<20||v>H-20)continue;
-    const hue=venues.some(d=>d.title===title)||destinations.some(d=>d.title===title)?'#973d26':title==='소원등'?'#944156':'#21595e',side=u<W/2?-1:1;
+    const target=pin(title,pt,range);
+    const hue=range>2.5?'#973d26':title==='소원등'?'#944156':'#21595e',side=u<W/2?-1:1;
     g.font='bold 25px sans-serif';
     const width=g.measureText(title).width+36;
     const offsets=[[0,-78],[side*84,-53],[0,83],[side*90,63],[side*84,-108],[-side*84,99]];
     const at=offsets.map(([dx,dy])=>[min(W-15-width/2,max(15+width/2,u+dx)),v+dy])
       .find(([a,b])=>b>34&&b<H-34&&!occupied.some(([x,y,w,h])=>abs(x-a)<w+width/2+6&&abs(b-y)<h+31));
     if(!at)continue;
-    const [a,b]=at;
+    const [a,b]=at;hit(target,u,v,a,b,width);
     g.beginPath();g.moveTo(u,v);g.lineTo(a,b);pen(hue,3);
     g.beginPath();g.arc(u,v,7,0,Math.PI*2);g.fillStyle=hue;g.fill();pen('#fff9e6',2);
     badge(g,a-width/2,b-26,title,hue,'#fff8e9');
@@ -179,12 +206,13 @@ export function streetPlan(canvas,active,here,yaw,destination){
     const bus=boardAt(s);
     const text=metro?name:bus?'노을버스 · '+bus.name:'버스 · '+name;
     g.font='bold 25px sans-serif';
+    const target=pin(text,[s.x,s.z],3.3);
     const w=g.measureText(text).width+36;
     const offsets=[[0,-46],[0,46],[0,-106],[0,106],[w/2+78,-40],[-w/2-78,-40]];
     const at=offsets.map(([dx,dy])=>[min(W-w/2-8,max(w/2+8,u+dx)),v+dy])
       .find(([a,b])=>b>32&&b<H-32&&!occupied.some(([tx,ty,tw,th])=>abs(a-tx)<tw+w/2+7&&abs(b-ty)<th+30));
     if(!at)continue;
-    const [a,b]=at;
+    const [a,b]=at;hit(target,u,v,a,b,w);
     g.beginPath();g.moveTo(u,v);g.lineTo(a,b);pen(ink,4);
     g.beginPath();g.arc(u,v,9,0,7);g.fillStyle=ink;g.fill();pen('#fff9e6',3);
     badge(g,a-w/2,b-26,text,ink,'#fffae5');occupied.push([a,b,w/2,29]);labels.push(text)
@@ -199,5 +227,17 @@ export function streetPlan(canvas,active,here,yaw,destination){
   g.beginPath();g.arc(W/2,H/2,41,0,7);g.fillStyle='#13758d42';g.fill();
   arrow(g,W/2,H/2,-yaw,'#096684',29);
   canvas.setAttribute('aria-label','내 주변 240m 골목 지도 · 위쪽은 북쪽 · 파란 화살표는 보는 방향'+(instruction?' · '+instruction:'')+photoLabel+(creek.length?' · '+creek.join(' · '):'')+(labels.length?' · '+labels.join(' · '):''));
-  canvas.onclick=null
+  if(route?.local){
+    const [a,b]=xy(route.points.at(-1));
+    g.beginPath();g.arc(a,b,21,0,Math.PI*2);g.fillStyle='#ae392e';g.fill();pen('#fff7d9',5);
+    g.beginPath();g.arc(a,b,8,0,Math.PI*2);g.fillStyle='#fff1be';g.fill()
+  }
+  canvas.onclick=choose?e=>{
+    const box=canvas.getBoundingClientRect();
+    const u=(e.clientX-box.left)*W/box.width,v=(e.clientY-box.top)*H/box.height;
+    const hit=hits.find(([,a,b,w,h])=>abs(u-a)<w&&abs(v-b)<h);
+    if(hit){choose(hit[0]);return}
+    choose({x:x+(u-W/2)/SCALE,z:z+(v-H/2)/SCALE,range:0,title:'지도에 찍은 곳'})
+  }:null;
+  return targets
 }

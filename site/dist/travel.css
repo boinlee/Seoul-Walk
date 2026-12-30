@@ -265,3 +265,31 @@
   .dialog #content:has(.showtime) p{margin:5px 0;line-height:1.4;font-size:14px}
   .dialog #content:has(.showtime) .option{margin-top:5px;min-height:40px;padding:7px}
 }
+
+/* The nearby map is a walk from the current position. Keep the starting
+   points visually separate so a first tap never changes districts. */
+.realMap #content .chooseStreet{cursor:crosshair}
+#content .nearPanel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5px 7px;
+  border-radius:14px;background:#f3e4ce;border:1px solid #e4c7a6;padding:8px 10px;line-height:1.42;margin:0 0 7px;color:#603e35;font-size:13px}
+#content .nearPanel:has(.nearHelp){grid-template-columns:1fr auto}
+#content .nearPanel .nearHelp{word-break:keep-all;text-align:left;font-weight:600}
+#content .nearPanel .invalidPin{color:#923527}
+#content .nearPanel .nearNote{grid-column:1/-1;text-align:center;font-size:12px}
+#content .nearPanel strong{grid-column:1/-1;grid-row:1;padding-right:66px;font-size:14px;word-break:keep-all;text-align:left}
+#content .nearPanel .option{margin:0;padding:7px 5px;font-size:14px;min-height:38px}
+#content .nearPanel .option.clearPin{grid-column:2;grid-row:1;justify-self:end;background:transparent;box-shadow:none;
+  min-height:30px;font-size:12px;color:#724b3e;text-decoration:underline;text-underline-offset:3px;width:auto;padding:3px}
+#content .nearPanel .showWay{background:#fff9f1}
+#content .nearPanel .followPin{background:#226964}
+#content .nearPanel .pinList{max-width:99px;width:99px;min-height:37px;font:inherit;font-weight:700;cursor:pointer;color:#175e5c;
+  padding:4px 6px;border-radius:10px;border:1px solid #b79e7f;background:#fffaf2}
+#content .nearPanel .pinList:focus-visible{outline:3px solid #2d706d;outline-offset:2px}
+#trail{width:max-content;max-width:calc(100vw - 24px)}
+#trail .guidance{min-width:0}
+#trail #routeName{display:flex;gap:5px;max-width:47vw;align-items:baseline}
+#trail .streetTitle{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#trail #follow,#trail #bearing{flex-shrink:0}
+@media(max-height:540px) and (min-width:570px){
+  #content .nearPanel:not([hidden]){padding:5px 8px;gap:3px 6px}
+  #trail #routeName{max-width:24vw}
+}

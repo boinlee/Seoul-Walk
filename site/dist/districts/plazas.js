@@ -24,9 +24,9 @@ const titles=[
 ];
 // Neighbouring stands along the same road should not share the same sign.
 const alternatives=[
-  ['새벽 서가','종이책 산책','책갈피 문고'],
-  ['산책 엽서','빛과 그늘','오후 필름'],
-  ['달항아리','도자기 상점','작은 찻잔']
+  ['새벽 서가','종이책 산책','책갈피 문고','구름 책장','보름달 서점','오후의 문장','바람 문고','햇살 서재','동네 만화방','은행잎 서가','풀잎 책방','표지와 속지'],
+  ['산책 엽서','빛과 그늘','오후 필름','한 컷 상점','서울 인화실','모퉁이 사진','노을 판화','작은 풍경','오래된 사진','우편함 화실','하늘 사진관','그림 수집가'],
+  ['달항아리','도자기 상점','작은 찻잔','분청 그릇','소담 화병','흙과 불','골목 가마','봄날 접시','유리와 흙','채색 도자기','초록빛 자기','반달 소반']
 ];
 const colors=[0x39706c,0xb25049,0x476083,0xb87938];
 const spines=[0xce5951,0x718f89,0xeabe6a,0x597391,0xe19476,0xf5e0af];
@@ -47,9 +47,54 @@ function print(p,x,y,z,j,w){
 }
 export function stall(k,x,z,a,theme,variant,seed){
   const block=(Math.floor(x/21)+2*Math.floor(z/21)+[2,0,1][variant])%4;
-  const title=block?alternatives[variant][block-1]:titles[theme][variant];
+  const series=(Math.floor(x/8)+Math.floor(z/13)*3+seed)%4;
+  const title=block?alternatives[variant][block-1+series*3]:titles[theme][variant];
   const p=face(k,x,z,a),color=colors[(seed+variant)%4];
   const shade=['#28524c','#883938','#394f69','#835327'][(seed+variant)%4];
+  // Give each approach a working display, including narrow side views.
+  for(const side of [-1,1]){
+    const [u,,v0]=p.point(side*2.34,0,0);
+    const end=face(k,u,v0,a+side*Math.PI/2);
+    end.box(0,.641,-.145,2.38,1.284,.24,wood);
+    for(let i=0;i<3;i++){
+      const y=.158+i*.412;
+      end.box(0,y,.01,2.27,.068,.402,0xe3a665);
+      for(let j=0;j<5;j++){
+        const u=(j-2)*.418,c=spines[(seed+i*2+j)%spines.length];
+        if(variant===0){
+          for(let q=0;q<3;q++){
+            const h=.21+.037*((q+j+i)%4);
+            end.box(u+(q-1)*.119,y+h/2+.038,.083,.103,h,.172,spines[(seed+q+j+i)%6])
+          }
+        }else if(variant===1){
+          end.box(u,y+.204,.089,.259,.318,.084,cream);
+          end.box(u,y+.22,.138,.219,.237,.021,c)
+        }else{
+          end.cyl(u,y+.116,.08,.108,.153,i===1?0xafdbcc:cream,.147);
+          end.cyl(u,y+.201,.08,.147,.022,c)
+        }
+      }
+    }
+    end.box(0,1.4,0,2.41,.104,.395,0xffce83);
+    end.box(.384*side,2.162,0,1.347,.533,.085,wood);
+    end.sign(['오늘의 책','한 장의 서울','손 빚은 그릇'][variant],.384*side,2.162,.058,1.295,.482,shade,'#fff7ce',true);
+    const v=-.167;
+    end.rod([0,3.28,v],[0,3.917,v],.037,wood);
+    end.rod([-.98,3.29,v],[.98,3.29,v],.034,wood);
+    end.box(0,3.575,v,1.69,.646,.097,wood);
+    end.sign(title,0,3.575,v+.059,1.64,.602,shade,'#fff0bc',true);
+    end.box(0,3.93,v,1.877,.061,.227,0xffda89,0,0,0,true);
+    end.glow(0,3.89,0,2.44,0xffae5c);
+    for(const sign of [-1,1]){
+      const u=sign*2.185;
+      p.rod([u,2.582,side*1.52],[u,2.167,side*1.52],.018,wood);
+      p.ball(u,2.149,side*1.52,.181,.254,.181,variant===1?0xff9676:0xffcf72,true);
+      p.cyl(u,1.895,side*1.52,.093,.083,wood);
+      p.cyl(u,1.772,side*1.52,.038,.211,0xd35343)
+    }
+    p.box(0,2.48,side*1.536,5.37,.049,.072,0xffca73,0,0,0,true);
+    for(let j=-5;j<=5;j++)p.box(j*.47,1.003,side*1.249,.304,.314,.056,j%2?cream:color);
+  }
   // Folded canvas, timber frame and a lit sign at each end of the walkway.
   for(const s of [-1,1]){
     p.box(0,2.96,s*.732,5.44,.123,1.69,color,0,.38*s);
@@ -96,7 +141,8 @@ export function stall(k,x,z,a,theme,variant,seed){
   planter(p,-2.43,1.486,.419,0xe28276);
   k.pool(x,z,a,8.2,7.4,0xf8b55e);
   p.wall(0,0,4.87,2.54,3.08);
-  k.stalls.push({x,z,kind:variant+4,title,wall:k.walls.at(-1)})
+  const counters=[-1,1].map(side=>[x+side*4.12*Math.sin(a),z+side*4.12*Math.cos(a)]);
+  k.stalls.push({x,z,kind:variant+4,title,counters,wall:k.walls.at(-1)})
 }
 function terrace(k,x,z,a,seed){
   const p=face(k,x,z,a);

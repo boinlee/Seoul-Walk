@@ -4,7 +4,8 @@ import {boardAt,callsAlongRiver,laterStops} from './districts/busway.js';
 import {destinations} from './districts/eastmarket.js';
 import {docks} from './districts/cyclepath.js';
 import {stops as greenStops} from './districts/line2.js';
-import {streetPlan} from './streetplan.js';
+import {nearMap} from './nearmap.js';
+import {validPin} from './nearby.js';
 import {btn,el,diary,collect} from './journey.js';
 import {names,metres,navigation} from './directions.js';
 import {source,unpack} from './districts/geography.js';
@@ -255,7 +256,7 @@ export function realAtlas(ctx){
     const current=active?.route;
     let draft=null,tabs,switches;
     function setTabs(){
-      const trip=(current||draft)?[['course','코스 전체']]:[];
+      const trip=(current&&!current.local||draft)?[['course','코스 전체']]:[];
       tabs=active?[['near','내 주변'],...trip,['city','서울 전체']]:[['city','서울 전체'],['area','출발지 확대'],...trip];
       modes.replaceChildren();
       switches=tabs.map(([id,title])=>btn(title,()=>{
@@ -267,7 +268,9 @@ export function realAtlas(ctx){
     const plan=el('section','','atlasView'),actions=el('section','','atlasStarts');
     status.hidden=true;status.setAttribute('role','status');
     const progress=el('div','','tripProgress');progress.hidden=true;
-    plan.append(modes,canvas,tools,progress,status);actions.append(list,detail);body.append(plan,actions);
+    const nearby=el('div','','nearPanel');nearby.hidden=true;
+    const display=active&&nearMap(ctx,active,here,canvas,nearby);
+    plan.append(modes,canvas,tools,progress,status);actions.append(nearby,list,detail);body.append(plan,actions);
     function choose(i){selected=i;draft=null;if(view!=='area')view='city';render()}
     const items=names.map((name,i)=>btn((i+1)+' '+name,()=>choose(i),list,'mini'));
     function paint(preview=draft||current){
@@ -289,12 +292,15 @@ export function realAtlas(ctx){
           progress.append(tag)
         })
       }
+      nearby.hidden=view!=='near';
       if(view==='near'){
-        streetPlan(canvas,active,here,ctx.viewYaw(),active.route?.title||names[active.route?.to]);
+        display(active.route?.title||names[active.route?.to]);
         return
       }
       // A slow city overview must not hold up the nearby street plan or stop
       // the walker from ending a course. Both use the already resident tiles.
+      canvas.classList.remove('chooseStreet');
+      if(preview?.local)preview=null;
       draw(canvas,lines||[],data.points,selected,preview,draft?null:here,view,choose,preview===current?active?.step:null);
       if(lines)return;
       status.hidden=false;status.textContent='서울 전체 지도를 불러오고 있어요.';
@@ -352,11 +358,12 @@ export function realAtlas(ctx){
     if(active){
       const row=el('div','','row mapActions');body.insertBefore(row,plan);
       btn(active.route?.bike?'계속 타기':'계속 걷기',ctx.close,row,'mini');
-      if(active.route)btn(active.route.bike?'자전거 반납':'안내 종료',()=>{active.stopRoute();ctx.close()},row,'mini');
+      if(active.route)btn(active.route.bike?'자전거 반납':'안내 종료',()=>{active.stopRoute(true);ctx.close()},row,'mini');
       btn('원래 산책으로',ctx.leave,row,'mini')
     }else if(saved&&data.points[saved.from]&&Number.isFinite(saved.x)&&Number.isFinite(saved.z)){
       const route=restoreRoute(data.courses,saved);
-      btn((route?.bike?'마지막 위치에서 이어 타기':'마지막 위치에서 이어 걷기')+(route?'  ·  '+(route.title||names[route.to])+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
+      const goal=validPin(saved.nearby)?saved.nearby.title:route&&(route.title||names[route.to]);
+      btn((route?.bike?'마지막 위치에서 이어 타기':'마지막 위치에서 이어 걷기')+(goal?'  ·  '+goal+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
     }
     body.append(el('p','실제 지도에 게임 속 상가와 노점을 더했어요. 붉은색 건물은 게임에서 만든 상가예요. 게임용 산책 코스입니다.','note'));
     render()

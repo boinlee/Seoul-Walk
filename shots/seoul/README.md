@@ -4,6 +4,37 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 내 주변에서 길 찾기
+
+[서울 지도](https://seoul-walk-pink.vercel.app/?map=seoul)에서 홍대를 선택해 거리에 들어가고, 지도를 다시 열어 **독립 서점**을 눌러 보세요. **방향만 보기**를 고르면 직접 걸어갈 수 있어요. **따라 걷기**를 켠 뒤에도 조이스틱을 움직이면 바로 직접 조작할 수 있어요. 카메라를 열면 길 위의 화살표와 별 핀이 사라집니다.
+
+| 홍대 지도 이전 | 새 지도 | 길 미리 보기 | 서점에 다가가는 중 |
+|---|---|---|---|
+| ![이전](near-7-before.jpg) | ![주변](near-7-map.jpg) | ![미리 보기](near-7-preview.jpg) | ![길 안내](near-7-approach.jpg) |
+
+| 독립 서점 앞에서 | 서진과 이야기하기 |
+|---|---|
+| ![서점 도착](near-7-arrival.jpg) | ![책갈피 선물](near-7-greet.jpg) |
+
+청계천에서 잠실로 가는 코스를 선택한 뒤 물 위와 건너편을 차례로 눌러 봤어요. 물 위는 걸을 수 없다고 안내하고, 맞은편까지는 장통교를 거쳐 갑니다. 도중에 새로고침한 뒤 다시 출발해 반대편까지 걸었고, **주변 장소 → 걷던 코스**로 돌아와 원래 구간이 유지되는 것도 확인했어요.
+
+| 물 위를 눌렀을 때 | 건너편까지의 길 | 장통교 위 | 석촌호수 도착 |
+|---|---|---|---|
+| ![물 위](near-river.jpg) | ![경로](near-across.jpg) | ![다리](near-bridge.jpg) | ![분수](near-laketower-arrival.jpg) |
+
+[뚝섬역](https://seoul-walk-pink.vercel.app/?street=ttukseom)에서는 역사 반대편 7번 출구까지 건물을 돌아 걸어요.
+
+![뚝섬역 우회 경로](near-ttukseom-wide.jpg)
+![뚝섬역 도착](near-ttukseom-arrival.jpg)
+
+아래는 같은 위치와 시선으로 찍은 노점입니다. 비교 촬영에는 좌표를 지정했고 위의 도착 검사는 브라우저 터치와 게임의 따라 걷기를 사용했습니다.
+
+| 노점 | 변경 전 | 변경 후 |
+|---|---|---|
+| 홍대 독립 서점 | ![이전](near-book-before.jpg) | ![책장](near-book.jpg) |
+| 을지로 세운 소품 | ![이전](near-pot-before.jpg) | ![도자기](near-pot.jpg) |
+| 청계천 다리 밑 사진전 | ![이전](near-photo-before.jpg) | ![사진전](near-photo.jpg) |
+
 ## 종로 달극장과 을지 활판소
 
 [달극장 앞길](https://seoul-walk-pink.vercel.app/?street=jongnocinema)에서 은별을 찾아 영화를 보세요. 상영 중 카메라를 열면 그 장면에서 잠시 멈춰요. [을지 활판소](https://seoul-walk-pink.vercel.app/?street=euljiprint)에서 한결에게 말을 걸면 방금 찍은 장면에 문구와 잉크색을 더해 여행 엽서로 남길 수 있어요.

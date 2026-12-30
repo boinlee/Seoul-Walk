@@ -1,3 +1,4 @@
+import {footlights} from './footlights.js';
 import {traffic} from './traffic.js';
 import {clearCyclePath} from './cyclepath.js';
 import {fairExit} from './downtown.js';
@@ -66,7 +67,7 @@ export async function createSeoul(ctx,points,origin,saved){
   let transit=()=>[];
   // The rail viaduct is longer than a single prop cell. Keep the whole
   // structure alive only near the station, including its two approaches.
-  let rail,show;
+  let rail,show,guide;
   const fleet=traffic(scene,navigator.maxTouchPoints||ctx.state.quality==='low');
   const elevated=viaduct(scene),concert=floatingConcert(scene,water);
   function updateLake(x,z){
@@ -148,7 +149,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   function dispose(){
-    fleet.dispose();concert.dispose();elevated.dispose();show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
+    guide?.dispose();fleet.dispose();concert.dispose();elevated.dispose();show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
     for(const p of pools){p.geometry.dispose();p.material.dispose()}
     horizon.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
     lakeTower.dispose();towerGlow.dispose();sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
@@ -203,7 +204,9 @@ export async function createSeoul(ctx,points,origin,saved){
     return !block.features.some(f=>f.kind==='r'&&f.lines.some(s=>lineDistance(x,z,s)<.85))
   }
   function update(t,cam,night,leaves,sunOffset){
-    const {x,z}=pos;
+    const {x,z}=pos,street=ctx.extra();
+    if(street?.route?.local&&!guide)guide=footlights(scene);
+    guide?.update(street?.route,street?.step,pos,t,ctx.state.photo||street?.windowRide);
     if(hypot(x-prevX,z-prevZ)>5)request(x,z);
     for(const id of wantTiles)if(!tiles.has(id)&&!pending.has(id)&&!(retry.get(id)>t)){
       fetchTile(id).catch(()=>{
