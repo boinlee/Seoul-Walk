@@ -44,6 +44,7 @@ export function altitude(t,launched){
 // Only offer an adjoining walk at its actual first point. The location
 // alone suffices after reload, even when there is no longer an active route.
 const joins=[
+  [[3109.2,3782.4],[[7,'sinchon'],[7,'wausanback']]],
   [[4041.1,3465.8],[[7,'hillwalk'],[7,'sinchonback']]],
   [[5868.4,2626.9],[[1,'saemunan'],[7,'hillwalkback']]]
 ];

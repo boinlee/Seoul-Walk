@@ -1,3 +1,5 @@
+import {comic} from './districts/wausan.js';
+import {openComic} from './districts/comic.js';
 import {hillScenes,hillStamp,nextTrails} from './districts/hillpath.js';
 import {hillPortrait} from './districts/hillphoto.js';
 import {exhibits,ticketStamp,glance} from './districts/transfer.js';
@@ -444,6 +446,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
+    if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
     if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
     if(exhibits.includes(scene))space.viewpoint={label:scene.button,open:exhibitPortrait};
     if(scene===typewriter)space.viewpoint={label:scene.button,open:()=>{pause();composeLine(ctx,keyPortrait)}};
@@ -588,6 +591,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         else save();
         return view.name+' · '+diary.transferTimes[key]
       }
+      if(view===comic&&diary.comicPanel)return view.name+' · '+diary.comicPanel.line;
       if(view===typewriter&&diary.skyLine)return view.name+' · '+diary.skyLine;
       if(view.flotilla)return view.name+' · '+sails[sailIndex(diary.paperBoat)][0]+(diary.boatLine?' · '+diary.boatLine:'');
       if(view.wind)return view.name+' · '+(wingTints[diary.windPaper]||wingTints[0])[0]+' · '+view.view;

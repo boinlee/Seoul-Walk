@@ -1,3 +1,4 @@
+import {wausanWalk} from './districts/wausan.js';
 import {hillWalk} from './districts/hillpath.js';
 import {exhibitTrail} from './districts/transfer.js';
 import {marketWalk} from './districts/bangsan.js';
@@ -76,6 +77,7 @@ export function restoreRoute(courses,saved){
     const walk=historicWalk(courses,saved.id);
     if(walk)return walk
   }
+  if(saved.from===7&&/^wausan(back)?$/.test(saved.id))return wausanWalk(courses,saved.id,unpack);
   if(saved.from===7&&/^hillwalk(back)?$/.test(saved.id))return hillWalk(courses,saved.id,unpack);
   if(saved.from===7&&['sinchon','sinchonback'].includes(saved.id))return sinchonWalk(courses,saved.id);
   if(saved.from===7&&['yeonnam','yeonnamback'].includes(saved.id))return yeonWalk(saved.id==='yeonnamback');

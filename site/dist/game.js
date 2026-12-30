@@ -528,7 +528,7 @@ function touchButtons(){
   document.addEventListener('pointerdown',e=>{
     clear();
     if(e.pointerType!=='touch'||!e.isPrimary)return;
-    const button=e.target.closest('#hud button,.realMap button,.journeyMap button');
+    const button=e.target.closest('#hud button,.realMap button,.journeyMap button,.comicDraw button,.baking button');
     if(button&&!button.disabled)held={button,x:e.clientX,y:e.clientY,id:e.pointerId}
   },true);
   document.addEventListener('pointercancel',clear,true);

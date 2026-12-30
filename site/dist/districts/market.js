@@ -1,3 +1,4 @@
+import {bake} from './fishcake.js';
 import {letterSign} from './signpaint.js';
 import {chooseFrame} from './filmprint.js';
 // One reusable character per stall type. Moving between streamed blocks
@@ -77,7 +78,8 @@ const booths=[
   ['수제화','민재','긴 산책에 어울리는 한 켤레를 만들어 봐요. 가죽을 고르고 좋아하는 색으로 끈을 매면 바로 신고 나갈 수 있어요.'],
   ['네온 간판','세진','해가 지면 이 골목이 내 작업장이에요. 오늘 마음에 남은 말을 적어 주실래요? 유리관을 구부려 불빛으로 만들어 드릴게요.'],
   ['종이 간판','소율','종이학 날개 안에 소원을 적곤 했어요. 오늘은 가게 앞에 걸 종이 등 안에 한 줄 넣어 볼까요?'],
-  ['천 간판','재희','조각보를 잇고 나면 새벽이 와요. 천 위에 수놓고 싶은 글씨를 고르면 골목에서 함께 사진을 찍어요.']
+  ['천 간판','재희','조각보를 잇고 나면 새벽이 와요. 천 위에 수놓고 싶은 글씨를 고르면 골목에서 함께 사진을 찍어요.'],
+  ['붕어빵','소미','수업이 끝날 때쯤이면 여기까지 빵 냄새가 난대요. 오늘은 같이 구워 볼래요? 팥이랑 슈크림을 준비했어요.']
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -90,8 +92,8 @@ export function streetMarket(ctx,space,pause){
     const a=Math.atan2(pos.x-stall.x,pos.z-stall.z)+.372;
     ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
     space.portrait={stall,caption};
-    if(stall.maker){
-      const m=stall.maker;
+    if(stall.maker||stall.baker){
+      const m=stall.maker||stall.baker;
       ctx.setLook(m.angle,0);hero.rotation.y=m.angle;
       space.lens=camera=>{
         // Pose for the picture beside the maker. Only move the displayed
@@ -99,17 +101,19 @@ export function streetMarket(ctx,space,pause){
         const [hx,hz]=m.at(.975,2.133);
         hero.position.set(hx,0,hz);
         const portrait=camera.aspect<.79;
-        const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle)),radius=m.index===2?7.19:8.03;
+        const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle)),radius=stall.baker?12.03:m.index===2?7.19:8.03;
         const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle)),[u,v]=m.at(0,0);
-        camera.position.set(x,Math.max(.32,1.334+ctx.pitch()*radius),z);
-        camera.fov=portrait?Math.min(99,Math.max(79,2*Math.atan(3.27/(camera.aspect*(radius-.5)))*180/Math.PI)):54;
-        camera.lookAt(u,2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+        camera.position.set(x,Math.max(.32,(stall.baker?2.95:1.334)+ctx.pitch()*radius),z);
+        hero.visible=!ctx.state.hide;
+        if(stall.baker)camera.fov=Math.min(104,Math.atan(Math.max(4.42,5.19/camera.aspect)/radius)*360/Math.PI);
+        else camera.fov=portrait?Math.min(99,Math.max(79,2*Math.atan(3.27/(camera.aspect*(radius-.5)))*180/Math.PI)):54;
+        camera.lookAt(u,stall.baker?3:2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
         return true
       }
     }
     space.photoClosed=()=>{
       ctx.setLook(yaw,pitch);hero.rotation.y=rotation;
-      if(stall.maker){space.lens=null;hero.position.copy(pos)}
+      if(stall.maker||stall.baker){space.lens=null;hero.position.copy(pos)}
       space.portrait=null;space.photoClosed=null
     };
     ctx.photo(true)
@@ -141,6 +145,7 @@ export function streetMarket(ctx,space,pause){
       btn('간판 만들기',()=>letterSign(ctx,m,caption=>pose(stall,caption)),panel,'main');
       if(diary.nightSigns?.[m.key])btn('내 간판과 사진 찍기',()=>pose(stall,m.title+' · '+diary.nightSigns[m.key].line),panel)
     }
+    if(stall.baker)btn('함께 굽기',()=>bake(ctx,caption=>pose(stall,caption)),panel,'main');
     if(stall.film)btn('필름 펼치기',()=>chooseFrame(ctx),panel,'main');
     if(stall.store)btn(stall.store.entrance||'가게 안으로 들어가기',()=>{
       // Loading the transit layer can rebuild the entire street while the
@@ -177,7 +182,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -189,7 +194,7 @@ export function streetMarket(ctx,space,pause){
     for(let j=.15;j<.86;j+=.15){
       if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
     }
-    space.stall={title:s.store?.title||s.maker?.title,label:booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
+    space.stall={title:s.store?.title||s.maker?.title||s.baker?.title,label:s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
   }
   return t=>{
     if(t>=next){next=t+.12;scan()}

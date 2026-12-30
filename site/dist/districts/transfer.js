@@ -1,3 +1,4 @@
+import {streetArt,artFootprint,narrowWalk} from './wausan.js';
 import {hillRegion,hillObstacle} from './hillpath.js';
 // The short walks are slices of the same OSM lines as the main trail.
 // Each spot is on a footway. The installations face it from the open side.
@@ -43,16 +44,19 @@ export const tunnelPoint=(u,v)=>[15565.95+u*Math.cos(tunnelAngle)+v*Math.sin(tun
 export const ribs=[-28,-20,-12,-4,4,12,20,28];
 export const jellyPosts=ribs.flatMap(d=>[-1.93,2.91].map(v=>tunnelPoint(d,v)));
 function region(x,z){
+  if(x<3000)return streetArt(x,z);
   if(x<5600)return hillRegion(x,z);
   if(x>11308&&x<11385&&z>2756&&z<2821)return exhibits[0];
   if(x>11910&&x<11990&&z>3110&&z<3187)return exhibits[1];
   if(x>15083&&x<15160&&z>5582&&z<5662)return exhibits[2]
 }
 export function keepClear(x,z){
+  if(narrowWalk(x,z))return true;
   const e=region(x,z);
   if(e){
     const u=x-e.target[0],v=z-e.target[1];
     const along=u*e.c-v*e.s,front=u*e.s+v*e.c;
+    if(e.key==='goldfish'&&Math.abs(along)<15.8&&Math.abs(front)<5.2)return true;
     if(front>3&&front<16&&Math.abs(along)<21.5)return true;
     return Math.abs(along)<e.span+1.8&&Math.abs(front-9)<18
   }
@@ -63,6 +67,7 @@ export function keepClear(x,z){
   return false
 }
 export function installationAt(x,z){
+  if(x<3000)return artFootprint(x,z);
   if(x<5600)return hillObstacle(x,z);
   const e=region(x,z);
   if(e){

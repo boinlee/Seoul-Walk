@@ -1,3 +1,5 @@
+import {wausanShop} from './wausanshops.js';
+import {wausanArt} from './wausanart.js';
 import {hillShop} from './hillshops.js';
 import {hillArt} from './hillart.js';
 import {skyAquarium} from './skyaquarium.js';
@@ -151,6 +153,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X+width>12700&&X<13050&&Z+width>3970&&Z<4200)riverBanks(k,owns);
   if(X<13796&&X+width>13650&&Z<5320&&Z+width>5230)skyMarket(k,owns);
   if(X<15618&&X+width>15108&&Z<5770&&Z+width>5614)skyAquarium(k,owns);
+  if(X<3120&&X+width>2060&&Z<3990&&Z+width>3530)wausanArt(k,owns);
   if(X<5560&&X+width>4780)hillArt(k,owns);
   clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
@@ -212,6 +215,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(wallPicture(k,f,s,angle,owns,occupied))continue;
       if(pressFront(k,f,s,angle,owns,occupied))continue;
       if(craftFront(k,f,s,angle,owns,occupied))continue;
+      if(wausanShop(k,f,s,angle,owns,occupied))continue;
       if(hillShop(k,f,s,angle,owns,occupied))continue;
       if(platformShop(k,f,s,angle,owns,occupied))continue;
       if(wangsimniFront(k,f,s,angle,owns,occupied))continue;

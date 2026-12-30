@@ -1,4 +1,4 @@
-// Open the two actual shared endpoints, stop guidance, then accept the
+// Open the actual shared endpoints, stop guidance, then accept the
 // adjacent walk. Reload the game to verify the new district and step.
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
@@ -7,7 +7,8 @@ fs.mkdirSync(dir,{recursive:true});
 (async()=>{
   const browser=await chromium.launch({args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
   try{
-    const cases=[['hillwalk',/신촌 방면/,'sinchonback',7],['hillwalkback',/광화문 방면/,'saemunan',1]];
+    const cases=[['hillwalk',/신촌 방면/,'sinchonback',7],['hillwalkback',/광화문 방면/,'saemunan',1],
+      ['sinchon',/홍대 방면/,'wausanback',7],['wausanback',/이대 옷장길 방면/,'sinchon',7]];
     for(const [i,[key,label,id,from]] of cases.entries()){
       const p=await browser.newPage({viewport:i?{width:844,height:390}:{width:375,height:812},isMobile:true,hasTouch:true,deviceScaleFactor:1.45});
       p.setDefaultTimeout(23000);

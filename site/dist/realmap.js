@@ -1,3 +1,4 @@
+import {wausanStarts} from './districts/wausan.js';
 import {hillStarts,nextTrails} from './districts/hillpath.js';
 import {exhibitStarts} from './districts/transfer.js';
 import {marketWalkStarts} from './districts/bangsan.js';
@@ -41,7 +42,7 @@ const byways={1:districtStarts,3:[
   ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
   ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[
-  ...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...muralStarts,
+  ...wausanStarts,...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...muralStarts,
   ['sangsu','상수 음반 골목',2317.82,4688.22,-1.617,.011],
   ['dokmak','독막로 찻집 거리',2713.8,4856.75,2.774,.018],
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],

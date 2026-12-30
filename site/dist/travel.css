@@ -424,3 +424,18 @@
 #content .continuations{display:grid;grid-template-columns:1fr 1fr;gap:5px 7px;margin:5px 0 8px;padding:10px 9px;border-radius:16px;background:#e2efe4}
 #content .continuations strong{grid-column:1/-1;text-align:left;font-size:14px;color:#215954}
 #content .continuations .option{font-size:13px;line-height:1.35;white-space:pre-line;min-height:42px;padding:6px;margin:0;word-break:keep-all;color:white;background:#226964}
+
+#overlay:is(.comicDraw,.baking) #modal{width:min(440px,95vw)}
+#overlay:is(.comicDraw,.baking) canvas{display:block;width:100%;height:auto;border-radius:14px;touch-action:none;margin:12px 0 0}
+#overlay.comicDraw canvas{cursor:crosshair}
+#overlay.comicDraw textarea{height:46px;min-height:46px;white-space:nowrap;overflow-x:auto}
+#overlay:is(.comicDraw,.baking) .row{flex-wrap:nowrap;gap:6px}
+#overlay:is(.comicDraw,.baking) .row button{font-size:14px;padding:8px 2px;min-height:42px}
+#overlay.comicDraw button[aria-pressed=true]{background:#634052;color:white}
+@media(max-height:620px) and (orientation:landscape){
+ #overlay:is(.comicDraw,.baking) #modal{width:min(746px,97vw);padding:0}
+ #overlay:is(.comicDraw,.baking) #content{padding:14px 22px;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(256px,1fr);align-items:center;column-gap:18px}
+ #overlay:is(.comicDraw,.baking) #content>h2,#overlay:is(.comicDraw,.baking) #content>small{grid-column:1/-1;margin:0 0 2px}
+ #overlay:is(.comicDraw,.baking) #content .option{margin-top:5px}
+ #overlay:is(.comicDraw,.baking) canvas{margin:6px auto 0;max-width:calc((91dvh - 87px)*1.23)}
+}
