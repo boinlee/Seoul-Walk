@@ -1,3 +1,4 @@
+import {potteryClear} from './ceramics.js';
 import {keepClear} from './transfer.js';
 import {forecourt} from './historyplots.js';
 import {inVillage} from './saemunan.js';
@@ -170,7 +171,7 @@ export function plazas(k,features,roads,points,occupied,owns){
   const patches=[];
   const parks=features.filter(f=>f.kind==='p');
   const clear=(x,z)=>{
-    if(keepClear(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||cycleClear(x,z)||lawnSpace(x,z)||audience(x,z)||underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
+    if(keepClear(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||cycleClear(x,z)||lawnSpace(x,z)||audience(x,z)||underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
     if(patches.some(([u,v])=>Math.hypot(x-u,z-v)<12.2))return false;
     if(roads.some(r=>lineDistance(x,z,r.line)<r.f.width/2+3.96))return false;
     if(parks.some(f=>contains(f,x,z)))return false;

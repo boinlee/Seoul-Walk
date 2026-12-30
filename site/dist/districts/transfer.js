@@ -1,3 +1,4 @@
+import {exhibition,inGallery,wheel} from './ceramics.js';
 import {exhibitNear,creekClear} from './creekpath.js';
 import {streetArt,artFootprint,narrowWalk} from './wausan.js';
 import {hillRegion,hillObstacle} from './hillpath.js';
@@ -68,6 +69,7 @@ export function keepClear(x,z){
   return false
 }
 export function installationAt(x,z){
+  if(inGallery(x,z))return exhibition;
   if(x<3000)return artFootprint(x,z);
   if(x<5600)return hillObstacle(x,z);
   const e=region(x,z);
@@ -87,7 +89,9 @@ export function exitDisplay(x,z){
 // A brief glance toward the plaza while following the route. The movement
 // vector is unchanged. Release the view before the next intersection.
 export function glance(x,z,dx,dz){
-  const e=region(x,z)||exhibitNear(x,z);
+  const north=x>7720&&x<7792&&z>1291&&z<1312?exhibition:
+    x>7507&&x<7523&&z>908&&z<971?{target:wheel.door}:null;
+  const e=north||region(x,z)||exhibitNear(x,z);
   if(!e)return 0;
   const u=e.target[0]-x,v=e.target[1]-z,n=Math.hypot(dx,dz);
   if(n<.001)return 0;

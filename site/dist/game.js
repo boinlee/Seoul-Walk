@@ -118,6 +118,7 @@ function enterStore(stall,actor,offer){
     const {store}=stall;
     const {openStore}=await (
       store.paperRoom?import('./districts/paperrooms.js'):
+      store.key==='moonjar'||store.key==='petaltea'?import('./districts/potter.js'):
       store.key==='cobbler'?import('./districts/cobbler.js'):
       store.key==='photostudio'?import('./districts/photostudio.js'):
       store.entrance?import('./districts/culture.js'):import('./districts/inside.js')

@@ -4,6 +4,35 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 북촌에서 익선동까지 도자기 산책
+
+[북촌에서 출발](https://seoul-walk-pink.vercel.app/?street=pottery) · [익선동에서 출발](https://seoul-walk-pink.vercel.app/?street=potteryback)
+
+실제 서울 지도에서 **북촌 → 도자기 산책**을 선택하고 **따라 걷기**를 누르세요. 세 곳에 차례로 멈춰요. **지도 → 코스 전체 → 들를 곳**에서 다른 곳을 고르거나 선택을 지우면 원하는 곳에만 들를 수 있어요.
+
+1. [북촌 달항아리 공방](https://seoul-walk-pink.vercel.app/?street=moonjar)에서 가람에게 인사하고 물레까지 걸어가세요. 모양, 무늬와 유약을 고르고 너비를 조절한 다음 돌려 보세요. **가마에 굽기**를 눌러야 내 작품으로 남아요.
+2. [안국 달빛 전시](https://seoul-walk-pink.vercel.app/?street=porcelain)에서 내 키보다 큰 작품 옆에 서 보세요. 사진 모드 왼쪽 위 작품 이름을 누르면 최근에 빚은 열두 점 안에서 바꿔 볼 수 있어요. 아직 만든 그릇이 없다면 전시용 작품 세 점을 보여 줘요.
+3. [익선 달꽃다실](https://seoul-walk-pink.vercel.app/?street=petaltea)에서 연우와 다실에 들어가세요. 마지막으로 빚은 도자기 옆에 매화차, 목련차 또는 국화차를 올려 사진을 찍을 수 있어요.
+
+| [북촌 공방 입구](pottery-moonjar-wide.jpg) | [익선동 다실 입구](pottery-petaltea-wide.jpg) |
+| --- | --- |
+| ![물레와 기와 처마](pottery-moonjar-wide.jpg) | ![익선동 차와 다과](pottery-petaltea-wide.jpg) |
+| ![물레에서 너비와 무늬 선택](pottery-green-wide.jpg) | ![내가 만든 청자와 달빛 전시에서](pottery-outdoor-fish.jpg) |
+| ![다실의 찻장과 찻상](pottery-tea-room.jpg) | ![매화차와 백자 달항아리](pottery-tea-photo.jpg) |
+
+[공방 안쪽](pottery-inside.jpg) · [물레에서 찍은 작품](pottery-jar-photo.jpg) · [지도에서 다음 경유지 확인](pottery-resumed.jpg)
+
+[터치 조이스틱으로 출발](pottery-joystick.jpg) → [분홍빛 꽃병을 빚어 안국에서 촬영](pottery-outdoor.jpg) → [익선동 도착](pottery-arrival.jpg). PC 키보드로 출발한 역방향도 같은 세 곳을 거쳤어요. 두 완주에는 게임의 달리기와 따라 걷기를 사용했습니다. 표의 사진은 각 장소에 직접 들어가 작품을 바꿔 가며 촬영했습니다.
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| ![북촌로](pottery-228-before.jpg) | ![북촌로 공방과 오색 천](pottery-228-after.jpg) |
+| ![계동길 모퉁이](pottery-517-before.jpg) | ![모퉁이 바느질 가게](pottery-517-after.jpg) |
+| ![안국 가는 길](pottery-755-before.jpg) | ![머리 위로 이어지는 등불](pottery-755-after.jpg) |
+| ![익선 골목](pottery-1518-before.jpg) | ![익선 골목 상점과 간판](pottery-1518-after.jpg) |
+
+마지막 표는 가을 오후에 같은 이동 거리에서 멈춰 찍은 비교 화면입니다. 이 비교에는 이동 계산을 가속했고, 자동으로 전시와 가게를 바라보는 구간에서는 방향이 달라집니다. 공방과 전시는 실제 지도 위에 꾸민 게임 속 장소입니다.
+
 ## 청계천 등불길
 
 [청계광장에서 출발](https://seoul-walk-pink.vercel.app/?street=lanterns) · [소원등에서 출발](https://seoul-walk-pink.vercel.app/?street=lanternsback) · [등불 사진관에서 은호 만나기](https://seoul-walk-pink.vercel.app/?street=creekprint)

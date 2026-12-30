@@ -1,3 +1,4 @@
+import {northStarts,teaStart} from './districts/ceramics.js';
 import {lanternStudio} from './districts/creekshops.js';
 import {wausanStarts} from './districts/wausan.js';
 import {creekStarts} from './districts/creekpath.js';
@@ -30,12 +31,12 @@ import {onward,connect,ends,other,keyOf,restoreRoute,itinerary} from './coursepl
 
 // Street starts, including the guided spur. No city stamp on entry.
 const marketStarts=destinations.map(d=>[d.key,d.label,...d.spawn]);
-const byways={1:districtStarts,2:[...creekStarts,[lanternStudio.key,lanternStudio.title,...lanternStudio.spawn]],3:[
+const byways={0:northStarts,1:districtStarts,2:[...creekStarts,[lanternStudio.key,lanternStudio.title,...lanternStudio.spawn]],3:[
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
-],4:venueStarts(4),5:[...marketWalkStarts,...exhibitStarts(0),...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
+],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,...venueStarts(4)],5:[...marketWalkStarts,...exhibitStarts(0),...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
   ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
@@ -180,14 +181,15 @@ export function realAtlas(ctx){
     try{
       const [{createSeoul},data]=await Promise.all([import('./districts/seoul.js'),routes()]);
       if(typeof entry==='string'){
-        entry=restoreRoute(data.courses,{from:i,id:entry});
+        const pottery=entry==='pottery'||entry==='potteryback';
+        entry=restoreRoute(data.courses,{from:i,id:pottery?'0-4':entry});
         if(!entry)throw new Error('산책 코스와 지도의 버전이 달라요.');
         // At Seongsu the first 2.6 m connect the exit to a right turn.
         // Start the outbound walk at that corner facing the long pavement.
         // Keep the original point indices for saved walks and the return leg.
         const step=entry.id==='aquarium'?2:1;
         const [x,z]=entry.points[step-1],[a,b]=entry.points[step];
-        saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step}
+        saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step,pottery}
       }
       space=await createSeoul(ctx,data.points,i,saved);
       if(ticket!==request||button&&!button.isConnected){space.dispose();return}
@@ -312,6 +314,7 @@ export function realAtlas(ctx){
         pick.append(new Option(s.pin.title+' · '+(d<1?'여기서':metres(d)),s.pin.title,false,s===chosen))
       }
       const text=el('div',chosen?chosen.pin.story+'  ·  '+(chosen.gap>5?'코스에서 약 '+metres(chosen.gap):'산책길에서 잠시 멈춰요.'):'가게나 명소를 고르면 따라 걷다가 잠시 멈춰요.','stopStory');
+      if(chosen&&trip===current&&active.potteryTour())text.textContent+='  ·  도자기 산책은 세 곳에 차례로 들러요. 목록을 바꾸면 개별 안내로 전환해요.';
       text.setAttribute('aria-live','polite');
       along.append(el('strong','들를 곳'),pick,text);
       along.hidden=false;
@@ -395,7 +398,7 @@ export function realAtlas(ctx){
       if(!draft)actions.insertBefore(along,list);
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===2?'청계천 등불길과 물 위의 세 친구':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로·방산시장·동대문과 신당·행당동 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌·북아현 산책 코스':i===8?'성수·건대·일감호·자양과 서울숲·중랑천 산책':'잠실대교와 석촌호수 산책 코스'));
+        detail.append(el('h3',i===0?'북촌에서 안국까지 도자기 산책':i===1?'서대문과 돈의문 산책 코스':i===2?'청계천 등불길과 물 위의 세 친구':i===3?'용산 골목에서 자유 산책':i===4?'익선동 다실과 종로 골목':i===5?'을지로·방산시장·동대문과 신당·행당동 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌·북아현 산책 코스':i===8?'성수·건대·일감호·자양과 서울숲·중랑천 산책':'잠실대교와 석촌호수 산책 코스'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');

@@ -446,3 +446,20 @@
  #overlay.creekPrint canvas{grid-area:1/1/4/2;margin:0 auto;width:min(100%,76dvh)}
  #overlay.creekPrint .row{flex-direction:column;gap:3px}
 }
+
+/* Keep the live pot visible above the tools on portrait phones. */
+.wheelFit .jarTypes{display:grid;grid-template-columns:39px repeat(3,1fr);gap:5px;align-items:center;font-size:14px;margin:5px 0}
+.wheelFit #content .jarTypes button{min-height:36px;padding:6px 0;font-size:14px;margin:0;border-radius:11px}
+.wheelFit #content .jarTypes button[aria-pressed=true]{background:#285f5d;color:#fffbeb}
+.wheelFit .turnShoe strong{min-width:63px}
+.wheelFit .shoeColors,.wheelFit .turnShoe{min-height:37px}
+.wheelFit #content .shoeColors .option{width:36px;height:36px}
+.wheelFit #content .option.main{margin-top:5px}
+@media(max-height:450px){
+  .wheelFit #content{padding:9px 15px}
+  .wheelFit #content small{margin:0 0 3px}
+  .wheelFit .turnShoe{min-height:31px}
+  .wheelFit .turnShoe input{height:29px}
+  .wheelFit .jarTypes{margin:3px 0}
+  .wheelFit #content .jarTypes button{min-height:31px}
+}

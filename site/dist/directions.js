@@ -1,3 +1,5 @@
+import {exhibition,craftStops} from './districts/ceramics.js';
+import {ceramicPhoto,jarCaption} from './districts/ceramicphoto.js';
 import {comic} from './districts/wausan.js';
 import {openComic} from './districts/comic.js';
 import {creekScenes,creekStamp} from './districts/creekpath.js';
@@ -57,7 +59,13 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const visitedStops=new Set(Array.isArray(saved?.visitedStops)?saved.visitedStops:[]);
   space.availableStops=()=>upcomingStops(route,step,space.remaining).filter(s=>!visitedStops.has(s.pin.title));
   let stop=upcomingStops(route,step).find(s=>s.pin.title===(saved?.stopName??route?.stopName));
+  // Opt-in only. An ordinary Bukchon walk keeps its single chosen stop.
+  let pottery=route?.id==='0-4'&&saved?.pottery===true;
+  const nextCraft=()=>upcomingStops(route,step).find(s=>craftStops.includes(s.pin.title)&&!visitedStops.has(s.pin.title));
+  if(pottery&&!stop)stop=nextCraft();
+  space.potteryTour=()=>pottery;
   space.chooseStop=selection=>{
+    pottery=false;
     stop=selection;last=-1;refresh(ctx.now());remember()
   };
   space.chosenStop=()=>stop;
@@ -159,7 +167,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   // world and avatar, and start the new course with an empty detour list.
   space.continueOn=trip=>{
     if(route||!trip||!onward(data,pos.x,pos.z).some(w=>w.from===trip.from&&w.id===trip.id))return false;
-    visitedStops.clear();stop=null;paused=null;
+    pottery=false;visitedStops.clear();stop=null;paused=null;
     from=trip.from;route=space.route=trip;step=1;leg=0;
     last=record=-1;auto=false;stall=0;rerouted=false;hud.hidden=false;
     focus();ctx.hero().rotation.y=ctx.yaw()+Math.PI;
@@ -167,7 +175,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   };
   space.stopRoute=(resume=false)=>{
     if(resume&&route?.local){endNearby();return}
-    paused=null;stop=null;
+    pottery=false;paused=null;stop=null;
     if(space.route?.bike)ctx.cycle(false);
     route=null;last=-1;
     space.route=null;space.following=auto=false;hud.hidden=true;
@@ -212,7 +220,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
     diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
-      stopName:stop?.pin.title,visitedStops:route&&!route.bike&&visitedStops.size?[...visitedStops]:undefined};
+      pottery:pottery||undefined,stopName:stop?.pin.title,visitedStops:route&&!route.bike&&visitedStops.size?[...visitedStops]:undefined};
     save()
   }
   space.rememberWalk=remember;
@@ -447,6 +455,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
+    if(scene===exhibition)space.viewpoint={label:scene.button,open:()=>{pause();ceramicPhoto(ctx,space,remember)}};
     if(creekScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();creekPhoto(ctx,space,scene,remember)}};
     if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
     if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
@@ -510,6 +519,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     auto=false;
     if(stop?.pin.title===pin.title)stop=null;
     if(route&&upcomingStops(route).some(s=>s.pin.title===pin.title))visitedStops.add(pin.title);
+    if(pottery&&craftStops.includes(pin.title)){
+      stop=nextCraft();
+      if(!stop)pottery=false
+    }
     if(pin.aim||pin.range>2.5){
       const [x,z]=pin.aim||[pin.x,pin.z];
       const subject=viewpoints.find(v=>v.name===pin.title);
@@ -593,6 +606,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         else save();
         return view.name+' · '+diary.transferTimes[key]
       }
+      if(view===exhibition)return jarCaption();
       if(creekScenes.includes(view)){
         if(creekScenes.every(e=>visited.includes(e.name)))collect(creekStamp);
         return view.name+' · '+(space.creekCaption?.()||view.view)
@@ -638,6 +652,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(near)space.walkTo(near)
     }
     if(route&&!saved)focus();
-    refresh(ctx.now());window.addEventListener('pagehide',remember)
+    refresh(ctx.now());window.addEventListener('pagehide',remember);
+    if(pottery&&stop&&!saved?.nearby)toast('도자기 산책  ·  따라 걷기를 누르면 '+stop.pin.title+'에 들러요.',3580)
   }
 }
