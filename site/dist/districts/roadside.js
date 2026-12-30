@@ -5,6 +5,8 @@ import {jongSpace} from './jongno.js';
 import {chungSpace} from './euljiwalk.js';
 import {theatreCorner,cameraShop} from './alleytheatre.js';
 import {paperCorner} from './paperstand.js';
+import {marketClear} from './marketwalk.js';
+import {marketArt,printFront} from './marketart.js';
 import {samilSpace} from './samil.js';
 import {arcadeLights,arcadeSpace,electronics} from './euljilights.js';
 import {shelfWalk} from './ginkgoshelf.js';
@@ -190,6 +192,12 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   pageDisplays(k,owns);clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
+  if((X<7576&&X+width>7554||X<8679&&X+width>8655)&&Z<2528&&Z+width>2410)marketArt(k,owns);
+  // Keep the fish-shaped pastry stall on the stream side of the walking line.
+  // The old procedural spot falls inside the new zebra crossing.
+  if(owns(7558.55,2410.09)){
+    cart(k,7558.55,2410.09,-.229,0);occupied.push([7558.55,2410.09])
+  }
   if(X<6441&&X+width>6210&&Z<5377&&Z+width>5267)namArt(k,owns);
   if(X<8045&&X+width>7710&&Z<2446&&Z+width>2152)jongArt(k,owns);
   if(X<8218&&X+width>8120&&Z<2672&&Z+width>2590)theatreCorner(k,owns);
@@ -245,6 +253,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(s.l<3.64)continue;
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
       if(f.id===1480300&&s.x===7819&&s.z===2168.4)continue;
+      if(printFront(k,f,s,angle,owns,occupied))continue;
       if(namWindow(k,f,s,angle,owns,occupied))continue;
       if(jewelRow(k,f,s,angle,owns,occupied))continue;
       if(alleyPrint(k,f,s,angle,owns,occupied))continue;
@@ -359,7 +368,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
-  const atDoor=(x,z)=>namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

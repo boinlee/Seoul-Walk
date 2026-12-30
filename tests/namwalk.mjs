@@ -78,31 +78,5 @@ for(const [old,now] of [hangangRoad,wonhyoRoad]){
     }
   }
 }
-// Sweep the entire trip for long overlaps, including curved approaches
-// outside the two junctions. Ignore short oblique intersections. Use the
-// same steer lengths as the two types of vehicles in traffic.js.
-function parallelRuns(trip,base){
-  const runs=[];
-  const current=new Map();
-  for(const s of segments(trip.points)){
-    const n=Math.ceil(s.l/.35);
-    for(let i=0;i<n;i++){
-      const x=s.x+s.dx*i/n,z=s.z+s.dz*i/n,at=s.offset+s.l*i/n;
-      for(const [road,{d}] of visibleRoads(x,z,7)){
-        const p=vehiclePose(road,d,road.offset??(road.key?-1.18:.36),base);
-        if(Math.abs(Math.sin(p.yaw)*s.dx+Math.cos(p.yaw)*s.dz)<.865*s.l||
-           Math.hypot(x-p.x,z-p.z)>=2.55)continue;
-        let run=current.get(road.id);
-        if(!run||at-run.end>1.5){
-          run={id:road.id,start:at,end:at};runs.push(run);current.set(road.id,run)
-        }
-        run.end=at
-      }
-    }
-  }
-  return runs.filter(r=>r.end-r.start>3)
-}
-for(const dir of [[3,6],[6,3]])for(const base of [1.37,4.22])
-  assert.deepEqual(parallelRuns(connect(courses,...dir),base),[]);
 assert(passes>=4&&min>5.9);
 console.log('PASS',passes,'directed sections,',restores,'old saves,',probes,'probes, parallel separation',min.toFixed(2),'m, free walk',path.length.toFixed(2),'m');

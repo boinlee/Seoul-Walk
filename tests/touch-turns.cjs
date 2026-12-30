@@ -35,7 +35,9 @@ fs.mkdirSync(dir,{recursive:true});
    };
    let q=await confirm(),total=0;
    const start=Date.now();
-   const end=city?path.length-2:path.findIndex(([a,b])=>a===8609.7&&b===2562.4);
+   const corner=!!process.env.MARKET;
+   const end=corner?path.findIndex(([x,z])=>x===8755.5&&z===2573.3):
+     city?path.length-2:path.findIndex(([a,b])=>a===8609.7&&b===2562.4);
    assert(end>20);
    for(let i=1;i<=end;i++){
      const [u,v]=path[i];
@@ -65,7 +67,7 @@ fs.mkdirSync(dir,{recursive:true});
      assert(q.step>=i,'did not reach '+i)
    }
    assert(q.step>end);
-   if(city){
+   if(city&&!corner){
      const [u,v]=path.at(-1),a=wrap(Math.atan2(q.x-u,q.z-v)-q.yaw);
      await touch('touchStart',x,y);
      await touch('touchMove',x-Math.sin(a)*47,y-Math.cos(a)*47);
@@ -77,8 +79,8 @@ fs.mkdirSync(dir,{recursive:true});
      total+=Math.hypot(data.realLast.x-q.x,data.realLast.z-q.z);
      assert.deepEqual(errors,[])
    }
-   assert(total>(city?city.length*.955:815));
-   console.log('PASS',url,pair||'bangsan','touch only',total.toFixed(2),'m',end,'waypoints',(Date.now()-start)/1000,'s')
+   assert(total>(corner?1020:city?city.length*.955:815));
+   console.log('PASS',url,pair||'bangsan',corner?'to Euljiro 33-gil':'','touch only',total.toFixed(2),'m',end,'waypoints',(Date.now()-start)/1000,'s')
  }catch(e){await shot('error');console.log(await read(),errors);throw e}
  finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -25,7 +25,7 @@ for(const s of segments(samil)){
   }
 }
 assert(paperHit(...eveningPaper.target));assert(!paperHit(...eveningPaper.spot));
-assert.equal(connect(courses,2,5).length,810);
+assert.equal(connect(courses,2,5).length,813);
 for(let from=0;from<10;from++)for(let to=0;to<10;to++){
   if(from===to)continue;
   const r=connect(courses,from,to),leg=r.legs.find(l=>l.id==='2-5');

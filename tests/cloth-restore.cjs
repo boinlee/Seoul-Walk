@@ -15,7 +15,13 @@ fs.mkdirSync(dir,{recursive:true});
    await p.goto(url+'?street=bangsan');await ready();await p.waitForSelector('#trail');
    const original=await p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
    const jong=!!process.env.JONG,nam=!!process.env.NAM;
-   const corners=nam?[
+   const market=!!process.env.MARKET;
+   const corners=market?[
+     {name:'creek',point:[7565.1,2413.6],old:[7564.4,2416.4],target:[7563.85,2418.75],
+       stop:'청계 등불 사진관',version:'marketVersion',shift:0},
+     {name:'changgyeong',point:[8658.6,2512.4],old:[8662.65,2522.45],target:[8666.8,2511.65],
+       stop:'을지로 전구 골목',version:'marketVersion',shift:0}
+   ]:nam?[
      {name:'hangang',point:[6435.1,5271.4],old:[6429.95,5281.35],target:[6436.2,5280.1],
        stop:'남산팔각정',version:'namVersion',shift:0},
      {name:'lane77',point:[6403.6,5294.7],old:[6417.25,5309.45],target:[6406.15,5317.35],
@@ -38,11 +44,11 @@ fs.mkdirSync(dir,{recursive:true});
        stop:'을지로 전구 골목',version:'arcadeVersion',shift:1}
    ];
    for(const c of corners)for(const back of [false,true]){
-     const trips=nam?[connect(courses,...(back?[6,3]:[3,6]))]:jong?[connect(courses,...(back?[c.end,4]:[4,c.end]))]:
+     const trips=c.name==='creek'?[connect(courses,...(back?[9,7]:[7,9]))]:nam?[connect(courses,...(back?[6,3]:[3,6]))]:jong?[connect(courses,...(back?[c.end,4]:[4,c.end]))]:
        [connect(courses,...(back?[9,7]:[7,9])),restoreRoute(courses,{from:5,id:back?'bangsanback':'bangsan'})];
      for(const r of trips){
        const i=r.points.findIndex(([x,z])=>x===c.point[0]&&z===c.point[1]);
-       const added=!back&&r.legs.some(l=>l.id==='2-5')?3:0;
+       const added=(c.name==='creek'?back:!back)&&r.legs.some(l=>l.id==='2-5')?3:0;
        const step=i+(back?0:1)-added;
        const last={from:r.from,id:r.id,x:c.old[0],z:c.old[1],yaw:back?1.54:-1.54,pitch:.04,step,
          visitedStops:[c.stop],plazaVersion:1};
@@ -61,6 +67,6 @@ fs.mkdirSync(dir,{recursive:true});
        assert.deepEqual(now.visitedStops,last.visitedStops)
      }
    }
-   assert.deepEqual(errors,[]);console.log('PASS',url,nam||jong?6:12,'retired road saves moved to the sidewalk')
+   assert.deepEqual(errors,[]);console.log('PASS',url,nam||jong||market?6:12,'retired road saves moved to the sidewalk')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

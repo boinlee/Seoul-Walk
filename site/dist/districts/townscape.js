@@ -1,3 +1,4 @@
+import {marketPaving} from './marketart.js';
 import {namPaving} from './namfront.js';
 import {jongPaving} from './jongfront.js';
 import {cornerPaint} from './paperstand.js';
@@ -104,7 +105,7 @@ function ground(features,x,z,cache,transit,rain){
       g.lineCap='round'
     }
   }
-  paint(0);namPaving(g,x,z,cell,pattern);jongPaving(g,x,z,cell,pattern);cornerPaint(g,x,z,cell,pattern);arcadePaint(g,x,z,cell,pattern);stationPaint(g,x,z,cell,pattern);islandPaint(g,x,z,cell);stageFloor(g,x,z,cell);
+  paint(0);marketPaving(g,x,z,cell,pattern);namPaving(g,x,z,cell,pattern);jongPaving(g,x,z,cell,pattern);cornerPaint(g,x,z,cell,pattern);arcadePaint(g,x,z,cell,pattern);stationPaint(g,x,z,cell,pattern);islandPaint(g,x,z,cell);stageFloor(g,x,z,cell);
   if(plaza)for(const f of roads)if(f===plaza||f.id===12334){
     path(f);stroke(f.width,'#bc4444');stroke(.167,'#ffcf93',[.66,.58])
   }

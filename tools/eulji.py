@@ -40,3 +40,29 @@ def chungmuro(points):
         raise ValueError('Blocked at Chungmuro')
     points[first:first+len(old)] = walk
     return LineString(walk).length - LineString(old).length
+
+
+def bank_turn(points, old, walk):
+    start = points.index(old[0])
+    if points[start:start+len(old)] != old or len(old) != len(walk):
+        raise ValueError('Review junction and saved progress')
+    if not clear(LineString(walk), 1.05):
+        raise ValueError('Blocked on the way to market')
+    points[start:start+len(old)] = walk
+    return LineString(walk).length - LineString(old).length
+
+
+def jangtong(points):
+    # Extend footway 63120 to the far kerb before turning east.
+    old = [(7565.1,2413.6),(7563.7,2419.2),(7571.2,2424.9),(7575.4,2430.1)]
+    return bank_turn(points, old, [old[0],(7562.6,2423.9),(7571.2,2427.6),old[-1]])
+
+
+def changgyeong(points):
+    # Keep the same number of turns. Follow 158468/158472 north past the
+    # corner shop, then 158470/158471 to the far sidewalk. The first bend
+    # is offset 0.63 m to clear the rounded facade of building 12807900.
+    old = [(8642.4,2528.8),(8656.5,2526),(8662.8,2524.9),
+           (8662.5,2520),(8675.6,2519.4)]
+    return bank_turn(points, old, [old[0],(8657.1,2526.2),(8658.6,2512.4),
+                                    (8675,2510.9),old[-1]])

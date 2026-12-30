@@ -29,7 +29,7 @@ assert.equal(restoreRoute(courses,{from:1,id:'lanterns'}),null);
 assert.equal(restoreRoute([],{from:2,id:'lanternsback'}),null);
 assert(Math.abs(a.length-751.4362)<.001);
 assert.deepEqual(onward(data,...a.points[0]),[]);
-const titles=creekScenes.map(v=>v.name).concat(lanternStudio.title);
+const titles=creekScenes.map(v=>v.name).concat(lanternStudio.title,'장통교 호작도');
 assert.deepEqual(wayStops(a).map(s=>s.pin.title),titles);
 assert.deepEqual(wayStops(b).map(s=>s.pin.title),titles.slice().reverse());
 const fs=['6-2','7-2'].flatMap(id=>[...decode(read(id)),...marketLayer(id)]);

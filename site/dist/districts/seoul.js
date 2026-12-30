@@ -1,3 +1,4 @@
+import {marketSpan,stageHit,tiger} from './marketwalk.js';
 import {namSpan} from './namwalk.js';
 import {jongSpan,atChime} from './jongno.js';
 import {samilSpan,paperHit} from './samil.js';
@@ -175,6 +176,7 @@ export async function createSeoul(ctx,points,origin,saved){
   try{
     await Promise.all([...wantTiles].map(fetchTile));
     if(saved){
+      if(stageHit(sx,sz))[sx,sz]=tiger.at(0,2.32);
       if(atChime(sx,sz))sz+=1.086;
       if(theatreHit(sx,sz))sz=sz>2598?2600.7:2597.55;
       if(paperHit(sx,sz))sx=7767.7;
@@ -226,7 +228,7 @@ export async function createSeoul(ctx,points,origin,saved){
   }
   function update(t,cam,night,leaves,sunOffset){
     const {x,z}=pos,street=ctx.extra();
-    const plaza=namSpan(street?.route,street?.step)||jongSpan(street?.route,street?.step)||plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step)||chungSpan(street?.route,street?.step)||arcadeSpan(street?.route,street?.step)||samilSpan(street?.route,street?.step);
+    const plaza=marketSpan(street?.route,street?.step)||namSpan(street?.route,street?.step)||jongSpan(street?.route,street?.step)||plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step)||chungSpan(street?.route,street?.step)||arcadeSpan(street?.route,street?.step)||samilSpan(street?.route,street?.step);
     if((street?.route?.local||plaza)&&!guide)guide=footlights(scene);
     guide?.update(street?.route,street?.step,pos,t,ctx.state.photo||street?.windowRide,plaza);
     if(hypot(x-prevX,z-prevZ)>5)request(x,z);

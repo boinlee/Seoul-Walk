@@ -47,6 +47,11 @@ export function resumeArcade(route,saved){
 // Ease eastbound scenery traffic towards the median before the shop doors.
 export const lane=[[8347,2620.15],[8380,2613.84],[8452,2609.35],[8485,2611.55]];
 export function eastbound(points){
+  // Keep the printed-paper shop's south kerb clear. The road here is
+  // 9.7 m wide. Ease in and out inside the same eastbound carriageway.
+  const j=points.findIndex(p=>same(p,[7550.7,2660.9]));
+  if(j>=0&&same(points[j+1],[7747.9,2655]))
+    points.splice(j+1,0,[7671,2657.3],[7702,2654.1],[7727,2653.35]);
   const i=points.findIndex(p=>same(p,[8184.3,2630.3]));
   if(i>=0&&same(points[i+1],[9035.8,2577.2]))points.splice(i+1,0,...lane);
   return points

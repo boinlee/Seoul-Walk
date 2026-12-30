@@ -17,7 +17,7 @@ fs.mkdirSync(dir,{recursive:true});
    if(process.env.OFFLINE)await p.route('**/promenades.json',r=>{misses++;return r.abort()});
    await p.goto(url+'?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:65000});
    await p.locator('.starts button').nth(7).tap();await p.selectOption('.destination','9');
-   await shot('plan');assert.match(await p.locator('.depart').innerText(),/23\.65 km/);
+   await shot('plan');assert.match(await p.locator('.depart').innerText(),/23\.67 km/);
    await tap('.depart');await p.waitForSelector('#trail');
    const r=await p.locator('#joystick').boundingBox(),x=r.x+r.width/2,y=r.y+r.height/2;
    const drag=(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x,y,id:0}]:[]});

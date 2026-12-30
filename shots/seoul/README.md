@@ -4,6 +4,19 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 장통교 호작도와 을지 은하수 사진관
+
+[장통교](https://seoul-walk-pink.vercel.app/?street=magpie)에서 **호랑이와 사진 찍기**를 눌러 [까치와 호랑이](jangtong-tiger.jpg)를 앨범에 담아 보세요. [은하수 사진관](https://seoul-walk-pink.vercel.app/?street=silverprint)에서 **사진관에 전시하기**를 누르고 [앨범에서 한 장을 고르면](eulji-picker.jpg) 진열창에 걸려요. 사진관 앞에서 다시 촬영할 수도 있어요.
+
+![눈 내리는 장통교에서 찍은 사진을 걸고 다시 접속한 은하수 사진관](eulji-exhibit.jpg)
+
+[홍대에서 잠실로 가는 코스](jangtong-plan.jpg)에서는 두 곳 모두 **지도 → 코스 전체 → 들를 곳**에서 고를 수 있어요. 아래는 보행로를 조정한 다음 장식과 상점을 넣기 전후예요. 같은 시간에 코스 안내를 따라 걸었고, 비교 지점 사이에서는 이동 계산을 가속했어요.
+
+| 17시 44분 | 작업 전 | 작업 후 |
+| --- | --- | --- |
+| 청계천 출발 28 m | ![장통교 건너편 잔디](jangtong-before.jpg) | ![호작도와 건널목 반사등](jangtong-after.jpg) |
+| 을지로 출발 934 m | ![창경궁로의 기존 진열창](changgyeong-before.jpg) | ![은하수 사진관과 한지 인쇄소](changgyeong-after.jpg) |
+
 ## 남영 빵열차에서 철길까지
 
 [빵집에서 시작하기](https://seoul-walk-pink.vercel.app/?street=breadtrain) · [남영역 철길](https://seoul-walk-pink.vercel.app/?street=namyeong) · [남산에서 한강까지](https://seoul-walk-pink.vercel.app/?map=seoul)

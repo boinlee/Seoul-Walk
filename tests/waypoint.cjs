@@ -52,6 +52,6 @@ fs.mkdirSync(dir,{recursive:true});
  await shot('restored');await name('안내 종료');const book=await diary();
  assert.deepEqual(book.realCourses,['2-5']);assert.equal(book.realLast.id,undefined);
  assert.deepEqual(book.realVisited,[2,5]);assert.deepEqual(errors,[]);
- console.log('PASS · 810 m, continued past Euljiro, restored next leg, kept partial stamps',url,elapsed,JSON.stringify(sample))
+ console.log('PASS · 813 m, continued past Euljiro, restored next leg, kept partial stamps',url,elapsed,JSON.stringify(sample))
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

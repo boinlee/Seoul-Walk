@@ -4,6 +4,8 @@ import {namCue,bakery,stationPath,stationPin} from './districts/namwalk.js';
 import {carveSeal} from './districts/sealshop.js';
 import {sealShop} from './districts/jongseal.js';
 import {jongCue,fishView} from './districts/jongno.js';
+import {choosePrint} from './districts/silverprint.js';
+import {marketCue,tiger,gallery} from './districts/marketwalk.js';
 import {samilCue,eveningPaper} from './districts/samil.js';
 import {arcadeCue,alleyTheatre} from './districts/euljiwalk.js';
 import {ginkgo,poems,poemIndex,shelfCue} from './districts/ginkgo.js';
@@ -247,7 +249,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function remember(){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
-    diary.realLast={namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
+    diary.realLast={marketVersion:1,namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
@@ -500,7 +502,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         ctx.close();space.walkTo(path,true);remember()
       }:null)
     }};
-    if(scene===eveningPaper||scene===alleyTheatre||scene===fishView)space.viewpoint={label:scene.button,open:()=>{pause();streetPortrait(ctx,space,remember,scene)}};
+    if(scene===gallery)space.viewpoint={label:scene.button,open:()=>{pause();choosePrint(ctx,space,remember)}};
+    if(scene===tiger||scene===eveningPaper||scene===alleyTheatre||scene===fishView)space.viewpoint={label:scene.button,open:()=>{pause();streetPortrait(ctx,space,remember,scene)}};
     if(scene===sealShop)space.viewpoint={label:scene.button,open:()=>{pause();carveSeal(ctx,space,remember)}};
     if(scene===ginkgo)space.viewpoint={label:scene.button,open:()=>{pause();choosePoem(ctx,space,remember)}};
     if(scene===kiteHouse)space.viewpoint={label:scene.button,open:()=>{pause();chooseKite(ctx,space,remember)}};
@@ -553,7 +556,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
-    const crossing=!cue.offCourse&&(namCue(route,step,remaining)||jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
+    const crossing=!cue.offCourse&&(marketCue(route,step,remaining)||namCue(route,step,remaining)||jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
     const bend=!cue.offCourse&&shelfCue(route,step,remaining,stop);
     const message=bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
     if(hint.textContent!==message)hint.textContent=message;

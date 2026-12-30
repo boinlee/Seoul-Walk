@@ -100,7 +100,16 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     }else{
       const row2=el('div','','row');b.append(row2);
       btn('목록으로',album,row2);
-      btn('삭제',e=>{const del=e.currentTarget;del.textContent='정말 삭제할까요?';del.onclick=async()=>{try{await query('delete',item.id);album()}catch{toast('삭제할 수 없어요.')}}},row2)
+      btn('삭제',e=>{
+        const del=e.currentTarget;del.textContent='정말 삭제할까요?';
+        del.onclick=async()=>{
+          try{
+            await query('delete',item.id);
+            if(diary.silverPrint===item.id){delete diary.silverPrint;save()}
+            album()
+          }catch{toast('삭제할 수 없어요.')}
+        }
+      },row2)
     }
   }
   function snap(){

@@ -8,7 +8,7 @@ import networkx as nx
 from shapely.geometry import LineString
 from barriers import clear, decode
 from ddp import corner
-from eulji import frontage, chungmuro
+from eulji import frontage, chungmuro, changgyeong, jangtong
 from samil import samil
 import jongno
 import namyeong
@@ -112,12 +112,14 @@ def main(src):
         if (i,j)==(2,5):
             pts = list(decode(line))
             change = samil(pts, graph)
+            change += jangtong(pts)
             line = quantize(pts)
         if (i,j)==(5,8):
             line, change = plaza(line, graph)
             pts = list(decode(line))
             change += corner(pts)
             change += frontage(pts)
+            change += changgyeong(pts)
             line = quantize(pts)
         if (i,j) in ((5,8), (5,3)):
             pts = list(decode(line))
