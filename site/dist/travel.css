@@ -558,3 +558,14 @@
  .climate #content h3{margin:10px 0 6px}
  .climate #content .main{grid-column:1/3;margin-top:14px;min-height:43px}
 }
+
+/* The zoom control and shutter keep the right edge in portrait mode. */
+.kiteReel{position:absolute;bottom:var(--b);left:var(--l);padding:6px 12px;border-radius:20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;width:min(201px,54vw);font-weight:700}
+.kiteReel input{grid-column:1/-1;width:100%;height:32px;accent-color:#ffca75;margin:0}
+.kiteReel button{justify-content:start;min-height:35px;font-size:14px;color:#ffe7aa}
+.kiteReel output{font-size:13px;font-variant-numeric:tabular-nums}
+@media (max-height:409px) and (orientation:landscape){
+  .kiteReel{width:min(180px,26vw);left:12px;bottom:12px}
+}
+#photo:not([hidden]):has(.kiteReel) ~ #toast{top:calc(var(--t) + 54px)}
+@media(min-width:570px){#photo:not([hidden]):has(.kiteReel) ~ #toast{top:var(--t)}}

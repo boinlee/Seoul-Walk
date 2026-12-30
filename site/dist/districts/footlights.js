@@ -34,11 +34,11 @@ export function footlights(scene){
   const flag=new T.Sprite(new T.SpriteMaterial({map:pin,depthWrite:false}));
   const group=new T.Group();scene.add(group);group.add(flag,path);
   const shape=new T.Object3D(),samples=[];
-  let active,renderedStep;
+  let active,activeSpan,renderedStep,lastStep;
   function setup(route,plaza){
-    active=route;renderedStep=undefined;samples.length=0;
+    active=route;activeSpan=plaza;renderedStep=undefined;samples.length=0;
     const {points,remaining}=route;
-    // A city course can span 24 km. Only stamp the 104 m plaza section.
+    // On inter-district walks only stamp the local crossing or bridge.
     const end=plaza?.end??points.length-1;
     for(let i=end,d=remaining[end]+1.86;i>(plaza?.start??0);i--){
       const [a,b]=points[i-1],[x,z]=points[i],yaw=Math.atan2(a-x,b-z);
@@ -54,7 +54,7 @@ export function footlights(scene){
     update(route,step,pos,t,hidden,plaza){
       group.visible=!!(route?.local||plaza)&&!hidden;
       if(!group.visible)return;
-      if(route!==active)setup(route,plaza);
+      if(route!==active||activeSpan!==plaza)setup(route,plaza);
       flag.visible=!!route.local||plaza.end===route.points.length-1;
       const [x,z]=route.points.at(-1);
       const dist=Math.hypot(x-pos.x,z-pos.z),size=Math.min(2.46,.85+dist*.048);
@@ -62,7 +62,8 @@ export function footlights(scene){
       const [a,b]=route.points[step],remaining=route.remaining[step]+Math.hypot(a-pos.x,b-pos.z);
       // Refresh only when the visible span changes.
       const index=Math.floor((remaining-(plaza?route.remaining[plaza.end]:0)-1.86-.78)/2.83);
-      if(renderedStep===index)return;
+      if(renderedStep===index&&lastStep===step)return;
+      lastStep=step;
       renderedStep=index;path.count=0;
       for(let j=Math.min(index,samples.length-1);j>=0&&path.count<32;j--){
         const sample=samples[j];

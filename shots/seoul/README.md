@@ -4,6 +4,30 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 성수 연 공방과 뚝섬 우표길
+
+[성동교 북단에서 출발](https://seoul-walk-pink.vercel.app/?street=kitewalk) · [연 공방 바로 가기](https://seoul-walk-pink.vercel.app/?street=kite) · [뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=postwalkback)
+
+성동교를 건너면 보행섬 위로 세 개의 방패연이 보여요. 바닥의 작은 불빛을 따라 광나루로를 건너 연 공방에 들러 보세요. 숲 우체국 앞에서 [성동교로 돌아가거나](https://seoul-walk-pink.vercel.app/?street=kitewalkback) [뚝섬역으로 이어 걸을 수 있어요](https://seoul-walk-pink.vercel.app/?street=postwalk). 도로와 건물 윤곽은 OpenStreetMap 자료를 썼고 가게, 연 전시와 쉼터는 게임을 위해 꾸몄어요.
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| ![공방 쪽 빈 벽](kite-workshop-before.jpg) | ![연 공방과 가로수 옆 쉼터](kite-workshop.jpg) |
+| ![노을 진 광나루로](kite-crossing-before.jpg) | ![바닥 유도등과 보행섬의 연 전시](kite-crossing.jpg) |
+| ![건너편의 밤거리](kite-lane-before.jpg) | ![숲 우체국 방향 표지와 상가](kite-lane.jpg) |
+
+앞의 두 쌍은 뚝섬역에서 출발해 425 m와 521 m, 마지막 한 쌍은 살곶이다리에서 출발해 689 m를 이동한 화면입니다. 비교용으로 이동 계산을 가속하고 멈춘 뒤 좌표와 카메라 방향이 일치하는지 확인했습니다.
+
+**방패연 날리기**를 열고 한지 무늬를 골라 보세요. 실을 풀거나 감으면 연이 오르내려요. 끝까지 풀면 수첩에 도장이 남고 셔터를 누르면 연실 길이와 무늬가 사진에 기록돼요.
+
+| 처음 촬영한 구도 | 얼레를 쥔 손과 연줄 수정 | 높이 날린 홍매화 연 | 눈 내리는 밤의 달 무늬 연 |
+| --- | --- | --- | --- |
+| ![첫 구도](kite-grip-before.jpg) | ![노을 속 방패연](kite-grip.jpg) | ![도장 받기](kite-stamp.jpg) | ![달 무늬 방패연](kite-snow.jpg) |
+
+![청사초롱 무늬를 고른 밤](kite-night.jpg)
+
+![숲 우체국에서 뚝섬역으로 이어 걷기](kite-postwalk.jpg)
+
 ## 왕십리광장에서 상왕십리 꽃길까지
 
 [시계탑에서 8번 출구로](https://seoul-walk-pink.vercel.app/?street=wangwalk) · [시계탑으로 돌아오기](https://seoul-walk-pink.vercel.app/?street=wangwalkback) · [행당동에서 신당으로](https://seoul-walk-pink.vercel.app/?street=platformback)

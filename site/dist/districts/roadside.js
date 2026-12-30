@@ -1,3 +1,4 @@
+import {crossingMarket,transom} from './kitefront.js';
 import {plazaLights} from './plazalights.js';
 import {streetWindow,pageDisplays} from './bookloom.js';
 import {eveningMarket,marketSpace} from './sunsetmarket.js';
@@ -236,7 +237,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(streetWindow(k,f,s,angle,owns,occupied))continue;
       if(wallPicture(k,f,s,angle,owns,occupied))continue;
       if(pressFront(k,f,s,angle,owns,occupied))continue;
-      if(ttukseomFront(k,f,s,angle,owns,occupied))continue;
+      if(ttukseomFront(k,f,s,angle,owns,occupied,transom))continue;
       if(craftFront(k,f,s,angle,owns,occupied))continue;
       if(ceramicFront(k,f,s,angle,owns,occupied))continue;
       if(creekFront(k,f,s,angle,owns,occupied))continue;
@@ -319,6 +320,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   }
   const square=X<12005&&X+width>11948&&Z<3219&&Z+width>3156;
   if(square)plazaLights(k,owns,occupied);
+  if(X<12768&&X+width>12731&&Z<4378&&Z+width>4240)crossingMarket(k,owns,occupied,bench);
   roadsideTransit(k,transit,owns,features,roads,occupied);
   seoulForest(k,features,roads,owns,occupied);
   woodland(k,features,roads,owns,occupied);

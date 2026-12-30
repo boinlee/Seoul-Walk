@@ -33,14 +33,16 @@ export const facades=[
   [12609300,13311.7,4881,'줄노트 공장|홍차와 스콘|수채화 한 장'],
   [15516000,13304.2,4905.7,'낮달 사진실|말린 꽃다발|빨간 벽돌서가|노란 전구'],
   [10138700,12848.3,4603.8,'왕십리로 꽃방|바닐라 식빵|도토리 문구|송이의 옷장|비행 일기'],
-  [10138700,12825.9,4628.6,'나무 단추|뚝섬 책갈피']
+  [10138700,12825.9,4628.6,'나무 단추|뚝섬 책갈피'],
+  [17338500,12764.1,4348.6,'성수 연 공방|바람떡 방앗간|쪽빛 물감|뭉게구름 제과|청사초롱'],
+  [17338500,12803.9,4308.7,'강가의 필름|오리나무 찻집|소풍 옷감|갈대 서가|물비늘 화원|다리 끝 인쇄소']
 ];
 const choices=[
   'flower camera bag bread book','book bread paper roll','clock paper flower paper coffee',
   'coffee camera','paper radio bag','paper','light clock','camera','bag','dress','radio','print',
   'roll','shoe','bread coffee book','print paper print paper','shoe flower light','bread dress',
   'book bag','camera silk','dress coffee radio','shoe paper flower clock camera','bread light roll','book',
-  'paper','dress','book bread print','camera flower book light','flower bread paper dress book','roll paper'
+  'paper','dress','book bread print','camera flower book light','flower bread paper dress book','roll paper','paper bread print bread silk','camera coffee roll book flower paper'
 ];
 const captions={
   bag:'가방',camera:'사진',flower:'꽃집',bread:'제과',book:'책방',paper:'인쇄',roll:'원단',
@@ -50,7 +52,7 @@ const walls=new Map(facades.map(([id,x,z,names],i)=>[[id,x,z].join(':'),names.sp
   const item=choices[i].split(' ')[j],blade=captions[item],seed=i*7+j*5;
   return {item,seed,name,blade,caption:name+'\n'+blade,n:({print:10,dress:7,book:4,flower:8,bread:3})[item]}
 })]));
-export function ttukseomFront(k,f,s,a,owns,occupied){
+export function ttukseomFront(k,f,s,a,owns,occupied,transom){
   if(s.x<12740||s.x>13730||s.z<4300||s.z>5060)return false;
   const bays=walls.get([f.id,s.x,s.z].join(':'));
   if(!bays)return false;
@@ -60,6 +62,7 @@ export function ttukseomFront(k,f,s,a,owns,occupied){
     if(!owns(x,z))continue;
     occupied.push([x,z]);shop(k,x,z,a,w,item.seed%12,8,f.h>5.7&&item.seed%4!==2,item);
     const p=face(k,x,z,a),edge=w*.46;
+    if(f.id===17338500&&transom){transom(k,p,w,i,s.z,a);continue}
     if(item.seed%3===0){
       strand(k,p.point(-edge,3.66,.55),p.point(edge,3.66,.55),.273,13,[cream,0xffad63],.057)
     }else if(f.h>6.64){

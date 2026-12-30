@@ -6,6 +6,7 @@ import {observe} from './districts/fieldbook.js';
 import {carousel,cinema,filmStops,guidedFilm} from './districts/filmwalk.js';
 import {festivalPhoto} from './districts/cinemaclub.js';
 import {airfield,mailStops,guidedMail} from './districts/airmail.js';
+import {chooseKite} from './districts/kitefly.js';
 import {pilotPhoto} from './districts/pilot.js';
 import {exhibition,craftStops} from './districts/ceramics.js';
 import {ceramicPhoto,jarCaption} from './districts/ceramicphoto.js';
@@ -39,6 +40,7 @@ import {nextService} from './districts/line2.js';
 import {viewpoints} from './districts/views.js';
 import {wishLight} from './districts/wish.js';
 import {streetMarket} from './districts/market.js';
+import {kiteHouse,bridgeCue} from './districts/kitepath.js';
 import {crossingCue} from './districts/wangwalk.js';
 import {cueAt} from './streetplan.js';
 import {itinerary,onward} from './courseplan.js';
@@ -475,6 +477,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
     if(scene?.wild)space.viewpoint={label:scene.button,open:()=>{pause();observe(ctx,space,scene,remember)}};
     if(scene===carousel||scene===cinema)space.viewpoint={label:scene.button,open:()=>{pause();festivalPhoto(ctx,space,scene,remember)}};
+    if(scene===kiteHouse)space.viewpoint={label:scene.button,open:()=>{pause();chooseKite(ctx,space,remember)}};
     if(scene===airfield)space.viewpoint={label:scene.button,open:()=>{pause();pilotPhoto(ctx,space,remember)}};
     if(scene===exhibition)space.viewpoint={label:scene.button,open:()=>{pause();ceramicPhoto(ctx,space,remember)}};
     if(creekScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();creekPhoto(ctx,space,scene,remember)}};
@@ -495,6 +498,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+(view.short||view.name):photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(!view&&pos.x>12724&&pos.x<12786&&pos.z>4252&&pos.z<4390)space.label=pos.z<4309?'성동교 남단  ·  광나루로':'성수  ·  바람길';
     if(!view&&inPrintLane(pos.x,pos.z))space.label='을지 활판 골목';
     if(!view&&pos.x>11229&&pos.x<12042&&pos.z>2760&&pos.z<3279)space.label=(pos.x<11580?'상왕십리':'왕십리')+'  ·  '+(space.road||'역 앞 거리');
     if(!view&&pos.x>14820&&pos.x<15540&&pos.z>5458&&pos.z<5775)space.label='건대입구  ·  '+(space.road||'대학가');
@@ -522,7 +526,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
-    const crossing=!cue.offCourse&&crossingCue(route,step,remaining);
+    const crossing=!cue.offCourse&&(crossingCue(route,step,remaining)||bridgeCue(route,step,remaining));
     const message=toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
@@ -639,6 +643,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         if(wildlife.every(e=>visited.includes(e.name)))collect('남산 숲 도감 · 네 동물 사진 도장');
         return view.name+' · '+(space.wildCaption?.()||view.view)
       }
+      if(view===kiteHouse&&space.kiteCaption)return view.name+' · '+space.kiteCaption();
       if(view===cinema&&space.filmCaption)return view.name+' · '+space.filmCaption;
       if(view===exhibition)return jarCaption();
       if(creekScenes.includes(view)){

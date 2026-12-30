@@ -1,3 +1,4 @@
+import {kiteWalk,postWalk,workshopEnd} from './districts/kitepath.js';
 import {plazaWalk,clockEnd,exitEnd} from './districts/wangwalk.js';
 import {wildWalk,foot,fork} from './districts/wildpath.js';
 import {guidedFilm,filmWalk,westGate,eastGate} from './districts/filmwalk.js';
@@ -77,6 +78,8 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  if(saved.from===8&&/^postwalk(back)?$/.test(saved.id))return postWalk(saved.id==='postwalkback');
+  if(saved.from===8&&/^kitewalk(back)?$/.test(saved.id))return kiteWalk(saved.id==='kitewalkback');
   if(saved.from===5&&/^wangwalk(back)?$/.test(saved.id))return plazaWalk(courses,saved.id==='wangwalkback',unpack);
   if(/^(platform|aquarium)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
   if(saved.from===5&&['bangsan','bangsanback'].includes(saved.id))return marketWalk(saved.id==='bangsanback');
@@ -123,14 +126,15 @@ export function onward(data,x,z){
   };
   if(near(clockEnd))link(5,'wangwalk');
   if(near(exitEnd))link(5,'wangwalkback');
-  if(near(ttukseom))link(8,'forest','jungnangback','railwalk');
+  if(near(ttukseom))link(8,'forest','jungnangback','railwalk','postwalkback');
   if(from===5)link(5,'pildong');
   if(near(foot)){link(3,'wildwalk','wildnorth');link(5,'pildongback')}
   if(near(fork))link(3,'wildsouth','wildnorthback');
   if(from===3)link(3,'wildwalkback','wildsouthback');
   if(near(westGate))link(7,'cinemawalk');
   if(near(eastGate))link(1,'donuimun','cinemawalkback');
-  if(near(bridge))link(8,'airmail');
+  if(near(bridge))link(8,'airmail','kitewalk');
+  if(near(workshopEnd))link(8,'kitewalkback','postwalk');
   // Each leg keeps its own district for restoration, even at a shared
   // endpoint. In particular Jayang-ro joins a Seongsu and a Jamsil walk.
   if(near(lakeTrail[0]))link(8,'ilgam','yeonmuback');

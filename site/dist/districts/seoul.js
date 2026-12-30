@@ -5,6 +5,7 @@ import {leaveKeys} from './bangsan.js';
 import {riverPortraits} from './riverportraits.js';
 import {lanternShow} from './ilgamart.js';
 import {clearTram} from './historyplots.js';
+import {bridgeGuide} from './kitepath.js';
 import {plazaSpan} from './wangwalk.js';
 import {footlights} from './footlights.js';
 import {traffic} from './traffic.js';
@@ -216,7 +217,7 @@ export async function createSeoul(ctx,points,origin,saved){
   }
   function update(t,cam,night,leaves,sunOffset){
     const {x,z}=pos,street=ctx.extra();
-    const plaza=plazaSpan(street?.route,street?.step);
+    const plaza=plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step);
     if((street?.route?.local||plaza)&&!guide)guide=footlights(scene);
     guide?.update(street?.route,street?.step,pos,t,ctx.state.photo||street?.windowRide,plaza);
     if(hypot(x-prevX,z-prevZ)>5)request(x,z);

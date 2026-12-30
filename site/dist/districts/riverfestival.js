@@ -78,7 +78,7 @@ function windGate(k,p,a,no){
   }else pinwheel(k,...p.point(0,3.828,0),a+PI/2,.459);
   const [x,,z]=p.point(0,0,0);k.pool(x,z,a,6.2,2.76,gold)
 }
-function modern(k,s,owns){
+function modern(k,s,owns,last){
   const a=atan2(-s.dz,s.dx),n=ceil(s.l/2.95),span=s.l/n;
   const mat=railMaterial(k);
   for(let i=0;i<n;i++){
@@ -86,6 +86,9 @@ function modern(k,s,owns){
     if(!owns(x,z))continue;
     const p=face(k,x,z,a),m=s.offset+s.l*t;
     p.box(0,-.057,0,span+.19,.067,2.225,0x556a74);
+    // Leave the final dry bay open at both right-angle approaches.
+    // The collision line already stops three metres before each landing.
+    if(m<3||m>last.offset+last.l-3)continue;
     for(const side of [-1,1]){
       const v=side*1.05;
       p.box(0,.078,v,span+.052,.188,.129,tea,0,0,0,mat);
@@ -140,6 +143,6 @@ function granite(k,s,owns){
 }
 
 export function riverDeck(k,f,s,owns){
-  if(f.riverWalk==='seongdong')modern(k,s,owns);
+  if(f.riverWalk==='seongdong')modern(k,s,owns,f.lines.at(-1));
   else granite(k,s,owns)
 }

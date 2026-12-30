@@ -477,6 +477,14 @@ export function person(index=0,hanbok=false,wardrobe=false,streetLOD=false) {
       if(item.parent!==body)body.add(item);
       item.position.set(0,-31,.8).applyQuaternion(arm.quaternion).add(arm.position)
     };
+    root.userData.kiteGrip=(item,height)=>{
+      // The reel sits on the far side of the left palm so the line clears
+      // the coat. The head follows the kite independently of the shoulders.
+      const arm=arms[0];arm.rotation.set(-1.58-height*.35,0,-.978);
+      neck.rotation.set(-.18-.17*height,.128,-.069);
+      if(item.parent!==body)body.add(item);
+      item.position.set(-2,-34,1).applyQuaternion(arm.quaternion).add(arm.position)
+    };
     let boots=[];
     root.userData.wear=pair=>{
       for(const mesh of boots){mesh.removeFromParent();mesh.geometry.dispose()}
