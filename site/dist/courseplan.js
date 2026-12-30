@@ -1,3 +1,4 @@
+import {lakeTrail} from './districts/ilgam-data.js';
 import {mailWalk,ttukseom,bridge} from './districts/airmail.js';
 import {creekWalk} from './districts/creekpath.js';
 import {nextTrails} from './districts/hillpath.js';
@@ -110,14 +111,21 @@ export function restoreRoute(courses,saved){
 export function onward(data,x,z){
   const local=nextTrails(x,z).map(([from,id])=>restoreRoute(data.courses,{from,id})).filter(Boolean);
   const from=data.points.findIndex(([a,b])=>Math.hypot(x-a,z-b)<1.66);
-  const link=(...ids)=>local.push(...ids.map(id=>restoreRoute(data.courses,{from:8,id})).filter(Boolean));
-  if(Math.hypot(x-ttukseom[0],z-ttukseom[1])<1.66)link('forest','jungnangback','railwalk');
-  if(Math.hypot(x-bridge[0],z-bridge[1])<1.66)link('airmail');
-  if(from===8)link('railwalkback','airmailback','yeonmu');
-  if(from<0)return local;
-  if(from===2)local.push(restoreRoute(data.courses,{from,id:'lanternsback'}));
-  if(from===1)local.push(restoreRoute(data.courses,{from,id:'saemunanback'}));
-  if(from===7)local.push(restoreRoute(data.courses,{from,id:'wausan'}));
-  const legs=data.courses.filter(row=>ends(row,from)).map(row=>itinerary(row,from));
-  return local.concat(legs).filter(w=>w&&Math.hypot(x-w.points[0][0],z-w.points[0][1])<1.66)
+  const near=([a,b])=>Math.hypot(x-a,z-b)<1.66;
+  const link=(district,...ids)=>{
+    for(const id of ids)local.push(restoreRoute(data.courses,{from:district,id}))
+  };
+  if(near(ttukseom))link(8,'forest','jungnangback','railwalk');
+  if(near(bridge))link(8,'airmail');
+  // Each leg keeps its own district for restoration, even at a shared
+  // endpoint. In particular Jayang-ro joins a Seongsu and a Jamsil walk.
+  if(near(lakeTrail[0]))link(8,'ilgam','yeonmuback');
+  if(near(lakeTrail.at(-1))){link(9,'hanwalk');link(8,'ilgamback')}
+  if(from===8)link(8,'railwalkback','airmailback','yeonmu','eastramble');
+  if(from===9)link(9,'hanwalkback','eastrambleback');
+  if(from===2)link(2,'lanternsback');
+  if(from===1)link(1,'saemunanback');
+  if(from===7)link(7,'wausan');
+  const legs=from<0?[]:data.courses.filter(row=>ends(row,from)).map(row=>itinerary(row,from));
+  return local.concat(legs).filter(w=>w&&near(w.points[0]))
 }

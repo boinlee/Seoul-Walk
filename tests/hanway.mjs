@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {cell,decode,slice,size,segments,obstructed,contains} from '../site/dist/districts/geography.js';
 import {craftWalk} from '../site/dist/districts/yeonmu.js';
 import {lakeWalk} from '../site/dist/districts/ilgam.js';
-import {connect,restoreRoute} from '../site/dist/courseplan.js';
+import {connect,restoreRoute,onward} from '../site/dist/courseplan.js';
 import {marketLayer} from '../site/dist/districts/marketplots.js';
 import {wayStops} from '../site/dist/waystops.js';
 import {riverScenes,onSpan} from '../site/dist/districts/jamsilway.js';
@@ -12,7 +12,7 @@ import {lampSpans} from '../site/dist/districts/riverlights.js';
 import {studios,songpaWindows} from '../site/dist/districts/songpa.js';
 
 const read=id=>JSON.parse(readFileSync(new URL('../site/dist/assets/seoul/'+id+'.json',import.meta.url)));
-const {courses}=read('courses');
+const data=read('courses'),{courses}=data;
 const craft=craftWalk(false).points,lake=lakeWalk(false).points,main=connect(courses,8,9).points;
 const start=main.findIndex(([x,z])=>x===lake.at(-1)[0]&&z===lake.at(-1)[1]);
 assert(start>0);assert.deepEqual(craft.at(-1),lake[0]);
@@ -28,6 +28,23 @@ for(const [id,from,plan,metres,count] of [['hanwalk',9,tail,3551.59,10],['eastra
   if(id==='eastramble')for(const v of exhibits.slice(2))assert(stops.find(s=>s.pin.title===v.name).gap<75);
   for(const v of riverScenes)assert(stops.find(s=>s.pin.title===v.name).gap<.01);
   for(const v of studios)assert(stops.find(s=>s.pin.title===v.title).gap<3.2)
+}
+// Test each local transfer at the packed endpoint and a few steps away.
+// A neighbouring shop or a rounded map label must not offer a false join.
+for(const [here,ids] of [
+  [craft[0],['yeonmu','eastramble']],
+  [lake[0],['yeonmuback','ilgam']],
+  [lake.at(-1),['ilgamback','hanwalk']],
+  [main.at(-1),['hanwalkback','eastrambleback']]
+]){
+  const links=onward(data,...here);
+  assert.equal(new Set(links.map(t=>t.id)).size,links.length);
+  for(const id of ids){
+    const w=links.find(t=>t.id===id);assert(w,id);
+    assert.deepEqual(w.points[0],here);
+    assert.deepEqual(restoreRoute(courses,{id,from:w.from}),w);
+    assert(!onward(data,here[0]+2,here[1]).some(t=>t.id===id))
+  }
 }
 const tiles=new Map(),cells=new Map();
 function near(x,z){

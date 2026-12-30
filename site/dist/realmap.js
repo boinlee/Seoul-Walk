@@ -441,10 +441,16 @@ export function realAtlas(ctx){
         if(links.length){
           const choices=el('section','','continuations');
           choices.append(el('strong','여기서 이어 걷기'));
-          for(const next of links)btn((next.title||names[next.to])+' 방면\n'+metres(next.length),()=>{
-            if(active.continueOn(next))ctx.close();
-            else ctx.toast('출발 지점에서만 길을 이을 수 있어요.')
-          },choices,'mini');
+          for(const next of links){
+            // The river crossing and the lake walk share their endpoints
+            // with the city course. Show which way each one goes.
+            const via=next.grove&&/^(yeonmu|ilgam|hanwalk|eastramble)(back)?$/.test(next.id);
+            const label=via?next.grove.labels.slice(1).join(' → '):(next.title||names[next.to])+' 방면';
+            btn(label+'\n'+metres(next.length),()=>{
+              if(active.continueOn(next))ctx.close();
+              else ctx.toast('출발 지점에서만 길을 이을 수 있어요.')
+            },choices,'mini')
+          }
           actions.prepend(choices)
         }
       }

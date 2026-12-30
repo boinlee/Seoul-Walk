@@ -4,6 +4,27 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 성수에서 잠실까지 이어 걷기
+
+[뚝섬역](https://seoul-walk-pink.vercel.app/?street=railwalk)에서 성수에 도착하면 지도의 **내 주변 → 여기서 이어 걷기**를 열어 보세요. 다음 길을 고르면 도착한 자리에서 안내가 시작돼요.
+
+- **성수 → 연무장길 → 건대입구역**에서 1.67 km를 걷고 [일감호 산책](https://seoul-walk-pink.vercel.app/?street=ilgam)으로 이어 갈 수 있어요.
+- **건대입구역 → 일감호 → 자양로**는 2.47 km예요. 자양로에서는 [잠실대교를 건너 석촌호수](https://seoul-walk-pink.vercel.app/?street=hanwalk)로 3.55 km를 더 걸어요. 돌아올 때는 [자양로에서 건대입구역 방향](https://seoul-walk-pink.vercel.app/?street=ilgamback)으로 출발하세요.
+- **성수와 석촌호수**에서는 7.69 km의 일감호 경유 산책과 기존 6.31 km의 동네 연결 코스를 각각 선택할 수 있어요.
+
+| 갈림길 | 변경 전 | 변경 후 |
+| --- | --- | --- |
+| 건대입구역 | ![건대입구역에서 안내 종료](join-ilgam-old.jpg) | ![일감호와 연무장길](join-ilgam-new.jpg) |
+| 자양로 | ![자양로에서 안내 종료](join-hanwalk-old.jpg) | ![잠실대교와 일감호](join-hanwalk-new.jpg) |
+| 성수 | ![성수의 기존 선택지](join-yeonmu-old.jpg) | ![일감호를 지나는 긴 코스](join-yeonmu-new.jpg) |
+| 석촌호수 | ![성수 방면만 표시](join-hanwalkback-old.jpg) | ![자양로와 일감호 방향 추가](join-hanwalkback-new.jpg) |
+
+표는 같은 지역 산책로를 열어 **안내 종료**를 누른 자리에서 다시 지도를 열어 비교했어요. [건대입구역 가로 화면](join-ilgam-wide.jpg) · [자양로에서 안내 복원 후 출발](join-jayang-resume.jpg)
+
+일감호 길 2.47 km를 터치로 양방향 완주한 화면이에요. 게임의 달리기와 따라 걷기를 사용했어요. 위치나 보행 시간을 조정하지 않았고 다음 코스가 시작된 뒤에도 양쪽 모두 45 m 이상 이동한 것을 확인했어요.
+
+[자양로 도착](join-forward-arrival.jpg) → [잠실대교 쪽으로 출발](join-forward-continued.jpg) · [건대입구역 도착](join-reverse-arrival.jpg) → [연무장길 쪽으로 출발](join-reverse-continued.jpg)
+
 ## 뚝섬 밤우편
 
 [성동교에서 출발](https://seoul-walk-pink.vercel.app/?street=airmail) · [성수에서 출발](https://seoul-walk-pink.vercel.app/?street=airmailback) · [비행기 바로 타러 가기](https://seoul-walk-pink.vercel.app/?street=airfield)
