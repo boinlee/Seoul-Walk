@@ -91,6 +91,17 @@
 | 옛역과 불꽃 | ![옛역 전](globe-night4305-before.jpg) | ![옛역 후](globe-night4305.jpg) |
 | 도선 필름 | ![필름 전](globe-sun4373-before.jpg) | ![필름 후](globe-sun4373.jpg) |
 
+### 조이스틱으로 걸어 본 길
+
+신당과 시계탑 양쪽에서 터치 조이스틱으로 걸었어요. 프로그램이 지도에서 저장된 위치를 읽고 걷는 방향을 조정했어요. 공방 정면에 서지 않아도 해당 가게에서 대화를 시작하면 다음 가게로 안내가 넘어가요. 마지막 공방에서 나오면 종점까지 남은 길을 보여 줘요.
+
+| 확인한 곳 | 이전 | 이번 |
+| --- | --- | --- |
+| 신당 사진관에서 나와 도선 인쇄로 가는 길 | ![지나온 차표 꽃집으로 안내](globe-guide-before.jpg) | ![도선 인쇄까지 남은 거리](globe-guide.jpg) |
+| 568 × 320 가로 화면 | ![상인 다리에 겹친 줌 막대](globe-lens-before.jpg) | ![다리 오른쪽으로 옮긴 줌 막대](globe-lens.jpg) |
+
+브라우저의 휴대폰 터치 에뮬레이션으로 촬영했어요. 안내 화면은 공개판에서 같은 길을 두 번 걸어 찍었고, 줌 조작 화면은 로컬 실행본에서 찍었어요.
+
 ## 신촌 인형 산책
 
 [홍대 출발](https://seoul-walk-pink.vercel.app/?street=westtoy) · [동교동 출발](https://seoul-walk-pink.vercel.app/?street=charmwalk) · [명물길 출발](https://seoul-walk-pink.vercel.app/?street=charmwalkback) · [이대 출발](https://seoul-walk-pink.vercel.app/?street=easttoyback)

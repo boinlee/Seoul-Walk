@@ -237,7 +237,7 @@
   #content .localRail button{min-height:36px}
 }
 @media (max-height:409px) and (orientation:landscape){
-  #zoom{left:auto;right:calc(var(--r) + 94px);bottom:calc(var(--b) + 9px);width:min(26vw,164px);height:42px;margin:0;transform:none}
+  #zoom{left:auto;right:calc(var(--r) + 94px);bottom:calc(var(--b) + 9px);width:clamp(94px,38vw - var(--r) - 94px,164px);height:42px;margin:0;transform:none}
 }
 .railForecast{position:absolute;top:var(--t);left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;white-space:nowrap;padding:11px 18px;border-radius:28px;background:#15534bed;color:#fff7dd}
 @media (max-width:530px){.railForecast{top:calc(var(--t) + 57px);padding:8px 13px;font-size:13px}}
@@ -706,4 +706,11 @@
   #overlay.globeStudio #content{grid-template-columns:1fr minmax(284px,43%);grid-template-rows:auto auto minmax(0,1fr);padding-top:18px}
   #overlay.globeStudio #content h2{font-size:20px}
   #overlay.globeStudio .globeTools{max-height:100%;padding:12px}
+}
+@media(max-height:354px) and (orientation:landscape){
+  #overlay.globeStudio #content{padding-top:max(9px,env(safe-area-inset-top));padding-bottom:max(9px,env(safe-area-inset-bottom))}
+  #overlay.globeStudio .globeTools{padding:9px 11px;margin:4px auto}
+  #overlay.globeStudio #content .globeTools small{font-size:12px;line-height:1.4}
+  #overlay.globeStudio .globeTools .option{margin-top:7px;padding:6px}
+  #overlay.globeStudio .globeList{gap:4px 7px}
 }
