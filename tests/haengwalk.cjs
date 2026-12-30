@@ -40,7 +40,7 @@ fs.mkdirSync(dir,{recursive:true});
    const id=back?'haengwalkback':'haengwalk';
    await tap('#openMap');if(!await p.locator('.wayStops').isVisible())await name('코스 전체');
    const options=await p.locator('.wayStops option').evaluateAll(list=>list.slice(1).map(o=>o.value));
-   const shops=['행당 별빛 재봉소','종이별 작업실','행당동 필름 골목'];
+   const shops=['행당 별빛 재봉소','종이별 작업실','마조로 종이극장','행당동 필름 골목'];
    const summary=await p.locator('#content small').first().textContent();
    assert(summary.includes(back?'행당동   →   왕십리역 8번 출구':'왕십리역 8번 출구   →   행당동'),summary);
    assert.deepEqual(options,back?shops.reverse():shops);await shot('course');await name('계속 걷기');
@@ -70,6 +70,6 @@ fs.mkdirSync(dir,{recursive:true});
    assert.equal((await diary()).collection.filter(t=>t.includes('행당 공방길 산책 도장')).length,1);
    await choose(back?'왕십리 시계탑':'성동교');await tap('#openMap');
    assert.equal((await diary()).realLast.id,back?'wangwalkback':'campuswalk');await name('계속 걷기');
-   assert.deepEqual(errors,[]);console.log('PASS',url,id,'50 waypoints, three choices, both ends joined')
+   assert.deepEqual(errors,[]);console.log('PASS',url,id,'50 waypoints, four choices, both ends joined')
  }catch(e){await shot('error').catch(()=>{});console.error(errors,(await diary())?.realLast);throw e}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

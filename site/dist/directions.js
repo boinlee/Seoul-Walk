@@ -1,3 +1,5 @@
+import {playPaper} from './districts/majophoto.js';
+import {stage,acts,actOf} from './districts/majopath.js';
 import {fox,foxCue} from './districts/foxpath.js';
 import {foxPhoto} from './districts/foxphoto.js';
 import {glassStops,glassTitle,onGlassWalk} from './districts/glasswalk.js';
@@ -656,6 +658,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
     if(threadWalk.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();threadPortrait(ctx,space,scene,remember)}};
     if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
+    if(scene===stage)space.viewpoint={label:stage.button,open:()=>{pause();playPaper(ctx,space,remember)}};
     // The station prompt lingers while approaching the garden on foot.
     if(scene===fox)space.viewpoint=space.board&&distance(fox.spot)>3.04?null:
       {label:fox.button,open:()=>{pause();foxPhoto(ctx,space,remember)}};
@@ -864,6 +867,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         if(paperScenes.every(e=>visited.includes(e.name)))collect(pairStamp);
         return view.name+' · '+design(view).text
       }
+      if(view===stage)return stage.name+' · '+acts[actOf(diary)];
       if(view===fox)return fox.name+' · '+(space.foxCaption?.()||fox.view);
       if(exhibits.includes(view)){
         const key=view.key;

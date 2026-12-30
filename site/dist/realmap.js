@@ -1,3 +1,4 @@
+import {stageStart,majoStarts} from './districts/majopath.js';
 import {foxStarts,foxStart} from './districts/foxpath.js';
 import {glassShops,glassStarts} from './districts/glasswalk.js';
 import {charmShops,companionStarts} from './districts/companionwalk.js';
@@ -77,7 +78,7 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
   bakery.start,
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
-],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,sealShop.start,...venueStarts(4)],5:[...glassStarts,...foxStarts,...exhibitStarts(3),foxStart,...glassShops.map(b=>b.start),...wildStarts(5),...storyShops.map(v=>v.start),...marketWalkStarts,gallery.start,fishView.start,['chungmuro','충무로 골목극장',8190.3,2604.65,-.205,-.049],...clothStarts,...stitchStarts,...exhibitStarts(0),...exhibitStarts(2),pencilStart,cinemaStart,...plazaStarts,sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
+],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,sealShop.start,...venueStarts(4)],5:[...glassStarts,...foxStarts,...exhibitStarts(3),...majoStarts,foxStart,stageStart,...glassShops.map(b=>b.start),...wildStarts(5),...storyShops.map(v=>v.start),...marketWalkStarts,gallery.start,fishView.start,['chungmuro','충무로 골목극장',8190.3,2604.65,-.205,-.049],...clothStarts,...stitchStarts,...exhibitStarts(0),...exhibitStarts(2),pencilStart,cinemaStart,...plazaStarts,sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
   ['sogang','서강대교 북단',...northEnd,2.7365,-.091],flightStart,iceStart,
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
@@ -491,7 +492,7 @@ export function realAtlas(ctx){
         const guided=place.length===2||yeonStarts.includes(place)||forestStarts.includes(place);
         const trip=guided&&restoreRoute(data.courses,{from:i,id:key});
         if(!trip)stops.push([place]);
-        else if(foxStarts.includes(place)||plazaStarts.includes(place)||trip.id.startsWith('haengwalk'))gardens.push([place,trip]);
+        else if(majoStarts.includes(place)||foxStarts.includes(place)||plazaStarts.includes(place)||trip.id.startsWith('haengwalk'))gardens.push([place,trip]);
         else if(glassStarts.includes(place))globes.push([place,trip]);
         else if(companionStarts.includes(place))companions.push([place,trip]);
         else if(sectionStarts.includes(place))sections.push([place,trip]);

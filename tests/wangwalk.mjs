@@ -71,7 +71,7 @@ const workshops=restoreRoute(courses,{from:5,id:'haengwalk'});
 const trunk=restoreRoute(courses,{from:5,id:'platform'});
 assert.equal(Math.round(workshops.length),1163);
 assert.equal(workshops.points.length,50);
-assert.deepEqual(wayStops(workshops).map(s=>s.pin.title),['행당 별빛 재봉소','종이별 작업실','행당동 필름 골목']);
+assert.deepEqual(wayStops(workshops).map(s=>s.pin.title),['행당 별빛 재봉소','종이별 작업실','마조로 종이극장','행당동 필름 골목']);
 assert.deepEqual(workshops.points,trunk.points.slice(trunk.points.findIndex(([x,z])=>x===exitEnd[0]&&z===exitEnd[1])));
 assert.deepEqual(restoreRoute(courses,{from:5,id:'haengwalkback'}).points,workshops.points.slice().reverse());
 assert.deepEqual(workshops.points.at(-1),restoreRoute(courses,{from:5,id:'campuswalk'}).points[0]);

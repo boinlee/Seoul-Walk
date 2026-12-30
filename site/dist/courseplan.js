@@ -1,3 +1,4 @@
+import {fromTheatre,stage} from './districts/majopath.js';
 import {foxGate,foxWalk} from './districts/foxpath.js';
 import {glassWalk,onGlassWalk} from './districts/glasswalk.js';
 import {charmWalk,charmGates} from './districts/companionwalk.js';
@@ -100,6 +101,8 @@ export function restoreRoute(courses,saved){
   if(saved.from===8&&/^kitewalk(back)?$/.test(saved.id))return kiteWalk(saved.id==='kitewalkback');
   if(saved.from===5&&/^ribbonwalk(back)?$/.test(saved.id))return ribbonWalk(courses,saved.id==='ribbonwalkback',unpack);
   if(saved.from===5&&/^clothwalk(back)?$/.test(saved.id))return clothWalk(saved.id==='clothwalkback');
+  if(saved.from===5&&(saved.id==='majohaeng'||saved.id==='majoexit'))
+    return fromTheatre(exhibitTrail(courses,'haengwalk',5,unpack),saved.id);
   if(saved.from===5&&/^(foxwalk|foxeight)(back)?$/.test(saved.id))return foxWalk(saved.id);
   if(saved.from===5&&/^wangwalk(back)?$/.test(saved.id))return plazaWalk(courses,saved.id==='wangwalkback',unpack);
   if(/^(platform|aquarium|campuswalk|haengwalk)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
@@ -167,6 +170,7 @@ export function onward(data,x,z){
   if(near(sindangGate))link(5,'ribbonwalkback','platform','globewalk');
   if(near(clockEnd))link(5,'wangwalk','globewalkback','foxwalk');
   if(near(exitEnd))link(5,'wangwalkback','foxeight','haengwalk');
+  if(near(stage.spot))link(5,'majoexit','majohaeng');
   if(near(foxGate))link(5,'foxwalkback','foxeightback');
   if(near(bankTrail[0]))link(8,'jungnang');
   // The Seongsu share link opens at the pavement turn, 2.60 m from

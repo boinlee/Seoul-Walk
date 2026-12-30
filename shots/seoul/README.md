@@ -52,11 +52,32 @@
 | 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
 | 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
 
+## 마조로 종이극장
+
+[극장 바로 가기](https://seoul-walk-pink.vercel.app/?street=paperstage) · [왕십리역 8번 출구 방면 714 m](https://seoul-walk-pink.vercel.app/?street=majoexit) · [행당동 방면 450 m](https://seoul-walk-pink.vercel.app/?street=majohaeng)
+
+마조로 횡단보도를 건너 **종이극장 태엽 감기**를 누르세요. 달토끼가 종이배를 타고 벚꽃 핀 북촌, 노을 속 남산, 별이 내리는 한강을 여행합니다. **다음 막**을 누르면 구름과 종이배가 움직이며 풍경이 바뀌어요. 셔터를 누르면 장면 이름이 사진에 남고, 3막을 보면 수첩에 관람권이 생겨요. 나갔다 돌아오면 보던 장면부터 이어집니다.
+
+| 작은 가로 화면에서 본 2막 | PC에서 본 3막 |
+| --- | --- |
+| ![남산 위의 달토끼](majo-tiny.jpg) | ![한강 위의 달토끼](majo-act-2.jpg) |
+
+극장 바로 가기로 들어왔다면 사진 모드를 닫고 **지도 → 여기서 이어 걷기**를 열어 보세요. 왔던 자리에서 출발해 매표소와 바람개비 가게를 지나 왕십리역으로 가거나, 손인형 가게와 작은 전시 골목을 지나 행당동으로 걸을 수 있어요. 두 짧은 길과 공방길 전체에는 서로 다른 도장이 있어요.
+
+| 같은 위치와 방향 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 왕십리역에서 711 m, 횡단보도 | ![창문이 이어지던 벽](majo-711-before.jpg) | ![꺼지지 않는 종이극장과 나무 아래 벤치](majo-711.jpg) |
+| 왕십리역에서 658 m, 밤 | ![조명과 옷 가게](majo-658-before.jpg) | ![사탕과 한지등](majo-658.jpg) |
+| 왕십리역에서 733 m, 모퉁이 | ![가로수 뒤의 빈 벽](majo-733-before.jpg) | ![토끼 인형사와 도장 가게](majo-733.jpg) |
+| 행당동에서 334 m, 옆 골목 | ![상가 옆 골목](majo-334-before.jpg) | ![종이극장 그림과 공연 포스터](majo-334.jpg) |
+
+비교 화면은 로컬 Chromium에서 이동 계산을 가속하고 같은 거리에서 촬영했습니다. 조이스틱과 키보드로 직접 움직이는 검사, 게임의 **따라 걷기** 완주 검사는 별도로 진행했습니다. 거리와 건물 윤곽은 © OpenStreetMap 기여자 자료를 사용했습니다. 상점과 공연은 게임을 위해 만들었어요.
+
 ## 행당 공방길과 필름 골목
 
 [왕십리역 8번 출구에서 출발](https://seoul-walk-pink.vercel.app/?street=haengwalk) · [행당동에서 출발](https://seoul-walk-pink.vercel.app/?street=haengwalkback) · [인화대 앞에서 시작](https://seoul-walk-pink.vercel.app/?street=hangfilm)
 
-**왕십리 별빛정원 → 8번 출구 → 행당동 → 성동교** 순서로 걸을 수 있어요. 8번 출구와 행당동 사이는 약 1.16 km예요. 지도에서 **코스 전체 → 산책 중 들를 곳**을 열면 [별빛 재봉소](https://seoul-walk-pink.vercel.app/?street=moonstitch), [종이별 작업실](https://seoul-walk-pink.vercel.app/?street=haengdang), 필름 골목을 고를 수 있어요.
+**왕십리 별빛정원 → 8번 출구 → 행당동 → 성동교** 순서로 걸을 수 있어요. 8번 출구와 행당동 사이는 약 1.16 km예요. 지도에서 **코스 전체 → 산책 중 들를 곳**을 열면 [별빛 재봉소](https://seoul-walk-pink.vercel.app/?street=moonstitch), [종이별 작업실](https://seoul-walk-pink.vercel.app/?street=haengdang), [마조로 종이극장](https://seoul-walk-pink.vercel.app/?street=paperstage), 필름 골목을 고를 수 있어요.
 
 인화대 앞에서 **필름 구경하기 → 필름 펼치기**를 누르세요. 재생 버튼으로 첫차부터 막차까지 열한 컷을 보거나, 슬라이더로 사진을 고른 뒤 **앨범에 인화하기**를 누르세요. 네 시간대를 모두 모으면 수첩에 기념표가 남아요.
 
