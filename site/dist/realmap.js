@@ -178,8 +178,12 @@ export function realAtlas(ctx){
       if(typeof entry==='string'){
         entry=restoreRoute(data.courses,{from:i,id:entry});
         if(!entry)throw new Error('산책 코스와 지도의 버전이 달라요.');
-        const [[x,z],[a,b]]=entry.points;
-        saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step:1}
+        // At Seongsu the first 2.6 m connect the exit to a right turn.
+        // Start the outbound walk at that corner facing the long pavement.
+        // Keep the original point indices for saved walks and the return leg.
+        const step=entry.id==='aquarium'?2:1;
+        const [x,z]=entry.points[step-1],[a,b]=entry.points[step];
+        saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step}
       }
       space=await createSeoul(ctx,data.points,i,saved);
       if(ticket!==request||button&&!button.isConnected){space.dispose();return}

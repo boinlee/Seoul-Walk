@@ -117,7 +117,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       }
     }
     auto=!auto;stall=0;
-    if(auto)focus();last=-1;refresh(ctx.now())
+    if(auto)focus();else remember();
+    last=-1;refresh(ctx.now())
   }
   function rent(dock){
     pause();

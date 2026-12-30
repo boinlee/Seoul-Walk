@@ -32,6 +32,12 @@
 | ![건대입구 앞](transfer-kku-orig-1598.jpg) | ![하늘 연못을 바라보는 산책자](transfer-kku-view-1598.jpg) |
 | ![아차산로 고가 옆](transfer-kku-orig-2050.jpg) | ![해파리 조명이 이어진 길](transfer-kku-view-2050.jpg) |
 
+성수역에서는 앞으로 걸으면 역 외벽에 다가가던 문제가 있었어요. 역 출구와 보도가 만나는 모퉁이에서 자양로 쪽을 바라보며 출발하도록 고쳤어요. 같은 시간 동안 앞으로 걸었을 때의 화면입니다.
+
+| 성수역 출발 변경 전 | 성수역 출발 변경 후 |
+| --- | --- |
+| ![역을 향하던 시점](transfer-station-before.jpg) | ![보도를 향한 시점](transfer-station-after.jpg) |
+
 별도 완주 검사에서는 PC 키보드로 신당에서 출발해 [행당동에 도착](transfer-wst-full-arrival.jpg)했고, 모바일 [터치 조이스틱](transfer-kku-full-joystick.jpg)으로 자양로에서 출발해 [성수역까지](transfer-kku-full-arrival.jpg) 걸었어요. 게임에 있는 달리기와 따라 걷기로 이동해 두 곳씩 들렀고, 시간을 가속하거나 좌표를 바꾸지 않았습니다. 이어서 촬영 구도와 안내 시선을 다듬고 해당 위치를 다시 확인했습니다.
 
 ## 밤의 간판길
