@@ -1,4 +1,4 @@
-// Visit Seongsu station merchants on a walk or via each share link.
+// Visit Seongsu station or Achasan-ro merchants on a walk or via each share link.
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const dir=process.env.SHOTS||'/tmp/ss-shops',url=process.env.BASE_URL||'http://127.0.0.1:8945/';
@@ -18,18 +18,20 @@ fs.mkdirSync(dir,{recursive:true});
    await tap('#climateBtn');await name((process.env.HOUR||20)+'시');if(snow)await name('눈');await name('이 풍경으로 걷기')
  };
  try{
-   const direct=!!process.env.DIRECT;
-   if(!direct){await start('stationwalk');await tap('#runBtn')}
-   const cases=process.env.ALT?
+   const direct=!!process.env.DIRECT,sea=!!process.env.SEA,back=sea&&!!process.env.REVERSE;
+   const {seaBays,seaStamp}=await import('../site/dist/districts/seabays.js');
+   if(!direct){await start(back?'yeonmuback':sea?'aquarium':'stationwalk');await tap('#runBtn')}
+   const cases=sea?seaBays.map(b=>[b.key,b.title,b.goods.dialog[process.env.ALT?4:3][0]]):process.env.ALT?
      [['watchmaker','반달 시계점','하늘색 손목시계'],['caseshop','여행자 가방점','초록 차표 지갑'],['threeframes','세 칸 사진관','막차 세 컷']]:
      [['watchmaker','반달 시계점','황동 회중시계'],['caseshop','여행자 가방점','버찌색 여행 가방'],['threeframes','세 칸 사진관','노을 세 컷']];
+   if(back)cases.reverse();
    for(const [key,title,item] of cases){
      if(direct)await start(key);
      else{
        await tap('#openMap');
        if(!await p.locator('.wayStops').isVisible())await name('코스 전체');
        await p.selectOption('.wayStops',title);await shot(key+'-plan');await name('계속 걷기');
-       await tap('#trail');await p.waitForFunction(n=>JSON.parse(localStorage.getItem('wander.v2')).realLast.visitedStops?.includes(n),title,{timeout:76000})
+       await tap('#trail');await p.waitForFunction(n=>JSON.parse(localStorage.getItem('wander.v2')).realLast.visitedStops?.includes(n),title,{timeout:112000})
      }
      await btn(title+' 구경하기').waitFor({timeout:10500});await shot(key+'-door');const before=(await diary()).realLast;
      await name(title+' 구경하기');await shot(key+'-offer');await name(item);await shot(key+'-receipt');
@@ -43,11 +45,12 @@ fs.mkdirSync(dir,{recursive:true});
      const after=(await diary()).realLast;
      assert(Math.hypot(before.x-after.x,before.z-after.z)<.01);console.log('PASS',key,item)
    }
-   if(!direct){
+   if(!direct&&!sea){
      await tap('#trail');await p.waitForSelector('#trail',{state:'hidden',timeout:45000});await shot('finish')
    }
    await p.reload();await ready();
    for(const [,,item] of cases)assert((await diary()).collection.includes(item));
-   assert.deepEqual(errors,[]);console.log('PASS',url,direct?'share links':'three mapped detours and arrival','restore')
+   if(sea)assert((await diary()).collection.includes(seaStamp));
+   assert.deepEqual(errors,[]);console.log('PASS',url,direct?'share links':sea?'four sea shop visits':'three mapped detours and arrival','restore')
  }catch(e){await shot('error');console.error(errors,(await diary())?.realLast);throw e}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

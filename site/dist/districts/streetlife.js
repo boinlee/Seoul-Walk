@@ -79,11 +79,14 @@ export function shop(k,x,z,angle,w,n,theme,full=true,stock){
     const a=s*(.829+width/2);
     display(p,a,width,frame,glass);
     k.rainSources?.push([...p.point(a,1.457,.211),width,2.191,glass,angle]);
-    if(local?.yongsan)tradeWindow(p,a,width,local,s);
-    else if(local?.item)eastWindow(p,a,width,local,s);
-    else if(local)windowStock(p,a,width,local,s);
-    else if(craft)craftWindow(p,a,width,craft.kind,s,n);
-    else if(full&&width>1.26)rack(p,a,n+(s>0?2:0),(n+theme+(s>0?1:0))%3);
+    // The sea shops stock both windows together in seaFront.
+    if(local?.sea===undefined){
+      if(local?.yongsan)tradeWindow(p,a,width,local,s);
+      else if(local?.item)eastWindow(p,a,width,local,s);
+      else if(local)windowStock(p,a,width,local,s);
+      else if(craft)craftWindow(p,a,width,craft.kind,s,n);
+      else if(full&&width>1.26)rack(p,a,n+(s>0?2:0),(n+theme+(s>0?1:0))%3)
+    }
     p.box(s*(w*.5-.071),1.568,.151,.137,3.135,.223,trad?wood:iron);
     if(full&&s===-1)planter(p,s*(w/2-.31),.482,.288,palette[n%6])
   }

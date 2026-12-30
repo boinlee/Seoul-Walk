@@ -1,9 +1,10 @@
+import {seaByName} from './seabays.js';
 import {walls} from './platforms.js';
 import {face,iron,brass,cream,strand} from './streets.js';
 import {shop} from './streetlife.js';
 
 // Refit the bays on measured walls, without changing any building footprint.
-export function platformShop(k,f,s,angle,owns,occupied){
+export function platformShop(k,f,s,angle,owns,occupied,seaFront){
   if(!(s.x>10770&&s.x<12110&&s.z>2690&&s.z<3380||s.x>14310&&s.x<16180&&s.z>5210&&s.z<5960))return false;
   const row=walls.get([f.id,s.x,s.z].join(':'));
   if(!row)return false;
@@ -13,9 +14,11 @@ export function platformShop(k,f,s,angle,owns,occupied){
     const t=(j+.5)/stores.length,x=s.x+s.dx*t,z=s.z+s.dz*t;
     if(!owns(x,z))continue;
     const p=face(k,x,z,angle),n=stock.seed;
-    shop(k,x,z,angle,w,stock.n??n%12,zone?8:5,f.h>5.63&&n%4!==2,stock);
+    const host=zone===1?seaByName.get(stock.name):null;
+    shop(k,x,z,angle,w,stock.n??n%12,zone?8:5,!!host||f.h>5.63&&n%4!==2,stock);
+    if(host)seaFront(k,p,w,host);
     occupied.push([x,z]);
-    if(f.h<5.8)continue;
+    if(host||f.h<5.8)continue;
     p.box(0,4.491,.036,w+.037,2.318,.12,trim);
     for(const side of [-1,1]){
       const u=w*.229*side;

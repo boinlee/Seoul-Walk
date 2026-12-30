@@ -1,3 +1,4 @@
+import {seaRecord} from './seabays.js';
 import {shopRecord} from './yongsanwalk.js';
 import {ribbons} from '../ribbons.js';
 import {pondGifts} from './pondgifts.js';
@@ -238,8 +239,8 @@ export function streetMarket(ctx,space,pause){
       }else collect(item);
       const receipt=ctx.modal(item,'dialog',place);
       receipt.append(el('p',line),el('small',stall.ribbon?'머리에 달았어요. 메뉴의 내 리본 상자에서 바꿀 수 있어요.':fresh?'산책 수첩에 기념품을 담았어요.':'산책 수첩에 이미 담아 둔 기념품이에요.'));
-      if(stall.hillside){
-        const {stamp,total,count,next}=shopRecord(stall.hillside.book,diary.collection);
+      if(stall.hillside||stall.station?.sea!==undefined){
+        const {stamp,total,count,next}=stall.hillside?shopRecord(stall.hillside.book,diary.collection):seaRecord(diary.collection);
         if(!next)collect(stamp);
         receipt.append(el('p',stamp+'  '+count+' / '+total+(next?' · 다음 가게  '+next:' · 모두 모았어요!')))
       }

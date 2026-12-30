@@ -1,3 +1,4 @@
+import {seaBays} from './districts/seabays.js';
 import {allShops} from './districts/yongsanwalk.js';
 import {railShops} from './districts/littleline.js';
 import {bookStops} from './districts/wordmarket.js';
@@ -34,7 +35,7 @@ function vendor(rows,m,d,title,story){
 }
 const sites=[
   ...allShops.map(v=>v.pin),
-  ...railShops.map(v=>v.pin),
+  ...railShops.map(v=>v.pin),...seaBays.map(v=>v.pin),
   northStop,...bookStops.map(e=>e.pin),
   // From DDP the shop is on the next walk, beyond two crossings.
   // Offer it only on routes that actually pass its side of the street.

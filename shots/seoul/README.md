@@ -52,6 +52,27 @@
 | 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
 | 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
 
+## 아차산로 밤바다 네 친구
+
+[성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=aquarium) · [건대입구에서 거꾸로 걷기](https://seoul-walk-pink.vercel.app/?street=yeonmuback)
+
+고가길의 물고기 등에서 건대입구역 고래극장까지 891 m 사이에 가게 네 곳을 넣었습니다. 실제 서울 지도에서 **들를 곳**을 고르거나 간판을 보고 직접 찾아가세요. 왼쪽과 오른쪽 진열창은 대화에서 고를 수 있는 두 기념품을 보여 줍니다. [한 가게에서 하나씩 모은 도장](ac-stamp.jpg)은 다시 접속해도 남습니다.
+
+[가오리 화랑](ac-rayprint.jpg) · [수달 다방](ac-otterbrew.jpg) · [해파리 등집](ac-jellyglow.jpg) · [불가사리 과자점](ac-starbake.jpg)
+
+![노을 무렵 해파리 등집](ac-glow.jpg)
+
+[세로 사진](ac-lantern.jpg) · [확대한 수달 딸기우유](ac-ottercup.jpg)
+
+성수에서 잠실로 가는 본선 기준입니다. 거리 비교는 로컬 Chromium에서 보행 계산을 가속해 같은 위치와 시선으로 촬영했습니다. 가게와 상인, 기념품은 게임을 위한 창작입니다.
+
+| 위치 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 737 m | ![구두 상점](ac-737-before.jpg) | ![가오리 판화 두 장](ac-737.jpg) |
+| 855 m | ![카페를 가린 꽃수레](ac-855-before.jpg) | ![수달 다방과 열린 통로](ac-855.jpg) |
+| 992 m | ![가죽 상점](ac-992-before.jpg) | ![복숭아와 민트색 등](ac-992.jpg) |
+| 1,237 m | ![기존 빵 진열대](ac-1237-before.jpg) | ![별쿠키와 줄무늬 차양](ac-1237.jpg) |
+
 ## 성수역 작은 기차
 
 [공방길에서 출발](https://seoul-walk-pink.vercel.app/?street=stationwalk) · [기차 앞에서 출발](https://seoul-walk-pink.vercel.app/?street=littleline) · [잠실대교 건너기](https://seoul-walk-pink.vercel.app/?street=naruspan)

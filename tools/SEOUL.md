@@ -146,6 +146,14 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
 
+## 성수에서 건대입구까지 아차산로의 네 가게
+
+- `districts/seabays.js`에서 기존 건물 네 채의 앞면을 따라 가게 위치와 각도를 정했다. 기존 보행선과 저장 단계는 유지했다. 수제화 거리의 세 가게는 `shoestreet.js`에서, 과자점은 `platformshops.js`에서 그린다. 같은 벽에 상점을 두 번 올리지 않는다.
+- `districts/seasigns.js`에서 간판, 진열창, 손에 든 기념품에 같은 모형을 쓴다. 간판은 해당 셀과 함께, 손의 모형은 촬영이 끝날 때 해제된다. 상점마다 한 종류만 수첩에 담아도 도장에 반영한다.
+- `node tests/seabays.mjs`는 원본 외벽, 보행과 촬영 위치 2,064곳, 기념품 조합 16가지와 경유지 간격을 확인한다. 본선에서 가게를 지날 때마다 다음 지점까지 228, 118, 139, 245, 161 m가 걸린다.
+- `SEA=1 node tests/station-shops.cjs`는 성수역에서 지도 안내를 따라 네 가게를 방문한다. `REVERSE=1 ALT=1`을 더하면 건대입구에서 반대 방향으로 다른 상품을 고른다. `DIRECT=1`은 가게별 링크로 입장한다. 가로와 세로 사진, 확대 촬영, 앨범 저장, 새로고침 뒤 도장을 확인한다.
+- `SEA=1 node tests/station-roam.cjs`는 가오리 화랑 링크에서 시작해 조이스틱과 카메라 드래그로 횡단보도를 지나 과자점까지 걷는다. 안내나 좌표 변경을 쓰지 않는다. [전후 사진](../shots/seoul/README.md#아차산로-밤바다-네-친구)은 별도로 촬영했다.
+
 ## 성수역에서 자양로와 잠실대교까지
 
 - `districts/eastlinks.js`는 기존 OSM 성수–잠실 보행선에서 성수 공방길–성수역 227.89 m, 자양로 북쪽–남쪽 423.52 m, 자양로 남쪽–잠실대교 남단 1,743.30 m를 양방향으로 나눈다. 자양로라는 이름을 공유하는 두 도착점은 원본 점열의 43번과 49번이다. 일감호 쪽에서 하늘 수족관 끝까지는 마실길을 걸어서 연결한다.

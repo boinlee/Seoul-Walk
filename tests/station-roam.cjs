@@ -19,7 +19,10 @@ fs.mkdirSync(dir,{recursive:true});
  };
  try{
    const cdp=await p.context().newCDPSession(p);
-   await start('stationwalk');
+   const sea=!!process.env.SEA;
+   const {seaBays,seaStamp}=await import('../site/dist/districts/seabays.js');
+   await start(sea?'rayprint':'stationwalk');
+   if(sea)await tap('#runBtn');
    // Check the read-only save after each turn. The map refreshes the save
    // and never starts the route guide. Touch input provides all motion.
    async function here(){
@@ -40,13 +43,29 @@ fs.mkdirSync(dir,{recursive:true});
    console.log('start',pos.x,pos.z,pos.yaw);
    const speed=(await p.locator('#runBtn').getAttribute('aria-pressed'))==='true'?11.2:4.28;
    const box=await p.locator('#joystick').boundingBox(),cx=box.x+box.width/2,cy=box.y+box.height/2;
-   for(const [tx,tz,key,face] of [
+   async function visit(b){
+     await turn(b.angle-pos.yaw);pos=await here();
+     await shot(b.key+'-counter');await name(b.title+' 구경하기');
+     await name(b.goods.dialog[3+(b.sea%2)][0]);
+     await shot(b.key+'-item');await name('산책 계속하기');
+     pos=await here()
+   }
+   if(sea)await visit(seaBays[0]);
+   // Walk around the staggered crossing, then back to the south pavement.
+   const east=[
+     [14341.6,5265.3,'gallery'],[14400.6,5287.4,'lights'],[14418.8,5298.6,'corner'],
+     [14450.5,5311.1,'otterbrew'],[14461.4,5315.6,'kerb'],[14464.3,5322.1,'crossing'],
+     [14490.2,5334,'return'],[14501.3,5330,'pavement'],[14574.1,5361.5,'arch'],
+     [14573.3,5364,'jellyglow'],[14574.1,5361.5,'back'],[14694.6,5413.6,'print'],
+     [14799,5458.3,'starbake']
+   ].map(([x,z,n])=>[x,z,n,-1.965]);
+   for(const [tx,tz,key,face] of sea?east:[
      [13696.1,5051.7,'alley',-.351],[13705.4,5026.3,'corner',-.351],
      [13734,5037.7,'clock',-1.95],[13776,5054.4,'leather',-1.95],
      [13819.19,5071.64,'rail',-1.95]
    ]){
      if(Math.abs(pos.yaw-face)>.04){await turn(face-pos.yaw);pos=await here()}
-     for(let step=0;step<4;step++){
+     for(let step=0;step<6;step++){
        const dx=tx-pos.x,dz=tz-pos.z,d=Math.hypot(dx,dz);
        if(d<.65)break;
        const c=Math.cos(pos.yaw),s=Math.sin(pos.yaw);
@@ -57,7 +76,14 @@ fs.mkdirSync(dir,{recursive:true});
        const next=await here();covered+=Math.hypot(next.x-pos.x,next.z-pos.z);pos=next;
        console.log(key,pos.x,pos.z,pos.yaw,'gap',Math.hypot(tx-pos.x,tz-pos.z))
      }
-     await shot(key);assert(Math.hypot(tx-pos.x,tz-pos.z)<.9,key)
+     await shot(key);assert(Math.hypot(tx-pos.x,tz-pos.z)<.9,key);
+     const b=sea&&seaBays.find(b=>b.key===key);if(b)await visit(b)
+   }
+   if(sea){
+     assert((await diary()).collection.includes(seaStamp));
+     assert(covered>490&&covered<565);
+     assert.deepEqual(errors,[]);
+     console.log('PASS',url,covered.toFixed(1),'m and four stops using touch only');return
    }
    await turn(-.354-pos.yaw);await shot('train');
    await name('모형 기차 출발시키기');await name('한강행');await name('기차와 사진 찍기');

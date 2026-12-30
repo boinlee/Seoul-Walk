@@ -1,3 +1,4 @@
+import {seaGift} from './seasigns.js';
 import {hillGift} from './hillgift.js';
 // A temporary hand prop for the booth portrait. All dimensions are in
 // metres relative to the character, including when the user turns the lens.
@@ -8,7 +9,8 @@ export function souvenir(hero,market,choice){
   const prop=new T.Group(),k=makeKit(prop);
   hero.add(prop);
   const second=choice===1;
-  if(market.book!==undefined)hillGift(k,market,second);
+  if(market.sea!==undefined)seaGift(k,market.sea,second);
+  else if(market.book!==undefined)hillGift(k,market,second);
   else if(market.key==='watchmaker'){
     const x=.369,y=.493;
     if(second)k.box(x,y,.192,.199,.553,.067,0x44aff0);

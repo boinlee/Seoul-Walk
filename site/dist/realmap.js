@@ -1,3 +1,4 @@
+import {seaBays} from './districts/seabays.js';
 import {hillShops,riverStands} from './districts/yongsanwalk.js';
 import {southStarts,lanterns} from './districts/wonhyo.js';
 import {littleStart,railShops} from './districts/littleline.js';
@@ -89,7 +90,7 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
-  longStarts[0],...eastStarts(8),littleStart,...railShops.map(q=>q.start),...kiteStarts,...mailStarts,...craftStarts,...exhibitStarts(1),whaleStart,workshopStart,...lakeStarts,...forestStarts,...bankStarts,
+  longStarts[0],...eastStarts(8),littleStart,...railShops.map(q=>q.start),...seaBays.map(q=>q.start),...kiteStarts,...mailStarts,...craftStarts,...exhibitStarts(1),whaleStart,workshopStart,...lakeStarts,...forestStarts,...bankStarts,
   ...northDocks.slice(0,3).map(d=>d.start),...dockStarts(8),
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],

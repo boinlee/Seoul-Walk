@@ -17,7 +17,7 @@ const craft=craftWalk(false).points,lake=lakeWalk(false).points,main=connect(cou
 const start=main.findIndex(([x,z])=>x===lake.at(-1)[0]&&z===lake.at(-1)[1]);
 assert(start>0);assert.deepEqual(craft.at(-1),lake[0]);
 const tail=main.slice(start),full=[...craft,...lake.slice(1),...tail.slice(1)];
-for(const [id,from,plan,metres,count] of [['hanwalk',9,tail,3551.59,16],['eastramble',8,full,7686.22,26]]){
+for(const [id,from,plan,metres,count] of [['hanwalk',9,tail,3551.59,16],['eastramble',8,full,7686.22,30]]){
   const f=restoreRoute(courses,{from,id}),r=restoreRoute(courses,{from:9,id:id+'back'});
   assert.deepEqual(f.points,plan);assert.deepEqual(r.points,plan.slice().reverse());
   assert.equal(restoreRoute(courses,{from:7,id}),null);

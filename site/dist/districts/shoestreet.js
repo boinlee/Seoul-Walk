@@ -1,3 +1,4 @@
+import {seaByName} from './seabays.js';
 import {charts,closedChart} from './ilgam.js';
 import {lakeShopWalls} from './ilgamshops.js';
 import {shop} from './streetlife.js';
@@ -42,12 +43,12 @@ const units=[
  [8393300,14258.2,5241.6,'t하늘빛 옷장|k주말 독립서점|a성수 도록전|s모서리 수제화'],
  [8393200,14288.2,5252.6,'b심야 크루아상|l밤 열 시 불빛|h실타래 공방|r턴테이블 수리'],
  [8393400,14316.2,5266.3,'m청춘의 인화|a콜라주 전시|k구름 시집'],
- [8393500,14341.1,5275.9,'s다음 날 구두|h여행자 지갑|c바람길 원두|l반딧불 조명'],
+ [8393500,14341.1,5275.9,'a가오리 화랑|h여행자 지갑|c바람길 원두|l반딧불 조명'],
  [8393800,14388.9,5290.8,'p녹색 편지지|f자전거 꽃방|b사과 파이|m옥상 필름'],
  [8393700,14407.5,5297.8,'r스피커 공장|t붉은 재봉틀|k대학가 산문'],
- [8394100,14452.2,5316.3,'c건널목 카페|s약속 구두|h별똥별 가방'],
+ [8394100,14452.2,5316.3,'c수달 다방|s약속 구두|h별똥별 가방'],
  [8394200,14526.9,5346.4,'k화양 문고|t대학 옷장|b골목 도넛|f개강 꽃다발|m동아리 사진관'],
- [8394600,14586.5,5373.6,'p졸업 작품 인쇄|a신인 초대전|h새 학기 가방'],
+ [8394600,14586.5,5373.6,'p졸업 작품 인쇄|a신인 초대전|l해파리 등집'],
  [2350400,14632.1,5394.1,'k이층 만화방|c밤샘 로스터리|t졸업 정장|l원룸 조명|m추억 인화소|f라일락 정원|r청춘 전파사'],
  [2350500,14682.5,5415.7,'s캠퍼스 운동화|b학기말 과자점|a화양 풍경전|p과제 출력소|h대학생 가방|k꿈꾸는 서점|c두 정거장'],
  [1956100,14723.7,5430.1,'m방학 사진관|r악기 수리점|c만남의 커피|t축제 의상실|b크림 빵집']
@@ -92,7 +93,7 @@ function entrance(k,p,w){
   k.stalls.push({x,z,y:0,kind:cobbler.kind,title:cobbler.title,store:cobbler})
 }
 
-export function craftFront(k,f,s,angle,owns,occupied){
+export function craftFront(k,f,s,angle,owns,occupied,seaFront){
   const row=craftWalls.get(f.id)||lakeShopWalls.get(f.id);
   if(!row||s.x!==row.x||s.z!==row.z)return gable(k,f,s,angle,owns,occupied);
   const n=row.list.length,w=s.l/n-.083;
@@ -103,7 +104,12 @@ export function craftFront(k,f,s,angle,owns,occupied){
     if(tag[0]==='@')entrance(k,p,w);
     else{
       const [item,blade,caption,num]=kinds[tag[0]];
-      shop(k,x,z,angle,w,id%12,8,true,{item,blade,caption,n:num,name:tag.slice(1),seed:id});
+      const host=seaByName.get(tag.slice(1));
+      shop(k,x,z,angle,w,id%12,8,true,{item,blade,caption:host?.caption||caption,n:num,name:tag.slice(1),seed:id,sea:host?.sea});
+      if(host){
+        seaFront(k,p,w,host);
+        occupied.push([x,z]);continue
+      }
       // Steel factory windows and metal sills over the small shopfronts.
       const trim=[teal,0x653b33,0x3b4150,0x783739][id%4];
       p.box(0,4.716,.018,w+.07,2.516,.124,trim);

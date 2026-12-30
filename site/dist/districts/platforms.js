@@ -1,3 +1,4 @@
+import {seaBays} from './seabays.js';
 // OSM building, start of facing edge, bays and neighbourhood. The shops are fictional.
 export const fronts=[
   [9584200,10779.5,2708.2,2,0],[9957900,10827.8,2716.1,2,0],[10065500,10842.8,2722.3,3,0],[10065600,10898.7,2718.4,1,0],
@@ -47,10 +48,11 @@ const trades=[
 const choice=[[0,8,4,9,1,5,2,3,7],[10,3,5,1,7,8,4,2,11],[6,4,2,3,10,1,5,8,9],[8,4,11,3,5,7,1,9,6]];
 const next=[0,0,0,0];
 export const walls=new Map(fronts.map(([id,x,z,count,zone])=>{
-  const stores=Array.from({length:count},()=>{
+  const stores=Array.from({length:count},(_,bay)=>{
     const flower=id===6283100?flowerRow[flowerIndex++]:null;
     const seed=next[zone]++,i=flower?.[0]??choice[zone][seed%9],[item,blade,caption,n]=trades[i];
-    return {name:flower?.[1]??(roots[zone][seed%20]+' '+blade),item,blade,caption,seed,n}
+    const host=zone===1?seaBays.find(b=>b.building===id&&b.bay===bay):null;
+    return {name:host?.title??flower?.[1]??(roots[zone][seed%20]+' '+blade),item,blade,caption:host?.caption||caption,seed,n,sea:host?.sea}
   });
   return [[id,x,z].join(':'),{stores,zone}]
 }));
