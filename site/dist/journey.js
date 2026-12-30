@@ -1,3 +1,4 @@
+import {showRailPrint} from './districts/trainprint.js';
 import {papers,postmark,validPaper,ownedPapers} from './districts/cloudstamps.js';
 import {glassParts,assembled,glassTitle} from './districts/glasswalk.js';
 import {storyPicks,inkCount,bookTitle} from './districts/pildong.js';
@@ -205,14 +206,16 @@ export function makeDiary({modal,showGlobe,toast,close,go,showMap,capture}){
     }
   }
   function snap(){
-    const {src,place,stamp}=capture();
-    view({src,place,stamp,id:Date.now(),label:[seasons[options.season],weathers[options.weather],clockText(options.minutes)].join(' · ')},true)
+    const {src,place,stamp,workshop}=capture();
+    view({src,place,stamp,workshop,id:Date.now(),label:[seasons[options.season],weathers[options.weather],clockText(options.minutes)].join(' · ')},true)
   }
   async function album(){
     const b=modal('여행 앨범','album','이 브라우저에 담아 둔 서울의 순간들');
     const grid=el('div','','albumGrid');b.append(grid);
     try{
       const photos=await albumPrints();
+      if(!grid.isConnected)return;
+      showRailPrint({modal,el,btn,addPrint,toast,album},photos,b,grid);
       if(!photos.length)b.append(el('p','카메라로 사진을 찍고 ‘앨범에 담기’를 누르면 여기에 모여요.'));
       for(const item of photos){
         const button=el('button');button.onclick=()=>view(item);button.append(image(item.src,item.place),el('span',item.place),el('small',item.label));grid.append(button)

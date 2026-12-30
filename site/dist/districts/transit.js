@@ -1,3 +1,4 @@
+import {mainZebra,sideZebras} from './sangwon.js';
 import {creek} from './marketwalk.js';
 import {namCrossings} from './namwalk.js';
 import {jongCrossings} from './jongno.js';
@@ -8,6 +9,7 @@ import {entrance} from './line2.js';
 import {cell,segments,source,unpack} from './geography.js';
 
 export const gameCrossings=[
+  {path:mainZebra,signal:0},...sideZebras.map(path=>({path,signal:0})),
   {path:creek.slice(0,2),signal:0},
   ...[namCrossings[0],namCrossings[2]].map(path=>({path,signal:0})),
   {path:chung.slice(2,4),signal:1},

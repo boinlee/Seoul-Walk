@@ -1,3 +1,4 @@
+import {frameRoute,frameTitle} from './railwork.js';
 import {parkWalk} from './forestpath.js';
 import {bankTrail} from './jungnang-data.js';
 
@@ -44,7 +45,8 @@ export function mailWalk(rows,id,unpack){
   // Only the short walk needs the station projection as a new vertex.
   if(!long)path.unshift(ttukseom);
   return parkWalk(path,long?['성동교','뚝섬역','성수']:['뚝섬역','아차산로','성수'],
-    long?ttukseom:path[5],8,long?'airmail':'railwalk',long?'뚝섬 밤우편':'뚝섬 고가길',id.endsWith('back'))
+    long?ttukseom:path[5],8,long?'airmail':frameRoute(id)?'railframes':'railwalk',
+    long?'뚝섬 밤우편':frameRoute(id)?frameTitle:'뚝섬 고가길',id.endsWith('back'))
 }
 
 // Pose in runway coordinates. Reversing the smooth climb keeps both the

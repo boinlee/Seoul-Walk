@@ -14,10 +14,10 @@ fs.mkdirSync(dir,{recursive:true});
  try{
   const cases=[
    ['ilgam',3,'연무장길','yeonmuback',8],
-   ['hanwalk',5,'일감호','ilgamback',8],
+   ['hanwalk',6,'일감호','ilgamback',8],
    ['hanwalkback',4,'일감호','eastrambleback',9],
-   ['yeonmu',6,'일감호','eastramble',8],
-   ['ilgamback',5,'잠실대교 → 석촌호수','hanwalk',9],
+   ['yeonmu',8,'일감호','eastramble',8],
+   ['ilgamback',6,'잠실대교 → 석촌호수','hanwalk',9],
    ['yeonmuback',3,'일감호','ilgam',8],
    ['eastrambleback',4,'잠실대교','hanwalkback',9]
   ];

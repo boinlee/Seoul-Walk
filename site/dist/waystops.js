@@ -1,3 +1,4 @@
+import {railWork} from './districts/railwork.js';
 import {glassShops} from './districts/glasswalk.js';
 import {charmShops} from './districts/companionwalk.js';
 import {storyShops} from './districts/pildong.js';
@@ -42,7 +43,7 @@ const sites=[
   ...charmShops.map(b=>b.pin),
   ...storyShops.map(s=>s.pin),
   ...allShops.map(v=>v.pin),
-  ...railShops.map(v=>v.pin),...seaBays.map(v=>v.pin),
+  ...railWork.map(q=>q.pin),...railShops.map(v=>v.pin),...seaBays.map(v=>v.pin),
   northStop,...bookStops.map(e=>e.pin),
   // From DDP the shop is on the next walk, beyond two crossings.
   // Offer it only on routes that actually pass its side of the street.

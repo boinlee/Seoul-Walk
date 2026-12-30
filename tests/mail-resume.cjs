@@ -42,8 +42,8 @@ fs.mkdirSync(dir,{recursive:true});
    await name('뚝섬역 → 성수');await p.waitForSelector('#trail');await p.waitForTimeout(700);
    assert.equal((await last()).id,'railwalk');
    await tap('#openMap');await name('안내 종료');await tap('#openMap');
-   const links=p.locator('.continuations button');assert.equal(await links.count(),4);
-   for(const label of ['서울숲호수','살곶이다리','성수 방면','숲 우체국 앞'])assert.equal(await links.filter({hasText:label}).count(),1);
+   const links=p.locator('.continuations button');assert.equal(await links.count(),5);
+   for(const label of ['서울숲호수','살곶이다리','성수 방면','숲 우체국 앞','고가길 세 컷'])assert.equal(await links.filter({hasText:label}).count(),1);
    await snap('join');await links.filter({hasText:'서울숲호수'}).tap();await p.waitForSelector('#trail');
    assert.equal((await last()).id,'forest');await snap('forest');
    assert.deepEqual(errors,[]);console.log('PASS',url,'mail tour, resumed at shop, opted out, retained free choice')

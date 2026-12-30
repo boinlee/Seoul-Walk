@@ -809,7 +809,7 @@ function capture(){
   }
   const place=extra?.snapshot?.()||$('district').textContent;
   const together=friendPose&&hero.visible;
-  return {src:image.toDataURL('image/jpeg',.965),stamp:extra?.photoStamp,place:together?place+' · '+friendPose.style.name+(friendPose.back?' · 뒷모습':' · 함께 산책'):place}
+  return {src:image.toDataURL('image/jpeg',.965),stamp:extra?.photoStamp,workshop:extra?.portrait?.stall?.station?.craft!==undefined?extra.portrait.stall.station.key:undefined,place:together?place+' · '+friendPose.style.name+(friendPose.back?' · 뒷모습':' · 함께 산책'):place}
 }
 function rideUI(on){
   for(const id of ['joystick','actions','openMap','where','openMenu','climateBtn'])$(id).hidden=on;

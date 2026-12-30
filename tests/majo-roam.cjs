@@ -5,8 +5,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const dir=process.env.SHOTS||'/tmp/majo-roam',url=process.env.BASE_URL||'http://127.0.0.1:8945/';
 fs.mkdirSync(dir,{recursive:true});
 (async()=>{
-  const browser=await chromium.launch({args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
-  const post=!!process.env.POST,river=!!process.env.REEDS||post,pc=!!process.env.PC,hit=pc?'click':'tap',width=pc?1280:844,height=pc?720:390;
+  const browser=await chromium.launch({args:['--no-sandbox','--enable-precise-memory-info','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+  const rail=!!process.env.RAIL,post=!!process.env.POST,river=!!process.env.REEDS||post||rail,pc=!!process.env.PC,hit=pc?'click':'tap',width=pc?1280:844,height=pc?720:390;
   const p=await browser.newPage({viewport:{width,height},hasTouch:!pc,isMobile:!pc,deviceScaleFactor:pc?1:1.5});
   p.setDefaultTimeout(21000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -18,7 +18,7 @@ fs.mkdirSync(dir,{recursive:true});
     const {stage}=await import('../site/dist/districts/majopath.js');
     const {restoreRoute}=await import('../site/dist/courseplan.js');
     const {courses}=JSON.parse(fs.readFileSync(__dirname+'/../site/dist/assets/seoul/courses.json'));
-    const route=river?(post?'postwalk':'reedwalk')+(process.env.REVERSE?'back':''):'haengwalk';
+    const route=river?(rail?'railwalk':post?'postwalk':'reedwalk')+(process.env.REVERSE?'back':''):'haengwalk';
     const {points}=restoreRoute(courses,{from:river?8:5,id:route});
     const cdp=await p.context().newCDPSession(p);
     const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x==null?[]:[{x,y,id:0,radiusX:2,radiusY:2}]});
@@ -50,6 +50,28 @@ fs.mkdirSync(dir,{recursive:true});
       [points[29],[12464,3404.7],...points.slice(30,37)];
     assert.equal(pos.id,river?route:undefined);
     await shot('start');
+    // Record only continuous input, excluding map dialogs, snapshots and turns.
+    if(process.env.PROFILE)await p.evaluate(()=>{
+      const dt=[],heap=[];
+      let last=0,active=false,watch=0;
+      function frame(now){
+        if(active&&last&&now>last){
+          dt.push(now-last);
+          if(performance.memory&&now>=watch){
+            heap.push(Math.round(performance.memory.usedJSHeapSize/1048576));watch=now+5000
+          }
+        }
+        last=active?now:0;
+        requestAnimationFrame(frame)
+      }
+      window.measureWalk=go=>{active=go;last=0};
+      window.walkStats=()=>{
+        dt.sort((a,b)=>a-b);
+        return {frames:dt.length,fps:+(1000*dt.length/dt.reduce((a,b)=>a+b,0)).toFixed(1),
+          p95:Math.round(dt[Math.floor(.95*dt.length)]),over100:dt.filter(v=>v>=100).length,heapMiB:heap}
+      };
+      requestAnimationFrame(frame)
+    });
     const itinerary=river?path:[...path,...path.slice(0,-1).reverse(),stage.spot];
     for(const [n,[tx,tz]] of itinerary.entries()){
       for(let j=0;j<7;j++){
@@ -57,6 +79,7 @@ fs.mkdirSync(dir,{recursive:true});
         if(d<.72)break;
         if(pc||!j)await turn(Math.atan2(-dx,-dz));
         const ms=Math.max(28,1000*d/speed-12);
+        if(process.env.PROFILE)await p.evaluate(()=>window.measureWalk(true));
         if(pc){
           await p.keyboard.down('w');
           try{await p.waitForTimeout(ms)}finally{await p.keyboard.up('w')}
@@ -66,6 +89,7 @@ fs.mkdirSync(dir,{recursive:true});
           await touch('touchMove',x+49*(c*dx-s*dz)/d,y+49*(s*dx+c*dz)/d);
           try{await p.waitForTimeout(ms)}finally{await touch('touchEnd')}
         }
+        if(process.env.PROFILE)await p.evaluate(()=>window.measureWalk(false));
         await p.waitForTimeout(128);
         const next=await here();
         covered+=Math.hypot(next.x-pos.x,next.z-pos.z);pos=next;
@@ -74,7 +98,8 @@ fs.mkdirSync(dir,{recursive:true});
       assert(Math.hypot(tx-pos.x,tz-pos.z)<1.04,'missed turn '+n);await shot('turn-'+n)
     }
     if(river){
-      assert(post?covered>402&&covered<450:covered>372&&covered<425);
+      if(process.env.PROFILE)console.log('PROFILE',JSON.stringify(await p.evaluate(()=>window.walkStats())));
+      assert(rail?covered>897&&covered<948:post?covered>402&&covered<450:covered>372&&covered<425);
       assert.deepEqual(errors,[]);
       console.log('PASS',url,route,pc?'W + mouse':'touch only',covered.toFixed(1),'m');
       return

@@ -18,10 +18,11 @@ fs.mkdirSync(dir,{recursive:true});
    await tap('#climateBtn');await name((process.env.HOUR||20)+'시');if(snow)await name('눈');await name('이 풍경으로 걷기')
  };
  try{
-   const direct=!!process.env.DIRECT,sea=!!process.env.SEA,back=sea&&!!process.env.REVERSE;
+   const direct=!!process.env.DIRECT,craft=!!process.env.CRAFT,sea=!!process.env.SEA,back=(sea||craft)&&!!process.env.REVERSE;
+   const {railWork,craftStamp}=await import('../site/dist/districts/railwork.js');
    const {seaBays,seaStamp}=await import('../site/dist/districts/seabays.js');
-   if(!direct){await start(back?'yeonmuback':sea?'aquarium':'stationwalk');await tap('#runBtn')}
-   const cases=sea?seaBays.map(b=>[b.key,b.title,b.goods.dialog[process.env.ALT?4:3][0]]):process.env.ALT?
+   if(!direct){await start(craft?(back?'railwalkback':'railwalk'):back?'yeonmuback':sea?'aquarium':'stationwalk');await tap('#runBtn')}
+   const cases=sea||craft?(craft?railWork:seaBays).map(b=>[b.key,b.title,b.goods.dialog[process.env.ALT?4:3][0]]):process.env.ALT?
      [['watchmaker','반달 시계점','하늘색 손목시계'],['caseshop','여행자 가방점','초록 차표 지갑'],['threeframes','세 칸 사진관','막차 세 컷']]:
      [['watchmaker','반달 시계점','황동 회중시계'],['caseshop','여행자 가방점','버찌색 여행 가방'],['threeframes','세 칸 사진관','노을 세 컷']];
    if(back)cases.reverse();
@@ -50,6 +51,7 @@ fs.mkdirSync(dir,{recursive:true});
    }
    await p.reload();await ready();
    for(const [,,item] of cases)assert((await diary()).collection.includes(item));
+   if(craft)assert((await diary()).collection.includes(craftStamp));
    if(sea)assert((await diary()).collection.includes(seaStamp));
    assert.deepEqual(errors,[]);console.log('PASS',url,direct?'share links':sea?'four sea shop visits':'three mapped detours and arrival','restore')
  }catch(e){await shot('error');console.error(errors,(await diary())?.realLast);throw e}finally{await browser.close()}

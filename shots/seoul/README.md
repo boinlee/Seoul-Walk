@@ -4,6 +4,27 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 고가길 세 컷
+
+[뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=railframes) · [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=railframesback) · [가게에 멈추지 않고 걷기](https://seoul-walk-pink.vercel.app/?street=railwalk)
+
+세 가게에서 한 장씩 사진을 찍고 **앨범에 담기**를 눌러 보세요. **메뉴 → 여행 앨범 → 고가길 세 컷 만들기**에서 첫차·노을·막차를 고를 수 있어요. 같은 가게에서 두 장 이상 찍었다면 가게 이름을 눌러 원하는 사진으로 바꿔 보세요. 완성한 사진은 따로 저장돼요.
+
+![세 가게에서 직접 찍은 사진으로 만든 노을 전철](railframes-sunset.jpg)
+
+| 성수역에서 걸어간 거리 | 바꾸기 전 | 바꾼 뒤 |
+|---|---|---|
+| [두꺼비 전파사](https://seoul-walk-pink.vercel.app/?street=frogradio) 534 m | ![기존 일반 진열대](railframes-0-before.jpg) | ![두꺼비 눈과 라디오 바늘](railframes-0.jpg) |
+| [기찻길 꽃집](https://seoul-walk-pink.vercel.app/?street=railflorist) 396 m | ![일반 상가](railframes-1-before.jpg) | ![다섯 송이 꽃 간판과 진열대](railframes-1.jpg) |
+| [골목 녹음실](https://seoul-walk-pink.vercel.app/?street=alleytape) 161 m | ![가로등에 가려진 녹음실](railframes-2-before.jpg) | ![카세트와 음량 표시등](railframes-2.jpg) |
+| 아차산로 횡단 중 666 m | ![표지를 달기 전](railframes-10-before.jpg) | ![두 줄의 반사등과 역 방향 표지](railframes-10.jpg) |
+
+가게 세 곳의 이전 모습은 [c3776ff](https://github.com/boinlee/Seoul-Walk/commit/c3776ffbe29c19e19f8ea6b96e632a0a3f83b9fe)에서 찍었어요. 맨 아래는 새 횡단보도에 보행등을 달기 전후예요. 이동 계산을 가속해 같은 방향에서 촬영했고, 위치 차이는 최대 1.1 cm였어요. 차와 행인은 촬영 시점에 따라 달라요. 지도에 있는 양쪽 자전거길을 잇는 횡단보도와 가게 이름, 등장인물은 게임에서 만든 설정이에요.
+
+| 진우의 라디오와 해나의 꽃다발 | 작은 화면에서 사진 고르기 |
+|---|---|
+| ![진우와 찍은 사진](railframes-frog.jpg) ![눈 오는 밤 꽃집](railframes-snow.jpg) | ![여섯 장의 사진을 세 창문에 배치하는 가로 화면](railframes-small.jpg) |
+
 ## 뚝섬 우표길과 구름 우표 정원
 
 [숲 우체국 앞에서 걷기](https://seoul-walk-pink.vercel.app/?street=postwalk) · [뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=postwalkback) · [구름 우표 정원 바로 가기](https://seoul-walk-pink.vercel.app/?street=stampgarden)

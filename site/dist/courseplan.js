@@ -125,7 +125,7 @@ export function restoreRoute(courses,saved){
   if(saved.from===7&&/^(hillwalk|threadwalk)(back)?$/.test(saved.id))return hillWalk(courses,saved.id,unpack);
   if(saved.from===7&&['sinchon','sinchonback'].includes(saved.id))return sinchonWalk(courses,saved.id);
   if(saved.from===7&&['yeonnam','yeonnamback'].includes(saved.id))return yeonWalk(saved.id==='yeonnamback');
-  if(saved.from===8&&/^(airmail|railwalk)(back)?$/.test(saved.id))return mailWalk(courses,saved.id,unpack);
+  if(saved.from===8&&/^(airmail|railwalk|railframes)(back)?$/.test(saved.id))return mailWalk(courses,saved.id,unpack);
   if(saved.from===8&&['ilgam','ilgamback'].includes(saved.id))return lakeWalk(saved.id==='ilgamback');
   if(saved.from===8&&['yeonmu','yeonmuback'].includes(saved.id))return craftWalk(saved.id==='yeonmuback');
   if(saved.from===8&&['jungnang','jungnangback'].includes(saved.id))return bankWalk(saved.id==='jungnangback');
@@ -190,7 +190,7 @@ export function onward(data,x,z){
   if(near(aquariumGates[1]))link(8,'aquariumback','jayanglinkback','naruspan');
   if(near(lakeTrail.at(-1)))link(8,'jayanglink');
   if(near(southApproach))link(9,'naruspanback');
-  if(near(ttukseom))link(8,'forest','jungnangback','railwalk','postwalkback');
+  if(near(ttukseom))link(8,'forest','jungnangback','railwalk','postwalkback','railframes');
   if(from===5)link(5,'pildong','bangsan');
   if(near(foot)){link(3,'wildwalk','wildnorth');link(5,'pildongback')}
   if(near(fork))link(3,'wildsouth','wildnorthback');
@@ -211,7 +211,7 @@ export function onward(data,x,z){
   if(near(lakeTrail.at(-1))){link(9,'hanwalk','otterwalkback');link(8,'ilgamback','jaybankback');link(9,'dockstreetback')}
   if(near(jamsilCrossing))link(9,'songpawalk','postcardwalkback');
   if(near(southApproach))link(9,'otterwalk','songpawalkback','dockbridgeback');
-  if(from===8)link(8,'railwalkback','airmailback','yeonmu','eastramble','stationwalk');
+  if(from===8)link(8,'railwalkback','airmailback','yeonmu','eastramble','stationwalk','railframesback');
   if(from===9)link(9,'hanwalkback','eastrambleback','postcardwalk');
   if(from===2)link(2,'lanternsback');
   if(from===1)link(1,'saemunanback','wordwalk');

@@ -1,3 +1,5 @@
+import {frameRoute,frameStops,frameTitle} from './districts/railwork.js';
+import {sangwonCue} from './districts/sangwon.js';
 import {playPaper} from './districts/majophoto.js';
 import {stage,acts,actOf} from './districts/majopath.js';
 import {fox,foxCue} from './districts/foxpath.js';
@@ -115,7 +117,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const tramWindow=()=>upcomingStops(route,step).find(s=>s.pin.title===tramDesk.name);
   if(onTramWalk(route?.id)&&!saved?.id)stop=tramWindow();
   // Opt-in only. An ordinary Bukchon walk keeps its single chosen stop.
-  let tour=route?.id==='0-4'&&saved?.pottery?craftStops:guidedMail(route?.id)&&saved?.mailTour!==false?mailStops:guidedFilm(route?.id)&&saved?.filmTour!==false?filmStops:
+  let tour=frameRoute(route?.id)&&saved?.framesTour!==false?frameStops:
+    route?.id==='0-4'&&saved?.pottery?craftStops:guidedMail(route?.id)&&saved?.mailTour!==false?mailStops:guidedFilm(route?.id)&&saved?.filmTour!==false?filmStops:
     route?.id==='wordwalk'&&saved?.wordTour!==false?wordStops:
     route?.id==='ribbonwalk'&&saved?.ribbonTour!==false?ribbonStops:
     onGlassWalk(route?.id)&&(!saved?.id&&!route.stopName||saved?.glassTour===true)?glassStops:
@@ -125,7 +128,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const nextTourStop=()=>upcomingStops(route,step).find(s=>tour.includes(s.pin.title)&&!visitedStops.has(s.pin.title));
   if(tour&&!stop)stop=nextTourStop();
   space.tourCount=()=>tour===glassStops||tour===charmStops||tour===storyStops||tour===wordStops||tour===ribbonStops||tour===threadStops?tour.length:tour===wildStops?upcomingStops(paused?.route||route).filter(s=>wildStops.includes(s.pin.title)).length:3;
-  space.tourName=()=>tour===glassStops?glassTitle:tour===charmStops?charmTitle:tour===storyStops?bookTitle:tour===wordStops?'해치의 낱말길':tour===ribbonStops?'퇴계로 수예길':tour===threadStops?'고양이의 실타래':tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
+  space.tourName=()=>tour===frameStops?frameTitle:tour===glassStops?glassTitle:tour===charmStops?charmTitle:tour===storyStops?bookTitle:tour===wordStops?'해치의 낱말길':tour===ribbonStops?'퇴계로 수예길':tour===threadStops?'고양이의 실타래':tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
   space.chooseStop=selection=>{
     tour=null;
     stop=selection;last=-1;refresh(ctx.now());remember()
@@ -250,6 +253,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(guidedThread(trip.id)){tour=threadStops;stop=nextTourStop()}
     if(guidedWild(trip.id)){tour=wildStops;stop=nextTourStop()}
     if(guidedFilm(trip.id)){tour=filmStops;stop=nextTourStop()}
+    if(frameRoute(trip.id)){tour=frameStops;stop=nextTourStop()}
     if(guidedMail(trip.id)){tour=mailStops;stop=nextTourStop()}
     last=record=-1;auto=false;stall=0;rerouted=false;hud.hidden=false;
     focus();ctx.hero().rotation.y=ctx.yaw()+Math.PI;
@@ -304,7 +308,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     // Photo mode records the walking direction before applying a pose.
     // This also runs on pagehide when the player leaves the camera open.
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle||ctx.state.posingWithCharm)return;
-    diary.realLast={marketVersion:1,namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?route.from:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
+    diary.realLast={sangwonVersion:1,marketVersion:1,namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?route.from:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       wordTour:(paused?.route||route)?.id==='wordwalk'?tour===wordStops:undefined,
       ribbonTour:(paused?.route||route)?.id==='ribbonwalk'?tour===ribbonStops:undefined,
@@ -314,6 +318,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       threadTour:guidedThread((paused?.route||route)?.id)?tour===threadStops:undefined,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
+      framesTour:frameRoute((paused?.route||route)?.id)?tour===frameStops:undefined,
       pottery:tour===craftStops||undefined,mailTour:guidedMail((paused?.route||route)?.id)?tour===mailStops:undefined,
       stopName:stop?.pin.title,visitedStops:route&&!route.bike&&visitedStops.size?[...visitedStops]:undefined};
     save()
@@ -757,7 +762,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
-    const crossing=!cue.offCourse&&(foxCue(route,step,remaining)||marketCue(route,step,remaining)||namCue(route,step,remaining)||jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||reedCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
+    const crossing=!cue.offCourse&&(sangwonCue(route,step,remaining)||foxCue(route,step,remaining)||marketCue(route,step,remaining)||namCue(route,step,remaining)||jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||reedCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
     const bend=!cue.offCourse&&shelfCue(route,step,remaining,stop);
     const message=bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
     if(hint.textContent!==message)hint.textContent=message;

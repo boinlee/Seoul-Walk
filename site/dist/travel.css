@@ -758,3 +758,29 @@
   #overlay.stampDesk #content :is(.stampChoice,p,.main){margin-top:5px}
   #overlay.stampDesk #content .main{min-height:41px;padding:6px}
 }
+
+/* Contact sheet made from the three workshop portraits. */
+.railSummary>strong{display:block;margin-top:12px}
+.railSummary small{display:block;padding-top:4px}
+#overlay.trainPrint #modal{width:min(638px,100%)}
+.trainPrint #content>canvas{display:block;width:100%;max-height:45dvh;object-fit:contain;margin:16px auto 0;border-radius:13px}
+#content .railActions .option[aria-pressed=true]{background:#265a58;color:#fff4dc}
+#content .railActions .option,#content .railActions a{margin-top:8px;padding:9px 6px}
+.railActions a[aria-disabled=true]{opacity:.45;pointer-events:none}
+@media(max-height:510px) and (min-width:540px){
+  #overlay.trainPrint #modal{width:min(960px,100%)}
+  .trainPrint #content{display:grid;grid-template-columns:1.3fr 1fr;column-gap:14px;padding:14px 20px}
+  .trainPrint #content>canvas{grid-area:1/1/4/2;margin:auto;max-height:calc(100dvh - 82px)}
+  .trainPrint #content>:not(canvas){grid-column:2;margin:0}
+  .trainPrint #modalTitle{font-size:18px;min-height:34px;display:flex;align-items:center}
+  #overlay.trainPrint #exit{top:5px;right:10px}
+  .trainPrint #content>small{font-size:12px}
+  #content .railActions .option,#content .railActions a{font-size:12px;padding:6px 3px;min-height:40px}
+}
+#content .railActions .railVariants{gap:5px;flex-wrap:nowrap}
+#content .railActions .railVariants .option{font-size:12px;padding:5px 2px;line-height:1.22;white-space:pre-line;flex:1 1 0;min-width:0}
+@media(max-height:365px) and (min-width:540px){
+  .trainPrint #content:has(.railVariants){padding-block:9px}
+  .trainPrint #content:has(.railVariants)>small{display:none}
+  #content .railActions:has(.railVariants) .option,#content .railActions:has(.railVariants) a{margin-top:5px}
+}

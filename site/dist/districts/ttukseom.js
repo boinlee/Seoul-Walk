@@ -1,3 +1,5 @@
+import {workByTitle} from './railwork.js';
+import {workWindow} from './railart.js';
 import {face,brass,cream,iron,strand} from './streets.js';
 import {shop} from './streetlife.js';
 
@@ -60,7 +62,13 @@ export function ttukseomFront(k,f,s,a,owns,occupied,transom){
   for(const [i,item] of bays.entries()){
     const t=(i+.5)/bays.length,x=s.x+s.dx*t,z=s.z+s.dz*t;
     if(!owns(x,z))continue;
-    occupied.push([x,z]);shop(k,x,z,a,w,item.seed%12,8,f.h>5.7&&item.seed%4!==2,item);
+    occupied.push([x,z]);
+    const host=workByTitle.get(item.name);
+    if(host){
+      shop(k,x,z,a,w,item.seed%12,8,false,{...item,illustrated:true,customSign:true});
+      workWindow(k,face(k,x,z,a),w,host);continue
+    }
+    shop(k,x,z,a,w,item.seed%12,8,f.h>5.7&&item.seed%4!==2,item);
     const p=face(k,x,z,a),edge=w*.46;
     if(f.id===17338500&&transom){transom(k,p,w,i,s.z,a);continue}
     if(item.seed%3===0){

@@ -12,6 +12,7 @@ from eulji import frontage, chungmuro, changgyeong, jangtong
 from samil import samil
 import jongno
 import namyeong
+import sangwon
 from pack_seoul import WIDTH,DEPTH,OUTPUT,write,PATH,MAJOR,quantize
 
 # Targets in metres relative to (126.9,37.59). Snap to a connected OSM vertex.
@@ -120,6 +121,7 @@ def main(src):
             change += corner(pts)
             change += frontage(pts)
             change += changgyeong(pts)
+            change += sangwon.align(pts, graph)
             line = quantize(pts)
         if (i,j) in ((5,8), (5,3)):
             pts = list(decode(line))

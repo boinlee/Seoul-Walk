@@ -1,3 +1,5 @@
+import {railWork,frameStarts,frameRoute,frameTitle} from './districts/railwork.js';
+import {restoreSangwon} from './districts/sangwon.js';
 import {stageStart,majoStarts} from './districts/majopath.js';
 import {foxStarts,foxStart} from './districts/foxpath.js';
 import {glassShops,glassStarts} from './districts/glasswalk.js';
@@ -97,7 +99,7 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
-  longStarts[0],...eastStarts(8),littleStart,...railShops.map(q=>q.start),...seaBays.map(q=>q.start),...kiteStarts,...mailStarts,...craftStarts,...exhibitStarts(1),whaleStart,workshopStart,...lakeStarts,...forestStarts,...bankStarts,
+  longStarts[0],...eastStarts(8),littleStart,...railShops.map(q=>q.start),...seaBays.map(q=>q.start),...kiteStarts,...mailStarts,...frameStarts,...railWork.map(s=>s.start),...craftStarts,...exhibitStarts(1),whaleStart,workshopStart,...lakeStarts,...forestStarts,...bankStarts,
   ...northDocks.slice(0,3).map(d=>d.start),...dockStarts(8),
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
@@ -239,7 +241,7 @@ export function realAtlas(ctx){
       }
       saved=resumeNam(entry,resumeJong(entry,resumeSamil(entry,saved)));
       saved=resumeChung(entry,resumeArcade(entry,resumeCloth(entry,resumePlaza(entry,saved))));
-      saved=resumeMarket(entry,saved);
+      saved=restoreSangwon(entry,resumeMarket(entry,saved));
       space=await createSeoul(ctx,data.points,i,saved);
       if(ticket!==request||button&&!button.isConnected){space.dispose();return}
       navigation(ctx,space,data,i,entry,map,saved,boarding);
@@ -536,7 +538,7 @@ export function realAtlas(ctx){
             // The river crossing and the lake walk share their endpoints
             // with the city course. Show which way each one goes.
             const via=next.grove&&/^(yeonmu|ilgam|hanwalk|eastramble)(back)?$/.test(next.id);
-            const label=via?next.grove.labels.slice(1).join(' → '):(next.title||names[next.to])+' 방면';
+            const label=frameRoute(next.id)?frameTitle+' → '+next.title:via?next.grove.labels.slice(1).join(' → '):(next.title||names[next.to])+' 방면';
             btn(label+'\n'+metres(next.length),()=>{
               if(active.continueOn(next))ctx.close();
               else ctx.toast('출발 지점에서만 길을 이을 수 있어요.')
