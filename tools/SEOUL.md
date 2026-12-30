@@ -260,7 +260,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ## 홍대와 신촌
 
 - 기존 홍대 → 광화문 경로에서 홍대부터 신촌의 첫 갈림길까지 1,369.13 m를 양방향으로 안내한다. 도로 길이는 그대로다. `wausan`, `sinchon`, `hillwalk`, `saemunan` 네 구간은 이 순서로 끝점을 공유한다. 도착 후 지도의 **여기서 이어 걷기**를 선택하면 해당 위치에서 다음 안내를 시작한다.
-- [배치 좌표](../site/dist/districts/wausanfronts.js)는 게임에 포함된 OpenStreetMap 건물 윤곽에서 추출했다. © OpenStreetMap 기여자, ODbL 1.0. 외벽 75면에 이름이 서로 다른 창작 상점 140칸을 맞췄다. 신촌로의 보행선과 건물이 특히 가까운 두 면에는 돌출 차양 대신 얇은 발광 포스터를 달았다. 만화벽과 세 노점은 기존 건물에서 떨어진 공간에 추가한 게임 속 장소다.
+- [배치 좌표](../site/dist/districts/wausanfronts.js)는 게임에 포함된 OpenStreetMap 건물 윤곽에서 추출했다. © OpenStreetMap 기여자, ODbL 1.0. 외벽 76면에 이름이 서로 다른 창작 상점 141칸을 맞췄다. 신촌로의 보행선과 건물이 특히 가까운 두 면에는 돌출 차양 대신 얇은 발광 포스터를 달았다. 만화벽과 세 노점은 기존 건물에서 떨어진 공간에 추가한 게임 속 장소다.
 - `node tests/wausan.mjs`는 네 구간의 전체 정점 일치, 방향별 경유지, 보행로 13,767점과 전시물·노점 가장자리, 상점 이름과 너비를 확인한다. `node tests/hill-joins.cjs`는 신촌을 포함한 세 연결 지점에서 다음 길로 출발한 뒤 새로고침으로 복원을 확인한다.
 - `MOBILE=1 node tests/wow-walk.cjs`와 `REVERSE=1 node tests/wow-walk.cjs`는 브라우저에서 각각 조이스틱과 W키로 출발한다. 달리기와 따라 걷기로 두 경유지를 방문하고 사진을 남긴 뒤 양방향 도착 도장을 확인한다. 좌표와 게임 시간을 임의로 바꾸지 않는다. 전후 사진 비교용 `tests/west-walk.cjs`는 이동 연산을 가속하므로 성능 측정에서 제외한다.
 - `node tests/wow-touch.cjs`는 터치로 손그림을 그리고 한 획 취소, 색 변경, 말풍선 편집, 팥과 슈크림 두 가지 굽기, 화면 회전, 촬영, 다시 열기를 확인한다. `NIGHT=1`이면 겨울 눈과 여름 비를 선택한다. 만화벽은 브라우저의 산책 저장 데이터에 대사와 최대 32획의 좌표만 기록하고, 촬영한 사진은 기존 앨범 저장소에 별도로 보관한다.
@@ -284,6 +284,15 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/hill.mjs`로 23,415개 보행 위치, 상점 이름과 외벽, 촬영장 경계 및 신촌·새문안길과 양방향 연결을 검사한다. `node tests/hill-joins.cjs`는 이대와 서대문역에서 다음 안내를 시작하고 짧게 걸은 뒤 재접속해 위치와 목적지를 검증한다.
 - `MOBILE=1 node tests/hill-walk.cjs`와 `REVERSE=1 node tests/hill-walk.cjs`는 키보드 또는 터치 조이스틱으로 출발한 뒤 달리기와 따라 걷기로 두 지점을 방문하고, 사진을 앨범에 저장하고, 완주 후 다음 코스까지 이동한다. `node tests/hill-photos.cjs`는 세로와 가로, 탑승과 하차, 인물 숨기기, 새로고침을 확인한다. `NIGHT=1`로 겨울 눈과 여름비도 확인한다.
 - [같은 거리의 화면 비교](../shots/seoul/README.md#그림책-언덕)는 `FROM=7 TO=광화문 MINUTES=1110 MARKS='3383 4130 4282 4700 4750' node tests/west-walk.cjs`로 재현한다. 이 비교에서만 이동 계산을 가속한다.
+
+## 길에서 만난 이웃
+
+- 전체 지도 타일과 코스를 준비한 다음 저장소 최상위에서 `node tools/promenades.mjs`를 실행한다. `assets/seoul/promenades.json`은 © [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright), ODbL 1.0으로 배포한다. 출발 좌표와 변위는 0.1 m 단위이며 마지막 값은 가장 가까운 동네의 번호다. 도로와 건물 윤곽에서 보행 후보를 계산했다. 이웃의 신원과 이야기, 인쇄물 여섯 점은 창작이다.
+- 본선 12개와 추가 산책로 6개를 따라 3,497개 구간을 만들었다. 구간은 한 사람이 짧게 왕복하는 위치다. `districts/pavementwalk.js`는 가판대와 벽을 다시 확인해 걸을 수 있는 부분만 남긴다. `districts/walkfriends.js`는 이웃 여덟 명을 재사용하며 동시에 터치 화면과 저사양 모드에서는 최대 네 명, 나머지에서는 최대 여섯 명을 표시한다. 먼 쪽은 의상과 머리카락을 묶어 그리며 가까워지면 옷의 단추와 장식까지 그린다. 이웃 동선 파일을 가져오지 못해도 산책은 계속된다.
+- 기존 `wander.v2`의 `walkFriends`에 첫 만남의 도로명과 대화 두 개의 진행도를 보관한다. 가게와 명소의 조작이 먼저 표시된다. 사진을 찍을 때는 일시적으로 나란히 서고, 나가면 원래 위치와 시점을 돌려놓는다. 양쪽 얼굴 앞까지 벽과 차양을 검사하며 가려지지 않는 구도가 없으면 함께 찍기를 표시하지 않는다.
+- `node tests/pavementwalk.mjs`는 구간마다 101곳에서 건물과 물가, 차로, 이동 차량, 노점을 검사하고 왕복 동작과 짧아진 보행 구간을 점검한다. `node tests/real-network.mjs`는 열 곳의 출발점과 본선 연결을 별도로 검사한다.
+- Playwright와 Chromium을 설치하고 로컬 주소를 `BASE_URL`에 지정한다. `node tests/walk-friends.cjs`로 홍대, `SNOW=1 FROM=0 TO=4 node tests/walk-friends.cjs`로 북촌, `PC=1 FROM=8 TO=9 node tests/walk-friends.cjs`로 성수를 확인한다. 조이스틱이나 W키 이후 따라 걷기, 대화, 사진, 앨범, 경유지와 재접속 복원을 확인한다. `MARKER=1`은 말풍선으로 대화를 연다.
+- `node tests/local-pass.cjs`는 홍대에서 조이스틱과 게임의 달리기, 따라 걷기로 출발한다. 저장된 지점 사이의 직선거리 합이 650 m를 넘을 때까지 브라우저 프레임 간격과 JS 힙을 기록한다. `OFFLINE=1`은 이웃 데이터 요청만 차단하고 85 m 이상 진행되는지 확인한다. [같은 지점 비교](../shots/seoul/README.md#와우산로29바길)는 `MARKS='295 335' node tests/west-walk.cjs`를 쓰며 이동을 가속해 성능 측정에서 제외한다.
 
 ## 건대 소풍길과 자양 노을장
 

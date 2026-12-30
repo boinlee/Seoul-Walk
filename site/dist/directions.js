@@ -1,3 +1,4 @@
+import {walkFriends} from './districts/walkfriends.js';
 import {wildlife,wildStops,guidedWild} from './districts/wildpath.js';
 import {observe} from './districts/fieldbook.js';
 import {carousel,cinema,filmStops,guidedFilm} from './districts/filmwalk.js';
@@ -70,8 +71,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     guidedWild(route?.id)&&saved?.wildTour!==false?wildStops:null;
   const nextTourStop=()=>upcomingStops(route,step).find(s=>tour.includes(s.pin.title)&&!visitedStops.has(s.pin.title));
   if(tour&&!stop)stop=nextTourStop();
-  space.tourCount=()=>tour===wildStops?upcomingStops(route).filter(s=>wildStops.includes(s.pin.title)).length:3;
-  space.tourName=()=>tour===wildStops?route.grove.area:tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
+  space.tourCount=()=>tour===wildStops?upcomingStops(paused?.route||route).filter(s=>wildStops.includes(s.pin.title)).length:3;
+  space.tourName=()=>tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
   space.chooseStop=selection=>{
     tour=null;
     stop=selection;last=-1;refresh(ctx.now());remember()
@@ -239,7 +240,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   space.rememberWalk=remember;
   function pause(){if(auto)toggle();remember()}
-  const market=streetMarket(ctx,space,pause),wish=wishLight(ctx,space,pause);
+  const friends=walkFriends(ctx,space,pause),market=streetMarket(ctx,space,pause),wish=wishLight(ctx,space,pause);
   let offered=null;
   function findStop(){
     // At a running pace 5 metres gives less than half a second to tap.
@@ -652,14 +653,14 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     return (space.road||names[space.current])+' · 실제 서울'
   };
   const update=space.update,dispose=space.dispose;
-  space.update=(t,...args)=>{update(t,...args);if(!space.windowRide){market(t);wish.update(t);refresh(t)}};
+  space.update=(t,...args)=>{update(t,...args);if(!space.windowRide){market(t);wish.update(t);refresh(t)}friends.update(t,args[0])};
   space.dispose=()=>{
     forecast?.remove();
     if(concert){
       window.removeEventListener('pagehide',stopShow);
       stopShow();concert.removeAttribute('src');concert.load();concert=null
     }
-    wish.dispose();remember();if(route?.bike)ctx.cycle(false);space.windowRide?.dispose();window.removeEventListener('pagehide',remember);
+    friends.dispose();wish.dispose();remember();if(route?.bike)ctx.cycle(false);space.windowRide?.dispose();window.removeEventListener('pagehide',remember);
     hud.hidden=true;hud.onclick=null;dispose()
   };
   space.reset=()=>view?frameView():wasNear?ctx.photo(true):open();

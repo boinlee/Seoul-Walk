@@ -497,3 +497,19 @@
 }
 
 @media(min-width:820px){#photo:not([hidden]):has(.wildlifeBar) ~ #toast{top:var(--t)}}
+
+.walkHello::after{content:'';position:absolute;inset:-11px -7px;border-radius:50%}
+.chatTopics{display:grid;gap:6px;margin:10px 0}
+.chatTopics .option{margin:0;padding:10px 14px;text-align:left;border-left:4px solid var(--thread)}
+.chatTopics .option.heard::after{content:' ♥';color:var(--thread)}
+.walkMemory{margin:12px 0;padding:10px 14px;border-radius:12px;border-left:5px solid var(--thread);background:#fff8e7}
+.walkMemory h3{margin:0 0 3px;color:var(--thread)}
+.walkMemory p{font-size:14px;line-height:1.63;margin:10px 0 0}
+@media(max-height:540px) and (min-width:570px){
+  .chatTopics{grid-template-columns:1fr 1fr}
+  .chatTopics .option:last-child{grid-column:1/-1}
+  .dialog #modal:has(.streetTalk){max-height:91vh}
+  .streetTalk .chatTopics{margin:6px 0}
+  .streetTalk .option{min-height:38px;padding-block:7px}
+  .streetTalk p{margin:7px 0}
+}

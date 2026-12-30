@@ -127,6 +127,7 @@ function enterStore(stall,actor,offer){
     extra.rememberWalk();
     streetVisit={street:extra,x:pos.x,z:pos.z,yaw,pitch,rotation:hero.rotation.y};
     if(extra.host)extra.host.tag.hidden=true;
+    if(extra.neighbor)extra.neighbor.marker.hidden=true;
     $('trail').hidden=true;$('osmCredit').hidden=true;
     room='store';extra=space;roomScene=space.scene;roomScene.add(hero);
     $('return').textContent='골목으로 나가기';
@@ -344,6 +345,7 @@ function prompts(){
   }
   if(roomKit)nearDoor=[room,exp.names[room]];
   if(streetVisit&&extra.atCounter())nearDoor=['market',extra.action,extra.order];
+  if(room==='real'&&extra.neighbor&&!data.near)nearDoor=['market',extra.neighbor.label,extra.neighbor.open];
   if(room==='real'&&extra.board)nearDoor=['transit',extra.board.label,extra.board.open];
   if(room==='real'&&extra.stall)nearDoor=['market',extra.stall.label,extra.stall.open];
   if(room==='real'&&extra.viewpoint)nearDoor=['bridgeView',extra.viewpoint.label,extra.viewpoint.open];
@@ -356,6 +358,7 @@ function prompts(){
       if(n<d){d=n;nearDoor=door}
     }
   }
+  if(room==='real'&&extra.neighbor)extra.neighbor.marker.hidden=!extra.neighbor.onscreen||nearDoor?.[2]!==extra.neighbor.open;
   const b=$('nearby');b.hidden=!nearDoor;
   b.classList.toggle('transit',nearDoor?.[0]==='transit');
   b.classList.toggle('market',nearDoor?.[0]==='market');

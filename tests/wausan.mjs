@@ -8,7 +8,7 @@ import {comic,bakery,sideTables} from '../site/dist/districts/wausan.js';
 import {nextTrails} from '../site/dist/districts/hillpath.js';
 import {exitDisplay,installationAt,glance} from '../site/dist/districts/transfer.js';
 import {wowWalls} from '../site/dist/districts/wausanshops.js';
-import {wowFronts} from '../site/dist/districts/wausanfronts.js';
+import {wowFronts,printWalls} from '../site/dist/districts/wausanfronts.js';
 const read=id=>JSON.parse(readFileSync(new URL('../site/dist/assets/seoul/'+id+'.json',import.meta.url)));
 const {courses}=read('courses');
 const trail=(id,from=7)=>restoreRoute(courses,{from,id});
@@ -48,7 +48,13 @@ for(const [key,{bays}] of wowWalls){
     names.add(g.name)
   }
 }
-assert.equal(names.size,140);
+assert.equal(names.size,141);
+assert.equal(new Set(printWalls.map(row=>row.join(':'))).size,6);
+for(const row of printWalls){
+  const key=row.join(':');
+  assert(walls.get(key)?.l>=3.64,key);
+  assert(!wowWalls.has(key),key)
+}
 let count=0;
 for(const s of path){
   const near=blocks.filter(f=>f.x1<Math.max(s.x,s.x+s.dx)+2&&f.x2>Math.min(s.x,s.x+s.dx)-2&&

@@ -8,6 +8,7 @@ import {ceramicFront,chimeWalk} from './ceramicstreet.js';
 import {potteryClear} from './ceramics.js';
 import {creekMarket,creekFront} from './creekfront.js';
 import {lanternStudio} from './creekshops.js';
+import {alleyPrint} from './alleyprints.js';
 import {wausanShop} from './wausanshops.js';
 import {wausanArt} from './wausanart.js';
 import {hillShop} from './hillshops.js';
@@ -218,8 +219,10 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     if(theme===1&&f.cx>6470&&f.cx<7110&&f.cz<1612||theme===3&&districtDist<152)continue;
     const lines=segments(f.p,true),sign=Math.sign(lines.reduce((a,s)=>a+s.x*s.dz-s.dx*s.z,0));
     for(const s of lines){
-      if(s.l<4.12)continue;
+      if(s.l<3.64)continue;
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
+      if(alleyPrint(k,f,s,angle,owns,occupied))continue;
+      if(s.l<4.12)continue;
       if(f.id===6894400&&s.x>=2351&&s.z>=3069&&s.l>8&&nx<-.5&&nz>.4){
         dongjin(k,s,angle,owns);continue
       }

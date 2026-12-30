@@ -416,7 +416,41 @@ function limbs(body,id,shirt,pants,shoes,skin,accent,separate){
   }
   return {arms,legs,feet};
 }
-export function person(index=0,hanbok=false,wardrobe=false) {
+// For people across the street, batch the hair, hat, face and torso as
+// one mesh. Keep the stride joints and the real garment colours. Skip
+// buttons, laces and embroidery that are smaller than a few screen pixels.
+function walkingLOD(root,body,arms,legs){
+  root.updateMatrixWorld(true);
+  const batches=[body,...arms,...legs],distant=[],near=[];
+  const groups=batches.map(()=>[]),size=new T.Vector3();
+  body.traverse(g=>{
+    if(!g.userData.pieces)return;
+    let parent=g;
+    while(!batches.includes(parent))parent=parent.parent;
+    const transform=parent.matrixWorld.clone().invert().multiply(g.matrixWorld);
+    for(const geo of g.userData.pieces){
+      geo.computeBoundingBox();geo.boundingBox.getSize(size);
+      if(Math.max(size.x,size.y,size.z)<9.3||size.x+size.y+size.z<17)continue;
+      groups[batches.indexOf(parent)].push(geo.clone().applyMatrix4(transform))
+    }
+  });
+  root.traverse(pack);
+  body.traverse(g=>{if(g.isMesh)near.push(g)});
+  for(const [i,parts] of groups.entries()){
+    if(!parts.length)continue;
+    const mesh=new T.Mesh(mergeGeometries(parts),cloth);
+    mesh.receiveShadow=true;mesh.visible=false;batches[i].add(mesh);distant.push(mesh)
+  }
+  let far=false;
+  root.userData.detail=distance=>{
+    const next=distance>(far?14:17);
+    if(next===far)return;
+    far=next;
+    for(const m of near)m.visible=!far;
+    for(const m of distant)m.visible=far
+  }
+}
+export function person(index=0,hanbok=false,wardrobe=false,streetLOD=false) {
   const id=((index%6)+6)%6;
   const palette=styles[id].slice();
   if(index>=6){
@@ -434,7 +468,7 @@ export function person(index=0,hanbok=false,wardrobe=false) {
   clothing(body,tail,hanbok?5:id,hanbok?0xffc7ac:shirt,hanbok?0xc64b5b:pants,accent,skin);
   if(!id&&!hanbok)backpack(body,swing);
   const {arms,legs,feet}=limbs(body,hanbok?5:id,hanbok?0xffc7ac:shirt,hanbok?0xc64b5b:pants,shoes,skin,accent,wardrobe);
-  root.traverse(pack);
+  if(streetLOD)walkingLOD(root,body,arms,legs);else root.traverse(pack);
   if(wardrobe){
     let boots=[];
     root.userData.wear=pair=>{
@@ -492,6 +526,12 @@ export function person(index=0,hanbok=false,wardrobe=false) {
       feet[j].rotation.set(.91,0,-s*.57);
       arms[j].rotation.set(-1.02,0,s*.205)
     }
+  };
+  // Apply these gestures after the stride so a hand can hold the
+  // umbrella handle while the opposite arm still swings naturally.
+  root.userData.greet=(t,rain,wave)=>{
+    if(rain)arms[1].rotation.set(-1.131,0,.196);
+    if(wave)arms[0].rotation.set(-.61,0,-2.18+.197*Math.sin(5.7*t))
   };
   // A fixed shutter pose leaves the independent stride clock untouched.
   root.userData.portraitPose=(frame,side)=>{
