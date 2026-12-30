@@ -24,6 +24,16 @@
 
 [정재와 가래떡 꼬치 사진](snack-skewer.jpg) · [세로 화면의 봄빛 조각보](snack-tall.jpg)
 
+### 돌아가는 길에 들를 곳
+
+같은 노점이라도 걷는 방향과 받은 기념품에 따라 다음 가게가 달라져요. 신당에서 꼬치 어묵을 먼저 고르면 영수증은 찹쌀떡을 가리켜요. 찹쌀떡을 이미 받았다면 조각보가 표시돼요. 앞쪽에 들를 곳이 더 없을 때는 **남은 가게**라고 표시해요.
+
+| 비 오는 신당에서 출발 | 눈 내리는 DDP에서 출발 |
+|---|---|
+| ![쑥 찹쌀떡을 들고 찬미와 함께](snack-rain.jpg) | ![눈 내리는 조각보 노점](snack-snow.jpg) |
+
+[신당에서 찹쌀떡으로 이어지는 안내](snack-next.jpg) · [성수역 출발 시 녹음실 다음은 꽃집](railframes-next.jpg)
+
 ## 고가길 세 컷
 
 [뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=railframes) · [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=railframesback) · [가게에 멈추지 않고 걷기](https://seoul-walk-pink.vercel.app/?street=railwalk)

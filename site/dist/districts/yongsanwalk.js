@@ -1,3 +1,4 @@
+import {shopProgress} from './shoprecord.js';
 // Front-edge coordinates are in the game's fitted market rows. Several
 // opposite shops have the same walking distance, so use both coordinates.
 import {marketRows} from './yongsan-data.js';
@@ -61,10 +62,8 @@ export const riverStands=[
     pin:{title,x:door[0],z:door[1],range:3.19,maxGap:5.5,story:who+'의 '+title+'에 들러 소풍 수첩 채우기'}}
 });
 export const allShops=[...hillShops,...riverStands];
-export function shopRecord(book,collection){
-  const rows=allShops.filter(v=>v.book===book);
-  const missing=rows.filter(v=>!v.goods.dialog.slice(3).some(([s])=>collection.includes(s)));
-  return {total:rows.length,count:rows.length-missing.length,next:missing[0]?.title,stamp:shopBooks[book][0]+' 도장'}
+export function shopRecord(book,collection,ahead){
+  return shopProgress(allShops.filter(v=>v.book===book),shopBooks[book][0]+' 도장',collection,ahead)
 }
 export function shopClear(x,z){
   if(x>3045&&x<3324&&z>6917&&z<7385)return riverStands.some(v=>{

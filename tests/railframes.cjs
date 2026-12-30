@@ -46,7 +46,9 @@ fs.mkdirSync(dir,{recursive:true});
     }
     await p.getByRole('button',{name:q.title+' 구경하기',exact:true}).waitFor();await shot(q.key+'-walk');
     const gift=q.goods.dialog[back?4:3][0];
-    await name(q.title+' 구경하기');await shot(q.key+'-talk');await name(gift);await name('같이 사진 찍기');
+    await name(q.title+' 구경하기');await shot(q.key+'-talk');await name(gift);
+    if(!direct&&i<2)assert((await p.locator('#content').innerText()).includes('다음 가게 '+shops[i+1].title));
+    await shot(q.key+'-receipt');await name('같이 사진 찍기');
     await p.waitForTimeout(370);await shot(q.key+'-photo');await tap('#shutter');await p.waitForSelector('#shot');
     assert((await p.locator('#modalTitle').innerText()).includes(gift));await name('앨범에 담기');await tap('#exitPhoto');
     console.log('PASS',q.title,gift);assert((await book()).collection.includes(gift));

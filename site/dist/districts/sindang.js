@@ -1,3 +1,4 @@
+import {shopProgress} from './shoprecord.js';
 // The display cases were fitted against the existing OSM road, park, water
 // and building layers with tools/songpa.places((5,8), range(9,11),
 // range(2,4), 2168, 53). Keep the gaps at the crossings open.
@@ -83,9 +84,9 @@ export const cartPins=specials.map(([x,z,,[title,who]],i)=>({
   x,z,title,range:3.41,maxGap:4.2,
   story:who+'와 '+['비단 조각을 이은 보자기 고르기','딸기와 쑥 찹쌀떡 맛보기','어묵과 가래떡 꼬치 들고 사진 찍기'][i]
 }));
-export function cartRecord(collection){
-  const missing=specials.filter(([,,,dialog])=>!dialog.slice(3).some(([item])=>collection.includes(item)));
-  return {stamp:snackStamp,total:specials.length,count:specials.length-missing.length,next:missing[0]?.[3][0]}
+const cartShops=specials.map(([,,,dialog])=>({title:dialog[0],goods:{dialog}}));
+export function cartRecord(collection,ahead){
+  return shopProgress(cartShops,snackStamp,collection,ahead)
 }
 
 // Street sampling pairs two of the carts with furniture on the opposite

@@ -34,6 +34,7 @@ fs.mkdirSync(dir,{recursive:true});
      await btn(title+' 구경하기').waitFor();await shot('stop-'+i);
      const {realLast:r}=await diary();assert(Math.hypot(r.x-x,r.z-z)<4.15);
      await choose(title+' 구경하기');await choose(item);await shot('receipt-'+i);
+     if(n<2)assert((await p.locator('#content').innerText()).includes('다음 가게 '+order[n+1].title));
      assert((await diary()).collection.includes(item));await choose('같이 사진 찍기');
      await shot('pair-'+i);await p.setViewportSize(tall);await shot('tall-'+i);await p.setViewportSize(wide);
      const zoom=p.locator('#zoom'),rect=await zoom.boundingBox();

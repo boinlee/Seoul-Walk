@@ -1,3 +1,4 @@
+import {shopProgress} from './shoprecord.js';
 // Frontage centres measured on the south side of Achasan-ro. Each door
 // has a place on the walking map, independent of streamed render cells.
 export const craftStamp='뚝섬 고가길 · 세 가게의 하루';
@@ -30,9 +31,8 @@ export function workClear(x,z){
     return depth>0&&depth<12.38&&Math.abs(dx*c-dz*s)<5.17
   })
 }
-export function workRecord(collection){
-  const missing=railWork.filter(q=>!q.goods.dialog.slice(3).some(([item])=>collection.includes(item)));
-  return {stamp:craftStamp,total:railWork.length,count:railWork.length-missing.length,next:missing[0]?.title}
+export function workRecord(collection,ahead){
+  return shopProgress(railWork,craftStamp,collection,ahead)
 }
 // Prefer the stable shop key. Older album entries can lack an explicit key.
 export function workFrames(photos){

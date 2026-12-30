@@ -1,3 +1,4 @@
+import {shopProgress} from './shoprecord.js';
 // Packed building ID and zero-based bay along its street-facing edge.
 // Measured centres and street-facing normals are checked against the packed
 // building polygons. The shop names, owners and collectibles are fictional.
@@ -26,7 +27,6 @@ export function seaClear(x,z){
     return d>0&&d<10.17&&Math.abs(dx*c-dz*s)<4.29
   })
 }
-export function seaRecord(collection){
-  const missing=seaBays.filter(b=>!b.goods.dialog.slice(3).some(([item])=>collection.includes(item)));
-  return {stamp:seaStamp,total:seaBays.length,count:seaBays.length-missing.length,next:missing[0]?.title}
+export function seaRecord(collection,ahead){
+  return shopProgress(seaBays,seaStamp,collection,ahead)
 }

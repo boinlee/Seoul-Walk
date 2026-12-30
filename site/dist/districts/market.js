@@ -269,10 +269,12 @@ export function streetMarket(ctx,space,pause){
       const receipt=ctx.modal(item,'dialog',place);
       receipt.append(el('p',line),el('small',stall.ribbon?'머리에 달았어요. 메뉴의 내 리본 상자에서 바꿀 수 있어요.':fresh?'산책 수첩에 기념품을 담았어요.':'산책 수첩에 이미 담아 둔 기념품이에요.'));
       if(stall.streetCart||stall.hillside||stall.station?.sea!==undefined||stall.station?.craft!==undefined){
-        const {stamp,total,count,next}=stall.streetCart?cartRecord(diary.collection):stall.hillside?shopRecord(stall.hillside.book,diary.collection):
-          stall.station?.craft!==undefined?workRecord(diary.collection):seaRecord(diary.collection);
+        const ahead=space.availableStops().map(s=>s.pin.title);
+        const {stamp,total,count,next}=stall.streetCart?cartRecord(diary.collection,ahead):stall.hillside?shopRecord(stall.hillside.book,diary.collection,ahead):
+          stall.station?.craft!==undefined?workRecord(diary.collection,ahead):seaRecord(diary.collection,ahead);
         if(!next)collect(stamp);
-        receipt.append(el('p',stamp+'  '+count+' / '+total+(next?' · 다음 가게  '+next:' · 모두 모았어요!')))
+        const hint=ahead.includes(next)?'다음 가게':'남은 가게';
+        receipt.append(el('p',stamp+'  '+count+' / '+total+(next?' · '+hint+'  '+next:' · 모두 모았어요!')))
       }
       if(stall.station?.craft!==undefined)receipt.append(el('small','세 가게에서 사진을 한 장씩 앨범에 담으면 전철 창가 사진을 만들 수 있어요.'));
       if(stall.title)btn('같이 사진 찍기',()=>pose(stall,place+' · '+merchant+' · '+item,i),receipt);
