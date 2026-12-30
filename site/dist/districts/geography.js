@@ -1,3 +1,4 @@
+import {footbridge} from './jungnang.js';
 import {tramHit} from './historyplots.js';
 import {orrery} from './downtown.js';
 import {rackHit,support} from './cyclepath.js';
@@ -87,7 +88,12 @@ export function decode(tile){
         if(deck.material==='steps'){f.stones=true;f.width=1.16}
       }
     }
-    if(f.bridge)f.crossing=identifyCrossing(f);
+    if(f.bridge){
+      f.crossing=identifyCrossing(f);
+      f.riverWalk=footbridge(f);
+      if(f.riverWalk==='salgoji'){f.width=5.8;f.name='살곶이다리'}
+      if(f.riverWalk==='seongdong')f.name='성동교'
+    }
     let x1=Infinity,z1=Infinity,x2=-Infinity,z2=-Infinity;
     for(const [x,z] of p){x1=Math.min(x1,x);x2=Math.max(x2,x);z1=Math.min(z1,z);z2=Math.max(z2,z)}
     const pad=f.width?f.width/2+.81:0;
@@ -109,6 +115,9 @@ function rail(f,x,z,features){
     if(d<dist){dist=d;segment=s}
   }
   if(Math.abs(dist-f.width/2)>.202)return false;
+  // The stone approach has no handrail. Test the nearest centre segment
+  // on both sides of the bend, independent of the river bank's direction.
+  if(f.riverWalk==='salgoji')return segment!==f.lines[0];
   return !features.some(g=>g.kind==='r'&&g.id!==f.id&&x>=g.x1-1&&x<=g.x2+1&&z>=g.z1-1&&z<=g.z2+1&&
     g.lines.some(r=>Math.abs(segment.dx*r.dz-segment.dz*r.dx)>.32*segment.l*r.l&&lineDistance(x,z,r)<g.width/2+1.67))
 }
@@ -127,7 +136,7 @@ export function obstructed(features,x,z,cam=false){
     }else if(f.kind==='w'&&f.lines.some(s=>lineDistance(x,z,s)<.68))return true;
     else if(!cam&&f.kind==='a'&&contains(f,x,z))water=true;
     else if(!cam&&(f.bridge||f.stones)){
-      if(f.crossing&&rail(f,x,z,features))return true;
+      if((f.crossing||f.riverWalk)&&rail(f,x,z,features))return true;
       const half=f.width/2-(f.stream&&f.bridge ? .136 : 0);
       if(f.lines.some(s=>lineDistance(x,z,s)<=half))bridge=true
     }

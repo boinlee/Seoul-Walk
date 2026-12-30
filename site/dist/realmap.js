@@ -1,3 +1,5 @@
+import {filmStand} from './districts/wangsimni.js';
+import {bankStarts} from './districts/jungnang.js';
 import {upcomingStops} from './waystops.js';
 import {muralStarts} from './districts/campusart.js';
 import {sinchonStarts} from './districts/sinchon.js';
@@ -23,7 +25,7 @@ const byways={1:districtStarts,3:[
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
-],4:venueStarts(4),5:[...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
+],4:venueStarts(4),5:[...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
   ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
@@ -39,7 +41,7 @@ const byways={1:districtStarts,3:[
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
-  ...forestStarts,
+  ...forestStarts,...bankStarts,
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
   ['ducklings','서울숲 호수 다리',...lake,.57,.094],
@@ -376,7 +378,7 @@ export function realAtlas(ctx){
       if(!draft)actions.insertBefore(along,list);
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌 산책 코스':i===8?'서울숲 산책 코스와 성수·자양 골목':'잠실에서 자유 산책'));
+        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌 산책 코스':i===8?'서울숲·중랑천 두 다리와 성수·자양 골목':'잠실에서 자유 산책'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');

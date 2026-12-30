@@ -1,3 +1,4 @@
+import {filmStand} from './districts/wangsimni.js';
 // Index only fixed, named places. The branch is a point on the original
 // polyline, not a new vertex. Existing save steps and leg stamps stay stable.
 import {launch,viewpoints} from './districts/views.js';
@@ -18,6 +19,7 @@ const sites=[
     const [x,z]=v.approach||v.spot;
     return {x,z,title:v.name,aim:v.target||v.aim,range:v.approach?0:1.05,story:v.view+' · '+(v.button||'한강 사진 찍기')}
   }),
+  shop(filmStand.name,filmStand.door,'첫차부터 막차까지 필름 한 장 인화하기'),
   shop(bookshop.title,bookshop.door,'신촌 책방에서 이야기의 결말 고르기'),
   ...[...venues,studio].map(d=>shop(d.title,d.door,d.entrance)),
   ...destinations.map((d,i)=>shop(d.title,eastDoors[i],['신당 떡볶이 맛보기','행당동 하늘 판화 고르기','꽃다발 고르기','소풍 도시락 고르기'][i])),

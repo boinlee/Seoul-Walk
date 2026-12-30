@@ -4,6 +4,25 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 중랑천 두 다리와 행당동
+
+[살곶이다리에서 뚝섬역까지](https://seoul-walk-pink.vercel.app/?street=jungnang) 1.19 km를 걷는 길이에요. 물억새 사이에 백로가 보이면 카메라를 열어 보세요. 성동교에선 바람개비에 불을 켜고 사진을 찍을 수 있어요. [행당동 필름 골목](https://seoul-walk-pink.vercel.app/?street=hangfilm)에서 도하가 그린 첫차부터 막차까지의 풍경도 만나 보세요.
+
+| 백로 여울 | 바람개비 불빛 | 도하의 가판대 | 첫차 필름 |
+| --- | --- | --- | --- |
+| ![살곶이다리 백로 두 마리](jungnang-birds.jpg) | ![라일락 밤](jungnang-wind.jpg) | ![행당동 필름 골목](jungnang-stand.jpg) | ![도하가 그린 첫차](jungnang-print.jpg) |
+
+아래는 [뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=jungnangback)해 휴대폰 조이스틱과 게임의 달리기, 따라 걷기로 다리를 건너는 장면이에요. 위의 촬영 장소와 가판대는 지도에서 각각 선택해 방문했어요.
+
+![밤 여덟 시 성동교](jungnang-night.jpg)
+
+을지로에서 성수로 걷는 길의 같은 위치를 비교했어요. 전후 위치를 맞추기 위해 아래 네 장만 로컬에서 이동 계산을 가속해 촬영했어요. 상점과 바람개비는 실제 지도를 바탕으로 꾸민 게임 속 풍경이에요.
+
+| 바꾸기 전 | 바꾼 뒤 |
+| --- | --- |
+| ![왕십리로 벽면](jungnang-wang-before.jpg) | ![왕십리로 상점](jungnang-wang.jpg) |
+| ![성동교 보행로](jungnang-bridge-before.jpg) | ![성동교 바람개비](jungnang-bridge.jpg) |
+
 ## 신촌에서 이대까지
 
 [신촌 명물길에서 이대 옷장길로](https://seoul-walk-pink.vercel.app/?street=sinchon) 걸으면서 지도에서 **코스 전체 → 들를 곳 → 오월서림**을 골라 보세요. 입구에서 연우에게 말을 걸어 안으로 들어가면 서가 사이의 달창이 보여요. 책상으로 다가가 마지막 장을 골라 보세요.

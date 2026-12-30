@@ -1,3 +1,6 @@
+import {wangsimniFront,filmCart} from './wangsimni.js';
+import {riverBanks} from './egrets.js';
+import {riverDeck} from './riverfestival.js';
 import {isGate,forecourt} from './historyplots.js';
 import {oldTram} from './history.js';
 import {historyFront,stringLights} from './donuimun.js';
@@ -126,7 +129,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     railway(k,features,owns);sewingStall(k,owns)
   }
   if(X<6180&&X+width>6030&&Z<2390&&Z+width>2290)stringLights(k,owns);
-  oldTram(k,owns);lightCourt(k,owns);
+  if(X+width>12700&&X<13050&&Z+width>3970&&Z<4200)riverBanks(k,owns);
+  filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
@@ -184,6 +188,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         continue
       }
       if(wallPicture(k,f,s,angle,owns,occupied))continue;
+      if(wangsimniFront(k,f,s,angle,owns,occupied))continue;
       if(campusFront(k,f,s,angle,owns,occupied))continue;
       if(historyFront(k,f,s,angle,owns))continue;
       if(oldFront(k,f,s,nx,nz,angle,owns,occupied))continue;
@@ -283,6 +288,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   // Sample by arc length along each way, not once per vertex. This prevents
   // short segments at bends from filling up with lamps and repeated signs.
   for(const {line:s,f} of roads){
+    if(f.riverWalk){riverDeck(k,f,s,owns);continue}
     if(f.stream){
       if(s===f.lines[0]){
         if(f.stones)pavingStones(k,f,owns);

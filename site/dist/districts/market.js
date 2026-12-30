@@ -1,3 +1,4 @@
+import {chooseFrame} from './filmprint.js';
 // One reusable character per stall type. Moving between streamed blocks
 // must never keep the retired kits or their sign textures alive.
 import {person} from '../people.js';
@@ -70,7 +71,8 @@ const booths=[
     ['보리 발바닥 매듭','살구색 실 다섯 가닥을 동그랗게 맺어 작은 발자국을 만들었어요.'],
     ['숲길 초록 매듭','철길처럼 가지런한 초록 실 두 줄을 가방 고리에 걸었어요.']],
   ['사진관','정원','네 장을 찍어 한 장의 사진으로 드릴게요. 혼자 찍어도 좋고, 저랑 나란히 서도 좋아요.'],
-  ['책방','연우','마지막 장이 비어 있는 책들이에요. 어떤 결말이 어울릴지 골라 주실래요?']
+  ['책방','연우','마지막 장이 비어 있는 책들이에요. 어떤 결말이 어울릴지 골라 주실래요?'],
+  ['필름','도하','첫차가 지나갈 때부터 막차가 돌아올 때까지 그렸어요. 어느 순간을 간직하고 싶으세요?']
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -110,6 +112,7 @@ export function streetMarket(ctx,space,pause){
       ctx.setLook(a+.313,.027);ctx.hero().rotation.y=a+Math.PI
     }
     panel.append(el('p',intro));
+    if(stall.film)btn('필름 펼치기',()=>chooseFrame(ctx),panel,'main');
     if(stall.store)btn(stall.store.entrance||'가게 안으로 들어가기',()=>{
       // Loading the transit layer can rebuild the entire street while the
       // dialog is open. Match the refreshed entrance instead of the old lot.
@@ -145,7 +148,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }

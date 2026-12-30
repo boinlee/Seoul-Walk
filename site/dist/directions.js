@@ -1,3 +1,4 @@
+import {riverViews,wingTints} from './districts/jungnang.js';
 import {upcomingStops} from './waystops.js';
 import {murals} from './districts/campusart.js';
 import {inSinchon} from './districts/sinchon.js';
@@ -221,6 +222,24 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     remember();ctx.photo(true)
   }
+  function birdPortrait(){
+    const hero=ctx.hero(),yaw=ctx.yaw(),pitch=ctx.pitch(),rotation=hero.rotation.y;
+    const {spot:[a,b],target:[x,z],pitch:tilt}=view;
+    const angle=atan2(a-x,b-z);
+    frameView();ctx.state.hide=true;$('toggleHero').textContent='인물 보이기';
+    const base=ctx.yaw();
+    space.lens=camera=>{
+      if(!ctx.state.photo||!ctx.state.hide)return false;
+      const d=camera.aspect<.8?7.25:5.51,heading=angle+ctx.yaw()-base;
+      camera.fov=camera.aspect<.8?62:38;
+      camera.position.set(x+sin(heading)*d,Math.max(.37,1.652+(ctx.pitch()-tilt)*d),z+cos(heading)*d);
+      camera.lookAt(x,.986,z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      hero.visible=false;return true
+    };
+    space.photoClosed=()=>{
+      ctx.setLook(yaw,pitch);hero.rotation.y=rotation;space.lens=null;space.photoClosed=null;remember()
+    }
+  }
   function callCat(){
     pause();
     const cat=view;
@@ -296,8 +315,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function chooseLantern(){
     pause();
-    const key=view.stars?'starlight':'lotus',colors=view.stars?lights:lotusColors;
-    const panel=ctx.modal(view.name,'lotus',view.stars?'빛마당 한가운데, 오늘의 별을 밝혀 보세요.':'연못을 밝힐 수련등을 골라 보세요. 맑은 여름과 가을밤에는 반딧불도 만날 수 있어요.');
+    const key=view.wind?'windPaper':view.stars?'starlight':'lotus',colors=view.wind?wingTints:view.stars?lights:lotusColors;
+    const panel=ctx.modal(view.name,'lotus',view.wind?'중랑천을 건너는 바람개비에 어떤 색을 입힐까요?':view.stars?'빛마당 한가운데, 오늘의 별을 밝혀 보세요.':'연못을 밝힐 수련등을 골라 보세요. 맑은 여름과 가을밤에는 반딧불도 만날 수 있어요.');
     const row=el('div','','row');panel.append(row);
     colors.forEach(([name,color],i)=>{
       const b=btn(name,()=>{diary[key]=i;save();ctx.close();frameView()},row,'mini');
@@ -348,9 +367,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }else if(forecast){forecast.remove();forecast=null}
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
-    if(scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
+    if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
     if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
+    if(scene?.egret)space.viewpoint={label:scene.button,open:birdPortrait};
     if(scene?.pet)space.viewpoint={label:scene.button,open:callCat};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
     if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
@@ -359,6 +379,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
     if(!view&&pos.z>3125&&pos.z<3488&&Math.abs(pos.x-.637*pos.z-35)<33)space.label='경의선숲길  ·  연남동';
+    if(!view&&pos.x>12335&&pos.x<12792&&pos.z>3380&&pos.z<3980)space.label='행당동  ·  '+(space.road||'대학가 골목');
+    if(!view&&pos.x>12534&&pos.x<12566&&pos.z>3406&&pos.z<3544)space.label='행당동  ·  필름 산책길';
     if(!view&&inSinchon(pos.x,pos.z))space.label='신촌  ·  '+(space.road||'대학가 골목');
     if(!view&&inVillage(pos.x,pos.z))space.label='돈의문  ·  '+(space.road||'새문안 골목');
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
@@ -456,6 +478,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(!visited.includes(view.name)){
         visited.push(view.name);collect(view.name+' · '+view.view)
       }
+      if((view.wind||view.egret)&&riverViews.every(c=>visited.includes(c.name)))collect('중랑천 두 다리 · 백로와 바람개비 도장');
+      if(view.wind)return view.name+' · '+(wingTints[diary.windPaper]||wingTints[0])[0]+' · '+view.view;
       if(view.mural&&murals.every(c=>visited.includes(c.name)))collect('대학가 두 벽화 · 고래와 배꽃 도장');
       if(view.pet&&cats.every(c=>visited.includes(c.name)))collect('연남동 세 고양이 · 발자국 도장');
       if(view.stars)return view.name+' · '+(lights[diary.starlight]||lights[0])[0]+' · '+view.view;

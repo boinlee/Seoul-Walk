@@ -334,3 +334,15 @@
   .novella #content .option{padding-block:7px;min-height:36px;font-size:14px}
   .novella #content h2{font-size:20px;margin:0}
 }
+
+.rollPrint #content>strong{display:block;text-align:center;color:#793b41;margin-top:8px}
+.rollPrint #content input[type=range]{width:100%;accent-color:#935341;margin:6px 0;padding:0;height:34px}
+.rollPrint #content .row{flex-wrap:nowrap}
+.rollPrint #content .row .option{padding-inline:6px;margin-top:5px}
+@media (orientation:landscape) and (max-height:540px){
+  .rollPrint #modal{width:min(764px,98%)}
+  .rollPrint #content{display:grid;grid-template-columns:48% 1fr;column-gap:18px;align-items:center;padding:12px 20px}
+  .rollPrint #content #shot{grid-column:1;grid-row:1/7}
+  .rollPrint #content>:not(#shot){grid-column:2;margin-block:2px}
+  .rollPrint #content .row .option{padding-block:9px;min-height:36px}
+}
