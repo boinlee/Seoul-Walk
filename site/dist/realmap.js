@@ -1,3 +1,4 @@
+import {destinations} from './districts/eastmarket.js';
 import {docks} from './districts/cyclepath.js';
 import {stops as greenStops} from './districts/line2.js';
 import {streetPlan} from './streetplan.js';
@@ -8,12 +9,13 @@ import {connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
 
 // Free walks along mapped streets and paths. Starting here
 // never sets a course leg or awards a long-distance completion stamp.
+const marketStarts=destinations.map(d=>[d.key,d.label,...d.spawn]);
 const byways={3:[
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
-],6:[
+],5:[...marketStarts.slice(0,2),['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
   ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
@@ -28,6 +30,8 @@ const byways={3:[
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
+  ...marketStarts.slice(2),
+  ['jayangwalk','자양로 강변 산책길',16232.01,6034.41,-2.83709,.042],
   ['ttukseom','뚝섬역 2번 출구',12960.53,4705.22,-1.957,-.048],
   ['seongsustation','성수역 3번 출구',13849.8,5087.8,-1.915,-.044],
   ['kkustation','건대입구역 6번 출구',14864.05,5486.29,-1.978,-.048],
@@ -287,7 +291,7 @@ export function realAtlas(ctx){
       detail.replaceChildren();
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·상수·북아현에서 자유 산책':i===8?'2호선 고가길에서 자유 산책':'잠실에서 자유 산책'));
+        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===5?'신당과 행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·상수·북아현에서 자유 산책':i===8?'2호선 고가길과 자양로에서 자유 산책':'잠실에서 자유 산책'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');

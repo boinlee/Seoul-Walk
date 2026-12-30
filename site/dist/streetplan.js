@@ -1,3 +1,4 @@
+import {destinations,eastDoors} from './districts/eastmarket.js';
 import {docks} from './districts/cyclepath.js';
 import {tracks} from './districts/line2-data.js';
 import {launch,viewpoints} from './districts/views.js';
@@ -148,11 +149,11 @@ export function streetPlan(canvas,active,here,yaw,destination){
   // the player, tuck the label to one side so the direction arrow stays clear.
   const creek=[];
   const featuresAlongWater=roads.filter(f=>f.stream).map(f=>[f.name,[f.cx,f.cz]]);
-  featuresAlongWater.unshift(['소원등',launch],...docks.map(d=>[d.name+' 자전거',[d.x,d.z]]));
+  featuresAlongWater.unshift(...destinations.map((d,i)=>[d.title,eastDoors[i]]),['소원등',launch],...docks.map(d=>[d.name+' 자전거',[d.x,d.z]]));
   for(const [title,pt] of featuresAlongWater){
     const [u,v]=xy(pt);
     if(u<20||u>W-20||v<20||v>H-20)continue;
-    const hue=title==='소원등'?'#944156':'#21595e',side=u<W/2?-1:1;
+    const hue=destinations.some(d=>d.title===title)?'#973d26':title==='소원등'?'#944156':'#21595e',side=u<W/2?-1:1;
     g.font='bold 25px sans-serif';
     const width=g.measureText(title).width+36;
     const offsets=[[0,-78],[side*84,-53],[0,83],[side*90,63],[side*84,-108],[-side*84,99]];

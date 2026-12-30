@@ -1,3 +1,4 @@
+import {marketFront,reserved} from './eastmarket.js';
 import {bicycleStops} from './riverside.js';
 import {cycleClear} from './cyclepath.js';
 import {mapoShop,mapoDoor} from './mapo.js';
@@ -134,7 +135,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     if(f.booth){
       const {x,z,angle,width,index}=f.booth;
       if(owns(x,z)){
-        if(f.booth.mapo)mapoShop(k,f);
+        if(f.booth.east)marketFront(k,f);
+        else if(f.booth.mapo)mapoShop(k,f);
         else if(f.booth.ahyeon)westFrontage(k,f);
         else{
           const n=(index*7+floor(index/13))%12;
@@ -219,7 +221,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
-  const atDoor=(x,z)=>vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

@@ -4,6 +4,51 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 동쪽 네 가게 산책
+
+[퇴계로에서 걷기](https://seoul-walk-pink.vercel.app/?street=toegye) · [자양로에서 걷기](https://seoul-walk-pink.vercel.app/?street=jayangwalk)
+
+신당 분식집에서는 떡볶이를 담고 행당동 공방에서는 판화를 찍었어요. 자양로에서 꽃다발을 묶은 뒤 잠실대교 북단에서 도시락까지 챙겼습니다. 네 가게에서 계산대 사진을 앨범에 담고 산책 수첩에서 내려받은 엽서입니다. 사진이 없으면 해당 칸에 가게 도장이 찍혀요.
+
+![계산대에서 찍은 네 장의 사진을 모은 엽서](east-print.jpg)
+
+지도에서 가게별 출발점을 선택한 뒤 키보드로 입구와 계산대까지 걸었습니다. 밖으로 나올 때 입장 직전 위치와 시선이 유지되는지도 확인했습니다.
+
+| 가게 | 거리에서 | 안으로 들어가면 |
+| --- | --- | --- |
+| [달고추 분식](https://seoul-walk-pink.vercel.app/?street=sindang) | ![달고추 분식 앞](east-sindang-near.jpg) | ![달고추 분식 안](east-sindang-inside.jpg) |
+| [종이별 작업실](https://seoul-walk-pink.vercel.app/?street=haengdang) | ![종이별 작업실 앞](east-haengdang-near.jpg) | ![종이별 작업실 안](east-haengdang-inside.jpg) |
+| [자양 온실](https://seoul-walk-pink.vercel.app/?street=jayang) | ![자양 온실 앞](east-jayang-near.jpg) | ![자양 온실 안](east-jayang-inside.jpg) |
+| [나루 도시락](https://seoul-walk-pink.vercel.app/?street=naru) | ![나루 도시락 앞](east-naru-near.jpg) | ![나루 도시락 안](east-naru-inside.jpg) |
+
+휴대폰 세로·가로 화면은 Chromium 터치 에뮬레이션으로 확인했습니다. 조이스틱으로 신당과 자양로 두 가게에 들어가 주문하고 사진을 찍었습니다.
+
+<img src="east-touch-entrance.jpg" width="220" alt="자양 온실 입구"> <img src="east-touch-flower.jpg" width="220" alt="꽃다발 고르기"> <img src="east-touch-portrait.jpg" width="220" alt="수빈과 기념 촬영">
+
+![신당에서 가로 화면으로 기념 촬영](east-touch-snack-pose.jpg)
+
+### 길에서 만난 가게
+
+두 출발점에서 각각 Shift와 W를 누른 채 퇴계로 약 142m, 자양로 약 267m를 이동해 가게 주인과 대화를 시작했습니다. 자양로는 처음에 노점에 걸려 진행 방향이 틀어졌습니다. 보행 공간을 확보하고 같은 길을 다시 달려 꽃집에 도착했습니다.
+
+| 퇴계로 밤거리 | 자양로 저녁 |
+| --- | --- |
+| ![신당으로 가는 길](east-toegye-walk.jpg) | ![자양 온실로 가는 길](east-jayang-walk.jpg) |
+
+### 거리의 변화
+
+아래는 이전 버전과 같은 위치·방향·시각으로 카메라를 옮겨 촬영한 비교 화면입니다. 실제 도로를 참고하고 상점과 주인은 게임에 맞게 만들었습니다.
+
+| 위치 | 이전 | 개선 후 |
+| --- | --- | --- |
+| 퇴계로 골목 | ![퇴계로 골목 이전](east-before-toegye2988.jpg) | ![퇴계로 골목 이후](east-after-toegye2988.jpg) |
+| 신당 저녁 | ![신당 저녁 이전](east-before-door3113.jpg) | ![신당 저녁 이후](east-after-door3113.jpg) |
+| 한양대 앞 | ![한양대 앞 이전](east-before-hanyang5235.jpg) | ![한양대 앞 이후](east-after-hanyang5235.jpg) |
+| 행당동 공방 | ![행당동 공방 이전](east-before-door5251.jpg) | ![행당동 공방 이후](east-after-door5251.jpg) |
+| 자양로 밤거리 | ![자양로 밤거리 이전](east-before-jayang2755.jpg) | ![자양로 밤거리 이후](east-after-jayang2755.jpg) |
+| 자양로 꽃집 | ![자양로 꽃집 이전](east-before-door3108.jpg) | ![자양로 꽃집 이후](east-after-door3108.jpg) |
+| 잠실대교 북단 | ![잠실대교 북단 이전](east-before-jayang3434.jpg) | ![잠실대교 북단 이후](east-after-jayang3434.jpg) |
+
 ## 한강남자전거길을 따라 여의나루까지
 
 [서강 나루에서 시작](https://seoul-walk-pink.vercel.app/?street=bikewest) · [물빛광장에서 시작](https://seoul-walk-pink.vercel.app/?street=bike) · [여의나루에서 시작](https://seoul-walk-pink.vercel.app/?street=bikeeast)

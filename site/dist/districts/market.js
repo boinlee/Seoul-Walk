@@ -51,7 +51,19 @@ const booths=[
     ['한강 소풍 바구니','보자기를 풀자 달걀 샌드위치와 귤 두 개가 나란히 놓여 있어요.']],
   ['한강 라면','단우','보글보글, 바로 지금이 제일 맛있어요. 마지막에 뭘 넣어 드릴까요?',
     ['달걀 한강 라면','따끈한 국물 위로 노란 달이 하나 더 떴어요.'],
-    ['치즈 한강 라면','라면을 들어 올리니 고소한 치즈가 길게 따라와요.']]
+    ['치즈 한강 라면','라면을 들어 올리니 고소한 치즈가 길게 따라와요.']],
+  ['떡볶이','연주','떡이 양념을 쏙 머금었어요. 오늘은 어떤 맛으로 드릴까요?',
+    ['신당 밀떡 한 접시','가느다란 밀떡에 빨간 양념이 쏙 배었어요. 단무지를 한 입 곁들여요.'],
+    ['신당 치즈 떡볶이','포크를 들어 올리자 치즈가 창문 너머 전깃줄처럼 길게 늘어났어요.']],
+  ['종이 공방','규리','가게 문을 열기 전에 오늘의 하늘을 한 장씩 찍어 냅니다. 마음에 드는 색을 골라 볼래요?',
+    ['행당 하늘 판화','파란 잉크가 마르면 흰 구름 옆에 날짜를 적어 보세요.'],
+    ['행당 노을 판화','주홍빛 구름 두 장을 겹쳐 찍었어요. 가장자리에 저녁 햇살이 비치네요.']],
+  ['꽃다발','수빈','바람길을 따라 산책하러 가세요? 걸을 때마다 살랑이는 꽃을 조금 묶어 드릴게요.',
+    ['자양 살구 장미','살구색 꽃잎 위에 동그란 물방울이 맺혔어요.'],
+    ['자양 노란 소국','노란 소국 사이로 은빛 유칼립투스 잎이 빼꼼 고개를 내밀어요.']],
+  ['소풍 도시락','경호','다리를 건너기 전에 잠깐 쉬어 가요. 오늘은 도시락에 뭘 담을까요?',
+    ['나루 꼬마김밥','고소한 참기름 냄새가 보자기 밖으로 솔솔 새어 나와요.'],
+    ['나루 만두 도시락','나무 찬합 한쪽에 노란 단무지와 간장 종지를 챙겼어요.']]
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -76,6 +88,7 @@ export function streetMarket(ctx,space,pause){
     const place=stall.title||space.road||name+' 노점';
     const panel=ctx.modal(merchant,'dialog',stall.title||place+' · '+name);
     panel.append(el('p',intro));
+    if(stall.store)btn('가게 안으로 들어가기',()=>ctx.enterStore(stall,active.get(stall),{merchant,choices}),panel,'main');
     const row=el('div','','reply');panel.append(row);
     choices.forEach(([item,line],i)=>btn(item,()=>{
       const fresh=!diary.collection.includes(item);
@@ -100,7 +113,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -112,7 +125,7 @@ export function streetMarket(ctx,space,pause){
     for(let j=.15;j<.86;j+=.15){
       if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
     }
-    space.stall={label:booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
+    space.stall={title:s.store?.title,label:booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
   }
   return t=>{
     if(t>=next){next=t+.12;scan()}

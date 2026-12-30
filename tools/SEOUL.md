@@ -24,6 +24,8 @@ node tests/line2.mjs
 python tools/mapo.py /tmp/korea.osm.pbf
 node tests/mapo.mjs
 python tools/yeouido.py /tmp/korea.osm.pbf
+python tools/east_markets.py /tmp/korea.osm.pbf
+node tests/east-markets.mjs
 node tests/cycle.mjs
 node tests/ahyeon.mjs
 node tests/seokchon.mjs
@@ -187,3 +189,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 - `node tests/cycle.mjs`로 세 대여소의 여섯 방향 경로, 복원과 충돌을 확인한다. `node tests/real-network.mjs`로 기존 보행 코스도 검사한다.
 - 로컬 서버를 8945번 포트에서 실행하거나 `BASE_URL`을 지정한다. Playwright Chromium으로 `node tests/bike-ride.cjs`는 서강 나루 대여와 여의나루 도착, `node tests/cycle.cjs`는 터치, 사진, 재접속, 중간 반납을 확인한다. 두 테스트 모두 게임의 따라 타기를 사용한다.
+
+## 신당·행당동·자양로의 네 가게
+
+- 을지로에서 성수, 성수에서 잠실로 이어지는 보행선 옆에 신당 30곳, 행당 25곳, 자양 63곳을 배치한다. 도로·건물·수면과 보행선은 기존 타일과 같은 © OpenStreetMap contributors 데이터(ODbL 1.0)를 쓴다. 점포 위치와 상호, 진열품, 실내, 인물은 게임 창작물이다. 가까운 지도 지점이 44m 이내에 있으면 업종 분류만 참고한다.
+- 같은 PBF와 코스 파일로 `tools/east_markets.py`를 실행하면 `districts/east-data.js`를 생성한다. `tests/east-markets.mjs`는 건물 모서리, 저장 후 복귀할 발판, 네 가게 입구와 코스 사이의 거리, 간판의 종류를 확인한다. 보행망은 `node tests/real-network.mjs`로 별도 검사한다.
+- 로컬 서버의 기본 주소는 `http://127.0.0.1:8945/`다. Playwright와 Chromium 설치 후 `node tests/east-walk.cjs`로 두 구간을 키보드로 달린다. `node tests/east-stores.cjs`는 지도에서 각 입구로 이동한 뒤 직접 걸어 입장해 주문·촬영·수첩·복귀를 검사한다. `node tests/east-mobile.cjs`는 터치 조이스틱으로 두 점포를 방문하고 화면 회전, 지도, 새로고침 후 기록을 검사한다. `BASE_URL`과 `SHOTS`로 대상 주소와 촬영 폴더를 바꿀 수 있다.

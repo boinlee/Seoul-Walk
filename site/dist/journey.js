@@ -110,6 +110,24 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    if(diary.eastVisits){
+      const visits=Object.values(diary.eastVisits);
+      b.append(el('h3','동쪽 네 가게 산책  ·  '+visits.length+'/4'));
+      for(const {title,item} of visits)b.append(el('p',title+'  ·  '+item));
+      if(visits.length===4)btn('네 가게 완주 엽서',async e=>{
+        const open=e.currentTarget;
+        try{
+          const [{marketCard},shots]=await Promise.all([import('./districts/marketcard.js'),query('getAll').catch(()=>[])]);
+          const result=await marketCard(diary.eastVisits,shots.reverse());
+          if(!open.isConnected)return;
+          const panel=modal('동쪽 네 가게 산책','card','내 앨범에서 고른 사진 '+result.count+'장  ·  사진이 없는 자리는 도장으로 채웠어요.');
+          panel.append(result.canvas);
+          const row=el('div','','row');panel.append(row);
+          download(result.canvas.toDataURL('image/jpeg',.96),'서울산책-네가게.jpg',row);
+          btn('산책 수첩으로',()=>journal(people),row)
+        }catch{toast('엽서를 만들지 못했어요. 잠시 후 다시 열어 보세요.')}
+      },b,'main')
+    }
     const memories=el('div','','tags');b.append(memories);
     diary.realVisited.forEach(i=>memories.append(el('span',places[i]+(diary.realPhotos.includes(i)?' · 사진':''),'earned')));
     const rivers=el('div','','tags');

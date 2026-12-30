@@ -37,9 +37,10 @@ people.push(...neighbors);
 data.progress=read('seoul.memories1',[]);
 for(const id of data.progress)diary.friends[id]??=1;
 let town,weather,exp,book,plan,cycleModel,room='',roomKit,roomScene,entry,nearDoor,extra,buildRoom;
+let streetVisit;
 let busy=false,cycling=false,environment,network,xr,shadowStep=-1;
 const time=diary.climate;
-const locationId=()=>room==='real'?extra.current:room?entry.place:district(pos.x,pos.z);
+const locationId=()=>streetVisit?streetVisit.street.current:room==='real'?extra.current:room?entry.place:district(pos.x,pos.z);
 const activeScene=()=>roomScene||scene;
 const indoors=()=>!!roomScene;
 function setLook(a,b){yaw=a;pitch=b}
@@ -108,7 +109,35 @@ function approach(d){
     toast(label+'에 도착했어요.',1400)
   })
 }
+// Keep the live street (and its streamed blocks and paused course) while
+// visiting a shop. A world change unwinds both spaces, one exit unwinds one.
+function enterStore(stall,actor,offer){
+  return transition(async()=>{
+    if(room!=='real'||extra.route?.bike||extra.trainRide||!actor)return;
+    const {openStore}=await import('./districts/inside.js');
+    const space=openStore(stall,actor,offer,{modal,toast,close,photo,pos,hero,state:data,setLook,yaw:()=>yaw,pitch:()=>pitch});
+    extra.rememberWalk();
+    streetVisit={street:extra,x:pos.x,z:pos.z,yaw,pitch,rotation:hero.rotation.y};
+    if(extra.host)extra.host.tag.hidden=true;
+    $('trail').hidden=true;$('osmCredit').hidden=true;
+    room='store';extra=space;roomScene=space.scene;roomScene.add(hero);
+    $('return').textContent='골목으로 나가기';
+    travel(0,3.21,0,.106);
+    toast('앞쪽 계산대에 다가가 보세요.',1900)
+  })
+}
+function backToStreet(){
+  if(!streetVisit)return;
+  const {street,x,z,yaw:a,pitch:b,rotation}=streetVisit;
+  $('toast').hidden=true;streetVisit=null;extra.dispose();extra=street;roomScene=street.scene;roomScene.add(hero);room='real';
+  $('return').textContent='원래 산책으로';$('osmCredit').hidden=false;$('trail').hidden=!street.route;
+  travel(x,z,a,b);hero.rotation.y=rotation;street.rememberWalk()
+}
+function stepOutside(){if(streetVisit)backToStreet();else leave()}
+function streetMap(){backToStreet();return environment.map()}
+function openAtlas(){return room==='real'||streetVisit?streetMap():plan.atlas()}
 function leave(){
+  backToStreet();
   if(exp?.ride)exp.off();
   if(!room)return;
   if(extra?.host)extra.host.tag.hidden=true;
@@ -278,7 +307,7 @@ function updatePeople(dt){
 
 function prompts(){
   const i=locationId();nearDoor=null;
-  const label=room==='real'?extra.label||places[i]:roomNames[room]||places[i];
+  const label=(room==='real'||streetVisit)?extra.label||places[i]:roomNames[room]||places[i];
   if($('district').textContent!==label)$('district').textContent=label;
   if(!room&&!diary.visited.includes(i)){diary.visited.push(i);save();if(diary.visited.length>1)toast(places[i]+' 도장  ·  '+diary.visited.length+'/10',1500)}
   if(!indoors()&&!exp?.ride){
@@ -288,6 +317,7 @@ function prompts(){
     }
   }
   if(roomKit)nearDoor=[room,exp.names[room]];
+  if(streetVisit&&extra.atCounter())nearDoor=['market',extra.action,extra.order];
   if(room==='real'&&extra.board)nearDoor=['transit',extra.board.label,extra.board.open];
   if(room==='real'&&extra.stall)nearDoor=['market',extra.stall.label,extra.stall.open];
   if(room==='real'&&extra.viewpoint)nearDoor=['bridgeView',extra.viewpoint.label,extra.viewpoint.open];
@@ -319,13 +349,14 @@ function interact(){
 }
 
 function updateCamera(dt){
+  if(extra?.lens?.(camera))return;
   if(extra?.trainRide){extra.trainRide.lens();return}
   if(room==='deck'||extra?.firstPerson){
     if(camera.fov!==(extra?.fov??60)){camera.fov=extra?.fov??60;camera.updateProjectionMatrix()}
     hero.visible=false;camera.position.copy(pos);camera.position.y+=extra?.eye??1.56;
     camera.rotation.set(-pitch,yaw,0,'YXZ');camera.updateMatrixWorld();return
   }
-  if(roomKit){pitch=clamp(pitch,-.24,.45)}
+  if(roomKit||streetVisit){pitch=clamp(pitch,-.24,.45)}
   // At the lake the 555 m crown sits 65 degrees above the horizon.
   // Keep the orbit above ground but let the virtual lens tilt further up.
   const towerView=room==='real'&&hypot(pos.x-17837.2,pos.z-8847.1)<28;
@@ -338,7 +369,7 @@ function updateCamera(dt){
   const posed=data.photo&&data.bikeAngle;
   if(posed)radius=d=camera.aspect<.79?4.33:3.63;
   const framing=posed?.036:.439;
-  if(roomKit)radius=d=4.05;
+  if(roomKit||streetVisit)radius=d=4.05;
   if(room==='roof')radius=d=4.21;
   // At a corner the centre ray can be clear while a wall fills half the
   // frame. Orbit a few degrees to the open side without steering the walker.
@@ -355,7 +386,7 @@ function updateCamera(dt){
   const orbit=yaw+aside,dx=sin(orbit),dz=cos(orbit);
   for(let s=.28;s<radius;s+=.145){
     const xx=pos.x+s*dx,zz=pos.z+s*dz;
-    const hit=roomKit?(abs(xx)>5.85||zz< -5.8):blocked(xx,zz,true);
+    const hit=(roomKit||streetVisit)?(abs(xx)>5.85||zz< -5.8):blocked(xx,zz,true);
     // Keep the lens clear of a lantern or hanging sign. A shop fitting at
     // shoulder height alone shouldn't force first person when passing a door.
     if(hit||room==='real'&&s>1.82&&extra.underAwning(xx,zz)){d=s-.13;break}
@@ -519,10 +550,10 @@ function controls(){
   c.oncontextmenu=e=>e.preventDefault();
   $('talkBtn').onclick=interact;
   $('nearby').onclick=visitNearby;
-  $('climateBtn').onclick=plan.climateMenu;$('return').onclick=leave;
+  $('climateBtn').onclick=plan.climateMenu;$('return').onclick=stepOutside;
   $('dismount').onclick=()=>extra?.route?.bike?extra.stopRoute():cycle(false);$('rideExit').onclick=()=>exp.off();
   $('runBtn').onclick=()=>{$('runBtn').setAttribute('aria-pressed',String(data.sprint=!data.sprint));toast(data.sprint?'달리기':'걷기',950)};
-  $('where').onclick=$('openMap').onclick=()=>room==='real'?environment.map():plan.atlas();$('openMenu').onclick=menu;
+  $('where').onclick=$('openMap').onclick=openAtlas;$('openMenu').onclick=menu;
   $('exit').onclick=close;$('overlay').onclick=e=>{if(e.target===$('overlay'))close()};
   $('openPhoto').onclick=()=>photo(true);$('exitPhoto').onclick=()=>photo(false);
   $('bikeAngle').onclick=()=>{
@@ -544,7 +575,7 @@ function controls(){
       return
     }
     if(e.code==='Escape'){
-      if(data.tab)close();else if(data.photo)photo(false);else if(exp.ride)exp.off();else if(room)leave();else menu();return
+      if(data.tab)close();else if(data.photo)photo(false);else if(exp.ride)exp.off();else if(room)stepOutside();else menu();return
     }
     if(data.tab)return;
     if(e.code==='KeyP'){photo(!data.photo);return}
@@ -598,7 +629,7 @@ function menu(){
   btn('산책 수첩',()=>book.journal(people),row,'main');btn('여행 앨범',book.album,row);
   btn('동네별 즐길 거리',()=>plan.activities(),b);
   btn('시간과 날씨',plan.climateMenu,b);
-  btn('실제 서울 지도',()=>environment.map(),b);
+  btn('실제 서울 지도',streetMap,b);
   btn('실제 서울과 나의 3D 공간',()=>environment.open(),b);
   btn('친구와 걷기',()=>network.menu(),b);
   btn('VR 산책',()=>xr.menu(),b);
@@ -655,12 +686,12 @@ async function start(){
   w=await world(scene,f=>track.style.width=(5+89*f)+'%');
   town=city(scene,w,invalidate,e=>{console.error(e);toast('동네를 불러올 수 없어요. 지도로 다시 시도해 주세요.')});
   weather=climate(scene,w,town,hemi,keyLight,fill,time);
-  plan=guide({modal,close,go,loc:locationId,approach,openReal:()=>environment.map(),weatherChange:invalidate});
-  book=makeDiary({modal,toast,close,go,showMap:()=>room==='real'?environment.map():plan.atlas(),capture});
+  plan=guide({modal,close,go,loc:locationId,approach,openReal:streetMap,weatherChange:invalidate});
+  book=makeDiary({modal,toast,close,go,showMap:openAtlas,capture});
   exp=experiences({scene,modal,toast,close,travel,enter,rebuild,setLook,photo,subway:()=>plan.atlas(true),write:book.write,room:()=>room,
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);
-  const context={cycle,modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
+  const context={enterStore,cycle,modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
     viewYaw:()=>yaw+aside,yaw:()=>yaw,pitch:()=>pitch,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
   ({environment,network,xr}=extensions(context));
   window.addEventListener('pagehide',save);

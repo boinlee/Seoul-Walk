@@ -100,7 +100,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     last=-1;record=-1;return false
   }
   function remember(){
-    if(space.portrait||space.trainRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
+    if(ctx.room()==='store'||space.portrait||space.trainRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
     diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),step,id:space.route?.id};
     save()
   }
@@ -231,6 +231,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
     if(route?.bike)space.label='한강 자전거길';
     else if(dock)space.label=dock.name+' 대여소';
+    else if(space.stall?.title)space.label=space.stall.title;
     if(t>=record){record=t+4;remember()}
     if(!space.route)return;
     const remaining=route.remaining[step]+distance(next());
