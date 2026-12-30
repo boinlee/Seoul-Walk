@@ -747,3 +747,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/hill-joins.cjs`로 인접 코스와 재접속을 확인한다. `PC=1 node tests/lanterns.cjs`와 `REVERSE=1 NIGHT=1 node tests/lanterns.cjs`는 게임의 따라 걷기로 세 정거장을 방문하고, 수첩과 앨범을 다시 열어 엽서 세 가지의 다운로드와 앨범 저장을 확인한다.
 - `LAMPS=1 HOUR=22 RAIN=1 PROFILE=1 node tests/majo-roam.cjs`는 Chromium에서 조이스틱으로, `LAMPS=1 REVERSE=1 PC=1 node tests/majo-roam.cjs`는 키보드와 마우스로 24개 구간을 걷는다. 좌표를 쓰거나 시간 계산을 바꾸지 않는다. 성능 기록은 이동 중 브라우저의 애니메이션 프레임 간격과 JS 힙에 한정된다.
 - [비교 화면](../shots/seoul/README.md#북아현-별동물-등불길)은 `hillwalk`에서 18시 02분에 1,265, 1,395, 1,436 m, `hillwalkback`에서 20시 11분에 715 m를 걸은 자리다. 이 비교 촬영만 화면당 이동 계산 횟수를 늘렸다.
+
+### 서울 지도에서 출발지와 경로 검색
+
+- `placefinder.js`의 검색 목록은 지도에 이미 등록된 열 동네와 코스·개별 출발지 318개에서 만든다. 동네 이름 두 개를 입력하면 기존 `connect`가 찾은 길을 출발 전에 보여 준다. 지도를 닫거나 검색을 취소하는 것만으로는 게임의 현재 위치와 안내가 바뀌지 않는다.
+- `node tests/placefinder.mjs`는 열 동네 사이 90가지 방향과 한글 자모, 초성, 띄어쓰기, 이름 우선순위, 분류를 검사한다. `node tests/placefinder.cjs`는 320, 390, 568, 844, 1280 px에서 검색을 열고 좁은 화면에서 코스와 동네로 들어간다. 홍대에서 잠실로 가는 119개 경유지, 역방향 미리보기, 검색 취소 후 위치와 다음 경유지 유지도 확인한다.
+- `node tests/atlas.cjs`와 `PC=1 node tests/atlas.cjs`는 검색 없이 목록을 넘기고 화면을 돌려서 경로를 선택하는 기존 동작을 검사한다.

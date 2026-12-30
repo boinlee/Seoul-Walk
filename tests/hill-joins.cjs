@@ -22,7 +22,7 @@ fs.mkdirSync(dir,{recursive:true});
       const a=await pos();assert.equal(a.id,key);
       await tap('#openMap');await click('안내 종료');await tap('#openMap');
       await p.waitForSelector('.continuations');await snap('join');
-      assert.equal(await p.locator('.continuations button').count(),2);
+      assert.equal(await p.locator('.continuations button').count(),key==='hillwalk'?4:2);
       await click(label);await p.waitForSelector('#trail');await snap('start');
       const b=await pos();assert.equal(b.id,id);assert.equal(b.from,from);
       assert.equal(b.step,1);assert(Math.hypot(a.x-b.x,a.z-b.z)<.01);

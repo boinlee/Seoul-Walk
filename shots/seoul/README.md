@@ -4,6 +4,18 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 지도에서 장소와 경로 찾기
+
+[실제 서울 지도](https://seoul-walk-pink.vercel.app/?map=seoul) 위쪽 **찾기**에서 가고 싶은 곳을 검색하세요. 지도로 돌아가면 안내 중이던 경로가 유지돼요. 새 출발지를 누르면 그곳으로 이동합니다.
+
+| 검색을 넣기 전 | 상단 찾기 버튼 | 양방향 코스 검색 |
+|---|---|---|
+| ![기존 지도](finder-before.jpg) | ![작은 화면에서 지도와 찾기](finder-map-320.jpg) | ![북아현과 충정로 출발 코스](finder-results-320.jpg) |
+
+| ㄷㅌㄲ로 두 곳 찾기 | 홍대에서 잠실까지 | 길을 보고 들를 곳 선택하기 |
+|---|---|---|
+| ![초성 검색 결과](finder-initials.jpg) | ![두 동네로 경로 검색](finder-pair.jpg) | ![출발 전 전체 경로와 119개 후보지](finder-preview.jpg) |
+
 ## 북아현 별동물 등불길
 
 [북아현 팝업북에서 출발](https://seoul-walk-pink.vercel.app/?street=lanternwalk) · [충정로에서 출발](https://seoul-walk-pink.vercel.app/?street=lanternwalkback)

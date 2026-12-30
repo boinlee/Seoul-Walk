@@ -784,3 +784,28 @@
   .trainPrint #content:has(.railVariants)>small{display:none}
   #content .railActions:has(.railVariants) .option,#content .railActions:has(.railVariants) a{margin-top:5px}
 }
+
+/* Find starts without leaving the open map or changing the active course. */
+.realMap #content>h2{padding-right:112px;min-height:38px;display:flex;align-items:center}
+.realMap .findPlaces{position:absolute;top:14px;right:61px;border:0;border-radius:20px;display:flex;align-items:center;gap:7px;min-height:38px;padding:6px 13px;color:#fff7dd;background:#246561;font-size:14px;font-weight:700}
+.realMap .findPlaces:before{content:"";display:block;width:10px;height:10px;border-radius:50%;border:2px solid}
+.realMap .findPlaces:after{content:"";width:6px;height:2px;background:currentColor;transform:rotate(45deg);position:absolute;left:24px;top:25px}
+.realMap .findPlaces[aria-expanded=true]:before{width:7px;height:7px;transform:rotate(45deg);border-radius:0;border-width:0 0 2px 2px}
+.realMap .findPlaces[aria-expanded=true]:after{display:none}
+.realMap #content:has(>.placeFinder:not([hidden]))>:not(h2,.findPlaces,.placeFinder){display:none}
+.realMap .placeFinder{grid-column:1/-1;min-width:0;padding-top:10px}
+.realMap .placeFinder input{box-sizing:border-box;width:100%;background:#fffdf7;color:#482f33;padding:10px 14px;border-radius:13px;border:1px solid #bd937b;font-size:16px;user-select:text;-webkit-user-select:text}
+.realMap .placeFinder input:focus{outline:2px solid #246561;outline-offset:1px}
+.realMap .placeFinder input::-webkit-search-cancel-button{appearance:auto}
+.realMap .placeKinds,.realMap .placeMatches{display:grid;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.realMap #content .placeKinds button,.realMap #content .placeMatches button{margin:0;min-height:43px;font-size:14px;padding:9px 7px}
+.realMap #content .placeKinds [aria-pressed=true]{color:#fff9ef;background:#853e45}
+.realMap #content .placeMatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.realMap #content .placeMatches .placeResult{background:#f1e2cd;display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:15px;padding:11px 13px;line-height:1.4;word-break:keep-all}
+.realMap #content .placeMatches small{margin:0;white-space:nowrap;color:#216660;font-size:12px}
+.realMap #content .placeMatches button:not(.placeResult){grid-column:1/-1;background:#d3e8d9;color:#194f49}
+.realMap #content .placeFinder>small{margin-top:9px;word-break:keep-all}
+@media(max-width:720px){.realMap #content .placeMatches{grid-template-columns:1fr}}
+@media(max-width:390px){.realMap #content>h2{font-size:clamp(18px,5.5vw,21px);padding-right:104px}.realMap .findPlaces{right:55px;padding-right:10px}}
+
+.realMap #content .placeMatches .pairPreview{grid-column:1/-1;background:#d3e8da;color:#194f49}

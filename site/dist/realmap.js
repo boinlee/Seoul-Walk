@@ -1,3 +1,4 @@
+import {addFinder,placeIndex} from './placefinder.js';
 import {lampStarts,lampRoute,lampTitle} from './districts/lanternpath.js';
 import {railWork,frameStarts,frameRoute,frameTitle} from './districts/railwork.js';
 import {restoreSangwon} from './districts/sangwon.js';
@@ -451,6 +452,7 @@ export function realAtlas(ctx){
         btn('다시 불러오기',()=>paint(),status,'mini')
       }).finally(()=>loadingOverview=false)
     }
+    const guidedStart=place=>place.length===2||yeonStarts.includes(place)||forestStarts.includes(place);
     function render(){
       const i=selected;
       items.forEach((item,j)=>{item.classList.toggle('selected',i===j);item.setAttribute('aria-pressed',String(i===j))});
@@ -492,7 +494,7 @@ export function realAtlas(ctx){
       const stops=[],walks=[],sections=[],riverside=[],companions=[],globes=[],gardens=[];
       for(const place of byways[i]||[]){
         const key=place[0];
-        const guided=place.length===2||yeonStarts.includes(place)||forestStarts.includes(place);
+        const guided=guidedStart(place);
         const trip=guided&&restoreRoute(data.courses,{from:i,id:key});
         if(!trip)stops.push([place]);
         else if(majoStarts.includes(place)||foxStarts.includes(place)||plazaStarts.includes(place)||trip.id.startsWith('haengwalk'))gardens.push([place,trip]);
@@ -554,6 +556,24 @@ export function realAtlas(ctx){
       btn((route?.bike?'마지막 위치에서 이어 타기':'마지막 위치에서 이어 걷기')+(goal?'  ·  '+goal+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
     }
     body.append(el('p','실제 지도에 게임 속 상가와 노점을 더했어요. 붉은색 건물은 게임에서 만든 상가예요. 게임용 산책 코스입니다.','note'));
+    addFinder({body,el,btn,names,guiding:!!active?.route,
+      plan:(from,to)=>{
+        const route=connect(data.courses,from,to);
+        if(route)return {length:metres(route.length),show:()=>{
+          selected=from;draft=route;view='course';render();
+          detail.querySelector('.destination').focus({preventScroll:true})
+        }}
+      },
+      entries:()=>placeIndex(names,data.points,byways,guidedStart),
+      caption:({i,key,kind})=>{
+        if(!key)return data.points[i][3];
+        if(kind!=='코스')return '장소';
+        const id=key==='pottery'||key==='potteryback'?'0-4':key;
+        const route=restoreRoute(data.courses,{from:i,id});
+        return route?'코스 · '+metres(route.length):kind
+      },
+      open:({i,key},button)=>key?byway(key,button):start(i,null,button)
+    });
     render()
   }
   return {map,start,byway}
