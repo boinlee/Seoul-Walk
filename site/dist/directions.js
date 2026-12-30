@@ -1,3 +1,5 @@
+import {exhibits,ticketStamp,glance} from './districts/transfer.js';
+import {clockText} from './climate.js';
 import {composeLine} from './districts/skyletter.js';
 import {garlands,typewriter,keyAngle} from './districts/bangsan.js';
 import {foldCard} from './rivercard.js';
@@ -246,6 +248,39 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       ctx.setLook(...before);space.lens=null;space.photoClosed=null;remember()
     }
   }
+  function exhibitPortrait(){
+    pause();
+    const scene=view,{angle,base,span,index,depth,target:[x,z]}=scene;
+    const hero=ctx.hero(),rotation=hero.rotation.y,before=[ctx.yaw(),ctx.pitch()];
+    ctx.photo(true);ctx.setLook(angle,0);space.perform(scene.key,ctx.now());
+    space.lens=camera=>{
+      // Keep the wide lens inside the arch. A normal 5.65 m orbit places
+      // the first pair of columns and hanging tentacles against the camera.
+      if(index===3){
+        const a=ctx.yaw(),r=camera.aspect<.8?4.78:3.37;
+        hero.visible=!ctx.state.hide;hero.rotation.y=angle+Math.PI;
+        hero.position.set(scene.spot[0],0,scene.spot[1]);
+        camera.position.set(hero.position.x+r*sin(a),Math.max(.45,1.61+ctx.pitch()*r),hero.position.z+r*cos(a));
+        camera.fov=camera.aspect<.8?71:66;
+        camera.lookAt(hero.position.x-8*sin(a),2.54,hero.position.z-8*cos(a));
+        camera.updateProjectionMatrix();camera.updateMatrixWorld();
+        return true
+      }
+      const d=depth+(index===2?1.15:2.05);
+      hero.position.set(x+scene.s*d+scene.c*2.12,0,z+scene.c*d-scene.s*2.12);
+      hero.rotation.y=angle;hero.visible=!ctx.state.hide;
+      const r=index===1?25:24,a=ctx.yaw(),v=ctx.pitch();
+      camera.position.set(x+r*sin(a),Math.max(1.35,base+2.39+r*v),z+r*cos(a));
+      const height=Math.max([5.22,9.768,8.746][index],(span+1.091)/camera.aspect);
+      camera.fov=Math.min(102,Math.atan(height/r)*360/Math.PI);
+      camera.lookAt(x,base,z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      return true
+    };
+    space.photoClosed=()=>{
+      hero.position.copy(pos);hero.rotation.y=rotation;ctx.setLook(...before);
+      space.lens=null;space.photoClosed=null;remember()
+    }
+  }
   function riverPortrait(){
     const hero=ctx.hero(),yaw=ctx.yaw(),pitch=ctx.pitch(),rotation=hero.rotation.y;
     const {spot:[a,b],target:[x,z],pitch:tilt}=view;
@@ -394,6 +429,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
+    if(exhibits.includes(scene))space.viewpoint={label:scene.button,open:exhibitPortrait};
     if(scene===typewriter)space.viewpoint={label:scene.button,open:()=>{pause();composeLine(ctx,keyPortrait)}};
     if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
@@ -407,6 +443,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+(view.short||view.name):photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(!view&&pos.x>11229&&pos.x<12042&&pos.z>2760&&pos.z<3279)space.label=(pos.x<11580?'상왕십리':'왕십리')+'  ·  '+(space.road||'역 앞 거리');
+    if(!view&&pos.x>14820&&pos.x<15540&&pos.z>5458&&pos.z<5775)space.label='건대입구  ·  '+(space.road||'대학가');
     if(!view&&pos.x>8746&&pos.x<8964&&pos.z>2348&&pos.z<2550)space.label='방산시장  ·  '+(space.road||'종이 골목');
     if(!view&&pos.z>3125&&pos.z<3488&&Math.abs(pos.x-.637*pos.z-35)<33)space.label='경의선숲길  ·  연남동';
     if(!view&&pos.x>12335&&pos.x<12792&&pos.z>3380&&pos.z<3980)space.label='행당동  ·  '+(space.road||'대학가 골목');
@@ -465,7 +503,9 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   // Move toward a waypoint through game.js's ordinary collision substeps.
   // Direct joystick or keyboard input always hands steering back to the player.
+  let approachPitch;
   space.steer=(dt,manual,sprint,drag)=>{
+    if(drag||manual||!auto)approachPitch=undefined;
     if(!space.route)return;
     if(manual){auto=false;last=-1}
     // Pausing just before a corner is not a shortcut. Only widen the
@@ -487,7 +527,15 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const [a,b]=next(),dx=a-pos.x,dz=b-pos.z,d=hypot(dx,dz);
     const fraction=Math.min(1,dt*(route.bike?13.8:sprint?11.2:4.28)/Math.max(.001,d));
     if(!drag){
-      const turn=atan2(-dx,-dz)-ctx.yaw();ctx.rotate(atan2(sin(turn),cos(turn))*(1-Math.exp(-5*dt)))
+      const look=route.local?0:glance(pos.x,pos.z,dx,dz);
+      const turn=atan2(-dx,-dz)-ctx.yaw()+look,ease=1-Math.exp(-4*dt);
+      ctx.rotate(atan2(sin(turn),cos(turn))*(1-Math.exp(-5*dt)));
+      if(look&&approachPitch===undefined&&Math.abs(ctx.pitch()-.056)<.01)approachPitch=ctx.pitch();
+      if(approachPitch!==undefined){
+        const tilt=Math.max(-.129,approachPitch-Math.abs(look)*.256);
+        ctx.setLook(ctx.yaw(),ctx.pitch()+(tilt-ctx.pitch())*ease);
+        if(!look&&Math.abs(approachPitch-ctx.pitch())<.001)approachPitch=undefined
+      }
     }
     if(hypot(pos.x-anchorX,pos.z-anchorZ)<.005)stall+=dt;
     else{anchorX=pos.x;anchorZ=pos.z;stall=0}
@@ -514,6 +562,13 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if((view.wind||view.egret)&&riverViews.every(c=>visited.includes(c.name)))collect('중랑천 두 다리 · 백로와 바람개비 도장');
       if((view.otters||view.flotilla)&&riverScenes.every(v=>visited.includes(v.name)))collect('잠실대교 · 한강 물빛 사진 도장');
       if(garlands.includes(view)&&garlands.every(v=>visited.includes(v.name)))collect('을지로에서 동대문까지 · 세 골목 사진 도장');
+      if(exhibits.includes(view)){
+        const key=view.key;
+        diary.transferTimes={...diary.transferTimes,[key]:clockText(ctx.climate.minutes)};
+        if(exhibits.every(e=>diary.transferTimes[e.key]))collect(ticketStamp);
+        else save();
+        return view.name+' · '+diary.transferTimes[key]
+      }
       if(view===typewriter&&diary.skyLine)return view.name+' · '+diary.skyLine;
       if(view.flotilla)return view.name+' · '+sails[sailIndex(diary.paperBoat)][0]+(diary.boatLine?' · '+diary.boatLine:'');
       if(view.wind)return view.name+' · '+(wingTints[diary.windPaper]||wingTints[0])[0]+' · '+view.view;

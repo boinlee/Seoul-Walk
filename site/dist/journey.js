@@ -1,3 +1,4 @@
+import {exhibits} from './districts/transfer.js';
 import {landmarks} from './districts/views.js';
 import {crossings} from './districts/crossings.js';
 import {places,spots} from './districts/city.js';
@@ -112,6 +113,26 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    const punches=exhibits.filter(e=>diary.transferTimes?.[e.key]);
+    if(punches.length){
+      btn('네 정거장 승차권  ·  '+punches.length+'/4',async e=>{
+        const open=e.currentTarget;
+        try{
+          const [{pictureTicket},photos]=await Promise.all([import('./districts/pictureticket.js'),albumPrints().catch(()=>[])]);
+          if(!open.isConnected)return;
+          const {canvas,count}=await pictureTicket(diary.transferTimes,photos);
+          if(!open.isConnected)return;
+          const panel=modal('네 정거장 승차권','card','앨범 사진 '+count+'장  ·  사진을 찍은 시각을 담았어요.');
+          panel.append(canvas);
+          const actions=el('div','','row');panel.append(actions);
+          download(canvas.toDataURL('image/jpeg',.965),'서울산책-네정거장.jpg',actions);
+          btn('산책 수첩으로',()=>journal(people),actions);
+          const left=exhibits.filter(e=>!punches.includes(e));
+          if(left.length)panel.append(el('p','남은 촬영 지점  ·  '+left.map(e=>e.name).join(', ')));
+          if(punches.length>count)panel.append(el('small','앨범에 없는 사진은 촬영 시각과 도장으로 남아요.'))
+        }catch{toast('승차권을 펼치지 못했어요. 다시 열어 보세요.')}
+      },b,'main')
+    }
     if(diary.eastVisits){
       const visits=Object.values(diary.eastVisits);
       b.append(el('h3','동쪽 네 가게 산책  ·  '+visits.length+'/4'));

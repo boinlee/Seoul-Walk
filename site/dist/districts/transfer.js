@@ -1,0 +1,89 @@
+// The short walks are slices of the same OSM lines as the main trail.
+// Each spot is on a footway. The installations face it from the open side.
+import {parkWalk} from './forestpath.js';
+
+export const exhibits=[
+  {key:'bloomtrain',name:'상왕십리 꽃열차',short:'꽃열차',view:'꽃을 싣고 가는 증기기관차',button:'꽃열차 사진 찍기',
+    spot:[11343.23,2800.25],target:[11347.46,2784.82],pitch:-.103,base:2.82,span:9.72,depth:2.32},
+  {key:'clocktower',name:'왕십리 시계탑',short:'시계탑',view:'금빛 시계를 도는 꼬마 기차',button:'시계탑 열차 출발',
+    spot:[11948.51,3158.95],target:[11949.53,3142.99],pitch:-.239,base:6.09,span:7.85,depth:4.14},
+  {key:'skypond',name:'건대입구 하늘 연못',short:'하늘 연못',view:'밤하늘을 헤엄치는 금붕어',button:'금붕어에게 먹이 주기',
+    spot:[15127.10,5608.19],target:[15119.91,5625.77],pitch:-.166,base:4.8,span:9.14,depth:6.67},
+  {key:'jellywalk',name:'아차산로 해파리길',short:'해파리길',view:'물빛 아래 떠다니는 해파리',button:'해파리길 찍기',
+    spot:[15565.95,5750.21],target:[15584.99,5755.89],pitch:-.184,grove:true}
+].map((q,i)=>{
+  const [x,z]=q.spot,[a,b]=q.target,angle=Math.atan2(x-a,z-b);
+  return {...q,index:i,angle,c:Math.cos(angle),s:Math.sin(angle),radius:8.37}
+});
+const trips=[
+  ['platform',5,8,[10479.2,2693.2],[12608.4,3541.1],['신당','왕십리','행당동'],'꽃열차와 시계탑'],
+  ['aquarium',8,9,[13864.7,5093.1],[16339.4,6355.6],['성수역','건대입구','자양로'],'하늘 수족관']
+];
+export function exhibitStarts(n){
+  const [key,,,,,labels]=trips[n];
+  return [[key,labels.join(' → ')],[key+'back',[...labels].reverse().join(' → ')],
+    ...exhibits.slice(2*n,2*n+2).map(v=>[v.key,v.name,...v.spot,v.angle,v.pitch])]
+}
+export function exhibitTrail(rows,id,from,unpack){
+  const trip=trips.find(([key,district])=>district===from&&(id===key||id===key+'back'));
+  if(!trip)return null;
+  const [key,a,b,start,end,labels,name]=trip;
+  const row=rows.find(r=>r[0]===a&&r[1]===b);
+  if(!row)return null;
+  const all=unpack(row[3]),index=p=>all.findIndex(q=>p[0]===q[0]&&p[1]===q[1]);
+  const first=index(start),last=index(end);
+  if(first<0||last<=first)return null;
+  return parkWalk(all.slice(first,last+1),[...labels],exhibits[from===5?1:2].spot,from,key,name,id!==key)
+}
+export const ticketStamp='왕십리에서 건대까지 · 네 장의 풍경';
+export const tunnelAngle=-.2902;
+export const tunnelPoint=(u,v)=>[15565.95+u*Math.cos(tunnelAngle)+v*Math.sin(tunnelAngle),
+  5750.21-u*Math.sin(tunnelAngle)+v*Math.cos(tunnelAngle)];
+export const ribs=[-28,-20,-12,-4,4,12,20,28];
+export const jellyPosts=ribs.flatMap(d=>[-1.93,2.91].map(v=>tunnelPoint(d,v)));
+function region(x,z){
+  if(x>11308&&x<11385&&z>2756&&z<2821)return exhibits[0];
+  if(x>11910&&x<11990&&z>3110&&z<3187)return exhibits[1];
+  if(x>15083&&x<15160&&z>5582&&z<5662)return exhibits[2]
+}
+export function keepClear(x,z){
+  const e=region(x,z);
+  if(e){
+    const u=x-e.target[0],v=z-e.target[1];
+    const along=u*e.c-v*e.s,front=u*e.s+v*e.c;
+    if(front>3&&front<16&&Math.abs(along)<21.5)return true;
+    return Math.abs(along)<e.span+1.8&&Math.abs(front-9)<18
+  }
+  if(x>15526&&x<15606&&z>5731&&z<5771){
+    const u=x-15565.95,v=z-5750.21;
+    return Math.abs(u*Math.cos(tunnelAngle)-v*Math.sin(tunnelAngle))<34&&Math.abs(u*Math.sin(tunnelAngle)+v*Math.cos(tunnelAngle))<5.3
+  }
+  return false
+}
+export function installationAt(x,z){
+  const e=region(x,z);
+  if(e){
+    const u=x-e.target[0],v=z-e.target[1];
+    if(e.index===0?Math.abs(u*e.c-v*e.s)<e.span&&Math.abs(u*e.s+v*e.c)<e.depth:u*u+v*v<e.depth**2)return e
+  }
+  if(x>15532&&x<15600&&z>5736&&z<5766)return jellyPosts.find(([a,b])=>(a-x)**2+(b-z)**2<.16)
+}
+export function exitDisplay(x,z){
+  const e=installationAt(x,z);
+  if(!e)return [x,z];
+  if(Array.isArray(e))return [e[0]+.68*Math.cos(tunnelAngle),e[1]-.68*Math.sin(tunnelAngle)];
+  return [e.target[0]+(e.depth+1)*e.s,e.target[1]+(e.depth+1)*e.c]
+}
+
+// A brief glance toward the plaza while following the route. The movement
+// vector is unchanged. Release the view before the next intersection.
+export function glance(x,z,dx,dz){
+  const e=region(x,z);
+  if(!e)return 0;
+  const u=e.target[0]-x,v=e.target[1]-z,n=Math.hypot(dx,dz);
+  if(n<.001)return 0;
+  const along=(dx*u+dz*v)/n,side=(dz*u-dx*v)/n;
+  if(along<0||along>32||Math.abs(side)<5||Math.abs(side)>27)return 0;
+  const ramp=Math.min(1,(32-along)/15,along/7);
+  return Math.sign(side)*Math.min(.866,Math.atan2(Math.abs(side),along)*.945)*ramp*ramp*(3-2*ramp)
+}

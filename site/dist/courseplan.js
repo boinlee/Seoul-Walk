@@ -1,3 +1,4 @@
+import {exhibitTrail} from './districts/transfer.js';
 import {marketWalk} from './districts/bangsan.js';
 import {jamsilWalk} from './districts/jamsilway.js';
 import {lakeWalk} from './districts/ilgam.js';
@@ -67,6 +68,7 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  if(/^(platform|aquarium)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
   if(saved.from===5&&['bangsan','bangsanback'].includes(saved.id))return marketWalk(saved.id==='bangsanback');
   if(/^(hanwalk|eastramble)(back)?$/.test(saved.id))return jamsilWalk(courses,saved.id,saved.from);
   if(saved.from===1){

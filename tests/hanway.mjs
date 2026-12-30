@@ -1,3 +1,4 @@
+import {exhibits} from '../site/dist/districts/transfer.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {cell,decode,slice,size,segments,obstructed,contains} from '../site/dist/districts/geography.js';
@@ -16,7 +17,7 @@ const craft=craftWalk(false).points,lake=lakeWalk(false).points,main=connect(cou
 const start=main.findIndex(([x,z])=>x===lake.at(-1)[0]&&z===lake.at(-1)[1]);
 assert(start>0);assert.deepEqual(craft.at(-1),lake[0]);
 const tail=main.slice(start),full=[...craft,...lake.slice(1),...tail.slice(1)];
-for(const [id,from,plan,metres,count] of [['hanwalk',9,tail,3551.59,10],['eastramble',8,full,7686.22,16]]){
+for(const [id,from,plan,metres,count] of [['hanwalk',9,tail,3551.59,10],['eastramble',8,full,7686.22,18]]){
   const f=restoreRoute(courses,{from,id}),r=restoreRoute(courses,{from:9,id:id+'back'});
   assert.deepEqual(f.points,plan);assert.deepEqual(r.points,plan.slice().reverse());
   assert.equal(restoreRoute(courses,{from:7,id}),null);
@@ -24,6 +25,7 @@ for(const [id,from,plan,metres,count] of [['hanwalk',9,tail,3551.59,10],['eastra
   assert(Math.abs(f.length-metres)<.01&&Math.abs(r.length-metres)<.01);
   const stops=wayStops(f);assert.equal(stops.length,count);
   const titles=stops.map(a=>a.pin.title);assert.deepEqual(wayStops(r).map(a=>a.pin.title),titles.slice().reverse());
+  if(id==='eastramble')for(const v of exhibits.slice(2))assert(stops.find(s=>s.pin.title===v.name).gap<75);
   for(const v of riverScenes)assert(stops.find(s=>s.pin.title===v.name).gap<.01);
   for(const v of studios)assert(stops.find(s=>s.pin.title===v.title).gap<3.2)
 }

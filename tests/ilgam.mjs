@@ -1,3 +1,4 @@
+import {exhibits} from '../site/dist/districts/transfer.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {cell,decode,slice,size,segments,obstructed,lineDistance,contains} from '../site/dist/districts/geography.js';
@@ -22,8 +23,10 @@ for(const r of [route,back]){
   assert.equal(restoreRoute(courses,{id:r.id,from:9}),null);
   assert.equal(r.grove.pins[2],r.points.at(-1));
   const stops=wayStops(r);
-  assert.deepEqual(stops.map(q=>q.pin.title),(r===back?skyViews.slice().reverse():skyViews).map(v=>v.name));
-  assert(stops.every(s=>s.gap<.01))
+  const views=[exhibits[2],...skyViews,exhibits[3]];
+  assert.deepEqual(stops.map(q=>q.pin.title),(r===back?views.reverse():views).map(v=>v.name));
+  assert(stops.slice(1,-1).every(s=>s.gap<.01));
+  assert([stops[0],stops.at(-1)].every(s=>s.gap>45&&s.gap<75))
 }
 const tiles=new Map(),cells=new Map();
 function near(x,z){

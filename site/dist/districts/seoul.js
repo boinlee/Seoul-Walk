@@ -1,3 +1,4 @@
+import {exitDisplay} from './transfer.js';
 import {leaveKeys} from './bangsan.js';
 import {riverPortraits} from './riverportraits.js';
 import {lanternShow} from './ilgamart.js';
@@ -128,7 +129,7 @@ export async function createSeoul(ctx,points,origin,saved){
   function build(q,front){
     if(front){
       const k=makeKit(new T.Group(),w.models,w.cache,navigator.maxTouchPoints||ctx.state.quality==='low'?320:512,true);
-      k.stalls=[];k.awnings=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
+      k.climate=ctx.climate;k.stalls=[];k.awnings=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
       furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points,transit(q.x,q.z,lot));
       k.finish();k.green=[];
       k.group.traverse(o=>{if(o.material?.userData?.foliage!==undefined)k.green.push(o.material)});
@@ -163,7 +164,7 @@ export async function createSeoul(ctx,points,origin,saved){
   try{
     await Promise.all([...wantTiles].map(fetchTile));
     if(saved){
-      [sx,sz]=leaveKeys(...clearPillar(...clearTram(sx,sz)));
+      [sx,sz]=exitDisplay(...leaveKeys(...clearPillar(...clearTram(sx,sz))));
       [sx,sz]=clearCyclePath(...parkExit(sx,sz));
       [sx,sz]=fairExit(...clearStage(sx,sz));
       const over=getFeatures(sx-1,sz-1,2).find(f=>f.booth&&contains(f,sx,sz));
@@ -266,6 +267,9 @@ export async function createSeoul(ctx,points,origin,saved){
   return {scene,spawn:[sx,sz,angle,Number.isFinite(saved?.pitch)?T.MathUtils.clamp(saved.pitch,-.85,.882):(origin===3&&sz<4500?-.24:origin===1?-.115:origin===9&&!saved?-.061:.048)],blocked,underAwning,update,dispose,
     ripple:water.material.uniforms.lantern,rippleTint:water.material.uniforms.rippleTint,
     transit:(x,z,w)=>transit(x,z,w),
+    perform(key,t){
+      for(const k of props.values())if(k.feature===key)k.showtime=t
+    },
     stalls:()=>[...props.values()].flatMap(k=>k.stalls),
     playFireworks:concert.play,
     get railCells(){return elevated.cells},

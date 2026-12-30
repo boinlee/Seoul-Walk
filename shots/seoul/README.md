@@ -4,6 +4,36 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 네 정거장 승차권
+
+[신당에서 행당동까지 2.92 km](https://seoul-walk-pink.vercel.app/?street=platform) · [행당동에서 출발](https://seoul-walk-pink.vercel.app/?street=platformback) · [성수역에서 자양로까지 2.95 km](https://seoul-walk-pink.vercel.app/?street=aquarium) · [자양로에서 출발](https://seoul-walk-pink.vercel.app/?street=aquariumback)
+
+[상왕십리 꽃열차](https://seoul-walk-pink.vercel.app/?street=bloomtrain)를 지나 [왕십리 시계탑](https://seoul-walk-pink.vercel.app/?street=clocktower)의 꼬마 기차를 출발시켜 보세요. 시곗바늘은 게임 속 시간을 따라가요. 건대입구에서는 [하늘 연못](https://seoul-walk-pink.vercel.app/?street=skypond)의 금붕어에게 먹이를 주고, [아차산로 해파리길](https://seoul-walk-pink.vercel.app/?street=jellywalk)에서 흔들리는 등불 아래를 걸을 수 있어요. 두 코스 모두 기존 실제 지도 산책로의 일부입니다. 조형물과 상점 이름은 이 산책을 위해 만들었어요.
+
+| 봄의 꽃열차 | 여름비 속 하늘 연못 |
+| --- | --- |
+| ![꽃을 싣고 가는 증기기관차](transfer-bloomtrain-wide.jpg) | ![금붕어에게 먹이를 주는 밤](transfer-skypond-wide.jpg) |
+
+**산책 수첩 → 네 정거장 승차권**에서 촬영 시각과 앨범의 사진을 한 장으로 저장할 수 있어요. [두 곳에 들렀을 때](transfer-print-2.jpg)도 출력할 수 있고 사진을 삭제하면 그 자리에 도장이 남아요. 아래는 지도에서 네 장소를 직접 열어 촬영하고 기기에 저장한 승차권입니다.
+
+![네 정거장 승차권](transfer-print-4.jpg)
+
+[눈 내리는 시계탑](transfer-clocktower-photo.jpg) · [해파리길 세로](transfer-jellywalk-photo.jpg) · [해파리길 가로](transfer-jellywalk-wide.jpg)
+
+### 길을 따라가며 본 변화
+
+이동 계산을 가속해 같은 거리에서 찍었어요. 왼쪽은 변경 전, 오른쪽은 변경 후입니다. 따라 걷기 도중에는 진행 방향을 유지하면서 길 옆 조형물을 잠깐 바라보도록 조정했어요.
+
+| 변경 전 | 변경 후 |
+| --- | --- |
+| ![을지로에서 3850 m](transfer-wst-prev-3850.jpg) | ![상왕십리 꽃열차](transfer-wst-v2-3850.jpg) |
+| ![왕십리로 건물 외벽](transfer-majang-before-4160.jpg) | ![가게의 진열창과 돌출 간판](transfer-wst-after-4160.jpg) |
+| ![지하철역 앞](transfer-wst-prev-4566.jpg) | ![왕십리 시계탑](transfer-wst-v2-4566.jpg) |
+| ![건대입구 앞](transfer-kku-orig-1598.jpg) | ![하늘 연못을 바라보는 산책자](transfer-kku-view-1598.jpg) |
+| ![아차산로 고가 옆](transfer-kku-orig-2050.jpg) | ![해파리 조명이 이어진 길](transfer-kku-view-2050.jpg) |
+
+별도 완주 검사에서는 PC 키보드로 신당에서 출발해 [행당동에 도착](transfer-wst-full-arrival.jpg)했고, 모바일 [터치 조이스틱](transfer-kku-full-joystick.jpg)으로 자양로에서 출발해 [성수역까지](transfer-kku-full-arrival.jpg) 걸었어요. 게임에 있는 달리기와 따라 걷기로 이동해 두 곳씩 들렀고, 시간을 가속하거나 좌표를 바꾸지 않았습니다. 이어서 촬영 구도와 안내 시선을 다듬고 해당 위치를 다시 확인했습니다.
+
 ## 밤의 간판길
 
 [을지로에서 방산시장을 돌아 동대문 DDP까지](https://seoul-walk-pink.vercel.app/?street=bangsan) · [동대문 DDP에서 출발](https://seoul-walk-pink.vercel.app/?street=bangsanback) · [하늘 타자기에 편지 쓰기](https://seoul-walk-pink.vercel.app/?street=typewriter)
