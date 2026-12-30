@@ -1,3 +1,4 @@
+import {creekClear} from './creekpath.js';
 import {inFrame} from './ilgam.js';
 // Lakeside and stream banks follow mapped water polygons. Do not put fences on
 // the artificial cut at a tile edge, on a bridge, or across an approach path.
@@ -45,7 +46,7 @@ export function promenade(k,features,owns,X,Z,width,rand){
           }
         }
         const a=x+nx*1.34,b=z+nz*1.34;
-        if(j%5===1&&!inFrame(a,b)&&!near(a,b)&&!contains(f,a,b)){
+        if(j%5===1&&!creekClear(a,b)&&!inFrame(a,b)&&!near(a,b)&&!contains(f,a,b)){
           if(j%10===1)k.lamp(a,b);
           else{
             for(let i=-2;i<=2;i++)p.box(.025,.505,1.48+i*.116,2.17,.08,.1,wood);

@@ -1,3 +1,4 @@
+import {creekRows} from './creekshops.js';
 import {eastRows} from './east-data.js';
 import {mapoRows} from './mapo-data.js';
 // Pre-fitted creative market rows are kept apart from OSM building data.
@@ -8,21 +9,22 @@ import {face,iron,wood,brass} from './streets.js';
 const {sin,cos,floor}=Math;
 let cells;
 export function marketLayer(id){
-  if(!/^(2-4|[3-5]-[23]|[4-7]-[4-6]|1[67]-[78]|9-2|10-2|1[12]-3|1[56]-[56])$/.test(id))return [];
+  if(!/^(2-4|[3-5]-[23]|[4-7]-[4-6]|1[67]-[78]|7-2|9-2|10-2|1[12]-3|1[56]-[56])$/.test(id))return [];
   if(!cells){
     cells=new Map();
     const older=[...marketRows,...songpaRows,...ahyeonRows,...mapoRows];
-    older.concat(eastRows).forEach(([a,b,r,w,d,metres,zone,trade],i)=>{
+    older.concat(eastRows,creekRows).forEach(([a,b,r,w,d,metres,zone,trade],i)=>{
       const x=a/10,z=b/10,angle=r/10000,s=sin(angle),c=cos(angle);
       const xy=(u,v)=>[x+u*c+v*s,z-u*s+v*c];
       const p=[xy(-w/20,0),xy(w/20,0),xy(w/20,-d/10),xy(-w/20,-d/10)];
       const xs=p.map(q=>q[0]),zs=p.map(q=>q[1]),[cx,cz]=xy(0,-d/20);
       const westStart=marketRows.length+songpaRows.length;
-      const east=zone!==undefined,mapo=i>=westStart+ahyeonRows.length&&!east,ahyeon=i>=westStart&&!mapo&&!east;
+      const creek=i>=older.length+eastRows.length,east=!creek&&zone!==undefined;
+      const mapo=i>=westStart+ahyeonRows.length&&i<older.length,ahyeon=i>=westStart&&i<westStart+ahyeonRows.length;
       const h=[4.13,7.39,4.19,4.46,7.64][(floor(metres/45)+i)%5];
       const unit={kind:'b',id:820000000+i*100,h,p,cx,cz,holes:[],style:i%3?2:0,name:'',
         x1:Math.min(...xs),x2:Math.max(...xs),z1:Math.min(...zs),z2:Math.max(...zs),
-        booth:{x,z,angle,width:w/10,depth:d/10,index:i,metres,ahyeon,mapo,east,zone,trade,local:i-older.length,songpa:i>=marketRows.length&&i<westStart}};
+        booth:{x,z,angle,width:w/10,depth:d/10,index:i,metres,creek,ahyeon,mapo,east,zone,trade,local:i-older.length,songpa:i>=marketRows.length&&i<westStart}};
       for(let u=floor(unit.x1/1024);u<=floor(unit.x2/1024);u++)
         for(let v=floor(unit.z1/1024);v<=floor(unit.z2/1024);v++){
           const tile=u+'-'+v;

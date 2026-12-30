@@ -439,3 +439,10 @@
  #overlay:is(.comicDraw,.baking) #content .option{margin-top:5px}
  #overlay:is(.comicDraw,.baking) canvas{margin:6px auto 0;max-width:calc((91dvh - 87px)*1.23)}
 }
+#overlay.creekPrint canvas{display:block;width:min(100%,52dvh);margin:14px auto 0}
+@media(max-height:540px) and (orientation:landscape){
+ #overlay.creekPrint #modal{width:min(679px,96vw)}
+ #overlay.creekPrint #content{display:grid;grid-template-columns:minmax(184px,1.11fr) minmax(210px,1fr);grid-template-rows:auto auto 1fr;gap:8px 18px;align-items:start;padding:17px 21px}
+ #overlay.creekPrint canvas{grid-area:1/1/4/2;margin:0 auto;width:min(100%,76dvh)}
+ #overlay.creekPrint .row{flex-direction:column;gap:3px}
+}

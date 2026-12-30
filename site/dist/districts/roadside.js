@@ -1,3 +1,5 @@
+import {creekMarket,creekFront} from './creekfront.js';
+import {lanternStudio} from './creekshops.js';
 import {wausanShop} from './wausanshops.js';
 import {wausanArt} from './wausanart.js';
 import {hillShop} from './hillshops.js';
@@ -185,7 +187,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     if(f.booth){
       const {x,z,angle,width,index}=f.booth;
       if(owns(x,z)){
-        if(f.booth.east)marketFront(k,f);
+        if(f.booth.creek)creekMarket(k,f);
+        else if(f.booth.east)marketFront(k,f);
         else if(f.booth.mapo)mapoShop(k,f);
         else if(f.booth.ahyeon)westFrontage(k,f);
         else{
@@ -215,6 +218,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(wallPicture(k,f,s,angle,owns,occupied))continue;
       if(pressFront(k,f,s,angle,owns,occupied))continue;
       if(craftFront(k,f,s,angle,owns,occupied))continue;
+      if(creekFront(k,f,s,angle,owns,occupied))continue;
       if(wausanShop(k,f,s,angle,owns,occupied))continue;
       if(hillShop(k,f,s,angle,owns,occupied))continue;
       if(platformShop(k,f,s,angle,owns,occupied))continue;
@@ -300,7 +304,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
-  const atDoor=(x,z)=>keepClear(x,z)||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

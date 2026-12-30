@@ -1,5 +1,7 @@
+import {lanternStudio} from './districts/creekshops.js';
 import {wausanStarts} from './districts/wausan.js';
-import {hillStarts,nextTrails} from './districts/hillpath.js';
+import {creekStarts} from './districts/creekpath.js';
+import {hillStarts} from './districts/hillpath.js';
 import {exhibitStarts} from './districts/transfer.js';
 import {marketWalkStarts} from './districts/bangsan.js';
 import {studioStarts} from './districts/songpa.js';
@@ -24,11 +26,11 @@ import {validPin} from './nearby.js';
 import {btn,el,diary,collect} from './journey.js';
 import {names,metres,navigation} from './directions.js';
 import {source,unpack} from './districts/geography.js';
-import {connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
+import {onward,connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
 
 // Street starts, including the guided spur. No city stamp on entry.
 const marketStarts=destinations.map(d=>[d.key,d.label,...d.spawn]);
-const byways={1:districtStarts,3:[
+const byways={1:districtStarts,2:[...creekStarts,[lanternStudio.key,lanternStudio.title,...lanternStudio.spawn]],3:[
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
@@ -339,6 +341,8 @@ export function realAtlas(ctx){
     function choose(i){selected=i;draft=null;if(view!=='area')view='city';render()}
     const items=names.map((name,i)=>btn((i+1)+' '+name,()=>choose(i),list,'mini'));
     function paint(preview=draft||current){
+      const connections=actions.querySelector('.continuations');
+      if(connections)connections.hidden=view!=='near';
       switches.forEach((b,j)=>{
         const on=tabs[j][0]===view;
         b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on)
@@ -391,7 +395,7 @@ export function realAtlas(ctx){
       if(!draft)actions.insertBefore(along,list);
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로·방산시장·동대문과 신당·행당동 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌·북아현 산책 코스':i===8?'성수·건대·일감호·자양과 서울숲·중랑천 산책':'잠실대교와 석촌호수 산책 코스'));
+        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===2?'청계천 등불길과 물 위의 세 친구':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로·방산시장·동대문과 신당·행당동 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌·북아현 산책 코스':i===8?'성수·건대·일감호·자양과 서울숲·중랑천 산책':'잠실대교와 석촌호수 산책 코스'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');
@@ -429,11 +433,11 @@ export function realAtlas(ctx){
       if(active.route)btn(active.route.bike?'자전거 반납':'안내 종료',()=>{active.stopRoute(true);ctx.close()},row,'mini');
       btn('원래 산책으로',ctx.leave,row,'mini');
       if(!active.route){
-        const links=nextTrails(...here).map(([from,id])=>restoreRoute(data.courses,{from,id})).filter(Boolean);
+        const links=onward(data,...here);
         if(links.length){
           const choices=el('section','','continuations');
           choices.append(el('strong','여기서 이어 걷기'));
-          for(const next of links)btn(next.title+' 방면\n'+metres(next.length),()=>{
+          for(const next of links)btn((next.title||names[next.to])+' 방면\n'+metres(next.length),()=>{
             if(active.continueOn(next))ctx.close();
             else ctx.toast('출발 지점에서만 길을 이을 수 있어요.')
           },choices,'mini');

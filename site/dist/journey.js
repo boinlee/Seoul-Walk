@@ -1,3 +1,4 @@
+import {creekScenes} from './districts/creekpath.js';
 import {exhibits} from './districts/transfer.js';
 import {landmarks} from './districts/views.js';
 import {crossings} from './districts/crossings.js';
@@ -43,6 +44,26 @@ function image(src,alt){
 }
 function download(src,name,parent){
   const link=el('a','기기에 저장','main');link.href=src;link.download=name;parent.append(link);return link
+}
+export async function openCreekCard({modal},back){
+  const panel=modal('청계천 세 컷','card creekPrint','여행 앨범에서 사진을 고르고 있어요.');
+  const status=panel.querySelector('small');
+  try{
+    const [{creekCard},photos]=await Promise.all([import('./districts/creekcard.js'),albumPrints().catch(()=>[])]);
+    if(!status.isConnected)return;
+    const {canvas,count}=await creekCard(photos);
+    if(!status.isConnected)return;
+    status.textContent='내 사진 '+count+'장'+(count<3?'  ·  앨범에 없는 사진은 그림으로 채웠어요.':'  ·  세 친구를 모두 만났어요!');
+    panel.append(canvas);
+    const row=el('div','','row');panel.append(row);
+    download(canvas.toDataURL('image/jpeg',.963),'서울산책-청계천세컷.jpg',row);
+    btn('돌아가기',back,row);
+    if(count===3)collect('청계천 등불 사진관 · 내가 찍은 세 컷')
+  }catch{
+    if(!status.isConnected)return;
+    status.textContent='사진을 읽지 못했어요. 다시 열어 주세요.';
+    btn('돌아가기',back,panel)
+  }
 }
 function inkLines(ctx,text,width,count){
   const lines=[];let line='';
@@ -113,6 +134,8 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    const lanterns=creekScenes.filter(e=>diary.landmarkPhotos.includes(e.name));
+    if(lanterns.length)btn('청계천 세 컷  ·  '+lanterns.length+'/3',()=>openCreekCard({modal},()=>journal(people)),b,'main');
     const punches=exhibits.filter(e=>diary.transferTimes?.[e.key]);
     if(punches.length){
       btn('네 정거장 승차권  ·  '+punches.length+'/4',async e=>{

@@ -2,6 +2,8 @@
 // exhibition are fictional. A single block owns each bridge, including its ends.
 import * as T from 'three';
 import {face,wood,brass,iron,ink,cream} from './streets.js';
+import {creekScenes} from './creekpath.js';
+import {lanternShow} from './creekart.js';
 import {spans,stonePositions,railSpan} from './stream-geometry.js';
 import {railMaterial} from './riverart.js';
 
@@ -105,9 +107,16 @@ function flower(k,x,z,i){
 
 export function exhibition(k,features,X,Z,width,owns){
   if(X+width<6938||X>9600||Z>2445||Z+width<2210)return;
+  for(const e of creekScenes)if(owns(...e.target)){
+    lanternShow(k,e);
+    for(let i=-2;i<=2;i++){
+      const x=e.target[0]+i*1.32*e.c,z=e.target[1]-i*1.32*e.s;
+      light(k,x,z,.1,colors[(e.index+i+2)%5],6.108)
+    }
+  }
   const roads=features.filter(f=>f.kind==='r'&&(f.bridge||f.stones));
   for(const f of features)if(f.kind==='a')for(const {x,z,a,b,i} of spans(f,roads,X,width)){
-    if(!owns(x,z))continue;
+    if(!owns(x,z)||creekScenes.some(e=>Math.abs(e.target[0]-x)<5))continue;
     if(i%5===0||x===7555)strings(k,x,a+.245,b-.245,i);
     else if(i%6===1)riverFish(k,x,z,i);
     else{

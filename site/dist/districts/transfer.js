@@ -1,3 +1,4 @@
+import {exhibitNear,creekClear} from './creekpath.js';
 import {streetArt,artFootprint,narrowWalk} from './wausan.js';
 import {hillRegion,hillObstacle} from './hillpath.js';
 // The short walks are slices of the same OSM lines as the main trail.
@@ -51,7 +52,7 @@ function region(x,z){
   if(x>15083&&x<15160&&z>5582&&z<5662)return exhibits[2]
 }
 export function keepClear(x,z){
-  if(narrowWalk(x,z))return true;
+  if(narrowWalk(x,z)||creekClear(x,z))return true;
   const e=region(x,z);
   if(e){
     const u=x-e.target[0],v=z-e.target[1];
@@ -86,7 +87,7 @@ export function exitDisplay(x,z){
 // A brief glance toward the plaza while following the route. The movement
 // vector is unchanged. Release the view before the next intersection.
 export function glance(x,z,dx,dz){
-  const e=region(x,z);
+  const e=region(x,z)||exhibitNear(x,z);
   if(!e)return 0;
   const u=e.target[0]-x,v=e.target[1]-z,n=Math.hypot(dx,dz);
   if(n<.001)return 0;

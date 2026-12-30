@@ -1,6 +1,8 @@
 import {comic} from './districts/wausan.js';
 import {openComic} from './districts/comic.js';
-import {hillScenes,hillStamp,nextTrails} from './districts/hillpath.js';
+import {creekScenes,creekStamp} from './districts/creekpath.js';
+import {creekPhoto} from './districts/creekphoto.js';
+import {hillScenes,hillStamp} from './districts/hillpath.js';
 import {hillPortrait} from './districts/hillphoto.js';
 import {exhibits,ticketStamp,glance} from './districts/transfer.js';
 import {clockText} from './climate.js';
@@ -27,7 +29,7 @@ import {viewpoints} from './districts/views.js';
 import {wishLight} from './districts/wish.js';
 import {streetMarket} from './districts/market.js';
 import {cueAt} from './streetplan.js';
-import {itinerary} from './courseplan.js';
+import {itinerary,onward} from './courseplan.js';
 export const names=['북촌','광화문','청계천','남산','익선동','을지로','한강','홍대','성수','잠실'];
 const compositions=['북촌 돌담과 처마','궁 앞의 저녁','물길의 반짝임','남산 숲의 빛','익선동 작은 가게','인쇄 골목의 불빛','강변 산책로','홍대의 색','연무장길의 창','석촌호수 물결'];
 const {hypot,atan2,sin,cos}=Math;
@@ -156,8 +158,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   // Switch the guide in place at a shared endpoint. Preserve the same
   // world and avatar, and start the new course with an empty detour list.
   space.continueOn=trip=>{
-    if(route||!trip?.grove||distance(trip.points[0])>=1.66||
-       !nextTrails(pos.x,pos.z).some(([area,id])=>area===trip.from&&id===trip.id))return false;
+    if(route||!trip||!onward(data,pos.x,pos.z).some(w=>w.from===trip.from&&w.id===trip.id))return false;
     visitedStops.clear();stop=null;paused=null;
     from=trip.from;route=space.route=trip;step=1;leg=0;
     last=record=-1;auto=false;stall=0;rerouted=false;hud.hidden=false;
@@ -183,7 +184,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(route.grove){
       collect(route.grove.labels[0]+' → '+route.title+' · '+route.grove.area+' 산책 도장');
-      const joined=nextTrails(pos.x,pos.z).length>0;
+      const joined=onward(data,pos.x,pos.z).length>0;
       toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  '+(joined?'지도에서 다음 코스를 이을 수 있어요.':route.grove.area+' 도장을 찍었어요.'),3200);
       space.stopRoute();return true
     }
@@ -201,7 +202,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(++leg===route.legs.length){
       if(leg>1)collect(names[route.from]+' → '+names[to]+' · '+metres(route.length));
-      toast(names[to]+' 도착  ·  '+metres(route.length)+' 완주',3100);
+      toast(names[to]+' 도착  ·  '+metres(route.length)+' 완주  ·  지도에서 다음 길을 골라 보세요.',3100);
       space.stopRoute();return true
     }
     toast(names[to]+' 도착  ·  다음은 '+names[route.legs[leg].to],2400);
@@ -446,6 +447,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
+    if(creekScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();creekPhoto(ctx,space,scene,remember)}};
     if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
     if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
     if(exhibits.includes(scene))space.viewpoint={label:scene.button,open:exhibitPortrait};
@@ -590,6 +592,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         if(exhibits.every(e=>diary.transferTimes[e.key]))collect(ticketStamp);
         else save();
         return view.name+' · '+diary.transferTimes[key]
+      }
+      if(creekScenes.includes(view)){
+        if(creekScenes.every(e=>visited.includes(e.name)))collect(creekStamp);
+        return view.name+' · '+(space.creekCaption?.()||view.view)
       }
       if(view===comic&&diary.comicPanel)return view.name+' · '+diary.comicPanel.line;
       if(view===typewriter&&diary.skyLine)return view.name+' · '+diary.skyLine;

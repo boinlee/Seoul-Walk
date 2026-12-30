@@ -4,6 +4,30 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 청계천 등불길
+
+[청계광장에서 출발](https://seoul-walk-pink.vercel.app/?street=lanterns) · [소원등에서 출발](https://seoul-walk-pink.vercel.app/?street=lanternsback) · [등불 사진관에서 은호 만나기](https://seoul-walk-pink.vercel.app/?street=creekprint)
+
+**지도 → 코스 전체 → 들를 곳**에서 하나씩 고르고 **따라 걷기**를 누르세요. 촬영 후 **앨범에 담기**를 누르면 가장 최근 사진을 한 장씩 골라 인화할 수 있어요. 빠진 장면은 은호가 그림으로 채워 줘요.
+
+| [눈 내리는 청계광장](https://seoul-walk-pink.vercel.app/?street=moonhare) | [비 오는 광통교](https://seoul-walk-pink.vercel.app/?street=silkwings) |
+| --- | --- |
+| ![달토끼와 떡 찧기](creek-moonhare.jpg) | ![날개 색을 고르는 나비등](creek-silkwings.jpg) |
+| [청룡과 여의주](https://seoul-walk-pink.vercel.app/?street=bluedragon) | [앨범으로 만든 인화 파일](creek-triptych.jpg) |
+| ![물 위의 청룡](creek-bluedragon.jpg) | ![사진관에서 뽑은 세 컷](creek-studio.jpg) |
+
+[조이스틱으로 출발](creek-joystick.jpg) → [사진관 앞](creek-stop-3.jpg) → [청계천 도착](creek-arrival.jpg) → [여기서 이어 걷기](creek-continue-here.jpg) → [을지로 방면 출발](creek-next-course.jpg)
+
+정방향은 터치 조이스틱, 역방향은 PC 키보드로 출발해 게임의 달리기와 따라 걷기를 사용했습니다. 두 방향 모두 네 곳에 들러 완주했습니다. 위 야간 촬영은 각 지점으로 바로 들어가 날씨를 바꾸며 따로 찍었습니다.
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| ![청계천로 건물](creek-965-before.jpg) | ![간판과 유리 진열창](creek-965-after.jpg) |
+| ![청계천 도착 전 빈자리](creek-1350-before.jpg) | ![청룡등과 건너편 상가](creek-1350-after.jpg) |
+| ![청룡 수염과 겹친 가로등](creek-obstructed.jpg) | ![가로등과 인물을 조정한 촬영 구도](creek-clear.jpg) |
+
+처음 두 줄은 광화문 출발 코스에서 같은 이동 거리로 맞춘 비교 화면입니다. 비교용 보행만 가속했고 카메라가 향한 방향은 조금씩 다릅니다. 마지막 줄은 같은 청룡등 촬영 지점입니다. 세 등과 상점은 실제 서울 지도 위에 꾸민 게임 속 풍경입니다.
+
 ## 홍대에서 신촌까지
 
 [홍대에서 출발](https://seoul-walk-pink.vercel.app/?street=wausan) · [신촌에서 출발](https://seoul-walk-pink.vercel.app/?street=wausanback)

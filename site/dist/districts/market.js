@@ -4,7 +4,7 @@ import {chooseFrame} from './filmprint.js';
 // One reusable character per stall type. Moving between streamed blocks
 // must never keep the retired kits or their sign textures alive.
 import {person} from '../people.js';
-import {btn,el,collect,diary} from '../journey.js';
+import {btn,el,collect,diary,openCreekCard} from '../journey.js';
 
 const booths=[
   ['붕어빵','미소','틀을 막 열었어요. 꼬리 쪽이 제일 바삭해요. 어떤 걸로 드릴까요?',
@@ -79,7 +79,8 @@ const booths=[
   ['네온 간판','세진','해가 지면 이 골목이 내 작업장이에요. 오늘 마음에 남은 말을 적어 주실래요? 유리관을 구부려 불빛으로 만들어 드릴게요.'],
   ['종이 간판','소율','종이학 날개 안에 소원을 적곤 했어요. 오늘은 가게 앞에 걸 종이 등 안에 한 줄 넣어 볼까요?'],
   ['천 간판','재희','조각보를 잇고 나면 새벽이 와요. 천 위에 수놓고 싶은 글씨를 고르면 골목에서 함께 사진을 찍어요.'],
-  ['붕어빵','소미','수업이 끝날 때쯤이면 여기까지 빵 냄새가 난대요. 오늘은 같이 구워 볼래요? 팥이랑 슈크림을 준비했어요.']
+  ['붕어빵','소미','수업이 끝날 때쯤이면 여기까지 빵 냄새가 난대요. 오늘은 같이 구워 볼래요? 팥이랑 슈크림을 준비했어요.'],
+  ['등불 사진','은호','달토끼와 나비, 청룡을 사진 한 장에 담아 드려요. 앨범에 저장한 사진이 있으면 그 자리에 넣고, 빈 곳은 등불 그림으로 채울게요.']
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -145,6 +146,7 @@ export function streetMarket(ctx,space,pause){
       btn('간판 만들기',()=>letterSign(ctx,m,caption=>pose(stall,caption)),panel,'main');
       if(diary.nightSigns?.[m.key])btn('내 간판과 사진 찍기',()=>pose(stall,m.title+' · '+diary.nightSigns[m.key].line),panel)
     }
+    if(stall.printshop)btn('청계천 세 컷 만들기',()=>openCreekCard(ctx,()=>greet(stall)),panel,'main');
     if(stall.baker)btn('함께 굽기',()=>bake(ctx,caption=>pose(stall,caption)),panel,'main');
     if(stall.film)btn('필름 펼치기',()=>chooseFrame(ctx),panel,'main');
     if(stall.store)btn(stall.store.entrance||'가게 안으로 들어가기',()=>{
@@ -182,7 +184,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -194,7 +196,7 @@ export function streetMarket(ctx,space,pause){
     for(let j=.15;j<.86;j+=.15){
       if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
     }
-    space.stall={title:s.store?.title||s.maker?.title||s.baker?.title,label:s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
+    space.stall={title:s.store?.title||s.maker?.title||s.baker?.title||s.printshop?.title,label:s.printshop?'은호의 등불 사진관':s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
   }
   return t=>{
     if(t>=next){next=t+.12;scan()}

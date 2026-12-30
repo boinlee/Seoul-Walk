@@ -1,3 +1,5 @@
+import {creekWalk} from './districts/creekpath.js';
+import {nextTrails} from './districts/hillpath.js';
 import {wausanWalk} from './districts/wausan.js';
 import {hillWalk} from './districts/hillpath.js';
 import {exhibitTrail} from './districts/transfer.js';
@@ -77,6 +79,7 @@ export function restoreRoute(courses,saved){
     const walk=historicWalk(courses,saved.id);
     if(walk)return walk
   }
+  if(saved.from===2&&/^lanterns(back)?$/.test(saved.id))return creekWalk(courses,saved.id,unpack);
   if(saved.from===7&&/^wausan(back)?$/.test(saved.id))return wausanWalk(courses,saved.id,unpack);
   if(saved.from===7&&/^hillwalk(back)?$/.test(saved.id))return hillWalk(courses,saved.id,unpack);
   if(saved.from===7&&['sinchon','sinchonback'].includes(saved.id))return sinchonWalk(courses,saved.id);
@@ -98,4 +101,17 @@ export function restoreRoute(courses,saved){
   if(stops[0]!==saved.from||new Set(stops).size!==stops.length)return null;
   const rows=stops.slice(1).map((j,i)=>courses.find(row=>ends(row,j)&&ends(row,stops[i])));
   return rows.every(Boolean)?assemble(rows,saved.from):null
+}
+
+// Offer the verified legs touching this exact endpoint, including short
+// local walks. The menu and the in-place transition share this predicate.
+export function onward(data,x,z){
+  const local=nextTrails(x,z).map(([from,id])=>restoreRoute(data.courses,{from,id})).filter(Boolean);
+  const from=data.points.findIndex(([a,b])=>Math.hypot(x-a,z-b)<1.66);
+  if(from<0)return local;
+  if(from===2)local.push(restoreRoute(data.courses,{from,id:'lanternsback'}));
+  if(from===1)local.push(restoreRoute(data.courses,{from,id:'saemunanback'}));
+  if(from===7)local.push(restoreRoute(data.courses,{from,id:'wausan'}));
+  const legs=data.courses.filter(row=>ends(row,from)).map(row=>itinerary(row,from));
+  return local.concat(legs).filter(w=>w&&Math.hypot(x-w.points[0][0],z-w.points[0][1])<1.66)
 }
