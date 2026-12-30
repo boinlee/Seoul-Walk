@@ -676,3 +676,34 @@
   #overlay.companions #content p{margin:6px 0;font-size:14px}
   #overlay.companions .toyShelf{margin:7px 0}
 }
+
+/* The model in the game canvas stays visible through the touch stage. */
+#overlay.globeStudio{background:none;padding:0;color:#fff6dc}
+#overlay.globeStudio #modal{background:none;border:0;box-shadow:none;width:100%;height:100%;border-radius:0;overflow:hidden}
+#overlay.globeStudio #exit{color:#fff7da;background:#2c193a99;right:max(13px,env(safe-area-inset-right));top:max(13px,env(safe-area-inset-top))}
+#overlay.globeStudio #content{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:max(env(safe-area-inset-top),19px) 14px max(14px,env(safe-area-inset-bottom));text-align:center}
+#overlay.globeStudio #content h2{font-size:clamp(21px,3.6vh,32px);padding-inline:42px}
+#overlay.globeStudio #content small{font-size:13px;line-height:1.58;color:#ffda99}
+.globeStage{cursor:grab;min-height:0;touch-action:none;outline-offset:-3px}
+.globeStage:active{cursor:grabbing}
+#overlay.globeStudio .globeTools{border:1px solid #ffebc579;border-radius:23px;background:#251a37dc;box-shadow:0 9px 42px #34112856;padding:15px 17px 17px;margin:0 auto;width:min(446px,100%);overflow:auto;max-height:44vh;overscroll-behavior:contain}
+#overlay.globeStudio .globeTools p{margin:0;line-height:1.55;font-size:16px;font-weight:700}
+#overlay.globeStudio .globeTools .option{background:#ffffff15;border:1px solid #f4dce35c;color:#fff5dc;gap:0;font-size:14px;padding:9px 7px;min-height:44px;line-height:1.35}
+#overlay.globeStudio .globeTools .option[aria-pressed=true]{background:#8f4255;border-color:#ffcb79;color:#fff1c3}
+#overlay.globeStudio .globeTools .option.main{background:#ffd696;color:#432544}
+#overlay.globeStudio .globeTools .row{flex-wrap:wrap;gap:0 7px}
+#overlay.globeStudio .globeTools .row .option{flex:1 1 28%;min-width:72px;margin-top:10px;word-break:keep-all}
+.globeList{display:grid;grid-template-columns:auto 1fr;gap:7px 11px;font-size:14px;text-align:left}
+.globeList strong{color:#ffda99;text-align:right}
+@media(min-aspect-ratio:11/10){
+  #overlay.globeStudio #content{grid-template-columns:minmax(0,1fr) minmax(285px,38%);grid-template-rows:1fr auto 3fr;padding:12px max(19px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));column-gap:10px}
+  #overlay.globeStudio #content h2{grid-column:2;align-self:end;padding:0 20px}
+  #overlay.globeStudio #content>small{grid-column:2}
+  #overlay.globeStudio .globeStage{grid-row:1/4;grid-column:1}
+  #overlay.globeStudio .globeTools{grid-column:2;align-self:center;max-height:calc(100vh - 119px);margin:10px auto}
+}
+@media(max-height:480px) and (orientation:landscape){
+  #overlay.globeStudio #content{grid-template-columns:1fr minmax(284px,43%);grid-template-rows:auto auto minmax(0,1fr);padding-top:18px}
+  #overlay.globeStudio #content h2{font-size:20px}
+  #overlay.globeStudio .globeTools{max-height:100%;padding:12px}
+}

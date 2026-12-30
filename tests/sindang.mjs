@@ -28,7 +28,7 @@ assert.deepEqual(r.points.slice(1),trunk.points.slice(99,135));
 assert.deepEqual(s.points,[...r.points].reverse());
 assert.deepEqual(r.points[0],walk('clothwalk').points.at(-1));
 assert.deepEqual(r.points.at(-1),walk('platform').points[0]);
-assert.deepEqual(onward(data,...r.points.at(-1)).map(v=>v.id),['ribbonwalkback','platform']);
+assert.deepEqual(onward(data,...r.points.at(-1)).map(v=>v.id),['ribbonwalkback','platform','globewalk']);
 assert.equal(restoreRoute(courses,{id:r.id,from:8}),null);
 assert.equal(restoreRoute([],{id:r.id,from:5}),null);
 assert(Math.abs(r.length-833.279)<.001);

@@ -146,6 +146,15 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
 
+## 왕십리 눈꽃열차
+
+- `globewalk`와 `globewalkback`은 기존 `platform`의 신당 입구에서 왕십리 시계탑까지 1,607.03 m를 양방향으로 따라간다. 신당에서는 `ribbonwalkback`, 시계탑에서는 `wangwalk`로 이어진다. 실제 서울 지도에서 을지로 권역을 선택하면 두 방향이 보인다.
+- `glasswalk.js`는 여섯 점포를 저장된 건물 번호와 외벽 시작점, 칸 번호로 찾는다. `glassfront.js`는 직선 외벽 다섯 곳의 32칸에 서로 다른 야경과 진열품을 배치한다. 그중 두 칸과 기존 상가 네 칸에 공방을 설치한다. 달고추 분식과 시계탑 사이 정차 지점의 최대 간격은 약 220 m다. 건물 배치와 보행선은 기존 지도에서 가져왔고 공방, 인물과 벽화는 창작했다.
+- `realLast.glassTour`는 자동 정차 선택이다. `glassTrain`은 수첩에 저장하는 여섯 장식으로 순서대로 나무, 하늘, 열차, 역, 친구, 내리는 빛이다. 선택 전은 null이며 0과 1로 두 가지 장식을 구분한다. 미리보기는 저장하지 않는다. 저장 실패 시 기존 장식과 도장을 유지한다.
+- `glassstudio.js`는 기존 Three.js 렌더러로 별도 장면을 그린다. 완성한 뒤 현재 각도의 스노볼과 지명을 1080 × 1222 JPEG로 여행 앨범에 담는다. 같은 장소에서 다시 선택해도 기존 사진은 유지된다.
+- `node tests/glass.mjs`는 16,142개 보행 위치, 3,066개 출입·시야 위치, 양쪽 연결과 장식 64가지의 저장을 검사한다. `tests/glass.cjs`는 게임 내 따라 걷기와 중간 재접속, 앨범, 수첩을 확인한다. 반대쪽은 `REVERSE=1 ALT=1`, 직접 진입은 `DIRECT=1`, 자동 정차 해제 복구는 `MANUAL=1`로 실행한다.
+- `tests/glass-roam.cjs`와 `EAST=1 node tests/glass-roam.cjs`는 첫 세 공방과 뒤 세 공방을 각각 터치 조이스틱으로 돈다. 지도에서 저장 위치를 읽어 방향을 조정한다. `tests/glass-pc.cjs`는 키보드 이동, 화면 전환, 취소와 재선택을 확인한다. 브라우저 검사는 Playwright Chromium을 사용하며 `BASE_URL` 기본값은 `http://127.0.0.1:8945/`이다. 실기기 프레임 측정은 별도로 필요하다.
+
 ## 신촌 인형 산책과 세 구간 이어 걷기
 
 - 홍대부터 이대까지 기존 7 → 1 본선의 좌표를 그대로 사용한다. `westtoy` 952 m, `charmwalk` 803 m, `easttoy` 757 m를 각자 양방향으로 열 수 있다. 반대 방향은 주소 끝에 `back`을 붙인다. 중간에 합류해도 걸은 구간만 완주로 기록한다. `charmwalk`에서 지도 경유지를 직접 고르거나 해제하면 재접속 후에도 그 선택이 유지된다.

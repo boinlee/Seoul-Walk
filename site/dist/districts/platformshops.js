@@ -1,4 +1,5 @@
 import {seaByName} from './seabays.js';
+import {glassBay} from './glassfront.js';
 import {walls} from './platforms.js';
 import {face,iron,brass,cream,strand} from './streets.js';
 import {shop} from './streetlife.js';
@@ -14,6 +15,7 @@ export function platformShop(k,f,s,angle,owns,occupied,seaFront){
     const t=(j+.5)/stores.length,x=s.x+s.dx*t,z=s.z+s.dz*t;
     if(!owns(x,z))continue;
     const p=face(k,x,z,angle),n=stock.seed;
+    if(!zone&&glassBay(k,f,s,j,angle,p,w,x,z,stock)){occupied.push([x,z]);continue}
     const host=zone===1?seaByName.get(stock.name):null;
     shop(k,x,z,angle,w,stock.n??n%12,zone?8:5,!!host||f.h>5.63&&n%4!==2,stock);
     if(host)seaFront(k,p,w,host);

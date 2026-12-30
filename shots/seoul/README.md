@@ -52,6 +52,45 @@
 | 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
 | 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
 
+## 왕십리 눈꽃열차
+
+[신당에서 출발](https://seoul-walk-pink.vercel.app/?street=globewalk) · [왕십리 시계탑에서 출발](https://seoul-walk-pink.vercel.app/?street=globewalkback)
+
+은은하게 빛나는 스노볼 간판을 따라가 보세요. **따라 걷기**를 누르면 여섯 공방을 차례로 안내해요. 길에서 직접 걸을 때도 가게 가까이 가면 **구경하기**가 떠요. 창가에 놓인 장식을 바꿔 보면서 내 열차가 달릴 풍경을 꾸며 보세요.
+
+| 벚꽃 아래 첫눈 | 은행나무 위로 뜬 달 |
+| --- | --- |
+| ![눈사람과 기와지붕 역](globe-sunset.jpg) | ![토끼와 벽돌 시계탑](globe-moon.jpg) |
+
+1. [차표 꽃집](https://seoul-walk-pink.vercel.app/?street=ticketflower)에서 벚꽃나무나 은행나무를 심어요.
+2. [신당 사진관](https://seoul-walk-pink.vercel.app/?street=duskstudio)에서 살구빛 노을과 보랏빛 달밤을 비교해요.
+3. [도선 인쇄](https://seoul-walk-pink.vercel.app/?street=railpress)에서 다홍색과 청록색 중 열차에 입힐 색을 골라요.
+4. [철길 소리사](https://seoul-walk-pink.vercel.app/?street=railsound)에서 기와지붕 역이나 벽돌 시계탑을 세워요.
+5. [기적소리 옷장](https://seoul-walk-pink.vercel.app/?street=whistlecoat)에서 목도리를 두른 눈사람과 토끼를 만나요.
+6. [도선 필름](https://seoul-walk-pink.vercel.app/?street=filmflakes)에서 첫눈이나 금빛 별가루를 뿌려요.
+
+**이 장식으로 정하기**를 누르면 수첩에 기록돼요. 같은 가게를 다시 방문하면 장식을 바꿀 수 있어요. 여섯 개를 모으면 도장이 찍히고 **앨범에 담기**가 열려요. 메뉴의 **내 스노볼**에서 좌우로 돌리거나, 톡 눌러 흔들거나, 기차를 멈춰 사진을 남겨 보세요. 키보드로는 스노볼에 초점을 맞춘 뒤 좌우 방향키와 스페이스 바를 써요.
+
+| 도선 인쇄의 청록 열차 | 기적소리 옷장의 토끼 |
+| --- | --- |
+| ![비 내리는 인쇄소](globe-press.jpg) | ![토끼 장식과 함께](globe-coat.jpg) |
+
+### 신당에서 왕십리까지 같은 자리에서 보기
+
+기존 실제 서울 지도 코스에 게임 속 공방과 벽화를 더했어요. 지도는 © OpenStreetMap contributors, ODbL입니다. 가게와 인물은 이 산책을 위해 만들었어요. 브라우저에서 동일한 경로의 이동 계산을 가속해 같은 위치와 방향으로 촬영했어요.
+
+| 장소 | 이전 | 이번 |
+| --- | --- | --- |
+| 차표 꽃집 | ![꽃집 전](globe-sun3333-before.jpg) | ![꽃집 후](globe-sun3333.jpg) |
+| 신당 사진관 | ![사진관 전](globe-sun3477-before.jpg) | ![사진관 후](globe-sun3477.jpg) |
+| 벚꽃 언덕과 케이블카 | ![언덕 전](globe-sun3573-before.jpg) | ![언덕 후](globe-sun3573.jpg) |
+| 도선 인쇄 | ![인쇄소 전](globe-sun3671-before.jpg) | ![인쇄소 후](globe-sun3671.jpg) |
+| 철교와 유람선 | ![철교 전](globe-night3739-before.jpg) | ![철교 후](globe-night3739.jpg) |
+| 철길 소리사 | ![소리사 전](globe-sun4074-before.jpg) | ![소리사 후](globe-sun4074.jpg) |
+| 기적소리 옷장 | ![옷장 전](globe-night4185-before.jpg) | ![옷장 후](globe-night4185.jpg) |
+| 옛역과 불꽃 | ![옛역 전](globe-night4305-before.jpg) | ![옛역 후](globe-night4305.jpg) |
+| 도선 필름 | ![필름 전](globe-sun4373-before.jpg) | ![필름 후](globe-sun4373.jpg) |
+
 ## 신촌 인형 산책
 
 [홍대 출발](https://seoul-walk-pink.vercel.app/?street=westtoy) · [동교동 출발](https://seoul-walk-pink.vercel.app/?street=charmwalk) · [명물길 출발](https://seoul-walk-pink.vercel.app/?street=charmwalkback) · [이대 출발](https://seoul-walk-pink.vercel.app/?street=easttoyback)

@@ -96,7 +96,7 @@ export function shop(k,x,z,angle,w,n,theme,full=true,stock){
   p.shade(0,w,reach);
   const signWidth=Math.min(w-.242,4.81);
   p.box(0,2.942,.142,w-.092,.915,.232,ink);
-  if(!local?.ribbon)p.sign(name,0,2.945,.274,signWidth,.801,bg,fg,neon);
+  if(!local?.ribbon&&!local?.customSign)p.sign(name,0,2.945,.274,signWidth,.801,bg,fg,neon);
   if(trad){
     // Scalloped ends to the tile courses, with a lifted edge at each corner.
     const count=Math.floor(w/.187);
@@ -126,7 +126,7 @@ export function shop(k,x,z,angle,w,n,theme,full=true,stock){
       if(j%2)k.bud(...p.point(u,y+.03,.407),.082,.061,.071,n%2?0xfdb194:0xeaccff,true)
     }
   }
-  if(local?.ribbon)return;
+  if(local?.ribbon||local?.customSign)return;
   if(full&&neon)blade(p,(local?.blade||name.split(' ').at(-1).slice(-3)).split('').join('\n'),w*.411,3.92,.749,2.22,'#362640',n%2?'#ff7398':'#66eae4');
   if(full&&n%4===2){
     const u=w*.317;

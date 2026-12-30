@@ -1,3 +1,4 @@
+import {glassWalk,onGlassWalk} from './districts/glasswalk.js';
 import {charmWalk,charmGates} from './districts/companionwalk.js';
 import {southLinks,southLink} from './districts/wonhyo.js';
 import {ribbonWalk,sindangGate} from './districts/sindang.js';
@@ -107,6 +108,7 @@ export function restoreRoute(courses,saved){
     if(walk)return walk
   }
   if(saved.from===2&&/^lanterns(back)?$/.test(saved.id)||saved.from===1&&/^wordwalk(back)?$/.test(saved.id))return creekWalk(courses,saved.id,unpack);
+  if(saved.from===5&&onGlassWalk(saved.id))return glassWalk(courses,saved.id==='globewalkback',unpack);
   if(saved.from===7&&/^(westtoy|charmwalk|easttoy)(back)?$/.test(saved.id))return charmWalk(courses,saved.id,unpack);
   if(saved.from===7&&/^wausan(back)?$/.test(saved.id))return wausanWalk(courses,saved.id,unpack);
   if(/^(wildwalk|wildnorth|wildsouth|pildong)(back)?$/.test(saved.id))return wildWalk(courses,saved.id,saved.from,unpack);
@@ -160,8 +162,8 @@ export function onward(data,x,z){
   if(dock===northDocks.at(-1))link(9,'dockstreet','dockbridge');
   if(near(loomEnd))link(5,'clothwalk');
   if(near(ddpEnd))link(5,'clothwalkback','bangsanback','ribbonwalk');
-  if(near(sindangGate))link(5,'ribbonwalkback','platform');
-  if(near(clockEnd))link(5,'wangwalk');
+  if(near(sindangGate))link(5,'ribbonwalkback','platform','globewalk');
+  if(near(clockEnd))link(5,'wangwalk','globewalkback');
   if(near(exitEnd))link(5,'wangwalkback');
   if(near(bankTrail[0]))link(8,'jungnang');
   // The Seongsu share link opens at the pavement turn, 2.60 m from

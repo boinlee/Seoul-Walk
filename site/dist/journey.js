@@ -1,3 +1,4 @@
+import {glassParts,assembled,glassTitle} from './districts/glasswalk.js';
 import {storyPicks,inkCount,bookTitle} from './districts/pildong.js';
 import {passes as tramPasses,currentPass,filePass,prints as tramPrints,ticketArt} from './districts/tramprint.js';
 import {threadCount,threadWalk} from './districts/threadwalk.js';
@@ -150,7 +151,7 @@ function inkLines(ctx,text,width,count){
   for(const c of text){if(c==='\n'||ctx.measureText(line+c).width>width){lines.push(line);line=''}if(c!=='\n')line+=c}
   lines.push(line);return lines.slice(0,count)
 }
-export function makeDiary({modal,toast,close,go,showMap,capture}){
+export function makeDiary({modal,showGlobe,toast,close,go,showMap,capture}){
   const options=diary.climate;
   function view(item,fromCamera=false){
     const b=modal(item.place,'save',item.label),img=image(item.src,item.place);img.id='shot';b.append(img);
@@ -230,6 +231,8 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    const train=assembled(glassParts(diary));
+    if(train)btn(glassTitle+'  ·  '+train+'/6',()=>showGlobe(()=>journal(people)),b);
     const filled=inkCount(storyPicks(diary));
     if(filled)btn(bookTitle+'  ·  '+filled+'/6',async e=>{
       const button=e.currentTarget;

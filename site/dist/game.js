@@ -1,3 +1,5 @@
+import {assembled,glassParts} from './districts/glasswalk.js';
+import {glassStudio} from './districts/glassstudio.js';
 import {clasp,charmCase,charmShops,wornCharm} from './districts/companionwalk.js';
 import {openCase} from './districts/charmcase.js';
 import {plush,releasePlush} from './districts/plush.js';
@@ -535,6 +537,7 @@ function move(dt){
 }
 function frame(stamp){
   const raw=(stamp-clock)/1000,dt=clamp(raw,0,.08);clock=stamp;elapsed+=dt;
+  if(data.diorama){network?.update(dt);data.diorama.frame(dt);return}
   if(raw>.04&&raw<.24&&data.quality==='auto'&&elapsed>3){
     if(++steady>55&&scaleFactor>.65){scaleFactor*=.84;resize();steady=0}
   }else steady=Math.max(0,steady-.25);
@@ -688,11 +691,17 @@ function controls(){
   window.addEventListener('blur',resetControls);
   window.addEventListener('resize',resize)
 }
+function endDiorama(){
+  if(!data.diorama)return;
+  data.diorama.dispose();data.diorama=null;invalidate()
+}
 function close(){
+  endDiorama();
   resetControls();data.tab=null;$('overlay').hidden=true;$('overlay').className='';$('markers').hidden=$('hud').hidden=data.photo;
   $('content').replaceChildren()
 }
 function modal(title,tab,sub=''){
+  endDiorama();
   $('toast').hidden=true;
   resetControls();data.tab=tab;$('overlay').hidden=false;$('overlay').className=tab;$('markers').hidden=$('hud').hidden=true;
   const t=el('h2',title);t.id='modalTitle';let body=$('content');body.replaceChildren(t);
@@ -722,11 +731,15 @@ function talk(p){
   },reply,i?'':'main'))
 }
 
+function showGlobe(back){
+  glassStudio({modal,close,renderer,state:data},null,null,null,back)
+}
 function menu(){
   const b=modal('Seoul Wander','help','내가 기억하고 싶은 서울');
   const row=el('div','','row');b.append(row);
   btn('산책 수첩',()=>book.journal(people),row,'main');btn('여행 앨범',book.album,row);
   const canPose=(!room||room==='real')&&!cycling&&!exp.ride&&!extra?.windowRide&&!extra?.lens&&!xr?.active;
+  if(assembled(glassParts(diary)))btn('내 스노볼',()=>showGlobe(),b);
   if(charmCase(diary).length)btn('내 인형 상자',()=>openCase({renderer,modal,close,toast,portrait:canPose?friendPhoto:null},wearCharm),b);
   if(ribbonCase(diary).length)btn('내 리본 상자',openRibbons,b);
   if(pairs(diary).length)btn('내 신발장',shoeRack,b);
@@ -818,7 +831,7 @@ async function start(){
   town=city(scene,w,invalidate,e=>{console.error(e);toast('동네를 불러올 수 없어요. 지도로 다시 시도해 주세요.')});
   weather=climate(scene,w,town,hemi,keyLight,fill,time);
   plan=guide({modal,close,go,loc:locationId,approach,openReal:streetMap,weatherChange:invalidate});
-  book=makeDiary({modal,toast,close,go,showMap:openAtlas,capture});
+  book=makeDiary({modal,showGlobe,toast,close,go,showMap:openAtlas,capture});
   exp=experiences({scene,modal,toast,close,travel,enter,rebuild,setLook,photo,subway:()=>plan.atlas(true),write:book.write,room:()=>room,
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);

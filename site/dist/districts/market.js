@@ -1,3 +1,4 @@
+import {glassStudio} from './glassstudio.js';
 import {openCounter} from './charmcase.js';
 import {openChapter} from './boriclub.js';
 import {seaRecord} from './seabays.js';
@@ -136,7 +137,7 @@ export function streetMarket(ctx,space,pause){
           const radius=m.portraitRadius??(m.key==='hillbook'?6.825:m.book===3?7.19:8.348);
           const short=stall.chapter&&radius<6;
           // Keep the two window toys on either side of the walkers' heads.
-          const [hx,hz]=stall.companion?m.at(-.842,2.07):short?m.at(-1.01,1.62):m.at(-1.3,2.52);
+          const [hx,hz]=stall.companion||stall.glass?m.at(-.842,2.07):short?m.at(-1.01,1.62):m.at(-1.3,2.52);
           const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle));
           hero.position.set(hx,0,hz);hero.visible=!ctx.state.hide;hero.userData.portraitPose(1,-1);
           const seller=active.get(stall);
@@ -193,6 +194,7 @@ export function streetMarket(ctx,space,pause){
   }
   function greet(stall){
     pause();
+    if(stall.glass)return glassStudio(ctx,space,stall,pose);
     if(stall.companion)return openCounter(ctx,space,stall,pose);
     if(stall.chapter)return openChapter(ctx,space,stall,pose);
     if(stall.fair)return openFair(ctx,space,stall,pose);
