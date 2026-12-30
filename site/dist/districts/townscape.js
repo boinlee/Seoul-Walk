@@ -9,6 +9,7 @@ import {stageFloor} from './yeouido.js';
 // before drawing the bridges, so water animation and walking share one shore.
 import * as T from 'three';
 import {islandPaint} from './songpa.js';
+import {stationPaint} from './songpastreet.js';
 import {paperHouse,eaves,roofMap} from './hanok.js';
 import {designPlaza} from './designplaza.js';
 import {forestFloor,isHill} from './forest.js';
@@ -99,7 +100,7 @@ function ground(features,x,z,cache,transit,rain){
       g.lineCap='round'
     }
   }
-  paint(0);islandPaint(g,x,z,cell);stageFloor(g,x,z,cell);
+  paint(0);stationPaint(g,x,z,cell,pattern);islandPaint(g,x,z,cell);stageFloor(g,x,z,cell);
   if(plaza)for(const f of roads)if(f===plaza||f.id===12334){
     path(f);stroke(f.width,'#bc4444');stroke(.167,'#ffcf93',[.66,.58])
   }

@@ -1,3 +1,6 @@
+import {shelfWalk} from './ginkgoshelf.js';
+import {shelfSpace} from './ginkgo.js';
+import {stationLamps} from './songpastreet.js';
 import {clothLights} from './clothfront.js';
 import {crossingMarket,transom} from './kitefront.js';
 import {plazaLights} from './plazalights.js';
@@ -178,6 +181,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   pageDisplays(k,owns);clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
+  if(X<17444&&X+width>17403&&Z<8155&&Z+width>8115)shelfWalk(k,owns);
+  if(X<17620&&X+width>17558&&Z<8502&&Z+width>8376)stationLamps(k,owns);
   if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
   lakeGardens(k,features,owns,X,Z,width);
   summit(k,owns);
@@ -332,7 +337,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
-  const atDoor=(x,z)=>marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

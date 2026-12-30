@@ -1,3 +1,4 @@
+import {ginkgo} from './districts/ginkgo.js';
 import {bookScene,sewingScene} from './districts/pagewalk.js';
 import {eveningStarts} from './districts/sunsetmarket.js';
 import {wildStarts,animalStarts} from './districts/wildpath.js';
@@ -14,7 +15,7 @@ import {plazaStarts,resumePlaza} from './districts/wangwalk.js';
 import {exhibitStarts} from './districts/transfer.js';
 import {marketWalkStarts} from './districts/bangsan.js';
 import {studioStarts} from './districts/songpa.js';
-import {riverStarts,bowStarts,longStarts} from './districts/jamsilway.js';
+import {riverStarts,bowStarts,longStarts,sectionStarts} from './districts/jamsilway.js';
 import {lakeStarts} from './districts/ilgam.js';
 import {craftStarts} from './districts/yeonmu.js';
 import {filmStand} from './districts/wangsimni.js';
@@ -73,7 +74,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['guui','구의역 4번 출구',16357.3,5912.6,-1.225,-.064],
   ['greenline','아차산로 고가길',14118.33,5181.88,-1.925,-.109]
 ],9:[
-  ...bowStarts,longStarts[1],...riverStarts,...studioStarts,
+  ...bowStarts,longStarts[1],...sectionStarts,ginkgo.start,...riverStarts,...studioStarts,
   ...[3,1,4].map(i=>callsAlongRiver[i].start),
   ['jamsilbridge','잠실대교 야경길',16854,7191.5,-2.50,-.107],
   ['songpa','송파대로 산책로',17528.4,8326.1,-2.58,-.077],
@@ -407,10 +408,6 @@ export function realAtlas(ctx){
       detail.replaceChildren();
       if(!draft)actions.insertBefore(along,list);
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
-      if(!draft&&byways[i]){
-        detail.append(el('h3',i===0?'북촌에서 안국까지 도자기 산책':i===1?'서대문과 돈의문 산책 코스':i===2?'청계천 등불길과 물 위의 세 친구':i===3?'용산 골목에서 자유 산책':i===4?'익선동 다실과 종로 골목':i===5?'을지로·방산시장·동대문과 신당·행당동 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌·북아현 산책 코스':i===8?'성수·건대·일감호·자양과 서울숲·중랑천 산책':'잠실대교와 석촌호수 산책 코스'));
-        for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
-      }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');
       destination.setAttribute('aria-label',names[i]+'에서 걸어갈 목적지');
       const first=el('option',draft?'코스 목록으로':'목적지 선택');first.value='';destination.append(first);
@@ -438,6 +435,34 @@ export function realAtlas(ctx){
         button.onmouseenter=button.onfocus=()=>{if(view==='city'||view==='area')paint(itinerary(entry,i))};
         button.onmouseleave=button.onblur=()=>{if(view==='city'||view==='area')paint()}
       }
+      // Keep the inter-district destination visible even when a district has
+      // dozens of individual shops. Resolve distances from the same route
+      // used on departure instead of maintaining a second list of lengths.
+      const stops=[],walks=[],sections=[];
+      for(const place of byways[i]||[]){
+        const key=place[0];
+        const guided=place.length===2||yeonStarts.includes(place)||forestStarts.includes(place);
+        const trip=guided&&restoreRoute(data.courses,{from:i,id:key});
+        if(!trip)stops.push([place]);
+        else if(sectionStarts.includes(place))sections.push([place,trip]);
+        else walks.push([place,trip])
+      }
+      function group(title,rows){
+        if(!rows.length)return;
+        detail.append(el('h3',title,'streetHeading'));
+        for(const [[key,label],trip] of rows){
+          const button=btn(label,e=>byway(key,e.currentTarget),detail,'mini streetChoice');
+          if(!trip)continue;
+          const stamp=trip.grove&&trip.grove.labels[0]+' → '+trip.title+' · '+trip.grove.area+' 산책 도장';
+          const earned=stamp&&diary.collection.includes(stamp);
+          const caption=metres(trip.length)+(earned?'  ✓ 완주':'');
+          button.setAttribute('aria-label',label);button.setAttribute('aria-description',caption);
+          button.replaceChildren(el('span',label),el('small',caption));button.classList.toggle('walked',!!earned)
+        }
+      }
+      group('잠실 구간별 산책',sections);
+      group(i===9?'한강을 건너는 긴 산책':names[i]+' 산책 코스',walks);
+      group('가게와 명소에서 시작',stops)
     }
     const saved=diary.realLast;
     if(active){

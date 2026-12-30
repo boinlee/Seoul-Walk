@@ -11,7 +11,7 @@ import {wausanWalk} from './districts/wausan.js';
 import {hillWalk} from './districts/hillpath.js';
 import {exhibitTrail} from './districts/transfer.js';
 import {marketWalk} from './districts/bangsan.js';
-import {jamsilWalk} from './districts/jamsilway.js';
+import {jamsilWalk,jamsilCrossing,southApproach,sectionStarts} from './districts/jamsilway.js';
 import {lakeWalk} from './districts/ilgam.js';
 import {craftWalk} from './districts/yeonmu.js';
 import {bankWalk} from './districts/jungnang.js';
@@ -85,7 +85,7 @@ export function restoreRoute(courses,saved){
   if(saved.from===5&&/^wangwalk(back)?$/.test(saved.id))return plazaWalk(courses,saved.id==='wangwalkback',unpack);
   if(/^(platform|aquarium)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
   if(saved.from===5&&['bangsan','bangsanback'].includes(saved.id))return marketWalk(saved.id==='bangsanback');
-  if(/^(hanwalk|eastramble)(back)?$/.test(saved.id))return jamsilWalk(courses,saved.id,saved.from);
+  if(/^(hanwalk|eastramble)(back)?$/.test(saved.id)||sectionStarts.some(([id])=>saved.id===id))return jamsilWalk(courses,saved.id,saved.from);
   if(saved.from===1){
     const walk=historicWalk(courses,saved.id);
     if(walk)return walk
@@ -142,9 +142,11 @@ export function onward(data,x,z){
   // Each leg keeps its own district for restoration, even at a shared
   // endpoint. In particular Jayang-ro joins a Seongsu and a Jamsil walk.
   if(near(lakeTrail[0]))link(8,'ilgam','yeonmuback');
-  if(near(lakeTrail.at(-1))){link(9,'hanwalk');link(8,'ilgamback')}
+  if(near(lakeTrail.at(-1))){link(9,'hanwalk','otterwalkback');link(8,'ilgamback')}
+  if(near(jamsilCrossing))link(9,'songpawalk','postcardwalkback');
+  if(near(southApproach))link(9,'otterwalk','songpawalkback');
   if(from===8)link(8,'railwalkback','airmailback','yeonmu','eastramble');
-  if(from===9)link(9,'hanwalkback','eastrambleback');
+  if(from===9)link(9,'hanwalkback','eastrambleback','postcardwalk');
   if(from===2)link(2,'lanternsback');
   if(from===1)link(1,'saemunanback');
   if(from===7)link(7,'wausan');

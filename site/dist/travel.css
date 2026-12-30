@@ -71,6 +71,21 @@
 #content .courseList{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
 #content .courseList h3,#content .courseList .main{grid-column:1/-1;margin:2px 0}
 #content .courseList h3{font-size:14px;margin-top:6px}
+#content .courseList .streetHeading{color:#6a3941;margin:10px 0 3px}
+#content .courseList .streetChoice{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;margin:0;word-break:keep-all;line-height:1.35}
+#content .streetChoice small{color:#75513e;font-size:12px;margin:0}
+#content .streetChoice.walked{background:#d8ece0}
+#content .streetChoice.walked small{color:#17645a}
+@media(min-width:570px) and (max-height:540px),(min-width:920px){
+  .realMap #content .atlasView{position:sticky;top:6px;align-self:start}
+}
+@media(min-width:920px) and (min-height:541px){
+  .realMap #modal{width:min(944px,96vw)}
+  .realMap #content{display:grid;grid-template-columns:1.1fr 1fr;gap:3px 22px}
+  .realMap #content>h2,.realMap #content>small,.realMap .mapActions,.realMap #content>.note{grid-column:1/-1}
+  .realMap #content .atlasView{grid-column:1;min-width:0}
+  .realMap #content .atlasStarts{grid-column:2;min-width:0}
+}
 #content .course{font-size:13px;min-height:41px;margin:0;padding:8px 3px}
 #content .course:hover{background:#eac8a9}
 #content .note{line-height:1.65}

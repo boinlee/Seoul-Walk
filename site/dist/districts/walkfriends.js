@@ -198,6 +198,7 @@ export function walkFriends(ctx,space,pause){
       const angle=(face?atan2(-dx,-dz):pose.yaw)-actor.rotation.y;
       if(!space.lens||chat!==f)actor.rotation.y+=atan2(sin(angle),cos(angle))*(1-Math.exp(-dt*9));
       parasol.visible=rain;
+      if(rain)parasol.userData.pass(dx,dz,space.lens?3:dist,actor.rotation.y);
       actor.userData.detail(ctx.state.photo?0:dist);
       actor.userData.animate(t,face?0:pose.strength);
       if(chat===f&&space.lens)actor.userData.portraitPose(0,1);

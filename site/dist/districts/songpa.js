@@ -1,3 +1,4 @@
+import {sunsetWindow} from './songpastreet.js';
 import {songpaRows} from './songpa-data.js';
 // A paper, film and print market between the bridge and the lake. The three
 // permanent merchants stand at doors within reach of the mapped footway.
@@ -54,6 +55,7 @@ export function songpaShop(k,f){
   const {n,title}=windowsByLocation.get(Math.round(x*10)+','+Math.round(z*10));
   const stock=eastShop(x,z,n);
   stock.name=title;
+  if(metres===5683&&n===8)sunsetWindow(k,f.booth);
   if(host){
     const [a,b]=vendorPoint(f);
     k.stalls.push({x:a,z:b,y:0,kind:7+zone,title:stock.name,store:host});

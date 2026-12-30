@@ -1,3 +1,5 @@
+import {ginkgo,poems,poemIndex,shelfCue} from './districts/ginkgo.js';
+import {choosePoem} from './districts/ginkgoreader.js';
 import {openPrint,design} from './districts/folio.js';
 import {paperScenes,pairStamp} from './districts/pagewalk.js';
 import {walkFriends} from './districts/walkfriends.js';
@@ -48,7 +50,7 @@ import {itinerary,onward} from './courseplan.js';
 export const names=['북촌','광화문','청계천','남산','익선동','을지로','한강','홍대','성수','잠실'];
 const compositions=['북촌 돌담과 처마','궁 앞의 저녁','물길의 반짝임','남산 숲의 빛','익선동 작은 가게','인쇄 골목의 불빛','강변 산책로','홍대의 색','연무장길의 창','석촌호수 물결'];
 const {hypot,atan2,sin,cos}=Math;
-export const metres=n=>n<1000?Math.ceil(n)+' m':(n/1000).toFixed(2)+' km';
+export const metres=n=>n<1000?Math.ceil(Math.round(n*1000)/1000)+' m':(n/1000).toFixed(2)+' km';
 // Find a photo composition a short walk away along a connected lane.
 function photoPoint(courses,from){
   const route=itinerary(courses.find(([a,b])=>a===from||b===from),from);
@@ -478,6 +480,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
     if(scene?.wild)space.viewpoint={label:scene.button,open:()=>{pause();observe(ctx,space,scene,remember)}};
     if(scene===carousel||scene===cinema)space.viewpoint={label:scene.button,open:()=>{pause();festivalPhoto(ctx,space,scene,remember)}};
+    if(scene===ginkgo)space.viewpoint={label:scene.button,open:()=>{pause();choosePoem(ctx,space,remember)}};
     if(scene===kiteHouse)space.viewpoint={label:scene.button,open:()=>{pause();chooseKite(ctx,space,remember)}};
     if(scene===airfield)space.viewpoint={label:scene.button,open:()=>{pause();pilotPhoto(ctx,space,remember)}};
     if(scene===exhibition)space.viewpoint={label:scene.button,open:()=>{pause();ceramicPhoto(ctx,space,remember)}};
@@ -529,7 +532,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
     const crossing=!cue.offCourse&&(crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining));
-    const message=toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
+    const bend=!cue.offCourse&&shelfCue(route,step,remaining,stop);
+    const message=bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
     follow.textContent=auto?'Ⅱ 멈춤':route.bike?'▶ 따라 타기':!route.local&&distance(cue.onLine)>1.5?'▶ 코스 복귀':'▶ 따라 걷기';
@@ -630,6 +634,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if((view.otters||view.flotilla)&&riverScenes.every(v=>visited.includes(v.name)))collect('잠실대교 · 한강 물빛 사진 도장');
       if(garlands.includes(view)&&garlands.every(v=>visited.includes(v.name)))collect('을지로에서 동대문까지 · 세 골목 사진 도장');
       if(hillScenes.includes(view)&&hillScenes.every(e=>visited.includes(e.name)))collect(hillStamp);
+      if(view===ginkgo)return view.name+' · '+poems[poemIndex(diary.ginkgo)][0];
       if(view.paper){
         if(paperScenes.every(e=>visited.includes(e.name)))collect(pairStamp);
         return view.name+' · '+design(view).text

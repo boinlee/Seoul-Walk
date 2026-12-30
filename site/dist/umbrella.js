@@ -114,6 +114,19 @@ export function neighborUmbrella(tint){
   k.cyl(0,.595,0,.026,.157,0xb56631);
   k.rod([0,.522,0],[.07,.491,0],.022,0xb56631);
   k.rod([.07,.491,0],[.106,.56,0],.021,0xb56631);
-  k.finish();group.position.set(.209,0,.358);group.rotation.z=-.13;
+  k.finish();
+  // The grip stays in the waving neighbour's other hand. Pivot the dome
+  // away from the approaching walker even while the body is still turning.
+  const grip=new T.Vector3(0,.595,0),hand=new T.Vector3(.209,0,.358);
+  group.rotation.z=-.13;
+  hand.add(grip.clone().applyQuaternion(group.quaternion));
+  group.userData.pass=(dx,dz,d,yaw)=>{
+    const t=T.MathUtils.smoothstep(d,.72,2.85);
+    const lean=.405*(1-t)/Math.max(d,.5);
+    const u=Math.cos(yaw)*dx-Math.sin(yaw)*dz,v=Math.sin(yaw)*dx+Math.cos(yaw)*dz;
+    group.rotation.set(lean*v,0,-.13*t-lean*u);
+    group.position.copy(grip).applyQuaternion(group.quaternion).negate().add(hand)
+  };
+  group.position.set(.209,0,.358);
   return group
 }

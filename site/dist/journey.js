@@ -1,3 +1,4 @@
+import {poems,poemCard} from './districts/ginkgo.js';
 import {locals,openNeighbors} from './districts/neighborbook.js';
 import {wildlife} from './districts/wildpath.js';
 import {creekScenes} from './districts/creekpath.js';
@@ -147,6 +148,16 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
     const met=locals.filter(([name])=>diary.walkFriends?.[name]).length;
     if(met)btn('길에서 만난 이웃  ·  '+met+'/'+locals.length,()=>openNeighbors({diary,modal,el,btn},()=>journal(people)),b,'main');
+    if(Number.isInteger(diary.ginkgo)&&poems[diary.ginkgo]){
+      const [title]=poems[diary.ginkgo];
+      btn('은행잎 서가  ·  '+title,()=>{
+        const panel=modal('송파 은행잎 서가','card','가로수 아래서 고른 시 한 편');
+        const card=el('canvas'),row=el('div','','row');
+        poemCard(card,diary.ginkgo);panel.append(card,row);
+        download(card.toDataURL('image/png'),'은행잎-서가-'+title+'.png',row);
+        btn('산책 수첩으로',()=>journal(people),row)
+      },b,'main')
+    }
     const seen=wildlife.filter(q=>diary.landmarkPhotos.includes(q.name)).length;
     if(seen||diary.herbalTea)btn('남산 숲 도감  ·  '+seen+'/4',async e=>{
       const button=e.currentTarget,{fieldbook}=await import('./districts/fieldbook.js');

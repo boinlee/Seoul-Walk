@@ -4,6 +4,33 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 송파 은행길과 은행잎 서가
+
+[석촌호수에서 출발](https://seoul-walk-pink.vercel.app/?street=postcardwalk) · [잠실역에서 출발](https://seoul-walk-pink.vercel.app/?street=songpawalk) · [잠실대교 남단에서 자양로까지](https://seoul-walk-pink.vercel.app/?street=otterwalk) · [반대편 자양로에서 출발](https://seoul-walk-pink.vercel.app/?street=otterwalkback)
+
+잠실역과 잠실대교 남단을 사이에 두고 한강 물빛길을 세 구간으로 나눴습니다. 지도에서 [방향과 거리](songpa-courses.jpg)를 골라 걸으세요. **들를 곳**에서 [송파 은행잎 서가](https://seoul-walk-pink.vercel.app/?street=ginkgo)를 고르면 불을 밝힌 서가 앞에 멈춥니다. 시를 고르면 간판과 수첩에 같은 그림이 남아요.
+
+| 노을 속 은행잎 | 비 오는 밤의 시 한 편 |
+| --- | --- |
+| ![서가 앞에서 찍은 가을 사진](ginkgo-photo.jpg) | ![빗물에 비친 불빛과 밤길 시 카드](ginkgo-night.jpg) |
+
+| 같은 위치에서 수정 전 | 수정 후 |
+| --- | --- |
+| ![보도까지 덮은 차도](songpa-kerb-before.jpg) | ![포장 경계, 자전거 표식과 해 질 녘 조명 벽화](songpa-kerb.jpg) |
+| ![가로수 사이 빈 보도](ginkgo-lane-before.jpg) | ![은행잎 조명과 잠실대교 이정표](ginkgo-lane.jpg) |
+| ![가로등과 벤치](ginkgo-lights-before.jpg) | ![시를 고를 수 있는 서가](ginkgo-lights.jpg) |
+| ![가까워진 이웃의 우산](songpa-umbrella-before.jpg) | ![손잡이를 축으로 기울인 우산](songpa-umbrella.jpg) |
+
+위 네 쌍은 로컬에서 이동 계산을 가속해 찍었습니다. 첫 세 쌍은 석촌호수에서 출발해 608 m, 975 m, 985 m 걸은 곳입니다. 마지막은 자양로에서 1,028 m 걸은 곳입니다. 각 쌍의 산책자 좌표와 시야 방향은 일치합니다. 이웃과 차량은 실시간으로 움직여 화면마다 위치가 다릅니다. 지도에 있는 도로와 보행로를 따르며 조명, 가게와 시는 게임을 위해 만들었습니다.
+
+| 가로 화면에서 목록을 내리면 사라지던 지도 | 지도가 남도록 수정한 판 |
+| --- | --- |
+| ![왼쪽 지도가 화면 밖으로 사라진 모습](songpa-map-before.jpg) | ![상점 목록을 내려도 보이는 지도](songpa-map.jpg) |
+
+[PC에서 잠실역을 지나기](songpa-day.jpg) · [가로 터치 화면의 회전 안내](ginkgo-turn.jpg) · [도착한 자리에서 이어 걷기](ginkgo-next.jpg)
+
+[구간별 보행 검사](../../tests/songpa-walk.cjs)는 W 키나 조이스틱으로 출발한 뒤 게임의 달리기와 따라 걷기를 사용합니다. 서가에서 사진을 찍고 저장된 경로를 다시 열어 남은 길을 걷습니다. [시 카드 검사](../../tests/ginkgo.cjs)는 서가 바로 가기에서 시작해 수첩을 열고 PNG를 내려받습니다.
+
 ## 동대문 원단길
 
 [새벽 재봉실에서 출발](https://seoul-walk-pink.vercel.app/?street=clothwalk) · [DDP에서 출발](https://seoul-walk-pink.vercel.app/?street=clothwalkback) · [홍대에서 잠실까지 지도](cloth-plan.jpg)
