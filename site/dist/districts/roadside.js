@@ -1,3 +1,4 @@
+import {fairWall} from './fairwalls.js';
 import {namCounter,namArt,namWindow} from './namfront.js';
 import {namSpace} from './namwalk.js';
 import {jongArt,jewelRow} from './jongfront.js';
@@ -254,6 +255,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
       if(f.id===1480300&&s.x===7819&&s.z===2168.4)continue;
       if(printFront(k,f,s,angle,owns,occupied))continue;
+      if(fairWall(k,f,s,angle,owns,occupied))continue;
       if(namWindow(k,f,s,angle,owns,occupied))continue;
       if(jewelRow(k,f,s,angle,owns,occupied))continue;
       if(alleyPrint(k,f,s,angle,owns,occupied))continue;

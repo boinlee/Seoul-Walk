@@ -68,7 +68,7 @@
 
 - **출발지** 번호를 누른 뒤 자유 산책이나 12개 연결 코스 중 하나를 고르세요. 북촌에서 익선동을 지나 청계천과 을지로까지, 홍대에서 한강까지, 성수에서 석촌호수까지 걸을 수 있어요. 코스 선택 시 해당 출발지로 이동합니다.
 - **목적지 선택**에서 다른 아홉 동네 중 하나를 고르면 12개 코스 중 총거리가 가장 짧은 조합을 찾아요. [홍대에서 잠실까지](shots/seoul/jangtong-plan.jpg)는 광화문, 청계천, 을지로, 성수를 거쳐 약 23.67km예요. 경유지에서 다음 구간으로 이어지고 구간별 도장은 수첩에 남아요. 도중에 게임을 닫아도 **마지막 위치에서 이어 걷기**로 같은 코스에 돌아올 수 있어요.
-- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 63곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
+- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 69곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
 - **따라 걷기**를 누르면 방향과 남은 거리를 보며 길을 따라가요. 달리기로 속도를 높이거나 조이스틱, 방향키로 직접 걸을 수 있어요. 모퉁이에 가까워지면 회전 방향과 거리가 표시돼요.
 - **[내 주변](shots/seoul/map-nearby.jpg)**에서 골목 이름과 보는 방향을, **[코스 전체](shots/seoul/map-course.jpg)**에서 출발지와 목적지를 확인하세요. **서울 전체**로 바꾸면 열 동네가 모두 보여요. 길을 벗어나면 파란 점선이 현재 코스와의 간격을 표시해요.
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
@@ -87,6 +87,7 @@
 - **[북촌 → 안국 → 익선동 도자기 산책 1.64 km](https://seoul-walk-pink.vercel.app/?street=pottery)** · **따라 걷기**를 누르면 세 곳에 차례로 멈춰요. 가람의 공방에서 그릇을 빚고, 안국에서 내 작품과 사진을 찍은 뒤 익선동에서 꽃차를 우려 보세요. 골목으로 나와 화면 위 안내를 누르면 다음 장소로 이어져요. [거꾸로 걷기](https://seoul-walk-pink.vercel.app/?street=potteryback) · [작품과 골목 사진](shots/seoul/README.md#북촌에서-익선동까지-도자기-산책)
 - **[청계광장 → 광통교 → 소원등 약 750 m](https://seoul-walk-pink.vercel.app/?street=lanterns)** · 달토끼와 떡을 찧고, 나비 날개를 물들이고, 청룡에게 여의주를 던져 보세요. 사진을 앨범에 담으면 [등불 사진관](https://seoul-walk-pink.vercel.app/?street=creekprint)에서 은호가 **청계천 세 컷**으로 뽑아 줘요. 산책 수첩에서도 다시 저장할 수 있어요. [사진과 조작법](shots/seoul/README.md#청계천-등불길)
 - **열 동네에서 다음 길 고르기** · 도착 후 **지도 → 내 주변 → 여기서 이어 걷기**에서 방면을 고르면 그 자리에서 다음 길을 시작해요. 청계천에서는 익선동, 을지로, 광화문 또는 [청계광장 방면 등불길](https://seoul-walk-pink.vercel.app/?street=lanternsback)로 갈 수 있어요.
+- **[레드로드 여섯 가게](https://seoul-walk-pink.vercel.app/?street=redfair)** · 음반 가게에서 다온을 만나 첫 도장을 찍어 보세요. 다음 가게까지 걸으며 도장마다 다홍과 청록 중 한 색을 고를 수 있어요. 여섯 개를 모으면 [그림엽서](shots/seoul/redfair-card.png)를 저장할 수 있어요. [산책 사진과 조작법](shots/seoul/README.md#레드로드-여섯-가게)
 - **[홍대 → 레드로드 → 신촌 1.37 km](https://seoul-walk-pink.vercel.app/?street=wausan)** · [한 컷 만화벽](https://seoul-walk-pink.vercel.app/?street=comicwall)에서 기타 치는 고양이 옆에 내 그림을 걸고, [별빛 붕어빵](https://seoul-walk-pink.vercel.app/?street=goldfish)에서 소미와 팥이나 슈크림 붕어빵을 구워 보세요. 신촌에 도착하면 **지도 → 여기서 이어 걷기 → 이대 옷장길 방면**으로 이어져요. [산책 사진과 조작법](shots/seoul/README.md#홍대에서-신촌까지)
 - **[이대 옷장길에서 북아현을 지나 서대문역까지 2.33 km](https://seoul-walk-pink.vercel.app/?street=hillwalk)** · [북아현 팝업북](https://seoul-walk-pink.vercel.app/?street=popbook)을 펼치면 종이 산 너머로 해가 떠요. [충정로 고양이 열기구](https://seoul-walk-pink.vercel.app/?street=catride)에서는 **바구니 구도**로 바꿔 지붕 위 기념사진을 남겨 보세요. 두 곳에서 사진을 찍으면 도장을 받아요.
 - **[여기서 이어 걷기](shots/seoul/README.md#그림책-언덕)** · 신촌에서 이대 옷장길까지 걸었다면 도착한 곳에서 지도를 열어 **서대문역 방면**을 고르세요. 서대문역에서는 **광화문 방면**으로 연결돼요. [반대 방향](https://seoul-walk-pink.vercel.app/?street=hillwalkback)도 같은 자리에서 산책을 이어갈 수 있어요.

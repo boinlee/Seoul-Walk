@@ -1,3 +1,4 @@
+import {countMarks,stampSheet,fairTitle} from './districts/redfair.js';
 import {tickets,flavours,ticket,punched} from './districts/breadpass.js';
 import {sealShop,pigments,paintSeal,validSeal} from './districts/jongseal.js';
 import {poems,poemCard} from './districts/ginkgo.js';
@@ -159,6 +160,13 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
     const met=locals.filter(([name])=>diary.walkFriends?.[name]).length;
     if(met)btn('길에서 만난 이웃  ·  '+met+'/'+locals.length,()=>openNeighbors({diary,modal,el,btn},()=>journal(people)),b,'main');
+    const stamps=countMarks(diary);
+    if(stamps)btn(fairTitle+'  ·  '+stamps+'/6',()=>{
+      const panel=modal(fairTitle,'card',stamps===6?'가게마다 골랐던 색으로 찍은 나만의 그림엽서예요.':'홍대 플리마켓의 상인에게 말을 걸어 빠진 그림을 채워 보세요.');
+      const card=el('canvas'),row=el('div','','row');stampSheet(card,diary);panel.append(card,row);
+      if(stamps===6)download(card.toDataURL('image/png'),'홍대-레드로드-여섯가게.png',row);
+      btn('산책 수첩으로',()=>journal(people),row)
+    },b,'main');
     const passes=tickets(diary);
     if(passes.length)btn('남영 빵열차  ·  '+passes.length+'장',()=>{
       const panel=modal('남영 빵열차','card','남영역 철길에서 전동차를 찍으면 마지막에 받은 승차권에 도장이 찍혀요.');

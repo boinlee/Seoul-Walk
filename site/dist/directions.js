@@ -96,6 +96,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     stop=selection;last=-1;refresh(ctx.now());remember()
   };
   space.chosenStop=()=>stop;
+  space.followTo=selection=>{space.chooseStop(selection);if(!auto)toggle()};
   // The detour has no course ID. Suspend the exact leg and step, so a
   // visit to a shop cannot award stamps or reset a long walk.
   const planTo=space.planTo=pin=>{
@@ -588,10 +589,13 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       // Leave the shopkeeper visible over the walker's shoulder.
       const facing=atan2(pos.x-x,pos.z-z);
       const counter=pin.range>2.5&&space.stalls().find(s=>s.x===pin.x&&s.z===pin.z);
+      const merchant=space.stalls().find(s=>s.fair?.pin.title===pin.title)?.fair;
       const desk=counter?.post||counter?.festival||counter?.tea;
       const pitch=desk?-.24:subject?.pitch??.015;
       const offset=desk?desk.angle-facing-.426:counter?.maker?counter.maker.angle-facing+.027:counter?.store?.paperRoom?counter.store.viewOffset:counter ? .32 : 0;
-      ctx.setLook(facing+offset,pitch<-.45?pitch-.127:pitch);
+      // Frame the seller to the right of the umbrella on rainy days.
+      if(merchant)ctx.setLook(merchant.angle+.576,.092);
+      else ctx.setLook(facing+offset,pitch<-.45?pitch-.127:pitch);
       ctx.hero().rotation.y=facing+Math.PI
     }
     last=-1;refresh(ctx.now());remember();

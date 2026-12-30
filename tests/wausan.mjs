@@ -1,3 +1,5 @@
+import {clearStage} from '../site/dist/districts/redplots.js';
+import {fair,panels,panelNumber,marks,mark,countMarks,unvisited} from '../site/dist/districts/redfair.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {connect,restoreRoute} from '../site/dist/courseplan.js';
@@ -33,11 +35,34 @@ for(const [i,walk] of walks.entries()){
 }
 assert.deepEqual(joined,complete.points);
 const pins=wayStops(a);
-assert.deepEqual(pins.map(s=>s.pin.title),['홍대 레드로드',comic.name,bakery.title,'동교동 별고래']);
+assert.deepEqual(pins.map(s=>s.pin.title),['홍대 레드로드',...fair.map(m=>m.pin.title),comic.name,bakery.title,'동교동 별고래']);
 assert.deepEqual(pins.map(s=>s.pin.title).reverse(),wayStops(b).map(s=>s.pin.title));
 const blocks=['1-3','2-3','3-3','1-4','2-4'].flatMap(id=>[...decode(read(id)),...marketLayer(id)]);
 const walls=new Map();
 for(const f of blocks)if(f.kind==='b'&&!f.booth)for(const s of segments(f.p,true))walls.set([f.id,s.x,s.z].join(':'),s);
+const numbers=new Set();
+for(const [id,[x,z,i]] of panels){
+  const key=[id,x,z].join(':');
+  assert(walls.get(key)?.l>=3.64,key);
+  assert(!wowWalls.has(key),key);
+  assert.equal(panelNumber(id,x,z),i);
+  assert.equal(panelNumber(id,x,z+1),undefined);
+  numbers.add(i)
+}
+assert.deepEqual([...numbers].sort(),[0,1,2,3,4,5,6]);
+assert.deepEqual(marks({redMarks:'112222'}),[0,0,0,0,0,0]);
+assert.deepEqual(marks({redMarks:[2,1.2,-1,0,1,3,1]}),[2,0,0,0,1,0]);
+const book={};
+assert.equal(mark(book,6,1),false);assert.equal(mark(book,2,3),false);
+assert.deepEqual(book,{});
+for(const {index:i,pin} of fair){
+  assert(!obstructed(blocks,pin.x,pin.z),pin.title);
+  assert.deepEqual(clearStage(pin.x,pin.z),[pin.x,pin.z]);
+  assert(mark(book,i,1));assert(mark(book,i,2));
+  assert.equal(countMarks(book),i+1);
+  assert.equal(unvisited(book,i)[0],fair[i+1])
+}
+assert.deepEqual(marks(book),[2,2,2,2,2,2]);
 const names=new Set(),path=segments(a.points);
 assert.equal(wowWalls.size,wowFronts.length);
 for(const [key,{bays}] of wowWalls){

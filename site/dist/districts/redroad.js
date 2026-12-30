@@ -1,3 +1,4 @@
+import {fair,badge} from './redfair.js';
 import {windowStock} from './westshops.js';
 // A fictional show on the Red Road pedestrian island. The approach follows
 // Wausan-ro 35-gil. Leave the whole sight line open to the shopfronts.
@@ -114,7 +115,7 @@ function redStage(k){
 }
 
 // Posters, vinyl, flower presses and independent zines under a line of bulbs.
-const titles=['거리 음반전','한 장의 서울','종이꽃 상점','오늘의 만화','골목 사진전','기타와 엽서'];
+
 const tints=[0xff7b64,0x6dd6cc,0xffcb61,0xed7299,0xa88fe1,0x78d0bd];
 export function artWalk(k,owns){
   if(owns(...stage))redStage(k);
@@ -122,6 +123,7 @@ export function artWalk(k,owns){
     if(!owns(x,z))continue;
     const p=face(k,x,z,angle),c=[0x913249,0x205163,0x9d4234][i%3];
     p.wall(0,0,w,d,3.45);
+    k.stalls?.push({x,z,y:.493,title:fair[i].pin.title,kind:100+i,fair:fair[i],wall:k.walls.at(-1)});
     p.box(0,1.421,-.811,w,2.853,.158,ink);
     p.box(0,.587,.506,w,1.177,.733,c);
     p.box(0,1.183,.504,w+.114,.109,.926,wood);
@@ -132,27 +134,78 @@ export function artWalk(k,owns){
       p.glow(s*2.149,3.487,.818,1.333,0xff9356)
     }
     p.box(0,3.028,0,w+.194,.15,d+.28,c,0,.092);
-    p.sign(titles[i],0,2.875,1.149,3.341,.625,'#4e1a35','#ffda97',true);
+    p.sign(fair[i].name,0,2.875,1.149,3.341,.625,'#4e1a35','#ffda97',true);
+    // Keep the merchant visible through the centre. Each stall gets a
+    // different trade, right down to the objects on the counter.
     for(let j=-2;j<=2;j++){
       const u=j*.782,col=tints[(j+2+i)%6];
       p.box(u,1.808,-.711,.723,1.289,.097,cream);
       p.box(u,1.884,-.647,.612,.981,.062,col);
-      p.rod([u,1.871,-.607],[u,1.871,-.561],.277,ink);
-      p.rod([u,1.871,-.556],[u,1.871,-.531],.107,col);
-      if(i===2){
-        p.cyl(u,1.41,.526,.103,.379,0x59829b,.184);
-        for(let l=-1;l<=1;l++){
-          p.rod([u,1.46,.536],[u+l*.19,1.827,.556],.019,0x409658);
-          p.ball(u+l*.186,1.876,.556,.139,.141,.129,l?col:cream)
+      if(i===0){
+        p.rod([u,1.871,-.607],[u,1.871,-.561],.277,ink);
+        p.rod([u,1.871,-.556],[u,1.871,-.531],.107,col)
+      }else if(i===1||i===4){
+        const y=1.741+(j+2)*.067;
+        p.ball(u+.092,y+.223,-.574,.122,.125,.033,cream,true);
+        for(let n=-2;n<=2;n++){
+          const h=.285+.226*Math.sin(n*5+j*2.68);
+          p.box(u+n*.117,1.4+h/2,-.558,.116,h,.079,ink);
+          if(h>.27)p.box(u+n*.117,1.56,-.51,.055,.051,.025,cream,true)
         }
-      }else if(i===0||i===5){
-        p.box(u,1.369,.528,.672,.303,.616,0xc98649);
-        for(let j=0;j<3;j++)p.box(u,1.528+j*.051,.696-j*.135,.547,.52,.036,tints[(j+2+i)%6],0,-.109);
-        p.rod([u,1.625,.728],[u,1.625,.746],.13,ink)
-      }else for(let j=0;j<4;j++){
-        p.box(u,1.299+j*.098,.553,.545,.097,.683,tints[(j+2+i)%6],j*.098);
-        p.box(u,1.303+j*.098,.553,.519,.062,.69,cream,j*.098)
+      }else{
+        k.sign('레드로드 판화 '+i,...p.point(u,1.88,-.588),.583,.583,angle,null,null,true,
+          (g,w,h)=>{g.fillStyle='#fff0c7';g.fillRect(0,0,w,h);badge(g,w/2,h/2,w*.97,i,fair[i].ink)})
       }
+      if(!j)continue;
+      if(i===2){
+        p.cyl(u,1.41,.526,.109,.379,j>0?0x59829b:0xf0a246,.184);
+        for(let l=-1;l<=1;l++){
+          const a=u+l*.204,y=1.947-.146*Math.abs(l);
+          p.rod([u,1.46,.536],[a,y,.556],.019,0x409658);
+          for(let b=0;b<5;b++)p.ball(a+Math.sin(b*1.257)*.087,y+Math.cos(b*1.257)*.087,.549,.069,.069,.058,l?col:cream);
+          p.ball(a,y,.603,.063,.066,.045,0xffcb49,true)
+        }
+      }else if(i===0){
+        p.box(u,1.369,.528,.672,.303,.616,0xc98649);
+        for(let r=0;r<3;r++)p.box(u,1.528+r*.051,.696-r*.135,.547,.52,.036,tints[(r+j+2)%6],0,-.109);
+        p.rod([u,1.625,.728],[u,1.625,.746],.13,ink)
+      }else if(i===4){
+        p.box(u,1.445,.578,.635,.405,.364,j<0?iron:wood);
+        p.box(u,1.685,.578,.26,.128,.248,ink);
+        p.box(u+.216,1.546,.765,.128,.091,.02,cream,true);
+        for(let h=0;h<4;h++){
+          const v=.745+h*.047;
+          p.rod([u,1.443,v],[u,1.443,v+.05],.173-h*.03,[brass,ink,0x3997af,ink][h])
+        }
+        p.ball(u-.035,1.479,.942,.027,.026,.019,cream,true)
+      }else if(i===5){
+        const a=1.52;
+        p.ball(u,a,.498,.268,.261,.119,col);
+        p.ball(u,a+.224,.497,.204,.187,.124,col);
+        p.box(u,a+.508,.533,.097,.688,.094,wood);
+        p.box(u,a+.857,.539,.163,.197,.106,wood);
+        p.rod([u,a+.083,.59],[u,a+.083,.655],.085,ink);
+        for(const d of [-1,1])p.rod([u+d*.021,a-.088,.645],[u+d*.021,a+.863,.607],.007,cream,true)
+      }else{
+        for(let r=0;r<3;r++){
+          p.box(u,1.299+r*.087,.513,.606,.091,.624,tints[(r+j+2+i)%6],r*.045);
+          p.box(u,1.303+r*.087,.513,.585,.054,.64,cream,r*.045)
+        }
+        p.box(u,1.502,.519,.637,.048,.684,col)
+      }
+    }
+    for(let j=-8;j<=8;j++){
+      const u=j*.264;
+      p.box(u,2.558,1.068,.265,.194,.098,j%2?c:cream);
+      p.ball(u,2.446,1.071,.131,.065,.055,j%2?c:cream);
+      if(j%2===0)p.ball(u,2.343,1.079,.043,.065,.047,0xffce73,true)
+    }
+    p.sign(fair[i].who+'의 가게',0,.604,.906,2.419,.526,fair[i].ink,'#fff5cc',true);
+    for(const d of [-1,1]){
+      const u=d*1.748;
+      p.box(u,.608,.897,.744,.74,.046,brass);
+      k.sign('레드로드 도장 '+i,...p.point(u,.608,.932),.658,.658,angle,null,null,true,
+        (g,w,h)=>{g.fillStyle='#fff0c7';g.fillRect(0,0,w,h);badge(g,w/2,h/2,w*.96,i,fair[i].ink)})
     }
     const end=stands[i+1];
     if(end)strand(k,p.point(2.149,3.481,.818),face(k,...end).point(-2.149,3.481,.818),.482,9,[cream,0xffc057,0xff7493]);

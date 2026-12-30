@@ -1,3 +1,4 @@
+import {openFair} from './redcollect.js';
 import {souvenir} from './marketsouvenir.js';
 import {brewTea} from './fieldbook.js';
 import {editFilm} from './cinemaclub.js';
@@ -113,8 +114,8 @@ export function streetMarket(ctx,space,pause){
     ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
     space.portrait={stall,caption};
     const release=stall.nightMarket&&souvenir(hero,stall.nightMarket,choice);
-    if(stall.maker||stall.baker||stall.nightMarket){
-      const m=stall.maker||stall.baker||stall.nightMarket;
+    if(stall.maker||stall.baker||stall.nightMarket||stall.fair){
+      const m=stall.maker||stall.baker||stall.nightMarket||stall.fair;
       ctx.setLook(m.angle,0);hero.rotation.y=m.angle;
       space.lens=camera=>{
         // Pose for the picture beside the maker. Only move the displayed
@@ -122,26 +123,27 @@ export function streetMarket(ctx,space,pause){
         const [hx,hz]=m.at(.975,2.133);
         hero.position.set(hx,0,hz);
         const portrait=camera.aspect<.79;
-        const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle)),radius=stall.baker?12.03:m.index===2?7.19:8.03;
+        const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle)),radius=stall.fair?6.6:stall.baker?12.03:m.index===2?7.19:8.03;
         const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle)),[u,v]=m.at(0,0);
         camera.position.set(x,Math.max(.32,(stall.baker?2.95:1.334)+ctx.pitch()*radius),z);
         hero.visible=!ctx.state.hide;
-        if(stall.nightMarket)camera.fov=Math.min(104,Math.atan(Math.max(3.12,2.832/camera.aspect)/radius)*360/Math.PI);
+        if(stall.nightMarket||stall.fair)camera.fov=Math.min(104,Math.atan(Math.max(3.12,2.832/camera.aspect)/radius)*360/Math.PI);
         else if(stall.baker)camera.fov=Math.min(104,Math.atan(Math.max(4.42,5.19/camera.aspect)/radius)*360/Math.PI);
         else camera.fov=portrait?Math.min(99,Math.max(79,2*Math.atan(3.27/(camera.aspect*(radius-.5)))*180/Math.PI)):54;
-        camera.lookAt(u,stall.nightMarket?1.699:stall.baker?3:2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+        camera.lookAt(u,stall.nightMarket||stall.fair?1.699:stall.baker?3:2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
         return true
       }
     }
     space.photoClosed=()=>{
       release?.();ctx.setLook(yaw,pitch);hero.rotation.y=rotation;
-      if(stall.maker||stall.baker||stall.nightMarket){space.lens=null;hero.position.copy(pos)}
+      if(stall.maker||stall.baker||stall.nightMarket||stall.fair){space.lens=null;hero.position.copy(pos)}
       space.portrait=null;space.photoClosed=null
     };
     ctx.photo(true)
   }
   function greet(stall){
     pause();
+    if(stall.fair)return openFair(ctx,space,stall,pose);
     const [name,merchant,intro,...choices]=booths[stall.kind];
     const place=stall.title||space.road||name+' 노점';
     const panel=ctx.modal(merchant,'dialog',stall.title||place+' · '+name);
@@ -208,7 +210,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8][s.kind]);
+      const actor=actors[s.kind]??=person(s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -219,6 +221,9 @@ export function streetMarket(ctx,space,pause){
     // Ignore the cart's own footprint, but never talk through a shop wall.
     for(let j=.15;j<.86;j+=.15){
       if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
+    }
+    if(s.fair){
+      space.stall={title:s.title,label:s.fair.name+' 도장',open:()=>greet(s)};return
     }
     space.stall={title:s.nightMarket?.title||s.tea?.name||s.festival?.name||s.post?.title||s.store?.title||s.maker?.title||s.baker?.title||s.printshop?.title,label:s.tea?'하람과 차 우리기':s.festival?'윤슬의 필름상회':s.post?'밤우편 창구':s.printshop?'은호의 등불 사진관':s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
   }

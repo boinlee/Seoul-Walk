@@ -585,3 +585,11 @@
 #photo:not([hidden]):has(.kiteReel) ~ #toast{top:calc(var(--t) + 54px)}
 @media(min-width:570px){#photo:not([hidden]):has(.kiteReel) ~ #toast{top:var(--t)}}
 .breadDesk{margin-top:9px}.breadDesk .folioTones{margin-top:10px}.breadDesk .folioTones .option{padding:10px 3px;white-space:nowrap}
+
+.redDesk{margin-top:12px}
+.redDesk .folioTones{margin-top:11px}
+.redDesk .option{width:100%}
+@media(max-height:480px) and (min-width:660px){
+  .redDesk canvas{grid-row:1/3}
+  .redDesk .folioTones,.redDesk .option:first-child{margin-top:0}
+}
