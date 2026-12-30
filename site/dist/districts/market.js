@@ -9,7 +9,7 @@ import {chooseFrame} from './filmprint.js';
 // One reusable character per stall type. Moving between streamed blocks
 // must never keep the retired kits or their sign textures alive.
 import {person} from '../people.js';
-import {btn,el,collect,diary,openCreekCard} from '../journey.js';
+import {btn,el,collect,diary,openCinema,openCreekCard} from '../journey.js';
 
 const booths=[
   ['붕어빵','미소','틀을 막 열었어요. 꼬리 쪽이 제일 바삭해요. 어떤 걸로 드릴까요?',
@@ -211,7 +211,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person(s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8][s.kind]);
+      const actor=actors[s.kind]??=person(s.cinema?6:s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -222,6 +222,9 @@ export function streetMarket(ctx,space,pause){
     // Ignore the cart's own footprint, but never talk through a shop wall.
     for(let j=.15;j<.86;j+=.15){
       if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
+    }
+    if(s.cinema){
+      space.stall={title:s.title,label:'별밤극장 포스터 고르기',open:()=>{pause();openCinema(ctx)}};return
     }
     if(s.fair){
       space.stall={title:s.title,label:s.fair.name+' 도장',open:()=>greet(s)};return

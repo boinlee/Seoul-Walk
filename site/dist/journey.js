@@ -1,3 +1,4 @@
+import {posterNames,poster,cinemaName} from './districts/marquee.js';
 import {countMarks,stampSheet,fairTitle} from './districts/redfair.js';
 import {tickets,flavours,ticket,punched} from './districts/breadpass.js';
 import {sealShop,pigments,paintSeal,validSeal} from './districts/jongseal.js';
@@ -53,6 +54,36 @@ function image(src,alt){
 function download(src,name,parent){
   const link=el('a','기기에 저장','main');link.href=src;link.download=name;parent.append(link);return link
 }
+const printName=i=>cinemaName+' · '+posterNames[i];
+const hasPrint=i=>diary.collection.includes(printName(i));
+export function openCinema({modal,toast},back){
+  const options=posterNames.map((_,i)=>i).filter(i=>!back||hasPrint(i));
+  if(!options.length)return;
+  const panel=modal(cinemaName,'folio',back?'매표소에서 고른 포스터를 다시 꺼내 봐요.':'은결  ·  오늘은 서울의 아침과 밤을 그린 세 편이에요. 어떤 포스터를 가져갈래요?');
+  const body=el('div','','folioDesk posterDesk'),canvas=el('canvas'),choices=el('div'),row=el('div','','row');
+  body.append(canvas,choices);panel.append(body);
+  canvas.width=1000;canvas.height=1120;
+  const tabs=options.map(i=>btn(posterNames[i],()=>show(i),choices,'mini'));
+  choices.append(row);
+  function show(i){
+    poster(canvas.getContext('2d'),canvas.width,canvas.height,i);
+    canvas.setAttribute('aria-label',printName(i));
+    tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===options[j])));
+    row.replaceChildren();
+    if(hasPrint(i))download(canvas.toDataURL('image/png'),posterNames[i]+'.png',row);
+    else btn('수첩에 담기',()=>{
+      if(!hasPrint(i)){
+        const previous=diary.collection;
+        diary.collection=[...previous,printName(i)];
+        if(!save()){diary.collection=previous;toast('수첩을 저장할 공간이 부족해요.');return}
+      }
+      show(i)
+    },row,'main');
+    if(back)btn('수첩으로',back,row)
+  }
+  show(options.find(i=>!hasPrint(i))??options[0])
+}
+
 export async function openCreekCard({modal},back){
   const panel=modal('청계천 세 컷','card creekPrint','여행 앨범에서 사진을 고르고 있어요.');
   const status=panel.querySelector('small');
@@ -160,6 +191,8 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
     const met=locals.filter(([name])=>diary.walkFriends?.[name]).length;
     if(met)btn('길에서 만난 이웃  ·  '+met+'/'+locals.length,()=>openNeighbors({diary,modal,el,btn},()=>journal(people)),b,'main');
+    const films=posterNames.filter((_,i)=>hasPrint(i)).length;
+    if(films)btn(cinemaName+' 포스터  ·  '+films+'/3',()=>openCinema({modal,toast},()=>journal(people)),b,'main');
     const stamps=countMarks(diary);
     if(stamps)btn(fairTitle+'  ·  '+stamps+'/6',()=>{
       const panel=modal(fairTitle,'card',stamps===6?'가게마다 골랐던 색으로 찍은 나만의 그림엽서예요.':'홍대 플리마켓의 상인에게 말을 걸어 빠진 그림을 채워 보세요.');

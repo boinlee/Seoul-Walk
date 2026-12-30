@@ -1,3 +1,4 @@
+import {cinemaStart} from './districts/marquee.js';
 import {flowerStart} from './districts/railgarden.js';
 import {resumeNam,bakery} from './districts/namwalk.js';
 import {sealShop} from './districts/jongseal.js';
@@ -55,7 +56,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   bakery.start,
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
-],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,sealShop.start,...venueStarts(4)],5:[...wildStarts(5),...marketWalkStarts,gallery.start,fishView.start,['chungmuro','충무로 골목극장',8190.3,2604.65,-.205,-.049],...clothStarts,...exhibitStarts(0),...plazaStarts,sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
+],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,sealShop.start,...venueStarts(4)],5:[...wildStarts(5),...marketWalkStarts,gallery.start,fishView.start,['chungmuro','충무로 골목극장',8190.3,2604.65,-.205,-.049],...clothStarts,...exhibitStarts(0),cinemaStart,...plazaStarts,sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
   ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],

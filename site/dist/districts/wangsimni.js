@@ -1,3 +1,4 @@
+import {screenEdge,cinemaFront} from './marquee.js';
 // Each row identifies the start of a measured wall, not a real business.
 // Keep the narrow paths against the long campus walls entirely flush.
 import {shop} from './streetlife.js';
@@ -92,6 +93,7 @@ function screening(k,p,angle,w,i,n){
 }
 
 export function wangsimniFront(k,f,s,angle,owns,occupied){
+  if(f.id===screenEdge[0]&&s.x===screenEdge[1]&&s.z===screenEdge[2])return cinemaFront(k,s,angle,owns,occupied);
   const row=indexed.get(f.id)?.find(r=>r.x===s.x&&r.z===s.z);
   if(!row)return false;
   const count=row.count||row.stock.length,w=s.l/count-.055;

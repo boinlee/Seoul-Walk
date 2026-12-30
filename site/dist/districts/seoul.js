@@ -191,7 +191,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
     for(const q of wantLand)if(q.d<148)build(q,false);
     for(const q of wantProps)if(q.d<60)build(q,true);
-    if(saved)for(const k of props.values())if(k.gardenExit)[sx,sz]=k.gardenExit(sx,sz)
+    if(saved)for(const k of props.values())if(k.restoreStart)[sx,sz]=k.restoreStart(sx,sz)
   }catch(err){dispose();throw err}
   // Only test near the camera. A shop edge must not occlude a merchant or
   // count as a solid wall for a walking route, a crossing or a transit stop.

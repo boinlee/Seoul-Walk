@@ -12,7 +12,7 @@ const kit=()=>({
 for(let i=50;i<=52;i++)for(let j=76;j<=77;j++){
   const k=kit();
   railGarden(k,(x,z)=>Math.floor(x/48)===i&&Math.floor(z/48)===j,[]);
-  if(k.gardenExit)exits.push(k.gardenExit)
+  if(k.restoreStart)exits.push(k.restoreStart)
 }
 assert.equal(walls.length,5);
 assert.deepEqual(stalls.map(s=>s.kind).sort(),[1,2]);

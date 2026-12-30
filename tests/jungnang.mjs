@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {bankWalk,riverViews,bankStarts} from '../site/dist/districts/jungnang.js';
+import {screenEdge,cinemaStart,posterNames,cinemaFront} from '../site/dist/districts/marquee.js';
 import {shopWalls,frames,filmStand} from '../site/dist/districts/wangsimni.js';
 import {cell,decode,slice,size,segments,obstructed,lineDistance,contains} from '../site/dist/districts/geography.js';
 import {connect,restoreRoute} from '../site/dist/courseplan.js';
@@ -65,6 +66,21 @@ for(const {id,x,z,n} of [...shopWalls.map(r=>({...r,n:r.stock.length})),...frame
   const edge=f&&segments(f.p,true).find(s=>s.x===x&&s.z===z);
   assert(edge&&edge.l/n>4.55,'missing shop wall '+id+' '+x)
 }
+const [hall,x,z]=screenEdge;
+const wall=segments(near(x,z).find(f=>f.kind==='b'&&f.id===hall).p,true).find(s=>s.x===x&&s.z===z);
+assert(wall.l>28.7&&wall.l<28.9);
+assert.equal(new Set(posterNames).size,3);
+const [px,pz]=cinemaStart.slice(2);
+const angle=Math.atan2(-wall.dz,wall.dx),sx=Math.sin(angle),cz=Math.cos(angle);
+const booth=[x+wall.dx/2+cz*4.066+sx*.839,z+wall.dz/2-sx*4.066+cz*.839];
+assert(Math.hypot(px-booth[0],pz-booth[1])<4.65);
+const theatre={walls:[],stalls:[],wall(a,b,w,d){this.walls.push([a-w/2,b-d/2,a+w/2,b+d/2])},
+  box(){},ball(){},rod(){},cyl(){},sign(){},pool(){},glow(){}};
+cinemaFront(theatre,wall,angle,()=>true,[]);
+assert.equal(theatre.stalls.length,1);
+assert.deepEqual(theatre.restoreStart(...booth),[px,pz]);
+assert.deepEqual(theatre.restoreStart(px,pz),[px,pz]);
+for(let j=0;j<=20;j++)free(px+(booth[0]-px)*j/20,pz+(booth[1]-pz)*j/20);
 const names=shopWalls.flatMap(s=>s.stock.map(t=>t.slice(1)));
 assert.equal(names.length,75);assert.equal(new Set(names).size,names.length);
 console.log('PASS',route.length.toFixed(2),'m',{count,rail,water,shops:names.length,frames:frames.reduce((sum,r)=>sum+r[3],0)})

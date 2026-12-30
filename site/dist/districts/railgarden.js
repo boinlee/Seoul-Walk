@@ -134,7 +134,7 @@ export function railGarden(k,owns,occupied){
   // A save predating the installation can be in the engine or a gate post.
   // Use the streamed collision boxes, and leave neighbouring walks alone.
   const footprints=k.walls.slice(first);
-  k.gardenExit=(x,z)=>{
+  k.restoreStart=(x,z)=>{
     if(!footprints.some(([l,t,r,b])=>x>l-.19&&x<r+.19&&z>t-.19&&z<b+.19))return [x,z];
     if(z>3700)return [arch[0],z];
     if(z<3687)return [x,3686.6+(x-2469.7)*1.7/16.9];
