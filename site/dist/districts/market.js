@@ -1,3 +1,4 @@
+import {openChapter} from './boriclub.js';
 import {seaRecord} from './seabays.js';
 import {shopRecord} from './yongsanwalk.js';
 import {ribbons} from '../ribbons.js';
@@ -131,16 +132,18 @@ export function streetMarket(ctx,space,pause){
         const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle));
         if(shopHost){
           // The bookshop's opposite awning extends into this narrow lane.
-          const radius=m.key==='hillbook'?6.825:m.book===3?7.19:8.348;
-          const [hx,hz]=m.at(-1.3,2.52),[x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle));
+          const radius=m.portraitRadius??(m.key==='hillbook'?6.825:m.book===3?7.19:8.348);
+          const short=stall.chapter&&radius<6;
+          const [hx,hz]=short?m.at(-1.01,1.62):m.at(-1.3,2.52);
+          const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle));
           hero.position.set(hx,0,hz);hero.visible=!ctx.state.hide;hero.userData.portraitPose(1,-1);
           const seller=active.get(stall);
           if(seller){seller.rotation.y=m.angle;seller.userData.portraitPose(1,-1)}
           camera.position.set(x,Math.max(.32,2.296+ctx.pitch()*radius),z);
-          camera.fov=Math.min(108,Math.atan(Math.max(m.book===3?3.664:4.152,4.224/camera.aspect)/radius)*360/Math.PI);
+          camera.fov=Math.min(108,Math.atan(Math.max(short?4.614:m.book===3?3.664:4.152,4.224/camera.aspect)/radius)*360/Math.PI);
           // Tighten the framing on the souvenir as the user zooms in.
           const zoom=Math.max(0,ctx.state.zoom-1);
-          camera.lookAt(m.x,m.book===3?2.032-1.593*zoom:2.59-1.785*zoom,m.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();return true
+          camera.lookAt(m.x,short?2.29-1.62*zoom:m.book===3?2.032-1.593*zoom:2.59-1.785*zoom,m.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();return true
         }
         if(stall.letterStand){
           // The two wares flank the merchant. Stand beside the chosen one.
@@ -188,6 +191,7 @@ export function streetMarket(ctx,space,pause){
   }
   function greet(stall){
     pause();
+    if(stall.chapter)return openChapter(ctx,space,stall,pose);
     if(stall.fair)return openFair(ctx,space,stall,pose);
     const [name,merchant,intro,...choices]=stall.goods?.dialog??stall.ribbon?.dialog??stall.nightMarket?.dialog??pondGifts[stall.title]??booths[stall.kind];
     const place=stall.title||space.road||name+' 노점';
@@ -283,6 +287,9 @@ export function streetMarket(ctx,space,pause){
           ctx.close();space.walkTo(path,true)
         })
       }};return
+    }
+    if(s.chapter){
+      space.stall={title:s.title,label:s.title+' 들르기',open:()=>greet(s)};return
     }
     if(s.goods){
       space.stall={title:s.title,label:s.goods.dialog[0]+' 구경하기',open:()=>greet(s)};return

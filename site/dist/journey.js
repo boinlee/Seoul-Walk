@@ -1,3 +1,4 @@
+import {storyPicks,inkCount,bookTitle} from './districts/pildong.js';
 import {passes as tramPasses,currentPass,filePass,prints as tramPrints,ticketArt} from './districts/tramprint.js';
 import {threadCount,threadWalk} from './districts/threadwalk.js';
 import {printThread} from './districts/threadart.js';
@@ -229,6 +230,12 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    const filled=inkCount(storyPicks(diary));
+    if(filled)btn(bookTitle+'  ·  '+filled+'/6',async e=>{
+      const button=e.currentTarget;
+      const {openStory}=await import('./districts/boriclub.js');
+      if(button.isConnected)openStory({modal,toast},()=>journal(people))
+    },b,'main');
     const met=locals.filter(([name])=>diary.walkFriends?.[name]).length;
     if(met)btn('길에서 만난 이웃  ·  '+met+'/'+locals.length,()=>openNeighbors({diary,modal,el,btn},()=>journal(people)),b,'main');
     if(fishPrint(diary))btn(fishLabel,()=>fishStudio({modal,toast},null,()=>journal(people)),b,'main');

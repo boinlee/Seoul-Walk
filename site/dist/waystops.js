@@ -1,3 +1,4 @@
+import {storyShops} from './districts/pildong.js';
 import {seaBays} from './districts/seabays.js';
 import {allShops} from './districts/yongsanwalk.js';
 import {railShops} from './districts/littleline.js';
@@ -34,6 +35,7 @@ function vendor(rows,m,d,title,story){
   return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
 }
 const sites=[
+  ...storyShops.map(s=>s.pin),
   ...allShops.map(v=>v.pin),
   ...railShops.map(v=>v.pin),...seaBays.map(v=>v.pin),
   northStop,...bookStops.map(e=>e.pin),

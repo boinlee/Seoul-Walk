@@ -33,7 +33,7 @@ export const trails=[
   ['wildwalk',3,'남산 숲 도감',['필동 입구','솔바람 고개','남산 정상'],0,2],
   ['wildnorth',3,'남산 북쪽 숲',['필동 입구','원앙 연못','솔바람 고개'],0,1],
   ['wildsouth',3,'남산 남쪽 숲',['솔바람 고개','꽃사슴 뜰','남산 정상'],1,2],
-  ['pildong',5,'필동 산책',['을지로','퇴계로','필동 입구'],-1,0]
+  ['pildong',5,'필동 산책 · 보리의 첫 배달',['을지로','퇴계로','필동 입구'],-1,0]
 ];
 export const guidedWild=id=>/^wild(walk|north|south)(back)?$/.test(id);
 export const wildStarts=from=>trails.filter(t=>t[1]===from).flatMap(([key,,area,names])=>[

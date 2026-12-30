@@ -75,6 +75,6 @@ assert.equal(stationLinks(station.points[2]).length,0);
 const outward=wayStops(connect(courses,7,9)).map(s=>s.pin.title);
 assert.equal(outward.length,94);assert(outward.includes("돈의문 전차 매표소"));assert(outward.includes("잠실 바람꽃 정원"));
 assert.deepEqual(wayStops(connect(courses,9,7)).map(s=>s.pin.title),outward.reverse());
-assert(places.has("남영 빵열차"));assert(places.has("장통교 호작도"));assert(places.has("을지 은하수 사진관"));assert(places.has('북아현의 선물'));assert(places.has('서울숲 나비 정원'));assert.equal(places.size,148);
+assert(places.has("남영 빵열차"));assert(places.has("장통교 호작도"));assert(places.has("을지 은하수 사진관"));assert(places.has('북아현의 선물'));assert(places.has('서울숲 나비 정원'));assert.equal(places.size,154);
 assert.deepEqual(failures,[]);
 console.log('PASS 90 ordered city pairs and',walks.length,'local walks,',places.size,'stops,',unique.size,'distinct branches');

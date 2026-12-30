@@ -79,8 +79,8 @@ export function shop(k,x,z,angle,w,n,theme,full=true,stock){
     const a=s*(.829+width/2);
     display(p,a,width,frame,glass);
     k.rainSources?.push([...p.point(a,1.457,.211),width,2.191,glass,angle]);
-    // The sea shops stock both windows together in seaFront.
-    if(local?.sea===undefined){
+    // Illustrated displays are built as a pair in the facade renderer.
+    if(local?.sea===undefined&&!local?.illustrated){
       if(local?.yongsan)tradeWindow(p,a,width,local,s);
       else if(local?.item)eastWindow(p,a,width,local,s);
       else if(local)windowStock(p,a,width,local,s);

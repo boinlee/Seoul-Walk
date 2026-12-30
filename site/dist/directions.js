@@ -1,3 +1,4 @@
+import {bookTitle,storyStops,storyRoute} from './districts/pildong.js';
 import {lanterns} from './districts/wonhyo.js';
 import {lightKoi,koiCaption} from './districts/koiphoto.js';
 import {tinyTrain} from './districts/littleline.js';
@@ -109,11 +110,12 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   let tour=route?.id==='0-4'&&saved?.pottery?craftStops:guidedMail(route?.id)&&saved?.mailTour!==false?mailStops:guidedFilm(route?.id)&&saved?.filmTour!==false?filmStops:
     route?.id==='wordwalk'&&saved?.wordTour!==false?wordStops:
     route?.id==='ribbonwalk'&&saved?.ribbonTour!==false?ribbonStops:
+    storyRoute(route?.id)&&(!saved?.id&&!route.stopName||saved?.storyTour===true)?storyStops:
     guidedThread(route?.id)&&saved?.threadTour!==false?threadStops:guidedWild(route?.id)&&saved?.wildTour!==false?wildStops:null;
   const nextTourStop=()=>upcomingStops(route,step).find(s=>tour.includes(s.pin.title)&&!visitedStops.has(s.pin.title));
   if(tour&&!stop)stop=nextTourStop();
-  space.tourCount=()=>tour===wordStops||tour===ribbonStops||tour===threadStops?tour.length:tour===wildStops?upcomingStops(paused?.route||route).filter(s=>wildStops.includes(s.pin.title)).length:3;
-  space.tourName=()=>tour===wordStops?'해치의 낱말길':tour===ribbonStops?'퇴계로 수예길':tour===threadStops?'고양이의 실타래':tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
+  space.tourCount=()=>tour===storyStops||tour===wordStops||tour===ribbonStops||tour===threadStops?tour.length:tour===wildStops?upcomingStops(paused?.route||route).filter(s=>wildStops.includes(s.pin.title)).length:3;
+  space.tourName=()=>tour===storyStops?bookTitle:tour===wordStops?'해치의 낱말길':tour===ribbonStops?'퇴계로 수예길':tour===threadStops?'고양이의 실타래':tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
   space.chooseStop=selection=>{
     tour=null;
     stop=selection;last=-1;refresh(ctx.now());remember()
@@ -232,6 +234,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(onTramWalk(trip.id))stop=tramWindow();
     if(trip.id==='wordwalk'){tour=wordStops;stop=nextTourStop()}
     if(trip.id==='ribbonwalk'){tour=ribbonStops;stop=nextTourStop()}
+    if(storyRoute(trip.id)){tour=storyStops;stop=nextTourStop()}
     if(guidedThread(trip.id)){tour=threadStops;stop=nextTourStop()}
     if(guidedWild(trip.id)){tour=wildStops;stop=nextTourStop()}
     if(guidedFilm(trip.id)){tour=filmStops;stop=nextTourStop()}
@@ -290,6 +293,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       wordTour:(paused?.route||route)?.id==='wordwalk'?tour===wordStops:undefined,
       ribbonTour:(paused?.route||route)?.id==='ribbonwalk'?tour===ribbonStops:undefined,
+      storyTour:storyRoute((paused?.route||route)?.id)?tour===storyStops:undefined,
       threadTour:guidedThread((paused?.route||route)?.id)?tour===threadStops:undefined,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
@@ -742,7 +746,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const pitch=desk?-.24:subject?.pitch??.015;
       const offset=desk?desk.angle-facing-.426:counter?.maker?counter.maker.angle-facing+.027:counter?.store?.paperRoom?counter.store.viewOffset:counter ? .32 : 0;
       // Frame the seller to the right of the umbrella on rainy days.
-      if(counter?.counters&&!merchant&&!desk&&!counter.store&&!counter.maker)ctx.setLook(counterAngle(counter,facing),counter.fishpaint?.079:pitch);
+      if(counter?.chapter?.key==='boripost')ctx.setLook(counter.chapter.angle+.401,-.218);
+      else if(counter?.counters&&!merchant&&!desk&&!counter.store&&!counter.maker)ctx.setLook(counterAngle(counter,facing),counter.fishpaint?.079:pitch);
       else if(merchant)ctx.setLook(merchant.angle+.576,.092);
       else ctx.setLook(facing+offset,pitch<-.45?pitch-.127:pitch);
       ctx.hero().rotation.y=facing+Math.PI

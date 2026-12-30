@@ -146,6 +146,14 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
 
+## 을지로에서 필동까지 보리의 첫 배달
+
+- 기존 5 → 3 본선의 첫 58개 지점과 1,513.2 m의 보행선을 그대로 쓴다. `districts/pildong.js`가 실제 건물 외벽 29면을 따라 가상의 점포 65곳을 배치한다. 여섯 경유지를 추가해 하늘 타자기부터 다람쥐 숲까지 1,436 m였던 상호작용 간격을 최대 423 m로 줄였다. `boristreet.js`는 진열창, 날갯짓하는 간판, 편지등 12줄을 주변 셀과 함께 생성한다.
+- `pildong`과 `pildongback`을 새로 시작하면 진행 방향에 맞춰 여섯 상점을 안내한다. 지도에서 직접 경유지를 고르거나 해제하면 선택을 기억한다. 이전 저장의 수동 경유지는 유지한다. `diary.bori`는 방문 순서와 무관하게 장면별 선택을 보관한다. `boriclub.js`는 확인할 때만 선택을 저장하고, `boriprint.js`는 같은 그림을 진열창과 기념 카드, 인쇄용 페이지에 그린다.
+- `node tests/pildong.mjs`로 실제 외벽 좌표, 보행·카메라 표본 3,066개, 양방향 경유 순서, 64개 조합과 부분 저장을 검사한다. `node tests/pildong-print.cjs`는 키보드 이동과 대화 취소·수정, 1,380 × 1,824 JPEG 64종의 구별 여부를 확인한다.
+- `HOUR=20 SNOW=1 node tests/pildong.cjs`와 `REVERSE=1 ALT=1 HOUR=18 node tests/pildong.cjs`는 Chromium 모바일 에뮬레이션에서 속도 변경 없이 게임의 달리기와 따라 걷기를 쓴다. 세 번째 가게 뒤 이어 걷기, 가로·세로 촬영, 완주 후 수첩과 앨범 복원까지 검사한다. `DIRECT=1`은 여섯 개별 링크, `MANUAL=1`은 자동 경유 해제를 검사한다.
+- `node tests/pildong-roam.cjs`는 들꽃집 앞에서 만화책방까지 약 280 m를 조이스틱과 시점 드래그로 이동하고, 다시 열어 두 장면이 남았는지 확인한다. 이동 거리와 브라우저 프레임 간격, JS 힙 표본을 기록한다. [거리와 그림책 비교](../shots/seoul/README.md#필동-산책--보리의-첫-배달)
+
 ## 성수에서 건대입구까지 아차산로의 네 가게
 
 - `districts/seabays.js`에서 기존 건물 네 채의 앞면을 따라 가게 위치와 각도를 정했다. 기존 보행선과 저장 단계는 유지했다. 수제화 거리의 세 가게는 `shoestreet.js`에서, 과자점은 `platformshops.js`에서 그린다. 같은 벽에 상점을 두 번 올리지 않는다.

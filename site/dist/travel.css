@@ -647,3 +647,14 @@
   #overlay.wordDesk #modalTitle{font-size:21px}
   #overlay.wordDesk #content input[type=text],#overlay.wordDesk #content .option{margin-top:7px;min-height:40px;padding-block:8px}
 }
+/* A two-page spread on wide screens, choice controls below on a phone. */
+#content .boriDesk p,#content .boriBook p{margin:6px 0 9px;line-height:1.44}
+#content .boriDesk .row .option,#content .boriBook .row>*{margin:2px 0;padding:9px 10px}
+#content .boriDesk .row .option[aria-pressed=true]{background:#216274;color:#fff7e6}
+.boriFrame{display:block;background:none;padding:0;margin:auto;cursor:zoom-in;max-width:100%}
+@media(min-width:700px),(max-height:535px) and (orientation:landscape){
+  #overlay.folio:has(.boriDesk,.boriBook) #modal{width:min(94vw,850px)}
+  #overlay.folio:has(.boriDesk,.boriBook) #content{padding:16px 21px}
+  .folioDesk:is(.boriDesk,.boriBook){display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:15px}
+  .folioDesk:is(.boriDesk,.boriBook) canvas{grid-row:auto;max-height:52vh}
+}

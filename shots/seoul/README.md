@@ -52,6 +52,30 @@
 | 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
 | 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
 
+## 필동 산책 · 보리의 첫 배달
+
+[을지로 출발](https://seoul-walk-pink.vercel.app/?street=pildong) · [필동 숲 입구 출발](https://seoul-walk-pink.vercel.app/?street=pildongback) · [다람쥐에게 보낸 편지](pd-book.jpg) · [고양이의 답장](pd-reply.jpg)
+
+첫 배달에 나선 보리에게 봉투를 골라 주세요. **따라 걷기**를 누르면 다음 가게에 멈춰요. 직접 골목을 걷다가 참새 간판을 보고 들러도 돼요. 두 진열창의 그림 중 하나를 골라 **이 장면 담기**를 누르면 산책 수첩의 그림책에 그 장면이 들어갑니다. 아직 비어 있는 칸에는 가게 이름이 적혀 있어요.
+
+[을지 잉크방](https://seoul-walk-pink.vercel.app/?street=boriink) → [마른내 우표점](https://seoul-walk-pink.vercel.app/?street=boripost) → [모락 빵집](https://seoul-walk-pink.vercel.app/?street=boribun) → [충무 필름관](https://seoul-walk-pink.vercel.app/?street=boricine) → [필동 들꽃집](https://seoul-walk-pink.vercel.app/?street=boriflora) → [느티 만화책방](https://seoul-walk-pink.vercel.app/?street=boribook)
+
+![마른내 우표점의 별꽃 우표와 그림 카드](pd-pose.jpg)
+
+[잉크방 야경](pd-401.jpg) · [노을 속 빵집](pd-707.jpg) · [필름관의 두 사진](pd-art.jpg) · [밤의 꽃집](pd-1088.jpg) · [만화책방이 보이는 언덕](pd-1354.jpg)
+
+여섯 장면을 모으면 그림책을 여행 앨범에 담거나 기기에 저장할 수 있어요. 가게로 돌아가 한 장면만 다시 골라도 됩니다. 새 그림책을 만들어도 앨범에 저장한 그림은 그대로예요.
+
+| 장소 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 마른내로4길 | ![마른내로4길](pd-575-before.jpg) | ![처마와 편지등](pd-575.jpg) |
+| 충무로 화실 | ![어두웠던 벽](pd-876-before.jpg) | ![현상소와 화실](pd-876.jpg) |
+| 충무 필름관 | ![예전 상점](pd-936-before.jpg) | ![두 장의 서울 사진](pd-936.jpg) |
+| 필동로 | ![가로수 길](pd-1187-before.jpg) | ![편지 등불 아래](pd-1187.jpg) |
+| 우표점 도착 | ![점원을 가리던 모자](pd-stamp-before.jpg) | ![점원과 함께 보이는 구도](pd-stamp.jpg) |
+
+위 거리 네 곳은 로컬에서 이동 계산을 가속해 같은 위치와 방향에서 비교했습니다. 마지막 줄은 도착 시 카메라를 조정한 전후입니다. 지도는 © OpenStreetMap contributors, ODbL. 상점과 등장인물은 창작입니다.
+
 ## 아차산로 밤바다 네 친구
 
 [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=aquarium) · [건대입구에서 거꾸로 걷기](https://seoul-walk-pink.vercel.app/?street=yeonmuback)
