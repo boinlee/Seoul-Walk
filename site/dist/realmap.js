@@ -328,7 +328,17 @@ export function realAtlas(ctx){
     const active=ctx.room()==='real'?ctx.extra():null;
     active?.rememberWalk?.();
     const here=active?[ctx.pos.x,ctx.pos.z]:null;
-    const summary=active?'● 내 위치  ·  '+(placeAt(...here)||active.road||names[active.current])+(active.route?'   →   '+(active.route.title||names[active.route.to])+' '+metres(active.remaining).replace(' ','\u00a0'):''):'출발지를 누른 뒤 목적지를 고르거나 자유롭게 걸어 보세요.';
+    // The closest district start can be several kilometres away. At a
+    // shared endpoint use the name printed on its own walking itinerary.
+    const locationText=origin=>{
+      if(!active)return '출발지를 누른 뒤 목적지를 고르거나 자유롭게 걸어 보세요.';
+      const atStart=origin&&Math.hypot(here[0]-origin.pins[0][0],here[1]-origin.pins[0][1])<1.66;
+      const current=placeAt(...here)||(atStart&&origin.labels[0])||active.stall?.title||
+        active.label?.replace(/^📷\s*|\s*·\s*실제 거리$/gu,'')||active.road||names[active.current];
+      const goal=active.route?(active.route.title||names[active.route.to])+' '+metres(active.remaining).replace(' ','\u00a0'):'';
+      return '● 내 위치  ·  '+current+(goal?'   →   '+goal:'')
+    };
+    let summary=locationText(active?.route?.grove);
     const body=ctx.modal('실제 서울 지도','realMap',summary);
     const subtitle=body.querySelector('small');
     const status=el('p','한강과 골목길을 그리는 중…');body.append(status);
@@ -518,6 +528,7 @@ export function realAtlas(ctx){
       if(!active.route){
         const links=onward(data,...here);
         if(links.length){
+          summary=locationText(links.find(w=>w.grove)?.grove);
           const choices=el('section','','continuations');
           choices.append(el('strong','여기서 이어 걷기'));
           for(const next of links){

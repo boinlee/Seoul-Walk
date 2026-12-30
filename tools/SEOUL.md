@@ -152,6 +152,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `districts/haengfilm.js`는 벽화와 앨범의 같은 프레임을 그린다. 인화 원본은 1,440 × 720 px이고 기존 네 기념표 이름과 마지막 프레임 번호는 유지된다. 재생 중에 슬라이더를 조작하거나 시간대를 선택하면 멈춘다.
 - `node tests/wangwalk.mjs`에서 기존 경로의 일부와 양방향 일치, 출발지, 종점, 경유 순서와 이어 걷기를 검사한다. `PC=1 node tests/haengwalk.cjs`와 `RAIN=1 REVERSE=1 HOUR=22 node tests/haengwalk.cjs`는 브라우저의 따라 걷기로 양방향을 완주하며 방향마다 20개 지점에서 화면과 프레임 간격을 기록한다.
 - `node tests/haengdang-film.cjs`와 `SMALL=1 node tests/haengdang-film.cjs`는 직접 조이스틱으로 인화대에 접근해 일시 정지, 다시 재생, 프레임 선택, 네 장 인화, 기념표와 재접속 복원을 검사한다.
+- `node tests/real-labels.cjs`와 `GROUP=west node tests/real-labels.cjs`는 행당동과 왕십리의 지도에서 현재 위치명이 선택한 출발지와 일치하는지 검사한다. 진행 중인 코스가 없을 때는 같은 자리에서 이어지는 코스의 출발지를 사용한다. 이외의 거리에서는 지도와 게임 화면이 같은 동네 이름을 사용한다.
 
 ## 왕십리 별빛정원
 

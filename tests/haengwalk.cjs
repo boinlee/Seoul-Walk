@@ -18,7 +18,10 @@ fs.mkdirSync(dir,{recursive:true});
  const choose=async label=>{
    const a=(await diary()).realLast;
    await tap('#openMap');const link=p.locator('.continuations button').filter({hasText:label+' 방면'});
-   await link.waitFor();await shot(label);await link[hit]();await p.waitForSelector('#trail');
+   await link.waitFor();
+   const origin=label==='성동교'?'행당동':'왕십리역 8번 출구';
+   assert((await p.locator('#content small').first().textContent()).includes('내 위치  ·  '+origin));
+   await shot(label);await link[hit]();await p.waitForSelector('#trail');
    const b=(await diary()).realLast;
    assert(Math.hypot(b.x-a.x,b.z-a.z)<.07)
  };
@@ -38,6 +41,8 @@ fs.mkdirSync(dir,{recursive:true});
    await tap('#openMap');if(!await p.locator('.wayStops').isVisible())await name('코스 전체');
    const options=await p.locator('.wayStops option').evaluateAll(list=>list.slice(1).map(o=>o.value));
    const shops=['행당 별빛 재봉소','종이별 작업실','행당동 필름 골목'];
+   const summary=await p.locator('#content small').first().textContent();
+   assert(summary.includes(back?'행당동   →   왕십리역 8번 출구':'왕십리역 8번 출구   →   행당동'),summary);
    assert.deepEqual(options,back?shops.reverse():shops);await shot('course');await name('계속 걷기');
    assert.equal((await diary()).realLast.id,id);
    await p.evaluate(()=>{
