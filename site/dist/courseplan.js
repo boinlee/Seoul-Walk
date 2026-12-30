@@ -16,6 +16,7 @@ import {lakeWalk} from './districts/ilgam.js';
 import {craftWalk} from './districts/yeonmu.js';
 import {bankWalk} from './districts/jungnang.js';
 import {sinchonWalk} from './districts/sinchon.js';
+import {tramView} from './districts/tramline.js';
 import {historicWalk} from './districts/saemunan.js';
 // Link verified walking courses only. Never cut across a building or a river
 // to join two streets that happen to be near one another on the map.
@@ -136,7 +137,8 @@ export function onward(data,x,z){
   if(near(fork))link(3,'wildsouth','wildnorthback');
   if(from===3)link(3,'wildwalkback','wildsouthback');
   if(near(westGate))link(7,'cinemawalk');
-  if(near(eastGate))link(1,'donuimun','cinemawalkback');
+  if(near(eastGate))link(1,'donuimun','tramwalk','cinemawalkback');
+  if(near(tramView.spot))link(1,'tramwalkback');
   if(near(bridge))link(8,'airmail','kitewalk');
   if(near(workshopEnd))link(8,'kitewalkback','postwalk');
   // Each leg keeps its own district for restoration, even at a shared

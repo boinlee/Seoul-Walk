@@ -17,7 +17,7 @@ assert.equal(restoreRoute(courses,{from:7,id:back.id}),null);
 assert.deepEqual(walk.points,[...back.points].reverse());
 const all=connect(courses,7,1),first=all.points.findIndex(p=>p.join()===walk.points[0].join());
 assert(first>0);assert.deepEqual(all.points.slice(first,first+walk.points.length),walk.points);
-assert.deepEqual(onward(data,...walk.points.at(-1)).map(w=>w.id),['donuimun',back.id]);
+assert.deepEqual(onward(data,...walk.points.at(-1)).map(w=>w.id),['donuimun','tramwalk',back.id]);
 assert.deepEqual(onward(data,...back.points.at(-1)).map(w=>w.id),[walk.id]);
 for(const [i,trip] of [walk,back,connect(courses,7,9),connect(courses,9,7)].entries()){
   const names=wayStops(trip).map(s=>s.pin.title).filter(n=>filmStops.includes(n));

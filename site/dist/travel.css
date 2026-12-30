@@ -609,3 +609,29 @@
 .fishDesk .fishColors button{flex:1;white-space:nowrap;justify-content:center;padding:10px 6px}
 .fishDesk input{width:100%;box-sizing:border-box;border:1px solid #a37d5b7d;background:#fffdf4;color:#452637;font:inherit;font-size:16px;border-radius:11px;padding:10px 12px;margin:9px 0 5px;touch-action:auto}
 .fishDesk .row{flex-wrap:wrap}
+.tramPunch{position:absolute;left:var(--l);bottom:var(--b);border-radius:28px;padding:11px 16px;min-height:44px;background:#80362bea;border:1px solid #ffcf8a}
+#content:has(.tramTicket) .row{gap:5px}
+#content:has(.tramTicket) .row>*{padding:9px 4px;min-height:42px;font-size:13px}
+@media(min-width:640px) and (max-height:500px){
+  .card #modal:has(.tramTicket){width:min(742px,100%)}
+  #content:has(.tramTicket){display:grid;grid-template-columns:1.28fr 1fr;align-items:center;column-gap:17px;padding:19px}
+  #content:has(.tramTicket)>*{grid-column:2}
+  #content:has(.tramTicket) h2{font-size:20px;margin-right:35px}
+  #content:has(.tramTicket) .tramTicket{grid-column:1;grid-row:1/6;margin:0}
+  #content:has(.tramTicket) .row>*{margin-top:6px;font-size:12px}
+  #content:has(.tramTicket)>button{min-height:42px;margin-top:6px}
+}
+
+/* Long mapped trail names must fit beside the centred route guidance. */
+#where>span{min-width:0}
+#where strong,#turnHint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:761px),(min-width:570px) and (max-height:540px){
+  #hud:has(#trail:not([hidden])) #where{max-width:calc(29vw - var(--l) - 8px)}
+  #trail{max-width:42vw}
+  #trail #routeName{max-width:100%}
+}
+@media(min-width:570px) and (max-width:685px) and (max-height:540px){
+  #hud:has(#trail:not([hidden])) #where .seal{display:none}
+  #hud:has(#trail:not([hidden])) #where{padding-inline:11px}
+  #trail{gap:5px;padding-inline:6px}
+}

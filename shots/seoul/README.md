@@ -4,6 +4,27 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 돈의문 전차길
+
+[돈의문 골목에서 출발](https://seoul-walk-pink.vercel.app/?street=tramwalk) · [박물관에서 출발](https://seoul-walk-pink.vercel.app/?street=tramwalkback) · [검표한 달빛 승차권](tram-pass.png)
+
+돈의문 골목으로 약 23 m 들어가면 [기념 승차권 매표소](tram-booth.jpg)가 나와요. 표를 골라 흥화문과 전구가 늘어선 산책길을 지나면 서울역사박물관 앞에 닿아요. 381호는 전시 차량이에요. 매표소와 상점 진열, 승차권은 게임을 위해 그렸습니다.
+
+| 바꾸기 전 | 같은 위치에서 다시 걸은 화면 |
+| --- | --- |
+| ![입구에서 24 m, 예전 전시 벽](tram-24-before.jpg) | ![승차권 매표소와 야간 전차 그림](tram-24-after.jpg) |
+| ![82 m, 똑같은 진열장이 늘어선 골목](tram-82-before.jpg) | ![달력 가게와 만화방, 색연필이 보이는 문방구](tram-82-after.jpg) |
+| ![93 m, 극장 건너편 빈 창문](tram-93-before.jpg) | ![극장 맞은편 시계점](tram-93-after.jpg) |
+| ![275 m, 박물관 앞의 빈 잔디](tram-garden-before.jpg) | ![벤치와 작은 전구가 있는 전차길](tram-garden-after.jpg) |
+
+| 휴대폰 가로 화면에서 전차 전체 | 비 오는 밤의 창가 구도 |
+| --- | --- |
+| ![전차와 인물](tram-381.jpg) | ![창가에서 손을 흔드는 모습](tram-night.jpg) |
+
+[휴대폰 세로 화면으로 보기](tram-window.jpg) · [밤 10시 빗속 산책길](tram-rain.jpg)
+
+전후 비교용으로만 시각을 고정하고 이동 계산을 가속했어요. 별도로 터치 조이스틱과 PC 키보드로 출발한 뒤 게임의 **따라 걷기**로 양방향을 완주했어요. 검표한 승차권은 새로고침 후 **산책 수첩 → 서울 전차 승차권**에서 PNG로 저장했어요.
+
 ## 고양이의 실타래
 
 [이대에서 팝업북으로](https://seoul-walk-pink.vercel.app/?street=threadwalk) · [팝업북에서 이대로](https://seoul-walk-pink.vercel.app/?street=threadwalkback) · [수첩에서 저장한 그림엽서](thread-card.png)

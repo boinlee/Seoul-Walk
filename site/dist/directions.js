@@ -1,3 +1,5 @@
+import {tramDesk,tramView,onTramWalk} from './districts/tramline.js';
+import {issueTicket,tramPortrait} from './districts/tramride.js';
 import {threadWalk,threadStamp,threadPortrait,guidedThread,threadStops} from './districts/threadwalk.js';
 import {windGarden} from './districts/windpath.js';
 import {orderBread} from './districts/bakery.js';
@@ -86,6 +88,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const visitedStops=new Set(Array.isArray(saved?.visitedStops)?saved.visitedStops:[]);
   space.availableStops=()=>upcomingStops(route,step,space.remaining).filter(s=>!visitedStops.has(s.pin.title));
   let stop=upcomingStops(route,step).find(s=>s.pin.title===(saved?.stopName??route?.stopName));
+  const tramWindow=()=>upcomingStops(route,step).find(s=>s.pin.title===tramDesk.name);
+  if(onTramWalk(route?.id)&&!saved?.id)stop=tramWindow();
   // Opt-in only. An ordinary Bukchon walk keeps its single chosen stop.
   let tour=route?.id==='0-4'&&saved?.pottery?craftStops:guidedMail(route?.id)&&saved?.mailTour!==false?mailStops:guidedFilm(route?.id)&&saved?.filmTour!==false?filmStops:
     guidedThread(route?.id)&&saved?.threadTour!==false?threadStops:guidedWild(route?.id)&&saved?.wildTour!==false?wildStops:null;
@@ -204,6 +208,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(route||!trip||!onward(data,pos.x,pos.z).some(w=>w.from===trip.from&&w.id===trip.id))return false;
     tour=null;visitedStops.clear();stop=null;paused=null;
     from=trip.from;route=space.route=trip;step=1;leg=0;
+    if(onTramWalk(trip.id))stop=tramWindow();
     if(guidedThread(trip.id)){tour=threadStops;stop=nextTourStop()}
     if(guidedWild(trip.id)){tour=wildStops;stop=nextTourStop()}
     if(guidedFilm(trip.id)){tour=filmStops;stop=nextTourStop()}
@@ -535,6 +540,13 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene===gallery)space.viewpoint={label:scene.button,open:()=>{pause();choosePrint(ctx,space,remember)}};
     if(scene===tiger||scene===eveningPaper||scene===alleyTheatre||scene===fishView)space.viewpoint={label:scene.button,open:()=>{pause();streetPortrait(ctx,space,remember,scene)}};
     if(scene===sealShop)space.viewpoint={label:scene.button,open:()=>{pause();carveSeal(ctx,space,remember)}};
+    if(scene===tramView)space.viewpoint={label:scene.button,open:()=>{pause();tramPortrait(ctx,space,remember)}};
+    if(scene===tramDesk)space.viewpoint={label:scene.button,open:()=>{
+      pause();
+      const museum=space.availableStops().find(s=>s.pin.title===tramView.name);
+      const onward=route?.id==='tramwalk'?()=>{space.chooseStop(null);toggle()}:museum?()=>space.followTo(museum):null;
+      issueTicket(ctx,onward)
+    }};
     if(scene===windGarden)space.viewpoint={label:scene.button,open:gardenPortrait};
     if(scene===ginkgo)space.viewpoint={label:scene.button,open:()=>{pause();choosePoem(ctx,space,remember)}};
     if(scene===kiteHouse)space.viewpoint={label:scene.button,open:()=>{pause();chooseKite(ctx,space,remember)}};

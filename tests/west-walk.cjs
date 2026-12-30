@@ -39,6 +39,11 @@ fs.mkdirSync(dir,{recursive:true});
     await p.locator('.course').filter({hasText:process.env.TO||'광화문'}).click();
   }
   await p.waitForSelector('#trail');await p.click('#runBtn');await p.waitForTimeout(480);
+  if(process.env.DIRECT==='1'){
+    await p.click('#openMap');
+    if(!await p.locator('.wayStops').isVisible())await p.getByRole('button',{name:'코스 전체',exact:true}).click();
+    await p.selectOption('.wayStops','');await p.getByRole('button',{name:'계속 걷기',exact:true}).click()
+  }
   for(const mark of marks){
     await p.evaluate(m=>window.target=m,mark);await p.click('#trail');
     await p.waitForFunction(()=>!window.target,null,{timeout:140000});await p.waitForTimeout(590);

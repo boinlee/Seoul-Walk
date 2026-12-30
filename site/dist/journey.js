@@ -1,3 +1,4 @@
+import {passes as tramPasses,currentPass,filePass,prints as tramPrints,ticketArt} from './districts/tramprint.js';
 import {threadCount,threadWalk} from './districts/threadwalk.js';
 import {printThread} from './districts/threadart.js';
 import {inks,fishPrint,fishCard} from './districts/fishprint.js';
@@ -233,6 +234,23 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     if(fishPrint(diary))btn(fishLabel,()=>fishStudio({modal,toast},null,()=>journal(people)),b,'main');
     const films=posterNames.filter((_,i)=>hasPrint(i)).length;
     if(films)btn(cinemaName+' 포스터  ·  '+films+'/3',()=>openCinema({modal,toast},()=>journal(people)),b,'main');
+    const stock=tramPasses(diary);
+    if(stock.length)btn('서울 전차 승차권  ·  '+stock.length+'/3',()=>{
+      const panel=modal('서울 전차 381호','card','돈의문에서 고른 그림이에요. 전차 앞에서는 꺼내 둔 표에 도장을 찍을 수 있어요.');
+      const card=el('canvas'),row=el('div','','row'),actions=el('div','','row');
+      panel.append(card,row,actions);
+      const items=stock.map(p=>btn(tramPrints[p.ink][0],()=>show(p),row,'mini'));
+      function show(p){
+        ticketArt(card,p);actions.replaceChildren();
+        items.forEach((el,i)=>{el.classList.toggle('main',p===stock[i]);el.setAttribute('aria-pressed',String(p===stock[i]))});
+        download(card.toDataURL('image/png'),tramPrints[p.ink][0]+'-381.png',actions);
+        if(p.ink!==currentPass(diary)?.ink)btn('이 승차권 꺼내기',()=>{
+          if(filePass(diary,p.ink,false,save))show(p);else toast('승차권을 저장할 공간이 부족해요.')
+        },actions);
+        btn('산책 수첩으로',()=>journal(people),actions)
+      }
+      show(stock.find(p=>p.ink===diary.tramInk)||stock[0])
+    },b,'main');
     const yarn=threadCount(diary);
     if(yarn)btn('고양이의 실타래  ·  '+yarn+'/4',()=>{
       const left=threadWalk.filter(e=>!diary.landmarkPhotos.includes(e.name));

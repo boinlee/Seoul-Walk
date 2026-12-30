@@ -42,7 +42,7 @@ fs.mkdirSync(dir,{recursive:true});
    await name('골목 영화제 · 돈의문 → 충정로');await p.waitForSelector('#trail');
    assert.equal((await last()).id,'cinemawalkback');
    await tap('#openMap');await name('안내 종료');await tap('#openMap');
-   const links=p.locator('.continuations button');assert.equal(await links.count(),2);
+   const links=p.locator('.continuations button');assert.equal(await links.count(),3);
    await snap('join');await links.filter({hasText:'사진관'}).tap();await p.waitForSelector('#trail');
    assert.equal((await last()).id,'donuimun');await snap('studio');
    assert.deepEqual(errors,[]);console.log('PASS',url,'cinema walk, resume at counter, manual route, weather, studio connection')

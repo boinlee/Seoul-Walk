@@ -1,3 +1,4 @@
+import {tramGarden} from './tramgarden.js';
 import * as T from 'three';
 import {makeKit} from './kit.js';
 import {face,ink,iron,cream,brass,wood} from './streets.js';
@@ -64,7 +65,35 @@ export function palaceGate(f){
   k.finish();
   return {group:k.group,dispose:k.dispose,update:(night,t)=>k.update(t,night)}
 }
+// Behind the old wooden sash, a row of hanging straps, green bench seats
+// and reflections. Share four panes across both sides in the street atlas.
+function carriagePane(n){
+  return (g,w,h)=>{
+    g.save();g.scale(w/100,h/132);
+    const glow=g.createLinearGradient(0,0,0,132);
+    for(const [t,c] of [[0,'#733538'],[.25,'#c36944'],[.52,'#ffc06a'],[.77,'#ffeac1'],[1,'#b6714f']])glow.addColorStop(t,c);
+    g.fillStyle=glow;g.fillRect(0,0,100,132);
+    const box=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(x,y,a,b)};
+    box(0,13,100,3,'#744438');box(0,16,100,2,'#fdc773');
+    box(0,51,100,3,'#ca7949');box(56+n*6,52,6,61,'#ce7855');
+    for(let i=-1;i<4;i++){
+      const x=i*31+9*n,y=115-(i+n+2)%3*5;
+      box(x,y-13,29,38,'#31535a');box(x,y-13,29,3,'#bd7148');box(x+3,y-9,23,10,'#517876')
+    }
+    const x=26+16*n;
+    box(x-3,16,6,31,'#713f34');
+    for(const [lineWidth,strokeStyle] of [[8,'#7c4233'],[4,'#fff1bd']]){
+      g.lineWidth=lineWidth;g.strokeStyle=strokeStyle;g.beginPath();g.arc(x,56,10,0,Math.PI*2);g.stroke()
+    }
+    if(n%2){box(38,4,48,9,'#ffce7a');box(41,5,42,5,'#fff7dd')}
+    g.transform(1,0,-.39,1,22*n,0);
+    box(1,0,16,132,'#fff8dc35');box(22,0,5,132,'#fff8dc44');box(72,0,44,132,'#fff8dc23');
+    g.restore()
+  }
+}
+
 export function oldTram(k,owns){
+  tramGarden(k,owns);
   const [x,z,a]=tram;if(!owns(x,z))return;
   const p=face(k,x,z,a),ochre=0xe8a649;
   // A shallow apron around the rails. Keep the mapped diagonal path
@@ -100,22 +129,33 @@ export function oldTram(k,owns){
   p.box(0,.866,0,11.659,.445,2.144,iron);p.box(0,1.472,0,12.035,1.172,2.404,ochre);
   p.box(0,2.579,0,12.043,1.205,2.397,cream);
   for(const s of [-1,1]){
+    p.box(0,1.01,1.227*s,12.04,.089,.067,red);
+    p.box(0,1.108,1.227*s,12.04,.029,.067,cream);
+    for(let i=-5;i<=5;i++)p.ball(i,1.161,1.238*s,.028,.028,.023,brass);
     p.box(0,1.983,1.231*s,12.05,.106,.088,red);
     for(let i=-6;i<=6;i++){
       const u=i*.871;
       p.box(u,2.542,1.216*s,.791,1.019,.095,0x573238);
       p.box(u,2.528,1.277*s,.678,.892,.033,i%4?0xffcf8d:0xffdfb8,0,0,0,true);
+      const n=(i+6)%4;
+      k.sign('전차 381 창유리 '+n,...p.point(u,2.528,1.298*s),.68,.897,a+(s<0?PI:0),null,null,true,carriagePane(n));
       p.box(u,2.764,1.301*s,.691,.051,.042,wood);
       if(abs(i)===5){
         p.box(u,1.397,1.28*s,.827,1.233,.119,wood);
         p.box(u,1.456,1.352*s,.68,.814,.042,ochre);
+        for(const t of [-1,1]){
+          p.rod([u+t*.291,1.46,1.414*s],[u+t*.291,2.247,1.414*s],.022,brass);
+          for(const y of [1.46,2.247])p.rod([u+t*.291,y,1.33*s],[u+t*.291,y,1.414*s],.032,brass)
+        }
+        for(let j=0;j<3;j++)p.box(u,1.19+j*.075,1.379*s,.483,.023,.017,wood);
         p.box(u,.781,1.31*s,.982,.107,.402,iron)
       }
     }
     p.sign('서 울 전 차   381',0,1.541,1.219*s,3.723,.574,'#edb957','#602d25',false,s===1?0:PI);
     for(let j=-1;j<=1;j++){
       p.box(6.041*s,2.567,j*.755,.063,1.033,.691,wood);
-      p.box(6.091*s,2.567,j*.755,.049,.915,.629,0xffcf8c,0,0,0,true)
+      p.box(6.091*s,2.567,j*.755,.049,.915,.629,0xffcf8c,0,0,0,true);
+      k.sign('전차 381 앞유리 '+j,...p.point(6.122*s,2.567,j*.755),.632,.921,a+s*PI/2,null,null,true,carriagePane(j+1))
     }
     p.rod([s*6.03,1.637,0],[s*6.167,1.637,0],.279,iron);
     p.rod([s*6.172,1.637,0],[s*6.182,1.637,0],.208,0xffe4a1,true);

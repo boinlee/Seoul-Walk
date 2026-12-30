@@ -68,7 +68,7 @@
 
 - **출발지** 번호를 누른 뒤 자유 산책이나 12개 연결 코스 중 하나를 고르세요. 북촌에서 익선동을 지나 청계천과 을지로까지, 홍대에서 한강까지, 성수에서 석촌호수까지 걸을 수 있어요. 코스 선택 시 해당 출발지로 이동합니다.
 - **목적지 선택**에서 다른 아홉 동네 중 하나를 고르면 12개 코스 중 총거리가 가장 짧은 조합을 찾아요. [홍대에서 잠실까지](shots/seoul/jangtong-plan.jpg)는 광화문, 청계천, 을지로, 성수를 거쳐 약 23.67km예요. 경유지에서 다음 구간으로 이어지고 구간별 도장은 수첩에 남아요. 도중에 게임을 닫아도 **마지막 위치에서 이어 걷기**로 같은 코스에 돌아올 수 있어요.
-- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 74곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
+- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 75곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
 - **따라 걷기**를 누르면 방향과 남은 거리를 보며 길을 따라가요. 달리기로 속도를 높이거나 조이스틱, 방향키로 직접 걸을 수 있어요. 모퉁이에 가까워지면 회전 방향과 거리가 표시돼요.
 - **[내 주변](shots/seoul/map-nearby.jpg)**에서 골목 이름과 보는 방향을, **[코스 전체](shots/seoul/map-course.jpg)**에서 출발지와 목적지를 확인하세요. **서울 전체**로 바꾸면 열 동네가 모두 보여요. 길을 벗어나면 파란 점선이 현재 코스와의 간격을 표시해요.
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
@@ -94,6 +94,7 @@
 - **[고양이의 실타래 884 m](https://seoul-walk-pink.vercel.app/?street=threadwalk)** · 이대 옷장길에서 북아현 팝업북까지 네 벽화를 따라가요. **따라 걷기**를 누르면 한 곳씩 멈춰요. 네 장을 찍으면 **산책 수첩 → 고양이의 실타래**에서 그림엽서를 저장할 수 있어요. [반대로 걷기](https://seoul-walk-pink.vercel.app/?street=threadwalkback) · [게임 화면](shots/seoul/README.md#고양이의-실타래)
 - **[이대 옷장길에서 북아현을 지나 서대문역까지 2.33 km](https://seoul-walk-pink.vercel.app/?street=hillwalk)** · [북아현 팝업북](https://seoul-walk-pink.vercel.app/?street=popbook)을 펼치면 종이 산 너머로 해가 떠요. [충정로 고양이 열기구](https://seoul-walk-pink.vercel.app/?street=catride)에서는 **바구니 구도**로 바꿔 지붕 위 기념사진을 남겨 보세요. 두 곳에서 사진을 찍으면 도장을 받아요.
 - **[여기서 이어 걷기](shots/seoul/README.md#그림책-언덕)** · 신촌에서 이대 옷장길까지 걸었다면 도착한 곳에서 지도를 열어 **서대문역 방면**을 고르세요. 서대문역에서는 **광화문 방면**으로 연결돼요. [반대 방향](https://seoul-walk-pink.vercel.app/?street=hillwalkback)도 같은 자리에서 산책을 이어갈 수 있어요.
+- **[돈의문에서 서울 전차 381호까지](https://seoul-walk-pink.vercel.app/?street=tramwalk)** · 약 298 m를 걸어요. 매표소에서 은행잎·노을·달빛 중 [그림 승차권](shots/seoul/tram-pass.png)을 골라 보세요. 흥화문과 [전구가 켜진 산책길](shots/seoul/tram-rain.jpg)을 지나 **전차 사진 찍기 → 검표하기**를 누르면 수첩에 도장이 남아요. [반대 방향으로 걷기](https://seoul-walk-pink.vercel.app/?street=tramwalkback)
 - **돈의문 옛 골목** · 실제 서울 지도에서 광화문을 고르면 [서대문역부터 2.12 km 걷기](https://seoul-walk-pink.vercel.app/?street=saemunan)와 [119 m 사진관 골목](https://seoul-walk-pink.vercel.app/?street=donuimun)이 열려요. 극장 앞을 지나 사진관에서 정원과 네 컷 사진을 남겨 보세요. [네 컷 사진과 거리 전후 비교](shots/seoul/README.md#돈의문-골목과-서대문-사진관)
 
 - **[연무장길 수제화 거리](https://seoul-walk-pink.vercel.app/?street=yeonmu)** · 성수에서 연무장7길과 11길을 돌아 건대입구역까지 1.67 km를 걸어 보세요. [우산 정원](https://seoul-walk-pink.vercel.app/?street=parasol)에서 하늘을 올려다보고, 아차산로에서 초록 전동차를 기다려 보세요. [건대입구역에서 거꾸로 걷기](https://seoul-walk-pink.vercel.app/?street=yeonmuback)도 가능해요.

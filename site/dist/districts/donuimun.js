@@ -2,13 +2,15 @@
 // paintings and period signage are original scenery for the walk.
 import * as T from 'three';
 import {face,blade,cream,iron,wood,brass,ink,planter,strand} from './streets.js';
+import {shopGlass,ricePanel} from './oldshops.js';
+import {tramFront} from './tramfront.js';
 import {poster} from './reel.js';
 import {studio} from './saemunan.js';
 const maroon=0x8b3034,jade=0x236060,blue=0x294766,mustard=0xd58b39;
 const colors=[maroon,jade,blue,mustard],bulbs=[0xffc46b,0xffe8ab,0xff9565];
 const fronts=new Map([
   [7488800,[[6085.4,2351.8,'건축의 시간'],[6050.1,2364.6,'서울도시건축센터']]],
-  [7488900,[[6052.9,2357.1,'돈의문 마을안내소']]],
+  [7488900,[[6048.2,2346.8,'골목 산책 안내'],[6052.9,2357.1,'돈의문 마을안내소']]],
   [7817000,[[6091.2,2347.3,'골목 다방']]],
   [7817300,[[6100.3,2346.6,'삼대가옥']]],
   [7817400,[[6107.2,2345.8,'달력 가게']]],
@@ -17,7 +19,7 @@ const fronts=new Map([
   [14739900,[[6114.3,2337,'서대문여관']]],
   [14740000,[[6105.2,2331.7,'새문안 만화방']]],
   [14740500,[[6114.6,2332.5,'별빛 문방구']]],
-  [14740800,[[6132.8,2341.9,'생활사전시관']]],
+  [14740800,[[6125.3,2337,'서울 시계점'],[6132.8,2341.9,'생활사전시관']]],
   [14740900,[[6121.8,2330.2,'새문안극장'],[6128.6,2335,'오늘 상영']]],
   [14741000,[[6144,2323,'삼거리이용원']]],
   [14741200,[[6137.4,2329.2,studio.title]]],
@@ -110,7 +112,7 @@ function windowRow(k,p,a,name,width,seed){
       p.box(mid,1.08,.285,1.354,.625,.158,maroon);
       p.box(mid,1.406,.287,.76,.238,.207,maroon);
       for(const s of [-1,1])p.ball(mid+s*.865,1.882,.259,.083,.088,.083,cream,true)
-    }else{
+    }else if(!shopGlass(k,p,a,name,mid,span,side)){
       for(let j=0;j<2;j++){
         const y=.632+.67*j;
         p.box(mid,y,.236,span,.069,.161,wood);
@@ -184,14 +186,16 @@ export function historyFront(k,f,s,a,owns){
     const u=(i+.5)/n,x=s.x+u*s.dx,z=s.z+u*s.dz;
     if(!owns(x,z))continue;
     const p=face(k,x,z,a),w=s.l/n;
-    if(name==='새문안극장'||name==='오늘 상영')theatre(k,p,a,w,name);
+    if(f.id===7488800&&gallery)tramFront(k,p,a,w,i);
+    else if(name==='새문안극장'||name==='오늘 상영')theatre(k,p,a,w,name);
     else if(gallery&&i%2===0)exhibition(k,p,a,w,i/2);
     else if(gallery||name==='막걸리 홍보관'){
       p.box(0,1.623,.021,w,3.256,.049,0x713d39);
       for(let j=-3;j<=3;j++)p.box(0,1.61+j*.443,.051,w,.031,.027,0xaa6752);
-      const label=name==='막걸리 홍보관'?name:['돌담을 걷다','서울의 시간','기억의 골목','달빛 산책'][Math.floor(i/2)%4];
+      if(name==='막걸리 홍보관'){ricePanel(k,p,a,w);continue}
+      const label=['돌담을 걷다','서울의 시간','기억의 골목','달빛 산책'][Math.floor(i/2)%4];
       p.sign(label,0,1.66,.076,w-.62,.683,'#244c53','#ffde9c',true)
-    }else windowRow(k,p,a,i?['오래된 서가','마을 지도'][f.id===7488900?1:0]:name,w,Math.floor(f.id/100)+i)
+    }else windowRow(k,p,a,i?name==='서울도시건축센터'?'한옥 모형실':f.id===7488900?'마을 지도':'오래된 서가':name,w,Math.floor(f.id/100)+i)
   }
   return true
 }
