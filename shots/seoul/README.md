@@ -37,6 +37,14 @@ PC에서는 지도에 있는 네 출발점에서 각각 걸어 접근하고, 전
 | 왕십리로 | ![왕십리로 이전](bus-before-chung.jpg) | ![왕십리로 이후](bus-after-chung.jpg) |
 | 서울숲 방면 | ![서울숲 방면 이전](bus-before-forest.jpg) | ![서울숲 방면 이후](bus-after-forest.jpg) |
 
+### 도착지 지도가 늦게 올 때
+
+도착지의 지도 요청을 일부러 끊어 보니 차창 밖 도로가 사라지고 수면에 차만 남았습니다. 이제 정류장의 지도가 올 때까지 현재 거리를 유지해요. 연결이 돌아오면 자동으로 하차하고, 그 전에 **원래 산책으로**를 누르면 마지막 승차 위치와 기존 수첩 기록이 남아요.
+
+| 수정 전 | 수정 후 대기 중 | 연결 복구 후 |
+| --- | --- | --- |
+| ![도로가 사라진 차창](bus-lost-road.jpg) | ![차창 밖에 남은 거리](bus-road-held.jpg) | ![정류장에서 하차](bus-road-restored.jpg) |
+
 ## 동쪽 네 가게 산책
 
 [퇴계로에서 걷기](https://seoul-walk-pink.vercel.app/?street=toegye) · [자양로에서 걷기](https://seoul-walk-pink.vercel.app/?street=jayangwalk)

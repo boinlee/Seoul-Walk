@@ -87,13 +87,13 @@ export function rideWindow(ctx,space,from,to,{road,lane,length,front=false,kits,
   const bus=!!road,rate=bus?.68:1,duration=journeyTime(length)/rate;
   const {pos,camera,state}=ctx;
   const labels=from.name+' → '+to.name;
-  let time=0,fast=false,base,disposed=false,landing=null;
+  let time=0,fast=false,base,disposed=false,holding=false,landing=null;
   const pane=el('div','',bus?'railPane busPane':'railPane'),status=el('div','','railStatus'),line=el('strong',labels),remain=el('span');
   const track=el('div','','railTrack'),progress=el('i');
   track.append(progress);status.append(line,remain,track);pane.append(status);
   const change=btn(front?'옆창 보기':'앞창 보기',()=>{
     front=!front;
-    if(landing){
+    if(landing||holding){
       base+=(front?1:-1)*(PI/2-(bus?.214:0));ctx.setLook(base,.036)
     }else base=null;
     change.textContent=front?'옆창 보기':'앞창 보기'
@@ -113,6 +113,12 @@ export function rideWindow(ctx,space,from,to,{road,lane,length,front=false,kits,
     for(const k of kits)k.dispose();
     space.windowRide=null;ctx.resetControls()
   }
+  function waitForStop(){
+    speed.disabled=true;speed.hidden=true;
+    if(skip.textContent==='원래 산책으로')return;
+    remain.textContent=(bus?to.name+' 정류장':to.exit[3]+'번 출구')+' 지도를 불러오는 중…';
+    skip.textContent='원래 산책으로';skip.disabled=false;skip.onclick=ctx.leave
+  }
   function alight(){
     const [x,z,yaw,no]=to.exit;
     if(!landing){
@@ -122,15 +128,7 @@ export function rideWindow(ctx,space,from,to,{road,lane,length,front=false,kits,
       speed.disabled=true;speed.hidden=true;
       return
     }
-    if(!space.loaded(x,z)){
-      // Keep a way out even when the destination tile is offline. The
-      // departure remains the last safe walking position until alighting.
-      if(skip.textContent!=='원래 산책으로'){
-        remain.textContent=(bus?to.name+' 정류장':no+'번 출구')+' 지도를 불러오는 중…';
-        skip.textContent='원래 산책으로';skip.disabled=false;skip.onclick=ctx.leave
-      }
-      return
-    }
+    if(!space.loaded(x,z)){waitForStop();return}
     dispose();
     ctx.travel(x,z,yaw,.034);
     space.rememberWalk();
@@ -142,6 +140,9 @@ export function rideWindow(ctx,space,from,to,{road,lane,length,front=false,kits,
     if(landing){alight();return}
     const when=min(duration,time+dt*(fast?3:1));
     const m=travelled(when*rate,length),q=pose(m);
+    if(bus&&when>=duration&&!space.prepareStop(to.exit[0],to.exit[1])){
+      holding=true;time=duration;waitForStop();return
+    }
     if(bus&&when<duration&&!space.loaded(q.x,q.z)){
       remain.textContent='다음 도로를 불러오는 중…';return
     }

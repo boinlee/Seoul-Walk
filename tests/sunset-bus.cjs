@@ -47,6 +47,8 @@ fs.mkdirSync(dir,{recursive:true});
      await name('바로 도착');
      const leave=p.locator('.busPane button:has-text("원래 산책으로")');
      await leave.waitFor();await shot('offline');assert(blocked>0);
+     await name('옆창 보기');await shot('offline-side');
+     await name('앞창 보기');
      assert.match(await p.locator('.railStatus').innerText(),/잠실역 정류장 지도/);
      assert.deepEqual((await diary()).realLast,last);
      if(process.env.OFFLINE_ARRIVAL==='recover'){

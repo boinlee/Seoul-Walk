@@ -260,6 +260,13 @@ export async function createSeoul(ctx,points,origin,saved){
     stalls:()=>[...props.values()].flatMap(k=>k.stalls),
     playFireworks:concert.play,
     get railCells(){return elevated.cells},
+    // The bus can skip a two-kilometre ride. Request its destination
+    // without evicting the current street until the arrival tile exists.
+    prepareStop(x,z){
+      const id=index(x,z,size);
+      wantTiles.add(id);
+      return tiles.has(id)
+    },
     loaded:(x,z)=>tiles.has(index(x,z,size))&&land.has(index(x,z,cell)),
     mapFeatures:(x,z,r)=>getFeatures(x-r,z-r,2*r),
     get current(){return current},get road(){return road},get counts(){return [tiles.size,land.size,props.size,pending.size]}}
