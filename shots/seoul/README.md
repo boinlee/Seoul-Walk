@@ -4,6 +4,37 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 잠실대교와 송파대로
+
+[성수에서 석촌호수까지 7.69 km](https://seoul-walk-pink.vercel.app/?street=eastramble) · [석촌호수에서 성수로](https://seoul-walk-pink.vercel.app/?street=eastrambleback) · [자양로에서 석촌호수까지 3.55 km](https://seoul-walk-pink.vercel.app/?street=hanwalk) · [석촌호수에서 자양로로](https://seoul-walk-pink.vercel.app/?street=hanwalkback)
+
+성수에서 연무장길과 일감호를 돌아 잠실대교를 건너요. 다리 위에서 강 쪽을 바라보면 [수달 가족](https://seoul-walk-pink.vercel.app/?street=otters)이 보입니다. [종이배 나루](https://seoul-walk-pink.vercel.app/?street=flotilla)에서는 배 색깔을 고르고 짧은 편지를 남겨 보세요. 두 풍경을 모두 촬영하면 사진 도장이 찍혀요. 수달과 종이배, 조명과 가게는 게임을 위해 만든 풍경입니다.
+
+| 다리 위의 수달 여울 | 수달 가족 관찰하기 | 비 오는 밤의 종이배 |
+| --- | --- | --- |
+| ![잠실대교 난간](jamsil-han-rail.jpg) | ![꽃과 새싹을 든 수달](jamsil-han-family.jpg) | ![보랏빛 종이배](jamsil-han-rain.jpg) |
+
+송파대로를 따라 세 작업실에 들를 수 있어요. 주인과 이야기하고 안으로 들어가 작업대 앞에서 나만의 인쇄물을 만들어 보세요. 아래 첫 줄은 작업실 내부, 둘째 줄은 실제로 인화한 이미지입니다.
+
+| [나루 서점](https://seoul-walk-pink.vercel.app/?street=narubooks) | [노을 사진관](https://seoul-walk-pink.vercel.app/?street=sunsetfilm) | [산책 엽서](https://seoul-walk-pink.vercel.app/?street=lakepost) |
+| --- | --- | --- |
+| ![책장과 책갈피](jamsil-han-narubooks-wide.jpg) | ![필름과 카메라 진열대](jamsil-han-sunsetfilm-wide.jpg) | ![이젤과 붓이 놓인 작업실](jamsil-han-lakepost-wide.jpg) |
+| ![강바람 책갈피](jamsil-han-narubooks-print.jpg) | ![한밤의 필름 세 장](jamsil-han-sunsetfilm-print.jpg) | ![노을빛 석촌호수 엽서](jamsil-han-lakepost-print.jpg) |
+
+기존 성수–잠실 본선에서 같은 거리와 시각을 맞춰 비교한 화면입니다. 이 두 쌍은 로컬 브라우저에서 이동 계산을 가속해 찍었습니다.
+
+| 성수에서 걸은 거리 | 추가 전 | 추가 후 |
+| --- | --- | --- |
+| 4,140 m | ![기존 잠실대교 보도](jamsil-han-4140-before.jpg) | ![물빛 전망길 입구](jamsil-han-4140.jpg) |
+| 4,540 m | ![기존 남단 보도](jamsil-han-4540-before.jpg) | ![종이배 나루 도착](jamsil-han-4540.jpg) |
+
+아래는 좌표 이동이나 시간 가속 없이 게임의 달리기와 따라 걷기로 완주한 기록입니다. 첫 코스는 키보드로, 둘째 코스는 터치 조이스틱으로 출발했습니다. 성수에서 수달 사진을 찍고 석촌호수까지 약 11분 31초, 석촌호수에서 종이배를 띄우고 자양로까지 약 5분 21초 걸렸습니다.
+
+| 성수 → 석촌호수 | 석촌호수 → 자양로 |
+| --- | --- |
+| ![다리의 저녁](jamsil-han-evening.jpg) | ![야간 등불](jamsil-han-night.jpg) |
+| ![석촌호수 완주](jamsil-han-finish.jpg) | ![자양로 완주](jamsil-han-finish-back.jpg) |
+
 ## 일감호 별빛길
 
 [건대입구역에서 출발](https://seoul-walk-pink.vercel.app/?street=ilgam) · [자양로에서 출발](https://seoul-walk-pink.vercel.app/?street=ilgamback)

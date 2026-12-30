@@ -1,3 +1,4 @@
+import {studios} from './districts/songpa.js';
 import {cobbler} from './districts/yeonmu.js';
 import {filmStand} from './districts/wangsimni.js';
 // Index only fixed, named places. The branch is a point on the original
@@ -16,6 +17,7 @@ function vendor(rows,m,d,title,story){
   return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
 }
 const sites=[
+  ...studios.map(d=>shop(d.title,d.door,d.story)),
   ...viewpoints.map(v=>{
     const [x,z]=v.approach||v.spot;
     return {x,z,title:v.name,aim:v.target||v.aim,range:v.approach?0:1.05,story:v.view+' · '+(v.button||'한강 사진 찍기')}

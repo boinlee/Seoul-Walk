@@ -1,3 +1,5 @@
+import {foldCard} from './rivercard.js';
+import {riverScenes,sails,sailIndex} from './districts/jamsilway.js';
 import {starChart} from './starchart.js';
 import {riverViews,wingTints} from './districts/jungnang.js';
 import {upcomingStops} from './waystops.js';
@@ -223,18 +225,20 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     remember();ctx.photo(true)
   }
-  function birdPortrait(){
+  function riverPortrait(){
     const hero=ctx.hero(),yaw=ctx.yaw(),pitch=ctx.pitch(),rotation=hero.rotation.y;
     const {spot:[a,b],target:[x,z],pitch:tilt}=view;
-    const angle=atan2(a-x,b-z);
+    const angle=atan2(a-x,b-z),family=view.otters,boat=view.flotilla;
     frameView();ctx.state.hide=true;$('toggleHero').textContent='인물 보이기';
     const base=ctx.yaw();
     space.lens=camera=>{
       if(!ctx.state.photo||!ctx.state.hide)return false;
-      const d=camera.aspect<.8?7.25:5.51,heading=angle+ctx.yaw()-base;
-      camera.fov=camera.aspect<.8?62:38;
-      camera.position.set(x+sin(heading)*d,Math.max(.37,1.652+(ctx.pitch()-tilt)*d),z+cos(heading)*d);
-      camera.lookAt(x,.986,z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      const narrow=camera.aspect<.8;
+      const d=family?(narrow?7.34:4.07):boat?(narrow?11.76:8.31):narrow?7.25:5.51;
+      const heading=angle+ctx.yaw()-base;
+      camera.fov=narrow?62:38;
+      camera.position.set(x+sin(heading)*d,Math.max(.37,(boat?2.24:family?1.18:1.652)+(ctx.pitch()-tilt)*d),z+cos(heading)*d);
+      camera.lookAt(x,boat?1.46:family?.702:.986,z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
       hero.visible=false;return true
     };
     space.photoClosed=()=>{
@@ -371,7 +375,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
     if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
-    if(scene?.egret)space.viewpoint={label:scene.button,open:birdPortrait};
+    if(scene?.egret||scene?.otters)space.viewpoint={label:scene.button,open:riverPortrait};
+    if(scene?.flotilla)space.viewpoint={label:scene.button,open:()=>{pause();foldCard(ctx,riverPortrait)}};
     if(scene?.pet)space.viewpoint={label:scene.button,open:callCat};
     if(scene?.stargazing)space.viewpoint={label:scene.button,open:()=>{pause();starChart(ctx,scene,frameView)}};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
@@ -426,9 +431,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const subject=viewpoints.find(v=>v.name===pin.title);
       // Leave the shopkeeper visible over the walker's shoulder.
       const facing=atan2(pos.x-x,pos.z-z);
-      const counter=pin.range>2.5&&space.stalls().some(s=>s.x===pin.x&&s.z===pin.z);
+      const counter=pin.range>2.5&&space.stalls().find(s=>s.x===pin.x&&s.z===pin.z);
       const pitch=subject?.pitch??.015;
-      ctx.setLook(facing+(counter ? .32 : 0),pitch<-.45?pitch-.127:pitch);
+      const offset=counter?.store?.paperRoom?counter.store.viewOffset:counter ? .32 : 0;
+      ctx.setLook(facing+offset,pitch<-.45?pitch-.127:pitch);
       ctx.hero().rotation.y=facing+Math.PI
     }
     last=-1;refresh(ctx.now());remember();
@@ -483,6 +489,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         visited.push(view.name);collect(view.name+' · '+view.view)
       }
       if((view.wind||view.egret)&&riverViews.every(c=>visited.includes(c.name)))collect('중랑천 두 다리 · 백로와 바람개비 도장');
+      if((view.otters||view.flotilla)&&riverScenes.every(v=>visited.includes(v.name)))collect('잠실대교 · 한강 물빛 사진 도장');
+      if(view.flotilla)return view.name+' · '+sails[sailIndex(diary.paperBoat)][0]+(diary.boatLine?' · '+diary.boatLine:'');
       if(view.wind)return view.name+' · '+(wingTints[diary.windPaper]||wingTints[0])[0]+' · '+view.view;
       if(view.mural&&murals.every(c=>visited.includes(c.name)))collect('대학가 두 벽화 · 고래와 배꽃 도장');
       if(view.pet&&cats.every(c=>visited.includes(c.name)))collect('연남동 세 고양이 · 발자국 도장');

@@ -1,3 +1,4 @@
+import {riverPortraits} from './riverportraits.js';
 import {lanternShow} from './ilgamart.js';
 import {clearTram} from './historyplots.js';
 import {footlights} from './footlights.js';
@@ -71,6 +72,7 @@ export async function createSeoul(ctx,points,origin,saved){
   // structure alive only near the station, including its two approaches.
   let rail,show,guide;
   const fleet=traffic(scene,navigator.maxTouchPoints||ctx.state.quality==='low');
+  const river=riverPortraits(scene,water);
   const elevated=viaduct(scene),lanterns=lanternShow(scene,water),concert=floatingConcert(scene,water);
   function updateLake(x,z){
     const d=hypot(x-17826,z-8900);
@@ -151,7 +153,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
   }
   function dispose(){
-    guide?.dispose();fleet.dispose();lanterns.dispose();concert.dispose();elevated.dispose();show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
+    guide?.dispose();fleet.dispose();river.dispose();lanterns.dispose();concert.dispose();elevated.dispose();show?.dispose();rail?.dispose();disposed=true;for(const item of [...land.values(),...props.values(),kit,arch])item.dispose();
     for(const p of pools){p.geometry.dispose();p.material.dispose()}
     horizon.traverse(m=>{if(m.isInstancedMesh)m.dispose()});
     lakeTower.dispose();towerGlow.dispose();sun.shadow.dispose();tiles.clear();land.clear();props.clear();scene.clear()
@@ -244,7 +246,7 @@ export async function createSeoul(ctx,points,origin,saved){
     }
     elevated.update(t,night,ctx.extra()?.windowRide?.lane);
     fleet.update(t,night,pos,cam,ctx.extra()?.windowRide);
-    concert.update(pos,t,night);lanterns.update(pos,t,night);
+    concert.update(pos,t,night);lanterns.update(pos,t,night);river.update(pos,t,night);
     show?.update(t,night);lakeTower.update(pos,night,t);
     rail?.update(t,night);towerGlow.update(night);kit.update(t,night);arch.update(night,t);
     for(const k of props.values()){

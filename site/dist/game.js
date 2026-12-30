@@ -115,7 +115,13 @@ function approach(d){
 function enterStore(stall,actor,offer){
   return transition(async()=>{
     if(room!=='real'||extra.route?.bike||extra.windowRide||!actor)return;
-    const {openStore}=await (stall.store.key==='cobbler'?import('./districts/cobbler.js'):stall.store.key==='photostudio'?import('./districts/photostudio.js'):stall.store.entrance?import('./districts/culture.js'):import('./districts/inside.js'));
+    const {store}=stall;
+    const {openStore}=await (
+      store.paperRoom?import('./districts/paperrooms.js'):
+      store.key==='cobbler'?import('./districts/cobbler.js'):
+      store.key==='photostudio'?import('./districts/photostudio.js'):
+      store.entrance?import('./districts/culture.js'):import('./districts/inside.js')
+    );
     const space=openStore(stall,actor,offer,{modal,toast,close,photo,pos,hero,diary,wearShoes,state:data,setLook,yaw:()=>yaw,pitch:()=>pitch});
     extra.rememberWalk();
     streetVisit={street:extra,x:pos.x,z:pos.z,yaw,pitch,rotation:hero.rotation.y};

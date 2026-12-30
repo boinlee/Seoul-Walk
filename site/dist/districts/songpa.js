@@ -1,31 +1,73 @@
+import {songpaRows} from './songpa-data.js';
 // A paper, film and print market between the bridge and the lake. The three
 // permanent merchants stand at doors within reach of the mapped footway.
 import {face,iron,brass,cream,strand} from './streets.js';
 import {eastShop} from './eastshops.js';
 
-const shopNames=[
-  '나루 꽃방|강바람 제과|다리 밑 서가|물빛 와플|나루 필름|바람 커피|자전거 가방|강변 화실|샛별 조명|리본 양장점|강가 전시|나루 서점',
-  '송파 꽃집|잠실 만주|녹음 문고|가로수 양과점|노을 사진관|거리 다방|잠실 가죽|송파 그림장|유성 조명|오늘 옷장|오후 판화|동네 북클럽',
-  '장미 꽃방|호수 꽈배기|그림책 가게|달무리 파이|네 컷 사진실|호수 로스터리|산책 가방|호수 그림방|구름 조명|여행 옷장|산책 엽서|달빛 책방'
-].map(v=>v.split('|'));
-const hosts=new Map([[5148,[11,7]],[5554,[4,8]],[5951,[10,9]]]);
+// Each market plot has an individual sign. The distance along the path
+// alone is ambiguous where stalls face one another.
+const signs=[
+  [3,'물빛 와플'],[10,'강가 전시'],[5,'바람 커피'],[0,'나루 꽃방'],[8,'샛별 조명'],
+  [3,'강변 호떡'],[10,'바람 판화'],[11,'나루 서점'],[0,'여울 화원'],[7,'강변 화실'],
+  [2,'다리 밑 서가'],[9,'리본 양장점'],[4,'나루 필름'],[11,'산문 서림'],[6,'자전거 가방'],
+  [1,'강바람 제과'],[8,'물결 전구'],[4,'여울 사진실'],[11,'강가 중고책'],[6,'잠실 가죽'],
+  [1,'잠실 만주'],[8,'유성 조명'],[3,'가로수 양과점'],[10,'오후 판화'],[5,'거리 다방'],
+  [0,'송파 꽃집'],[7,'송파 그림장'],[2,'녹음 문고'],[9,'오늘 옷장'],[4,'골목 현상소'],
+  [0,'잎새 정원'],[7,'연필 초상화'],[2,'계절 책장'],[9,'바늘 수선실'],[4,'송파 렌즈'],
+  [11,'동네 북클럽'],[6,'매듭 가방'],[1,'버터 조각'],[8,'별빛 전등'],[3,'오후의 파이'],
+  [10,'그림 편지'],[5,'밤의 원두'],[0,'수국 가게'],[8,'종이 갓'],[4,'노을 사진관'],
+  [10,'포스터 가게'],[5,'창가 카페'],[0,'한 송이'],[7,'창문 갤러리'],[2,'잉크와 종이'],
+  [9,'단추 양장점'],[4,'여름 인화실'],[11,'한 쪽 책방'],[6,'캔버스 백'],[1,'달콤 식빵'],
+  [8,'초승달 등'],[4,'빛 한 컷'],[11,'아침 시집'],[6,'바느질 공방'],[1,'밤 단팥빵'],
+  [8,'해 질 녘'],[3,'별 사탕'],[10,'빈 액자'],[5,'밀크 커피'],[0,'장미 꽃방'],
+  [7,'거리 화랑'],[2,'그림책 가게'],[9,'여행 옷장'],[4,'네 컷 사진실'],[0,'피어나다'],
+  [7,'호수 그림방'],[2,'뒤뜰 도서실'],[9,'비단 치마'],[4,'호수 필름'],[11,'달빛 책방'],
+  [6,'산책 가방'],[1,'호수 꽈배기'],[10,'산책 엽서'],[3,'달무리 파이'],[10,'그림 우체국'],
+  [5,'호수 로스터리'],[0,'들꽃 상점'],[8,'구름 조명'],[3,'조각 케이크'],[10,'작은 전시'],
+  [5,'작은 찻집'],[0,'호반 꽃길']
+];
+export const songpaWindows=songpaRows.map(([x,z,,,,m],i)=>{
+  const [n,title]=signs[i];
+  return {x,z,m,n,title}
+});
+const windowsByLocation=new Map(songpaWindows.map(q=>[q.x+','+q.z,q]));
+export const studios=[
+  [5148,11,'narubooks','서점에 들어가기','책갈피 만들기','서우와 한강 책갈피 만들기'],
+  [5554,4,'sunsetfilm','사진관에 들어가기','필름 꾸미기','여름과 세 장의 필름 인화하기'],
+  [5951,10,'lakepost','엽서 가게에 들어가기','호수 엽서 그리기','우림과 석촌호수 엽서 그리기']
+].map(([m,n,key,entrance,action,story],zone)=>{
+  const [u,v,r]=songpaRows.find(q=>q[5]===m),angle=r/10000;
+  const at=d=>[u/10+d*Math.sin(angle),v/10+d*Math.cos(angle)];
+  const viewOffset=zone===2?-.221:.232;
+  return {paperRoom:true,viewOffset,m,n,key,entrance,action,story,zone,title:windowsByLocation.get(u+','+v).title,door:at(1.379),spawn:[...at(4.614),angle+viewOffset,.043]}
+});
+const hosts=new Map(studios.map(d=>[d.m,d]));
+export const studioStarts=studios.map(d=>[d.key,d.title,...d.spawn]);
 export function vendorPoint(f){
   const b=f.booth;
   if(b?.songpa&&hosts.has(b.metres))return [b.x+1.379*Math.sin(b.angle),b.z+1.379*Math.cos(b.angle)]
 }
-export function songpaShop(k,f,n){
+export function songpaShop(k,f){
   const {x,z,angle,width:w,index,metres}=f.booth,p=face(k,x,z,angle);
   const zone=metres<5340?0:metres<5760?1:2;
   const host=hosts.get(metres);
-  if(host)n=host[0];
+  const {n,title}=windowsByLocation.get(Math.round(x*10)+','+Math.round(z*10));
   const stock=eastShop(x,z,n);
-  stock.name=shopNames[zone][n];
+  stock.name=title;
   if(host){
     const [a,b]=vendorPoint(f);
-    k.stalls.push({x:a,z:b,y:0,kind:host[1],title:stock.name});
+    k.stalls.push({x:a,z:b,y:0,kind:7+zone,title:stock.name,store:host});
     p.box(0,3.778,.223,w-.2,.469,.189,iron);
     p.sign(['강바람 책갈피','노을 필름 현상','호수 손그림 전시'][zone],0,3.782,.34,3.252,.386,'#17434e','#ffe496',true);
-    for(const s of [-1,1])p.glow(s*1.85,3.79,.367,1.63,0xffde93)
+    for(const s of [-1,1]){
+      const u=s*1.876,c=[0xffcf7b,0x7fe9e4,0xff9d99][zone];
+      p.rod([u,4.013,.26],[u,4.013,.582],.032,brass);
+      p.rod([u,4.013,.563],[u,3.772,.563],.011,iron);
+      p.ball(u,3.772,.563,.137,.178,.137,c,true);
+      for(const y of [3.615,3.925])p.cyl(u,y,.563,.083,.055,brass);
+      p.cyl(u,3.547,.563,.024,.114,c);
+      p.glow(u,3.79,.567,1.33,c)
+    }
   }else if(index%3!==2){
     const c=[0xfe9a6b,0x6ddccc,0xff83ac][zone];
     strand(k,p.point(-w/2,4.027,.418),p.point(w/2,4.027,.418),.341,11,[cream,c,0xffbd73],.068)

@@ -57,7 +57,7 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
   geometry.rotateX(-Math.PI/2);
   const material=new T.ShaderMaterial({
     defines:river?{HAN_RIVER:1}:{},
-    uniforms:{showCenter:{value:new T.Vector2(-500,-500)},showLight:{value:new T.Color()},showAccent:{value:new T.Color()},
+    uniforms:{showStrength:{value:1},showCenter:{value:new T.Vector2(-500,-500)},showLight:{value:new T.Color()},showAccent:{value:new T.Color()},
       lantern:{value:new T.Vector4()},rippleTint:{value:new T.Color()},ferry:{value:new T.Vector4(-1000,-1000,1,0)},time:{value:0},dusk:{value:0},farEdge:{value:depth/2*(round?-1:1)},mw:{value:width},md:{value:depth}},
     vertexShader:`
       varying vec3 worldPoint;
@@ -74,6 +74,7 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
       uniform float time,dusk,farEdge,mw,md;
       uniform vec4 ferry,lantern;
       uniform vec3 rippleTint,showLight,showAccent;
+      uniform float showStrength;
       uniform vec2 showCenter;
       float hash(vec2 a){
         vec3 q=fract(vec3(a.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);
@@ -127,7 +128,7 @@ export function lakeSurface(k,x,z,width,depth,round=false,river=false){
             vec2 lateral=normalize(vec2(toEye.z,-toEye.x)+.00001);
             float along=dot(toShow,-toEye.xz);
             float rx=dot(toShow,lateral)+turbulence*(.78+.063*abs(along));
-            float fade=(1.-smoothstep(16.,65.,along))*smoothstep(-4.,.0,along);
+            float fade=showStrength*(1.-smoothstep(16.,65.,along))*smoothstep(-4.,.0,along);
             float stripe=abs(fract(rx/1.267+.5)-.5);
             float mixColor=.5+.5*cos(floor(abs(rx)/1.267)*.49-time*1.06);
             vec3 jet=mix(showLight,showAccent,mixColor);

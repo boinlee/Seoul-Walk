@@ -1,3 +1,4 @@
+import {spanLights} from './riverlights.js';
 import {starWalk} from './starwalk.js';
 import {inFrame} from './ilgam.js';
 import {skyMarket} from './parasol.js';
@@ -130,6 +131,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  if(X<17110&&X+width>16724&&Z<7600&&Z+width>6995)spanLights(k,owns);
   if(X<15742&&X+width>15370&&Z<5651&&Z+width>5255)starWalk(k,features,owns,occupied);
   if(X<2410&&X+width>2010&&Z<3480&&Z+width>3050){
     railway(k,features,owns);sewingStall(k,owns)
@@ -172,7 +174,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         else if(f.booth.ahyeon)westFrontage(k,f);
         else{
           const n=(index*7+floor(index/13))%12;
-          const local=f.booth.songpa?songpaShop(k,f,n):null;
+          const local=f.booth.songpa?songpaShop(k,f):null;
           shop(k,x,z,angle,width,local?.n??n,local?9:5,index%3!==0,local?.stock)
         }
         roofTrim(k,f);occupied.push([x,z])
@@ -277,7 +279,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const vendors=X>2020&&X<2830&&Z>4400&&Z<5110?features.map(mapoDoor).filter(Boolean):
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
-  const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
+  const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
   const atDoor=(x,z)=>inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;

@@ -1,3 +1,4 @@
+import {jamsilWalk} from './districts/jamsilway.js';
 import {lakeWalk} from './districts/ilgam.js';
 import {craftWalk} from './districts/yeonmu.js';
 import {bankWalk} from './districts/jungnang.js';
@@ -65,6 +66,7 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  if(/^(hanwalk|eastramble)(back)?$/.test(saved.id))return jamsilWalk(courses,saved.id,saved.from);
   if(saved.from===1){
     const walk=historicWalk(courses,saved.id);
     if(walk)return walk

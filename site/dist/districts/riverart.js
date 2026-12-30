@@ -1,3 +1,4 @@
+import {clearPhoto} from './riverlights.js';
 import * as T from 'three';
 import {face,iron,cream} from './streets.js';
 
@@ -82,13 +83,14 @@ export function handrail(k,p,crossing,length,phase){
   p.box(0,1.143,0,.159,.092,.158,color,0,0,0,mat);
   for(const y of [.357,.58,.808,1.071])p.box(0,y,0,length+.076,y>1?.089:.037,.079,y>1?0xb79a75:metal,0,0,0,mat);
   for(const u of [-.28,.28])p.box(u*length,.599,0,.032,.947,.043,metal,0,0,0,mat);
-  if(phase%3===0){
+  const [x,,z]=p.point(0,0,0);
+  if(phase%3===0&&!(crossing.name==='잠실대교'&&clearPhoto(x,z))){
     p.box(0,.732,0,.163,.328,.16,color,0,0,0,true);
     p.glow(0,.764,0,1.451,color)
   }
 }
 export function bridgeLamp(k,x,z,angle,profile,no,side){
-  if(profile.name==='잠실대교'&&Math.hypot(x-16857.93,z-7198)<14.23)return;
+  if(profile.name==='잠실대교'&&(clearPhoto(x,z)||Math.hypot(x-16857.93,z-7198)<14.23))return;
   const p=face(k,x,z,angle);
   k.lamp(x,z);
   if(no%3!==1)return;
