@@ -110,7 +110,16 @@ export function streetMarket(ctx,space,pause){
       ctx.setLook(a+.313,.027);ctx.hero().rotation.y=a+Math.PI
     }
     panel.append(el('p',intro));
-    if(stall.store)btn(stall.store.entrance||'가게 안으로 들어가기',()=>ctx.enterStore(stall,active.get(stall),{merchant,choices}),panel,'main');
+    if(stall.store)btn(stall.store.entrance||'가게 안으로 들어가기',()=>{
+      // Loading the transit layer can rebuild the entire street while the
+      // dialog is open. Match the refreshed entrance instead of the old lot.
+      scan();
+      const door=[...active.keys()].find(s=>s.store?.key===stall.store.key&&s.x===stall.x&&s.z===stall.z);
+      if(!door){
+        ctx.close();ctx.toast('가게 앞으로 다시 다가가 주세요.');return
+      }
+      ctx.enterStore(door,active.get(door),{merchant,choices})
+    },panel,'main');
     if(!choices.length)return;
     const row=el('div','','reply');panel.append(row);
     choices.forEach(([item,line],i)=>btn(item,()=>{
