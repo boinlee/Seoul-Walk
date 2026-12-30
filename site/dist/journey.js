@@ -1,3 +1,5 @@
+import {threadCount,threadWalk} from './districts/threadwalk.js';
+import {printThread} from './districts/threadart.js';
 import {inks,fishPrint,fishCard} from './districts/fishprint.js';
 import {posterNames,poster,cinemaName} from './districts/marquee.js';
 import {countMarks,stampSheet,fairTitle} from './districts/redfair.js';
@@ -231,6 +233,14 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     if(fishPrint(diary))btn(fishLabel,()=>fishStudio({modal,toast},null,()=>journal(people)),b,'main');
     const films=posterNames.filter((_,i)=>hasPrint(i)).length;
     if(films)btn(cinemaName+' 포스터  ·  '+films+'/3',()=>openCinema({modal,toast},()=>journal(people)),b,'main');
+    const yarn=threadCount(diary);
+    if(yarn)btn('고양이의 실타래  ·  '+yarn+'/4',()=>{
+      const left=threadWalk.filter(e=>!diary.landmarkPhotos.includes(e.name));
+      const panel=modal('고양이의 실타래','card',left.length?'그림책 언덕 코스에서 남은 벽화를 찍어 보세요. '+left.map(e=>e.name).join(', '):'네 골목의 그림을 한 장의 엽서에 모았어요.');
+      const card=el('canvas'),row=el('div','','row');printThread(card,diary);panel.append(card,row);
+      if(!left.length)download(card.toDataURL('image/png'),'북아현-고양이의-실타래.png',row);
+      btn('산책 수첩으로',()=>journal(people),row)
+    },b,'main');
     const stamps=countMarks(diary);
     if(stamps)btn(fairTitle+'  ·  '+stamps+'/6',()=>{
       const panel=modal(fairTitle,'card',stamps===6?'가게마다 골랐던 색으로 찍은 나만의 그림엽서예요.':'홍대 플리마켓의 상인에게 말을 걸어 빠진 그림을 채워 보세요.');

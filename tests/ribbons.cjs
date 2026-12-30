@@ -46,10 +46,31 @@ fs.mkdirSync(dir,{recursive:true});
    await tap('#return');await p.waitForSelector('#osmCredit',{state:'hidden'});
    await openCase('리본 풀기');await press(white);await p.waitForTimeout(1550);await shot('original');
    assert.equal((await read()).ribbon,white);assert.deepEqual((await read()).collection,[white,plum]);
+   // Cross the map boundary and switch both cached hero models through the
+   // original wardrobe. Neither a new outfit nor the case may reset the other.
+   await tap('#openMap');await hit(p.locator('.places .visit').nth(1));
+   await p.waitForSelector('#overlay',{state:'hidden'});await p.waitForTimeout(810);
+   await tap('#openMenu');await press('동네별 즐길 거리');await press('경복궁 근정전');
+   await hit(p.locator('#nearby').filter({hasText:'근정전'}));
+   await hit(p.locator('#nearby').filter({hasText:'한복 체험'}));await press('꽃빛 한복');
+   assert.equal((await read()).style,'hanbok');await shot('palace');
+   if(!pc){
+     for(const view of [wide,{width:320,height:650},tall]){
+       await p.setViewportSize(view);await p.waitForTimeout(170);
+       const r=await p.locator('#nearby').boundingBox(),a=await p.locator('#actions').boundingBox();
+       assert(r.x>view.width*.61&&r.x+r.width<=view.width&&r.y+r.height<a.y);
+       if(view.width===320)await shot('palace-small');
+       if(view===wide)await shot('palace-wide')
+     }
+   }
+   await openCase(white);await press(plum);await shot('palace-plum');
+   await hit(p.locator('#nearby').filter({hasText:'한복 체험'}));await press('평소 옷');
+   assert.equal((await read()).style,'daily');assert.equal((await read()).ribbon,plum);
+   await shot('daily-plum');
    await tap('#openMenu');await press('여행 앨범');await hit(p.locator('.albumGrid button').first());
    await shot('album');assert.match(await p.locator('#content').innerText(),/나리 · 배꽃 리본/);
    assert.deepEqual(errors,[]);
-   console.log('PASS',url,pc?'keyboard':'touch',start.x,start.z,'both ribbons, souvenir portrait, position, reload, undo, original world, album')
+   console.log('PASS',url,pc?'keyboard':'touch',start.x,start.z,'both ribbons, souvenir portrait, position, reload, undo, original world, hanbok, outfit swap, album')
  }catch(e){console.error(errors,await read().then(d=>d?.realLast));await shot('error').catch(()=>{});throw e}
  finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

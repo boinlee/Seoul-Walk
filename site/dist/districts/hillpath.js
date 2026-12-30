@@ -1,5 +1,6 @@
 // On the Hongdae → Gwanghwamun line. Endpoints are shared exactly with
 // sinchon and saemunan, so resuming at either seam needs no position change.
+import {guidedThread,threadWalk} from './threadwalk.js';
 import {parkWalk} from './forestpath.js';
 export const hillScenes=[
   {key:'popbook',name:'북아현 팝업북',short:'팝업북',button:'그림책 펼치기',view:'종이로 접은 서울의 밤',
@@ -11,17 +12,29 @@ export const hillScenes=[
   return {...v,angle,s:Math.sin(angle),c:Math.cos(angle),radius:8.1}
 });
 export const hillStarts=[
+  ['threadwalk','고양이의 실타래 → 북아현 팝업북'],['threadwalkback','고양이의 실타래 → 이대 옷장길'],
   ['hillwalk','이대 옷장길 → 북아현 → 서대문역'],['hillwalkback','서대문역 → 북아현 → 이대 옷장길'],
   ...hillScenes.map(q=>[q.key,q.name,...q.spot,q.angle,q.pitch])
 ];
 export const hillStamp='북아현에서 충정로까지 · 그림책과 열기구';
 export function hillWalk(rows,id,unpack){
   const row=rows.find(([a,b])=>a===7&&b===1);
-  if(!row||!['hillwalk','hillwalkback'].includes(id))return null;
+  if(!row||!guidedThread(id)&&!['hillwalk','hillwalkback'].includes(id))return null;
   const points=unpack(row[3]);
   const first=points.findIndex(([x,z])=>x===4041.1&&z===3465.8);
   const last=points.findIndex(([x,z])=>x===5868.4&&z===2626.9);
   if(first<0||last<=first)return null;
+  if(guidedThread(id)){
+    // Cut just this shorter trail at the pop-up book's projection on the road.
+    // Original vertices (and saved step indices on the longer route) stay intact.
+    const end=points.findIndex(([x,z])=>x===4777.8&&z===3133.5);
+    if(end<=first||end>=last)return null;
+    const [x,z]=points[end],[u,v]=points[end+1],[a,b]=hillScenes[0].spot;
+    const dx=u-x,dz=v-z,t=((a-x)*dx+(b-z)*dz)/(dx*dx+dz*dz);
+    if(!(t>0&&t<1))return null;
+    const path=points.slice(first,end+1);path.push([x+t*dx,z+t*dz]);
+    return parkWalk(path,['이대 옷장길','초승달 벽화','북아현 팝업북'],threadWalk[2].spot,7,'threadwalk','고양이의 실타래',id==='threadwalkback')
+  }
   return parkWalk(points.slice(first,last+1),['이대 옷장길','북아현','서대문역'],hillScenes[0].spot,7,'hillwalk','그림책 언덕',id==='hillwalkback')
 }
 export function hillRegion(x,z){

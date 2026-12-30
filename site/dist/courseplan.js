@@ -94,7 +94,7 @@ export function restoreRoute(courses,saved){
   if(saved.from===7&&/^wausan(back)?$/.test(saved.id))return wausanWalk(courses,saved.id,unpack);
   if(/^(wildwalk|wildnorth|wildsouth|pildong)(back)?$/.test(saved.id))return wildWalk(courses,saved.id,saved.from,unpack);
   if(guidedFilm(saved.id))return filmWalk(courses,saved.id,saved.from,unpack);
-  if(saved.from===7&&/^hillwalk(back)?$/.test(saved.id))return hillWalk(courses,saved.id,unpack);
+  if(saved.from===7&&/^(hillwalk|threadwalk)(back)?$/.test(saved.id))return hillWalk(courses,saved.id,unpack);
   if(saved.from===7&&['sinchon','sinchonback'].includes(saved.id))return sinchonWalk(courses,saved.id);
   if(saved.from===7&&['yeonnam','yeonnamback'].includes(saved.id))return yeonWalk(saved.id==='yeonnamback');
   if(saved.from===8&&/^(airmail|railwalk)(back)?$/.test(saved.id))return mailWalk(courses,saved.id,unpack);

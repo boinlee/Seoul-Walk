@@ -136,7 +136,11 @@
 #nearby:is(.market,.bridgeView,.transit){bottom:calc(var(--b) + 45px)}
 @media(min-width:761px) and (min-height:541px){#nearby:is(.bridgeView,.transit){left:calc(50% + 137px)}}
 @media(max-width:760px),(max-height:540px){
-  #nearby:is(.market,.bridgeView,.transit){left:auto;right:var(--r);transform:none;bottom:calc(var(--b) + 105px);padding:8px 12px;font-size:13px}
+  #nearby:is(.market,.bridgeView,.transit){bottom:calc(var(--b) + 105px)}
+  /* Put room activities and doors above the right thumb controls too.
+     Wrap long shop names without covering the centre of a portrait view. */
+  #nearby{left:auto;right:var(--r);transform:none;bottom:calc(var(--b) + 105px);padding:8px 12px;font-size:13px}
+  #nearby:not(.market,.bridgeView,.transit){max-width:min(174px,29vw);white-space:normal;word-break:keep-all;line-height:1.35;text-wrap:balance}
 }
 @media(max-width:370px){
   #nearby:is(.market,.bridgeView,.transit){max-width:83px;white-space:normal;word-break:keep-all;line-height:1.3}

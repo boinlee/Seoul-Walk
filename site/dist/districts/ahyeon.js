@@ -2,6 +2,7 @@
 // These little houses are game scenery in gaps, never replacements for OSM.
 import {face,ink,iron,brass,cream,wood,planter,blade,storefront,display,strand} from './streets.js';
 import {shop,lantern} from './streetlife.js';
+import {mountThread} from './threadart.js';
 import {pearFront} from './pear.js';
 import {westShop} from './westshops.js';
 
@@ -96,6 +97,7 @@ export function westFrontage(k,f){
   const {x,z,angle,width:w,depth:d,index:i,metres:m}=f.booth,p=face(k,x,z,angle);
   const ewha=m<2730,residential=m>=2730&&m<3500;
   const host=hosts.get(m);
+  mountThread(k,f);
   if(residential&&i%4!==1){
     home(p,w,d,f.h,i);
     k.pool(x,z,angle,5.1,6.24,0xffba63);

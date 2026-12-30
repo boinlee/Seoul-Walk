@@ -1,3 +1,4 @@
+import {threadWalk} from './threadwalk.js';
 import {windGarden} from './windpath.js';
 import {bakery,stationPin} from './namwalk.js';
 import {tiger,gallery} from './marketwalk.js';
@@ -32,7 +33,7 @@ import {floatingStage} from './mapo-data.js';
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
-  windGarden,...paperScenes,...wildlife,...historicViews,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
+  windGarden,...threadWalk,...paperScenes,...wildlife,...historicViews,...cats,...murals,...riverViews,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,carousel,cinema,
   {name:'을지로 빛마당',spot:lookout,target:orrery,stars:true,
     view:'별이 도는 밤',button:'별빛 고르기',radius:11,pitch:-.16},
   {name:'서울숲 꽃그늘길',spot:[12459.55,4987.28],target:[12451.5,4983.5],grove:true,
