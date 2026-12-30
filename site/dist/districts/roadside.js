@@ -122,6 +122,14 @@ function bench(p){
     p.box(s*.71,.401,0,.073,.073,.57,iron)
   }
 }
+// Move these three fixtures along the same curb so the camera can turn
+// towards the shopfronts from the opposite pavement. Keys are packed road
+// ids. The centre, nearby crossings and the street tile remain unchanged.
+const curbOffsets=new Map([
+  [172447,[2917.506,3701.978,2.92]], // Sinchon-ro, comic book shop
+  [60743,[3003.694,3736.556,3.28]],  // Sinchon-ro, guitar shop
+  [143273,[11226.859,2769.386,3.24]] // Wangsimni-ro, direction board
+]);
 function board(p,name){
   p.cyl(0,1.578,0,.067,3.15,iron);
   const w=Math.max(1.62,Math.min(3.82,name.length*.29+.6));
@@ -495,7 +503,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     }
     for(;u<s.l;u+=step){
       const x=s.x+u*dx,z=s.z+u*dz,n=(floor(x*.193)+floor(z*.379)+f.id)%43;
-      const side=n%2===0?1:-1,offset=w+(f.bridge?.33:1.13),r=x-side*dz*offset,t=z+side*dx*offset;
+      const side=n%2===0?1:-1,offset=w+(f.bridge?.33:1.13);
+      let r=x-side*dz*offset,t=z+side*dx*offset;
       if(!owns(r,t)||cycleClear(r,t))continue;
       if(f.crossing){
         bridgeLamp(k,r,t,atan2(dx,dz),f.crossing,floor((s.offset+u)/step),side);continue
@@ -509,6 +518,10 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         continue
       }
       const theme=nearest(points,x,z);
+      const curb=curbOffsets.get(f.id);
+      if(curb&&hypot(r-curb[0],t-curb[1])<.02){
+        r+=dx*curb[2];t+=dz*curb[2]
+      }
       if(!fits(r,t))continue;
       const p=face(k,r,t,a+(side>0?Math.PI:0));
       if(f.name&&!markers.has(f.name)&&n%4===0){board(p,f.name.slice(0,14));markers.add(f.name)}
