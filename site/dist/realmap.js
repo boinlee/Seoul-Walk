@@ -1,3 +1,4 @@
+import {districtStarts,historicWalk} from './districts/saemunan.js';
 import {venueStarts} from './districts/downtown.js';
 import {yeonStarts,yeonWalk,catStarts} from './districts/yeonpath.js';
 import {forestStarts,forestWalk,lake} from './districts/forestpath.js';
@@ -14,7 +15,7 @@ import {connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
 
 // Street starts, including the guided spur. No city stamp on entry.
 const marketStarts=destinations.map(d=>[d.key,d.label,...d.spawn]);
-const byways={3:[
+const byways={1:districtStarts,3:[
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
@@ -152,6 +153,12 @@ export function realAtlas(ctx){
     let space;
     try{
       const [{createSeoul},data]=await Promise.all([import('./districts/seoul.js'),routes()]);
+      if(typeof entry==='string'){
+        entry=historicWalk(data.courses,entry);
+        if(!entry)throw new Error('산책 코스와 지도의 버전이 달라요.');
+        const [[x,z],[a,b]]=entry.points;
+        saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step:1}
+      }
       space=await createSeoul(ctx,data.points,i,saved);
       if(ticket!==request||button&&!button.isConnected){space.dispose();return}
       navigation(ctx,space,data,i,entry,map,saved,boarding);
@@ -169,6 +176,7 @@ export function realAtlas(ctx){
     const place=byways[from]?.find(q=>q[0]===key);
     if(!place)return;
     const [,,x,z,yaw,pitch]=place;
+    if(place.length===2)return start(from,key,button);
     const guide=yeonStarts.some(([id])=>id===key)?yeonWalk(key==='yeonnamback'):
       forestStarts.some(([id])=>id===key)?forestWalk(key==='forestback'):null;
     return start(from,guide,button,{from,x,z,yaw,pitch,step:1})
@@ -326,7 +334,7 @@ export function realAtlas(ctx){
       detail.replaceChildren();
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대와 연남동 산책 코스 · 골목 탐방':i===8?'서울숲 산책 코스와 성수·자양 골목':'잠실에서 자유 산책'));
+        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대와 연남동 산책 코스 · 골목 탐방':i===8?'서울숲 산책 코스와 성수·자양 골목':'잠실에서 자유 산책'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');

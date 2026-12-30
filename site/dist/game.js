@@ -114,7 +114,7 @@ function approach(d){
 function enterStore(stall,actor,offer){
   return transition(async()=>{
     if(room!=='real'||extra.route?.bike||extra.windowRide||!actor)return;
-    const {openStore}=await (stall.store.entrance?import('./districts/culture.js'):import('./districts/inside.js'));
+    const {openStore}=await (stall.store.key==='photostudio'?import('./districts/photostudio.js'):stall.store.entrance?import('./districts/culture.js'):import('./districts/inside.js'));
     const space=openStore(stall,actor,offer,{modal,toast,close,photo,pos,hero,diary,state:data,setLook,yaw:()=>yaw,pitch:()=>pitch});
     extra.rememberWalk();
     streetVisit={street:extra,x:pos.x,z:pos.z,yaw,pitch,rotation:hero.rotation.y};
@@ -361,7 +361,12 @@ function updateCamera(dt){
   // Keep the orbit above ground but let the virtual lens tilt further up.
   const towerView=room==='real'&&hypot(pos.x-17837.2,pos.z-8847.1)<28;
   const lift=towerView?T.MathUtils.smoothstep(-pitch,.31,.515):0;
-  const fov=lift*7+Math.max(camera.aspect<.79?65:camera.aspect<1.2?59:53,53+Math.min(27,Math.max(0,-pitch)*76));
+  // A horizontal landmark must also fit a portrait phone. The span is in
+  // physical metres, so the photo may still be zoomed manually afterwards.
+  const subject=data.photo&&extra?.subject;
+  const span=subject?subject.span:0;
+  const fit=subject?2*Math.atan(span/(2*camera.aspect*(5.1+hypot(pos.x-subject.target[0],pos.z-subject.target[1]))))*180/PI:0;
+  const fov=lift*7+Math.max(Math.min(96,fit),camera.aspect<.79?65:camera.aspect<1.2?59:53,53+Math.min(27,Math.max(0,-pitch)*76));
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   let radius=(camera.aspect<.79?5.28:5.65),d=radius;
   const theatre=room==='real'&&data.photo&&hypot(pos.x-2454.15,pos.z-6438.75)<10.6;
@@ -564,7 +569,7 @@ function controls(){
     $('bikeAngle').textContent=['자전거 구도','반대편 구도','주행 구도'][data.bikeAngle]
   };
   $('zoom').oninput=()=>{data.zoom=Number($('zoom').value);resize()};
-  $('toggleHero').onclick=()=>{data.hide=!data.hide;hero.visible=!data.hide;hero.userData.shadow.visible=hero.visible;$('toggleHero').textContent=!data.hide?'인물 숨기기':'인물 보이기'};
+  $('toggleHero').onclick=()=>{if(extra?.toggleCast?.())return;data.hide=!data.hide;hero.visible=!data.hide;hero.userData.shadow.visible=hero.visible;$('toggleHero').textContent=!data.hide?'인물 숨기기':'인물 보이기'};
   $('shutter').onclick=book.snap;
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
@@ -654,6 +659,8 @@ function photo(on){
 }
 
 function capture(){
+  const print=extra?.printPhoto?.(renderer,camera);
+  if(print)return print;
   renderer.render(activeScene(),camera);
   let image=$('game');
   if(room==='real'){

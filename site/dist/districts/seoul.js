@@ -1,3 +1,4 @@
+import {clearTram} from './historyplots.js';
 import {footlights} from './footlights.js';
 import {traffic} from './traffic.js';
 import {clearCyclePath} from './cyclepath.js';
@@ -158,7 +159,7 @@ export async function createSeoul(ctx,points,origin,saved){
   try{
     await Promise.all([...wantTiles].map(fetchTile));
     if(saved){
-      [sx,sz]=clearPillar(sx,sz);
+      [sx,sz]=clearPillar(...clearTram(sx,sz));
       [sx,sz]=clearCyclePath(...parkExit(sx,sz));
       [sx,sz]=fairExit(...clearStage(sx,sz));
       const over=getFeatures(sx-1,sz-1,2).find(f=>f.booth&&contains(f,sx,sz));

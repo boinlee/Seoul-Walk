@@ -441,6 +441,17 @@ export function person(index=0,hanbok=false) {
       feet[j].rotation.x=.48*Math.max(0,-s*sway)+.059*k;
     }
   };
+  // A fixed shutter pose leaves the independent stride clock untouched.
+  root.userData.portraitPose=(frame,side)=>{
+    body.position.set(0,0,0);body.rotation.set(0,0,frame===2?side*.069:0);
+    blink.scale.y=1;
+    neck.rotation.set(frame===3?-.064:0,frame===1?-.17*side:0,[0,-.129,.19,-.06][frame]*side);
+    for(const [j,arm] of arms.entries()){
+      const s=j?1:-1,raised=frame===3||frame===1&&s===side;
+      arm.rotation.set(raised?-.405:frame===2?-.749:-.09,0,s*(raised?2.12:frame===2?-.32:.19));
+      legs[j].rotation.x=feet[j].rotation.x=0
+    }
+  };
   root.userData.animate(0,0);
   return root;
 }

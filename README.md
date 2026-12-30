@@ -73,6 +73,8 @@
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
 - **지금 있는 곳에서 길 찾기** · 실제 거리에서 지도를 열고 **내 주변**의 길이나 장소 이름을 눌러 보세요. **방향만 보기**로 직접 걷거나 **따라 걷기**로 이동할 수 있어요. 가게에 들른 뒤에는 **주변 장소 → 걷던 코스**에서 원래 길로 돌아갈 수 있어요. [지도 사용법과 골목 전후 사진](shots/seoul/README.md#내-주변에서-길-찾기)
 - **종로에서 을지로까지** · [종로 달극장](https://seoul-walk-pink.vercel.app/?street=jongnocinema)에서 전차가 달리는 밤을 찍고, [을지 활판소](https://seoul-walk-pink.vercel.app/?street=euljiprint)에서 사진과 손수 쓴 문구로 엽서를 인쇄해 보세요. [을지로 빛마당](https://seoul-walk-pink.vercel.app/?street=lightcourt)에서는 천체 조형물의 빛을 직접 고를 수 있어요. [거리의 전후 모습과 엽서 보기](shots/seoul/README.md#종로-달극장과-을지-활판소)
+- **돈의문 옛 골목** · 실제 서울 지도에서 광화문을 고르면 [서대문역부터 2.12 km 걷기](https://seoul-walk-pink.vercel.app/?street=saemunan)와 [119 m 사진관 골목](https://seoul-walk-pink.vercel.app/?street=donuimun)이 열려요. 극장 앞을 지나 사진관에서 정원과 네 컷 사진을 남겨 보세요. [네 컷 사진과 거리 전후 비교](shots/seoul/README.md#돈의문-골목과-서대문-사진관)
+
 - **연남동 철길 고양이 산책** · 실제 서울 지도에서 홍대를 고르면 [홍대에서 동진시장](https://seoul-walk-pink.vercel.app/?street=yeonnam)까지 이어지는 1.49 km 코스가 열려요. 철길과 시장에서 귤이, 양말이, 보리를 불러 사진을 찍고 수첩에 발자국 도장을 모아 보세요. [고양이와 골목 전후 사진](shots/seoul/README.md#연남동-철길-고양이-산책)
 
 - **서울숲 꽃그늘길** · 실제 서울 지도에서 성수를 누르고 [뚝섬역에서 서울숲호수로](https://seoul-walk-pink.vercel.app/?street=forest) 또는 [호수에서 뚝섬역으로](https://seoul-walk-pink.vercel.app/?street=forestback) 걸어 보세요. 1.53 km 길에 서울숲4길 가게와 사계절 그림 전시, [꽃사슴 가족](https://seoul-walk-pink.vercel.app/?street=deer), [거울연못 수련등](https://seoul-walk-pink.vercel.app/?street=mirror), [호수 위 오리들](https://seoul-walk-pink.vercel.app/?street=ducklings)이 있어요. 거울연못에서 수련등 색을 고르면 다음 산책에도 남아요. [밤 산책 사진과 바뀐 골목 보기](shots/seoul/README.md#서울숲-꽃그늘길)

@@ -1,3 +1,5 @@
+import {isGate} from './historyplots.js';
+import {palaceGate} from './history.js';
 import {divided} from './busway.js';
 import {bikePaint} from './riverside.js';
 import {stageFloor} from './yeouido.js';
@@ -203,7 +205,8 @@ export function architecture(){
   function retain(scene,f){
     let item=shared.get(f.id);
     if(!item){
-      if(f.summit==='pavilion')item=pavilion();
+      if(isGate(f))item=palaceGate(f);
+      else if(f.summit==='pavilion')item=pavilion();
       else if(f.name==='동대문디자인플라자')item=designPlaza(f);
       else{
         const group=buildings([f],materials);
@@ -264,7 +267,7 @@ export function terrain(scene,features,x,z,cache,arch,transit=[]){
   const owned=[],release=[];
   for(const f of features){
     if(f.kind!=='b')continue;
-    if(f.summit==='pavilion'||Math.max(f.x2-f.x1,f.z2-f.z1)>=88)release.push(arch.retain(scene,f));
+    if(isGate(f)||f.summit==='pavilion'||Math.max(f.x2-f.x1,f.z2-f.z1)>=88)release.push(arch.retain(scene,f));
     else if(f.cx>=x&&f.cx<x+cell&&f.cz>=z&&f.cz<z+cell)owned.push(f)
   }
   const blocks=buildings(owned,arch.materials);

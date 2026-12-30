@@ -1,3 +1,4 @@
+import {historicWalk} from './districts/saemunan.js';
 // Link verified walking courses only. Never cut across a building or a river
 // to join two streets that happen to be near one another on the map.
 import {yeonWalk} from './districts/yeonpath.js';
@@ -60,6 +61,10 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  if(saved.from===1){
+    const walk=historicWalk(courses,saved.id);
+    if(walk)return walk
+  }
   if(saved.from===7&&['yeonnam','yeonnamback'].includes(saved.id))return yeonWalk(saved.id==='yeonnamback');
   if(saved.from===8&&['forest','forestback'].includes(saved.id))return forestWalk(saved.id==='forestback');
   const ride=/^cycle\/([012])\/([012])$/.exec(saved.id);

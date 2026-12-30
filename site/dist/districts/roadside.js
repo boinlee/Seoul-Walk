@@ -1,3 +1,7 @@
+import {isGate,forecourt} from './historyplots.js';
+import {oldTram} from './history.js';
+import {historyFront,stringLights} from './donuimun.js';
+import {inVillage} from './saemunan.js';
 import {catGallery,railway,railBed,dongjin,sewingStall} from './yeonnam.js';
 import {lightCourt} from './lightcourt.js';
 import {oldFront} from './marquees.js';
@@ -118,7 +122,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<2410&&X+width>2010&&Z<3480&&Z+width>3050){
     railway(k,features,owns);sewingStall(k,owns)
   }
-  lightCourt(k,owns);
+  if(X<6180&&X+width>6030&&Z<2390&&Z+width>2290)stringLights(k,owns);
+  oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
@@ -160,7 +165,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       }
       continue
     }
-    if(f.kind!=='b'||f.lakeTower||f.h<3.1||['광화문','남산서울타워','동대문디자인플라자'].includes(f.name))continue;
+    if(f.kind!=='b'||isGate(f)||f.lakeTower||f.h<3.1||['광화문','남산서울타워','동대문디자인플라자'].includes(f.name))continue;
     const theme=nearest(points,f.cx,f.cz),districtDist=hypot(f.cx-points[theme][0],f.cz-points[theme][1]);
     if(theme===1&&f.cx>6470&&f.cx<7110&&f.cz<1612||theme===3&&districtDist<152)continue;
     const lines=segments(f.p,true),sign=Math.sign(lines.reduce((a,s)=>a+s.x*s.dz-s.dx*s.z,0));
@@ -170,6 +175,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(f.id===6894400&&s.x>=2351&&s.z>=3069&&s.l>8&&nx<-.5&&nz>.4){
         dongjin(k,s,angle,owns);continue
       }
+      if(historyFront(k,f,s,angle,owns))continue;
       if(oldFront(k,f,s,nx,nz,angle,owns,occupied))continue;
       // Broad north-facing wall at the elbow of Yulgok-ro 6-gil.
       if(f.id===14525000&&nz<-.95&&s.l>12){
@@ -249,7 +255,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
-  const atDoor=(x,z)=>railBed(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>forecourt(x,z)||inVillage(x,z)||railBed(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

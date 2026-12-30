@@ -1,3 +1,4 @@
+import {inVillage} from './districts/saemunan.js';
 import {localPath,validPin} from './nearby.js';
 import {lights} from './districts/downtown.js';
 import {cats} from './districts/yeonpath.js';
@@ -314,6 +315,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(fresh&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
+    space.subject=view?.span?view:null;
     if(scene?.train&&ctx.state.photo&&!space.windowRide){
       if(!forecast){
         forecast=el('div','','glass railForecast');
@@ -335,6 +337,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
     if(!view&&pos.z>3125&&pos.z<3488&&Math.abs(pos.x-.637*pos.z-35)<33)space.label='경의선숲길  ·  연남동';
+    if(!view&&inVillage(pos.x,pos.z))space.label='돈의문  ·  '+(space.road||'새문안 골목');
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
     if(route?.bike)space.label='한강 자전거길';
     else if(dock)space.label=dock.name+' 대여소';

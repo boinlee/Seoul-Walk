@@ -240,3 +240,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `tools/yeonnam.py`는 위의 같은 추출본에서 홍대 출발점, 홍대입구역 3번 출구 부근, 경의선숲길, 동교로 골목과 동진시장 앞을 잇는다. 양방향 코스는 동일한 58개 점을 순서만 바꿔 사용한다. `districts/yeonnam-data.js`는 ODbL 1.0을 따른다. 전시와 철길, 매대와 고양이는 게임용 연출이다.
 - `node tests/yeonnam.mjs`는 홍대 출발점의 접속, 양방향 복원, 고양이 사진 지점과 시장 가판대, 1,492.58 m 코스의 12,521개 표본에서 건물과 수면 등 지도 충돌을 검사한다. 거리 소품은 별도로 브라우저에서 확인한다.
 - `node tests/yeonnam-walk.cjs`와 `REVERSE=1 node tests/yeonnam-walk.cjs`는 실제 키보드 입력을 보낸 뒤 게임의 따라 걷기와 달리기를 켜고 도착 도장을 확인한다. `node tests/yeonnam-touch.cjs`는 Chromium 모바일 에뮬레이션에서 지도, 조이스틱 접근, 세로·가로 촬영, 수집품, 시장 대화, 코스 재개와 앨범을 확인한다. 테스트 대상은 `BASE_URL`, 화면 저장 경로는 `SHOTS`로 바꿀 수 있다.
+
+## 서대문역과 돈의문
+
+- `districts/saemunan.js`는 기존 홍대–광화문 코스의 서대문역 3번 출구 근처에서 광화문까지 2,121.35 m를 양방향으로 제공한다. 그 중 돈의문 골목에서 서대문 사진관 앞까지는 118.97 m다. 별도 산책 도장을 사용하므로 도시 전체 코스를 중간부터 시작해 완주한 것으로 기록하지 않는다.
+- 도로와 건물은 위와 같은 OSM 추출본을 사용했다. `historyplots.js`에서 흥화문은 건물 번호와 윤곽의 첫 점을 함께 대조한다. 전차 381호는 같은 PBF의 이름이 ‘전차 381호’인 두 노드를 `extract_seoul.point`로 변환해 중심과 방향을 추정했다. 가공 좌표는 ODbL 1.0을 따른다. 연출과 의상, 상점 체험은 창작이다.
+- `node tests/saemunan.mjs`는 보행 표본 17,779곳과 역방향 경로, 사진 지점, 전차와 겹친 저장 위치 복원 175건을 검사한다. `node tests/saemunan-walk.cjs`와 `REVERSE=1 node tests/saemunan-walk.cjs`는 키보드로 출발한 뒤 달리기와 따라 걷기로 이동한다. `node tests/studio-touch.cjs`는 골목부터 실내 사진관과 앨범까지, `node tests/history-photos.cjs`는 두 명소의 세로·가로 사진을 Chromium 터치 환경으로 검증한다.

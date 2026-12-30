@@ -4,6 +4,34 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 돈의문 골목과 서대문 사진관
+
+[서대문역에서 광화문으로](https://seoul-walk-pink.vercel.app/?street=saemunan) 가는 길에 새문안극장과 삼거리이용원이 있어요. [광화문에서 서대문역으로](https://seoul-walk-pink.vercel.app/?street=saemunanback) 출발해도 좋아요. 홍대와 광화문 사이의 기존 길 중 2.12 km를 양쪽에서 시작할 수 있게 했어요.
+
+[사진관까지 119m 걷기](https://seoul-walk-pink.vercel.app/?street=donuimun) · [사진관 앞에서 시작](https://seoul-walk-pink.vercel.app/?street=photostudio) · [경희궁 흥화문](https://seoul-walk-pink.vercel.app/?street=heunghwa) · [서울역사박물관 앞 전차](https://seoul-walk-pink.vercel.app/?street=tram381)
+
+**사진관 구경하기 → 사진관에 들어가기**를 누르고 빨간 카펫으로 다가가세요. 필름을 고르면 사진사 정원과 함께 사진을 찍을 수 있어요. **혼자 찍기**로 바꿔도 돼요. 셔터를 한 번 누르면 네 가지 포즈가 한 장에 담겨요.
+
+| 손채색 필름 | 은빛 흑백 | 세피아 |
+|---|---|---|
+| ![손채색](donui-print-0.jpg) | ![흑백](donui-print-1.jpg) | ![세피아](donui-print-2.jpg) |
+
+| 따라 걷기 | 대화 이전 | 대화 수정 후 | 실내 | 다시 접속한 앨범 |
+|---|---|---|---|---|
+| ![극장](donui-theatre.jpg) | ![얼굴이 가려진 사진사](donui-host-before.jpg) | ![사진사 정원](donui-host.jpg) | ![촬영 공간](donui-inside.jpg) | ![앨범](donui-album.jpg) |
+
+PC에서는 키보드로 출발한 뒤 게임의 달리기와 따라 걷기를 켜고 2.12 km를 양방향으로 완주했어요. 휴대폰 에뮬레이션에서는 119 m 골목 안내를 따라 사진관까지 이동하고, 실내와 재방문 때는 조이스틱으로 걸었어요. 아래 전후 사진은 시각과 위치, 카메라 방향을 지정해서 따로 찍은 비교 화면이에요.
+
+| 장소 | 이전 | 수정 후 |
+|---|---|---|
+| 서울도시건축센터 옆 | ![골목 이전](donui-5462-before.jpg) | ![벽면 전시](donui-5462.jpg) |
+| 새문안극장 | ![상점 이전](donui-5534-before.jpg) | ![극장](donui-5534.jpg) |
+| 서대문 사진관 | ![사진관 이전](donui-5558-before.jpg) | ![사진관](donui-5558.jpg) |
+| 경희궁 흥화문 | ![흥화문 이전](donui-gate-before.jpg) | ![흥화문](donui-gate.jpg) |
+| 서울역사박물관 앞 | ![박물관 앞 이전](donui-tramnight-before.jpg) | ![전차 381호](donui-tramnight.jpg) |
+
+OpenStreetMap에 기록된 도로·건물 윤곽과 전차 위치를 사용했어요. 외관과 실내, 상품, 사진사와 전차의 세부 모습은 게임용으로 재해석했어요.
+
 ## 연남동 철길 고양이 산책
 
 [홍대에서 동진시장으로](https://seoul-walk-pink.vercel.app/?street=yeonnam) 걸으면 홍대입구역 3번 출구 근처에서 꽃이 핀 철길이 시작돼요. [시장 쪽에서 출발](https://seoul-walk-pink.vercel.app/?street=yeonnamback)해 선아의 가게에서 매듭을 하나 골라도 좋아요. 한 방향으로 1.49 km를 완주하면 수첩에 그 방향의 도장이 찍혀요.
