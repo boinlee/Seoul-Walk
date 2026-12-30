@@ -1,3 +1,4 @@
+import {clothWalk,ddpEnd,loomEnd} from './districts/clothwalk.js';
 import {kiteWalk,postWalk,workshopEnd} from './districts/kitepath.js';
 import {plazaWalk,clockEnd,exitEnd} from './districts/wangwalk.js';
 import {wildWalk,foot,fork} from './districts/wildpath.js';
@@ -80,6 +81,7 @@ export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
   if(saved.from===8&&/^postwalk(back)?$/.test(saved.id))return postWalk(saved.id==='postwalkback');
   if(saved.from===8&&/^kitewalk(back)?$/.test(saved.id))return kiteWalk(saved.id==='kitewalkback');
+  if(saved.from===5&&/^clothwalk(back)?$/.test(saved.id))return clothWalk(saved.id==='clothwalkback');
   if(saved.from===5&&/^wangwalk(back)?$/.test(saved.id))return plazaWalk(courses,saved.id==='wangwalkback',unpack);
   if(/^(platform|aquarium)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
   if(saved.from===5&&['bangsan','bangsanback'].includes(saved.id))return marketWalk(saved.id==='bangsanback');
@@ -124,6 +126,8 @@ export function onward(data,x,z){
   const link=(district,...ids)=>{
     for(const id of ids)local.push(restoreRoute(data.courses,{from:district,id}))
   };
+  if(near(loomEnd))link(5,'clothwalk');
+  if(near(ddpEnd))link(5,'clothwalkback','bangsanback');
   if(near(clockEnd))link(5,'wangwalk');
   if(near(exitEnd))link(5,'wangwalkback');
   if(near(ttukseom))link(8,'forest','jungnangback','railwalk','postwalkback');

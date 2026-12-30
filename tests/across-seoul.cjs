@@ -17,7 +17,7 @@ fs.mkdirSync(dir,{recursive:true});
  try{
    await p.goto(url+'?map=seoul');await p.waitForSelector('#loader',{state:'hidden',timeout:65000});
    await p.locator('.starts button').nth(back?9:7).tap();await p.selectOption('.destination',back?'7':'9');
-   await shot('plan');assert.match(await p.locator('.depart').innerText(),/23.60 km/);
+   await shot('plan');assert.match(await p.locator('.depart').innerText(),/23\.59 km/);
    await tap('.depart');await p.waitForSelector('#trail');
    if(weather){
      const snow=weather==='snow';assert(snow||weather==='rain');
@@ -58,6 +58,6 @@ fs.mkdirSync(dir,{recursive:true});
    }
    assert(finished);await p.waitForSelector('#trail',{state:'hidden'});await shot('arrival');
    const d=await state();assert.deepEqual(d.realCourses,stamps);assert(d.collection.some(q=>q.includes(back?'잠실 → 홍대':'홍대 → 잠실')));
-   assert.deepEqual(errors,[]);console.log('PASS',url,'23.60 km in',Math.round((Date.now()-start)/1000),'s')
+   assert.deepEqual(errors,[]);console.log('PASS',url,'23.59 km in',Math.round((Date.now()-start)/1000),'s')
  }catch(e){await shot('error').catch(()=>{});console.error(errors);throw e}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

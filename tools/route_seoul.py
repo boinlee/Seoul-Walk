@@ -7,6 +7,7 @@ from pathlib import Path
 import networkx as nx
 from shapely.geometry import LineString
 from barriers import clear, decode
+from ddp import corner
 from pack_seoul import WIDTH,DEPTH,OUTPUT,write,PATH,MAJOR,quantize
 
 # Targets in metres relative to (126.9,37.59). Snap to a connected OSM vertex.
@@ -97,6 +98,9 @@ def main(src):
         line, change = quantize(route.simplify(.04).coords), 0
         if (i,j)==(5,8):
             line, change = plaza(line, graph)
+            pts = list(decode(line))
+            change += corner(pts)
+            line = quantize(pts)
         length = round(route.length+change)
         courses.append([i,j,length,line])
         print(i,j,length,names.most_common(3))

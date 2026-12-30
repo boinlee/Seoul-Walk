@@ -4,6 +4,30 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 동대문 원단길
+
+[새벽 재봉실에서 출발](https://seoul-walk-pink.vercel.app/?street=clothwalk) · [DDP에서 출발](https://seoul-walk-pink.vercel.app/?street=clothwalkback) · [홍대에서 잠실까지 지도](cloth-plan.jpg)
+
+을지로43길을 지나 택시와 나란히 걷던 구간을 상가 앞 보도로 옮겼어요. 장충단로에서는 세 건널목을 지날 때마다 다음 방향과 거리가 바뀌어요. 가게와 상품은 실제 건물 외벽 위치에 맞춰 꾸민 가상의 풍경입니다.
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| ![택시 옆 차도를 걷던 장면](cloth-taxi-before.jpg) | ![도란 양장점 앞 보행로](cloth-taxi.jpg) |
+| ![장충단로의 두 번째 횡단보도](cloth-crossing-before.jpg) | ![진행 방향을 보여 주는 두 줄의 불빛](cloth-crossing.jpg) |
+| ![지하철 출구 옆 차도](cloth-shops-before.jpg) | ![자개 가방과 매화 자수 진열창](cloth-shops.jpg) |
+
+첫 줄은 을지로에서 1,887 m, 둘째와 셋째 줄은 성수에서 6,144 m와 6,183 m 지점이에요. 두 번째 줄은 좌표와 카메라 방향이 같고 첫째와 셋째는 안내선이 바뀌어 캐릭터 위치가 달라졌어요. 이 세 쌍은 로컬에서 이동 계산을 가속해 촬영했어요.
+
+| 가을 노을과 한복 | 비 오는 밤의 진열창 |
+| --- | --- |
+| ![길모퉁이의 한복과 원단](cloth-hanbok.jpg) | ![우산을 쓰고 지나는 원단 가게](cloth-night.jpg) |
+
+| 노을 질 때 DDP로 | 비 내리는 밤 재봉실로 |
+| --- | --- |
+| ![키보드로 출발한 산책](cloth-day.jpg) | ![가로 터치 화면에서 이어 걷기](cloth-rain.jpg) |
+
+[양방향 397 m 보행 검사](../../tests/cloth-walk.cjs)에서는 키보드나 조이스틱으로 출발한 뒤 게임 안의 따라 걷기를 썼어요. [예전 산책 위치 복원](cloth-old-save.jpg)은 별도의 브라우저에 이전 저장 기록을 넣어 확인했어요.
+
 ## 성수 연 공방과 뚝섬 우표길
 
 [성동교 북단에서 출발](https://seoul-walk-pink.vercel.app/?street=kitewalk) · [연 공방 바로 가기](https://seoul-walk-pink.vercel.app/?street=kite) · [뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=postwalkback)
@@ -47,7 +71,7 @@
 | ![세 번째 건널목에서 본 시계탑](wang-clock.jpg) | ![저녁 꽃길 상가 쪽으로 시선을 돌린 모습](wang-windows.jpg) |
 | ![8번 출구 쪽 야간 유도등](wang-night.jpg) | ![비 오는 밤 보행섬에서 다시 연 산책](wang-resume.jpg) |
 
-[터치와 키보드 왕복 검사](../../tests/plaza-cross.cjs)는 전체 지도에서 코스를 골라 조이스틱이나 W 키로 출발한 뒤 일반 속도의 따라 걷기를 썼어요. 돌아올 때 첫 보행섬에서 멈춰 새로 열고, 남은 세 건널목을 지나서 양쪽 도장을 확인했어요. [세로 화면의 비 오는 밤](wang-umbrella.jpg) · [새로운 23.60km 코스 미리 보기](wang-plan.jpg)
+[터치와 키보드 왕복 검사](../../tests/plaza-cross.cjs)는 전체 지도에서 코스를 골라 조이스틱이나 W 키로 출발한 뒤 일반 속도의 따라 걷기를 썼어요. 돌아올 때 첫 보행섬에서 멈춰 새로 열고, 남은 세 건널목을 지나서 양쪽 도장을 확인했어요. [세로 화면의 비 오는 밤](wang-umbrella.jpg) · [왕십리 수정 당시 23.60km 코스](wang-plan.jpg)
 
 ## 잠실에서 홍대까지 비 오는 밤의 연속 보행
 

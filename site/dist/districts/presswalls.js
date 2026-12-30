@@ -57,7 +57,8 @@ const rows=[
   [10680900,8965.0,2559.6,1,0],[10410400,9061.8,2548.4,1,0],[7624100,9334.9,2553.2,1,0],
   [7624100,9336.6,2545.7,4,0],[18803600,9383.7,2561.0,1,0],[2026300,9404.7,2591.0,5,1],
   [18803600,9410.0,2581.4,1,0],[2026200,9434.3,2601.8,4,0],[2026000,9422.6,2586.7,2,0],
-  [2025200,9452.4,2606.9,1,0],[2026200,9429.9,2619.8,3,0],[2025200,9460.9,2632.0,2,0],
+  [2025200,9452.4,2606.9,1,0],[2026200,9429.9,2619.8,3,0],[2025200,9460.9,2632.0,2,1],
+  [2025200,9473.9,2638.3,3,1],[2025200,9488.4,2637.1,4,1],
 ];
 // Keep the assortment stable as blocks are unloaded and reloaded. Trade
 // sequences follow the printed matter, paper and textile sections in turn.
@@ -75,12 +76,19 @@ const trades=[
   ['flower','꽃방','오늘의 꽃',8],['bread','제과','갓 구운 빵',3],['clock','시계','시계 수리']
 ];
 const sequence=[[0,1,2,3,4,0,6,5,13],[1,5,14,3,0,1,7,4],[8,7,6,0,9,2,8,12,4,13,7],[9,11,10,9,4,3,11,6,13]];
+const cloth=['봄빛 원단','도란 양장점','새벽 단추','비단 보자기','은하 실가게','자개 가방','매화 자수','남빛 한복','버들 리본'];
 const counts=[0,0,0,0],used=new Set();
 export const wallKey=(id,x,z)=>id+':'+x+':'+z;
 export const pressWalls=new Map(rows.map(([id,x,z,n,narrow])=>{
   const zone=x<8420?0:x<8751&&z>2520?1:x<9050?2:3;
-  const windows=Array.from({length:n},()=>{
+  const windows=Array.from({length:n},(_,j)=>{
     const i=counts[zone]++,order=sequence[zone],vocab=words[zone];
+    if(id===2025200&&z>2630){
+      const fabric=({2632:0,2638.3:2,2637.1:5})[z]+j;
+      const name=cloth[fabric];
+      used.add(name);
+      return {name,fabric,seed:i+21,item:'roll',blade:name.split(' ')[1]}
+    }
     const [item,blade,caption,num]=trades[order[i%order.length]];
     let name;
     for(let j=0;j<vocab.length;j++){

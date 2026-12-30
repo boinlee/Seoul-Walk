@@ -33,5 +33,5 @@ for(const row of courses)for(const from of row.slice(0,2)){
 assert.equal(connect([],0,5),null);
 for(const id of [null,7,'0-7','via/0/7/9','via/0/4/0','via/1/2/5','via/0/x/5','1-2'])
   assert.equal(restoreRoute(courses,{from:0,id}),null);
-assert.equal(connect(courses,7,9).length,23599);
+assert.equal(connect(courses,7,9).length,23594);
 console.log('PASS ·',count,'ordered pairs,',through,'multi-leg routes, exact joins, shortest distances, legacy and malformed saves');

@@ -1,3 +1,4 @@
+import {clothFront} from './clothfront.js';
 import * as T from 'three';
 import {face,iron,brass,cream,ink,wood,planter,blade,strand} from './streets.js';
 import {shop} from './streetlife.js';
@@ -139,11 +140,12 @@ export function pressFront(k,f,s,angle,owns,occupied){
     const frac=(j+.5)/windows.length,x=s.x+s.dx*frac,z=s.z+s.dz*frac;
     if(!owns(x,z))continue;
     const p=face(k,x,z,angle),seed=stock.seed;
-    if(narrow)smallWindow(p,w,stock,seed);
+    if(stock.fabric!==undefined)clothFront(k,p,w,stock);
+    else if(narrow)smallWindow(p,w,stock,seed);
     else shop(k,x,z,angle,w,seed%12,5,f.h>5.6&&seed%4!==0,stock);
     if(f.h>5.86){
       topFloor(p,w,seed,zone,k);
-      if(narrow&&seed%3===0)blade(p,stock.blade.split('').join('\n'),w*.324,4.06,.525,1.97,base[zone],light[zone])
+      if(narrow&&stock.fabric===undefined&&seed%3===0)blade(p,stock.blade.split('').join('\n'),w*.324,4.06,.525,1.97,base[zone],light[zone])
     }
     occupied.push([x,z])
   }

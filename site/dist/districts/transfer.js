@@ -62,6 +62,7 @@ function region(x,z){
 }
 export function keepClear(x,z){
   if(narrowWalk(x,z)||creekClear(x,z))return true;
+  if(x>9431&&x<9509&&z>2627&&z<2642)return true;
   if(x>12734&&x<12756&&z>4246&&z<4259)return true;
   if(x>12742&&x<12780&&z>4348&&z<4377)return true;
   const e=region(x,z);

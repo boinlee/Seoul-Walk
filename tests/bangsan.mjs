@@ -12,7 +12,7 @@ const {courses}=read('courses');
 const tiles=['7-2','8-2','9-2'].map(id=>[...decode(read(id)),...marketLayer(id)]);
 const all=tiles.flat(),f=marketWalk(false),r=marketWalk(true),main=connect(courses,5,8);
 const lines=segments(f.points),trunk=segments(main.points);
-assert(Math.abs(f.length-2614.2)<.01);
+assert(Math.abs(f.length-2609.27)<.01);
 assert.deepEqual(f.points[0],main.points[0]);assert.deepEqual(f.points.at(-1),[9686.06,2703.99]);
 assert(Math.min(...trunk.map(s=>lineDistance(...f.grove.pins[1],s)))>190);
 assert.deepEqual(f.points.slice().reverse(),r.points);
@@ -48,7 +48,7 @@ for(const [key,row] of pressWalls){
   const s=fronts.get(key);assert(s&&s.l/row.windows.length>4.44,'wall '+key);
   for(const q of row.windows){assert(q.item&&q.name);names.push(q.name)}
 }
-assert.equal(names.length,246);assert.equal(new Set(names).size,names.length);
+assert.equal(names.length,253);assert.equal(new Set(names).size,names.length);
 for(const m of signMakers){
   const s=fronts.get(wallKey(m.id,m.x,m.z));
   assert(s&&s.l>19);

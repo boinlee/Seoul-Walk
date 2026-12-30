@@ -1,3 +1,4 @@
+import {clothLights} from './clothfront.js';
 import {crossingMarket,transom} from './kitefront.js';
 import {plazaLights} from './plazalights.js';
 import {streetWindow,pageDisplays} from './bookloom.js';
@@ -319,6 +320,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     catGallery(k,...v);occupied.push([x,z])
   }
   const square=X<12005&&X+width>11948&&Z<3219&&Z+width>3156;
+  if(X<9562&&X+width>9500&&Z<2656&&Z+width>2628)clothLights(k,owns);
   if(square)plazaLights(k,owns,occupied);
   if(X<12768&&X+width>12731&&Z<4378&&Z+width>4240)crossingMarket(k,owns,occupied,bench);
   roadsideTransit(k,transit,owns,features,roads,occupied);

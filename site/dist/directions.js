@@ -41,6 +41,7 @@ import {viewpoints} from './districts/views.js';
 import {wishLight} from './districts/wish.js';
 import {streetMarket} from './districts/market.js';
 import {kiteHouse,bridgeCue} from './districts/kitepath.js';
+import {clothCue} from './districts/clothwalk.js';
 import {crossingCue} from './districts/wangwalk.js';
 import {cueAt} from './streetplan.js';
 import {itinerary,onward} from './courseplan.js';
@@ -235,7 +236,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   function remember(){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
-    diary.realLast={plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
+    diary.realLast={clothVersion:1,plazaVersion:1,from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
@@ -498,6 +499,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+(view.short||view.name):photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(!view&&pos.x>9435&&pos.x<9505&&pos.z>2626&&pos.z<2642)space.label='동대문  ·  원단길';
     if(!view&&pos.x>12724&&pos.x<12786&&pos.z>4252&&pos.z<4390)space.label=pos.z<4309?'성동교 남단  ·  광나루로':'성수  ·  바람길';
     if(!view&&inPrintLane(pos.x,pos.z))space.label='을지 활판 골목';
     if(!view&&pos.x>11229&&pos.x<12042&&pos.z>2760&&pos.z<3279)space.label=(pos.x<11580?'상왕십리':'왕십리')+'  ·  '+(space.road||'역 앞 거리');
@@ -526,7 +528,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
-    const crossing=!cue.offCourse&&(crossingCue(route,step,remaining)||bridgeCue(route,step,remaining));
+    const crossing=!cue.offCourse&&(crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining));
     const message=toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
