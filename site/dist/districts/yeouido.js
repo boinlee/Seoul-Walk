@@ -1,3 +1,4 @@
+import {picnicVendors} from './sogang.js';
 import {parkPlots} from './parkplots.js';
 import {floatingStage,picnics} from './mapo-data.js';
 import {face,cream,iron,brass,wood,ink,canopy,strand} from './streets.js';
@@ -180,8 +181,8 @@ export function picnicWalk(k,owns,X,Z){
     else blanket(p,i);
     if(m===3796||m===3989){
       vendorLights(k,p,m===3989);
-      const [u,,v]=p.point(0,0,1.89);
-      k.stalls.push({x:u,z:v,y:0,kind:m===3796?14:15,title:m===3796?'강바람 소풍 바구니':'여의도 한강 라면'})
+      const vendor=picnicVendors.find(t=>t.m===m),[u,v]=vendor.door;
+      k.stalls.push({x:u,z:v,y:0,kind:vendor.kind,title:vendor.title,nightMarket:vendor})
     }
     // A pair of flags perpendicular to the food stalls is legible from
     // both ends of the bike path. Keep their feet behind the kerb.
@@ -267,8 +268,8 @@ function vendorLights(k,p,nightMarket){
   strand(k,p.point(-3.08,h,1.48),p.point(3.08,h,1.48),.508,15,colors,.081);
   strand(k,p.point(-3.08,h,-2.1),p.point(3.08,h,-2.1),.342,13,colors,.072);
   if(!nightMarket){
-    p.box(0,2.294,-1.973,3.89,.753,.086,iron);
-    p.sign('강바람 소풍 바구니',0,2.302,-1.918,3.74,.671,'#155851','#ffe3af',true);
-    for(const d of [-1,1])p.rod([d*1.49,2.63,-1.973],[d*1.49,3.21,-2.11],.017,brass)
+    p.box(0,2.227,1.237,3.89,.753,.086,iron);
+    p.sign('강바람 소풍 바구니',0,2.235,1.289,3.74,.671,'#155851','#ffe3af',true);
+    for(const d of [-1,1])p.rod([d*1.49,2.53,1.237],[d*1.49,3.21,1.48],.017,brass)
   }
 }

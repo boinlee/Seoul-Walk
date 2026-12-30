@@ -144,7 +144,7 @@ export function streetMarket(ctx,space,pause){
         else if(stall.nightMarket||stall.fair)camera.fov=Math.min(104,Math.atan(Math.max(3.12,2.832/camera.aspect)/radius)*360/Math.PI);
         else if(stall.baker)camera.fov=Math.min(104,Math.atan(Math.max(4.42,5.19/camera.aspect)/radius)*360/Math.PI);
         else camera.fov=portrait?Math.min(99,Math.max(79,2*Math.atan(3.27/(camera.aspect*(radius-.5)))*180/Math.PI)):54;
-        camera.lookAt(u,stall.nightMarket||stall.fair||stall.garden?1.699:stall.baker?3:2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+        camera.lookAt(u,m.portraitHeight??(stall.nightMarket||stall.fair||stall.garden?1.699:stall.baker?3:2.389),v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
         return true
       }
     }
@@ -226,7 +226,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person(s.cinema?6:s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8,7,4,10][s.kind]);
+      const actor=actors[s.kind]??=person(s.cinema?6:s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8,7,4,10,3][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }

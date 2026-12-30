@@ -17,6 +17,8 @@ const walk=(from,id)=>restoreRoute(data.courses,{from,id});
 const links=p=>onward(data,...p).map(w=>w.id);
 let tested=0;
 for(const [id,from,length,start,end] of [
+  ['mapowalk',7,1878,[2089.3,3967.4],[2536.996,5208.141]],
+  ['wingwalk',6,1536.27,[2536.996,5208.141],southDocks[0].door],
   ['sogangpark',6,1204.92,southDocks[0].door,[2972.8,6817.4]],
   ['mulbitpark',6,616.27,southDocks[1].door,[2972.8,6817.4]],
   ['narugate',6,100.42,southDocks[2].door,[2972.8,6817.4]],
@@ -77,7 +79,7 @@ assert.deepEqual(links(data.points[6]),[...parkRoutes.map(id=>id+'back'),'7-6','
 for(const [i,d] of southDocks.entries()){
   for(const start of southDocks.filter(other=>other!==d)){
     const r=rideWay(start.id,d.id);
-    assert.deepEqual(links(r.points.at(-1)),[parkRoutes[i]]);
+    assert.deepEqual(links(r.points.at(-1)),i===0?['wingwalkback','sogangpark']:[parkRoutes[i]]);
     assert.deepEqual(r.points.at(-1),walk(6,parkRoutes[i]).points[0])
   }
   assert.equal(placeAt(...d.door),d.name+' 대여소');
@@ -86,4 +88,4 @@ for(const [i,d] of southDocks.entries()){
   assert.equal(walk(9,parkRoutes[i]+'back'),null)
 }
 assert.equal(restoreRoute([],{from:6,id:'mulbitpark'}),null);
-console.log('PASS 16 reversible walks, 7 rental forecourts, exact lane crossing,',tested,'collision samples')
+console.log('PASS 20 reversible walks, 7 rental forecourts, exact lane crossing,',tested,'collision samples')

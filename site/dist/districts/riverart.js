@@ -1,3 +1,4 @@
+import {flight} from './sogang.js';
 import {clearPhoto} from './riverlights.js';
 import * as T from 'three';
 import {face,iron,cream} from './streets.js';
@@ -84,6 +85,14 @@ export function handrail(k,p,crossing,length,phase){
   for(const y of [.357,.58,.808,1.071])p.box(0,y,0,length+.076,y>1?.089:.037,.079,y>1?0xb79a75:metal,0,0,0,mat);
   for(const u of [-.28,.28])p.box(u*length,.599,0,.032,.947,.043,metal,0,0,0,mat);
   const [x,,z]=p.point(0,0,0);
+  // The camera looks back through the carriageway rail at the origami
+  // lookout. Keep both rails there free of opaque lights on either approach.
+  if(crossing.name==='서강대교'&&Math.hypot(x-flight.spot[0],z-flight.spot[1])<flight.radius+6)return;
+  if(crossing.name==='서강대교'&&phase%2===0){
+    const tint=phase%6?0xffb275:0x75e3da;
+    p.box(0,1.003,0,length*.792,.042,.066,tint,0,0,0,true);
+    p.glow(0,1.027,0,1.228,tint)
+  }
   if(phase%3===0&&!(crossing.name==='잠실대교'&&clearPhoto(x,z))){
     p.box(0,.732,0,.163,.328,.16,color,0,0,0,true);
     p.glow(0,.764,0,1.451,color)

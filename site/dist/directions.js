@@ -1,3 +1,4 @@
+import {flight,paperColors,iceShop} from './districts/sogang.js';
 import {yeouiPlace} from './districts/yeouiwalk.js';
 import {onInlet} from './districts/inletwalk.js';
 import {atDock} from './districts/forestbank.js';
@@ -502,6 +503,27 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     });
     panel.append(el('small','낮에도 불꽃을 띄울 수 있어요. 야경은 시간과 날씨에서 20시를 골라 보세요.'))
   }
+  function launchFlight(){
+    pause();
+    const panel=ctx.modal(flight.name,'lotus','어떤 색종이를 접을까요? 접은 새가 강바람을 타고 날아올라요.');
+    const row=el('div','','row');panel.append(row);
+    paperColors.forEach(([label,tint],i)=>{
+      const choice=btn(label,()=>{
+        const before=[ctx.yaw(),ctx.pitch()],rotation=ctx.hero().rotation.y;
+        diary.flightInk=i;save();ctx.close();frameView();
+        const again=el('button','다시 날리기','glass gondolaView whaleCall');
+        $('photo').append(again);
+        again.onclick=()=>space.perform(flight.key,ctx.now());
+        again.onclick();
+        space.photoClosed=()=>{
+          again.remove();space.perform(flight.key,undefined);
+          ctx.hero().rotation.y=rotation;ctx.setLook(...before);space.photoClosed=null;remember()
+        }
+      },row,'mini');
+      choice.classList.toggle('selected',i===(diary.flightInk??0));
+      choice.style.borderBottom='5px solid #'+tint.toString(16).padStart(6,'0')
+    })
+  }
   function chooseLantern(){
     pause();
     const key=view.wind?'windPaper':view.stars?'starlight':'lotus',colors=view.wind?wingTints:view.stars?lights:lotusColors;
@@ -580,6 +602,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const onward=route?.id==='tramwalk'?()=>{space.chooseStop(null);toggle()}:museum?()=>space.followTo(museum):null;
       issueTicket(ctx,onward)
     }};
+    if(scene===flight)space.viewpoint={label:scene.button,open:launchFlight};
     if(scene===whale)space.viewpoint={label:scene.button,open:()=>{pause();whalePhoto(ctx,space,remember)}};
     if(scene===butterfly)space.viewpoint={label:scene.button,open:glassPortrait};
     if(scene===windGarden)space.viewpoint={label:scene.button,open:gardenPortrait};
@@ -602,7 +625,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene?.stargazing)space.viewpoint={label:scene.button,open:()=>{pause();starChart(ctx,scene,frameView)}};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
     if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
-    const dock=docks.find(d=>distance(d.door)<6.2&&(pos.x-d.x)*d.s+(pos.z-d.z)*d.c>1.54);
+    // The west rack and the riverside shop share a pavement. Do not let
+    // a more distant rental prompt mask the counter the walker is facing.
+    const iceDistance=space.stall?.title===iceShop.title?distance(iceShop.door):Infinity;
+    const dock=docks.find(d=>distance(d.door)<Math.min(6.2,iceDistance)&&(pos.x-d.x)*d.s+(pos.z-d.z)*d.c>1.54);
     if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+(view.short||view.name):photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
@@ -800,6 +826,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(view===comic&&diary.comicPanel)return view.name+' · '+diary.comicPanel.line;
       if(view===typewriter&&diary.skyLine)return view.name+' · '+diary.skyLine;
       if(view.flotilla)return view.name+' · '+sails[sailIndex(diary.paperBoat)][0]+(diary.boatLine?' · '+diary.boatLine:'');
+      if(view===flight)return view.name+' · '+(paperColors[diary.flightInk]||paperColors[0])[0]+' · '+view.view;
       if(view.wind)return view.name+' · '+(wingTints[diary.windPaper]||wingTints[0])[0]+' · '+view.view;
       if(view.mural&&murals.every(c=>visited.includes(c.name)))collect('대학가 두 벽화 · 고래와 배꽃 도장');
       if(view.pet&&cats.every(c=>visited.includes(c.name)))collect('연남동 세 고양이 · 발자국 도장');

@@ -4,6 +4,37 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 홍대에서 서강대교를 건너기
+
+[홍대 → 서강대교 북단](https://seoul-walk-pink.vercel.app/?street=mapowalk) · [북단 → 서강 나루](https://seoul-walk-pink.vercel.app/?street=wingwalk) · [나루 → 북단](https://seoul-walk-pink.vercel.app/?street=wingwalkback) · [북단 → 홍대](https://seoul-walk-pink.vercel.app/?street=mapowalkback)
+
+![한강 위로 날아오른 라일락색 종이새](sgw-birds.jpg)
+
+[종이새 여울](https://seoul-walk-pink.vercel.app/?street=sogangbird)에서 종이 색을 고르고, 셔터를 누르기 전에 **다시 날리기**로 날갯짓을 맞춰 보세요. 종이새가 보이는 구간에서 난간 조명이 인물을 가려 그 주변만 조명을 덜어냈습니다.
+
+| 노을 | 야간 조정 전 | 야간 조정 후 |
+| --- | --- | --- |
+| ![파도 물빛](sgw-dusk.jpg) | ![목을 가린 조명](sgw-rail-before.jpg) | ![라일락 구름](sgw-rail.jpg) |
+
+홍대에서 한강을 목적지로 정하면 **들를 곳**에 여덟 곳이 나옵니다. 중간에 도보 안내를 바꾸려면 서강 나루에서 **지도 → 내 주변 → 여기서 이어 걷기**를 열고 여의도한강공원 방면을 고르세요.
+
+| [해인의 강변 매점](https://seoul-walk-pink.vercel.app/?street=riverice) | [하나의 소풍 바구니](https://seoul-walk-pink.vercel.app/?street=yeouido) |
+| --- | --- |
+| ![수박바 기념사진](sgw-ice.jpg) | ![체크 돗자리 기념사진](sgw-lawn.jpg) |
+| [단우의 한강 라면](https://seoul-walk-pink.vercel.app/?street=hangangmarket) | [서강 나루에서 공원으로](https://seoul-walk-pink.vercel.app/?street=sogangpark) |
+| ![달걀 라면 기념사진](sgw-ramen.jpg) | ![서강 나루 연결 지도](sgw-join.jpg) |
+
+### 같은 위치에서 비교한 서강대교 야경
+
+| 출발점에서의 거리 | 추가 조명·매점 보완 전 | 보완 후 |
+| --- | --- | --- |
+| 다리 북단 363 m | ![밤섬 옆](sgw-363-before.jpg) | ![색등과 난간](sgw-363.jpg) |
+| 다리 북단 562 m | ![물가](sgw-562-before.jpg) | ![색등 아래](sgw-562.jpg) |
+| 다리 북단 1,156 m | ![남쪽 보행로](sgw-1156-before.jpg) | ![여의도 방향 표지와 불빛](sgw-1156.jpg) |
+| 홍대 3,405 m | ![기존 강변 매점](sgw-rack-before.jpg) | ![새 진열창과 매점 주인](sgw-rack.jpg) |
+
+거리별 비교는 로컬에서 캐릭터의 이동 계산을 가속해 같은 위치를 다시 찾았습니다. 종이새와 얼음과자 사진은 명소 바로 가기에서 찍었습니다. 가판대 두 곳과 연결 지도는 일반 게임 속도로 경유지를 골라 걸은 화면입니다. 길의 선형과 매점 건물 외곽은 지도에 따랐으며 조명, 종이새, 인물과 상품은 게임용 창작물입니다.
+
 ## 여의도 대여소에서 한강공원까지
 
 [서강 나루에서 소풍길 걷기](https://seoul-walk-pink.vercel.app/?street=sogangpark) · [물빛광장에서 마포대교 아래로](https://seoul-walk-pink.vercel.app/?street=mulbitpark) · [여의나루에서 바람개비 길로](https://seoul-walk-pink.vercel.app/?street=narugate) · [공원에서 여의나루로](https://seoul-walk-pink.vercel.app/?street=narugateback)

@@ -1,3 +1,4 @@
+import {spanLinks,sogangWalk,northEnd} from './sogang.js';
 import {southDocks} from './cyclepath.js';
 import {parkLinks,parkLink,yeouiPlace} from './yeouiwalk.js';
 import {onInlet} from './inletwalk.js';
@@ -11,7 +12,7 @@ import {jamsilWalk,onSpan} from './jamsilway.js';
 const west=northDocks[0],east=northDocks.at(-1);
 export const forestBank=[lake,...riverPath,west.door];
 const walks=[
-  ...parkLinks,
+  ...parkLinks,...spanLinks,
   ['grovebank',8,'서울숲호수','강변 보행교','성수 강변 대여소','서울숲 한강길'],
   ['ttukwalk',8,'뚝섬 나루 대여소','뚝섬로','건대입구역','뚝섬 나루길'],
   ['jaybank',8,'자양 둔치 대여소','자양 나들목','자양로','자양 둔치길'],
@@ -38,6 +39,7 @@ export function dockWalk(courses,id,from){
   const back=id.endsWith('back'),key=back?id.slice(0,-4):id;
   const row=walks.find(([k,i])=>key===k&&from===i);
   if(!row)return null;
+  if(spanLinks.includes(row))return sogangWalk(courses,row,back);
   if(from===6)return parkLink(courses,row,back);
   const [,,a,b,c,area]=row;
   let path=forestBank,mid=riverPath[46];
@@ -70,7 +72,7 @@ export function atDock(x,z){
 export function placeAt(x,z){
   const dock=atDock(x,z);
   if(dock)return dock.name+' 대여소';
-  if(x<4000)return yeouiPlace(x,z);
+  if(x<4000)return Math.hypot(x-northEnd[0],z-northEnd[1])<1.66?'서강대교 북단':yeouiPlace(x,z);
   if(Math.hypot(x-lake[0],z-lake[1])<1.66)return '서울숲 호수 다리';
   if(Math.hypot(x-butterfly.spot[0],z-butterfly.spot[1])<butterfly.radius)return butterfly.name;
   return onInlet(x,z)?.name||trailLabel(x,z)

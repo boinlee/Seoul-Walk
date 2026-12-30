@@ -1,3 +1,5 @@
+import {paperLights} from './paperbirds.js';
+import {riverShop} from './sogangshop.js';
 import {inletFront,inletSpan,spanArt} from './inletfront.js';
 import {glassGarden} from './glassgarden.js';
 import {tideWall} from './tidewalls.js';
@@ -199,6 +201,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<2482&&X+width>2457&&Z<3711&&Z+width>3679)railGarden(k,owns,occupied);
   if(X<5560&&X+width>4780)hillArt(k,owns);
   pageDisplays(k,owns);clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
+  if(X<2435&&X+width>1950&&Z<6325&&Z+width>5440)paperLights(k,owns);
+  if(X<2036&&X+width>2020&&Z<6320&&Z+width>6304)riverShop(k,owns,occupied);
   if(X<3033&&X+width>2971&&Z<6890&&Z+width>6816)parkBreeze(k,owns,occupied);
   bicycleStops(k,owns,X,Z,features,width);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
@@ -263,6 +267,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     for(const s of lines){
       if(s.l<3.64)continue;
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
+      if(f.id===15657900&&nz<-.8&&s.l>8)continue;
       if(f.id===1480300&&s.x===7819&&s.z===2168.4)continue;
       if(printFront(k,f,s,angle,owns,occupied))continue;
       if(fairWall(k,f,s,angle,owns,occupied))continue;

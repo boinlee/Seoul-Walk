@@ -1,3 +1,4 @@
+import {picnicVendors,iceShop} from './districts/sogang.js';
 import {inletVendors} from './districts/inletwalk.js';
 import {northStop} from './districts/northbank.js';
 import {fair} from './districts/redfair.js';
@@ -29,6 +30,7 @@ function vendor(rows,m,d,title,story){
 }
 const sites=[
   northStop,
+  ...[...picnicVendors,iceShop].map(t=>shop(t.title,t.door,t.story)),
   ...fair.map(f=>f.pin),
   ...inletVendors.map(t=>shop(t.title,t.door,t.story)),
   ...eveningVendors.map(t=>shop(t.title,t.door,t.story)),

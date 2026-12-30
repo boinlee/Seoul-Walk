@@ -27,7 +27,11 @@ fs.mkdirSync(dir,{recursive:true});
      await select(start,area);
      await p.click('#climateBtn');await click(key==='night'?'20시':'18시');await click('이 풍경으로 걷기');
      await p.waitForTimeout(600);await shot(key+'-street');
-     await p.keyboard.down('w');await p.waitForSelector('#nearby.market',{timeout:6400});await p.keyboard.up('w');
+     // The first prompt can belong to a passing neighbour. Only stop at the counter.
+     const label={sangsu:'음반',dokmak:'다실',lawn:'소풍 바구니',night:'한강 라면'}[key]+' 구경하기';
+     await p.keyboard.down('w');
+     try{await p.getByRole('button',{name:label,exact:true}).waitFor({timeout:6400})}
+     finally{await p.keyboard.up('w')}
      await shot(key);await p.keyboard.press('e');await p.waitForSelector('.dialog');
      assert.equal((await p.locator('#modalTitle').innerText()).split('\n')[0],owner);
      await shot(key+'-dialog');await click(gift);await shot(key+'-receipt');await click('같이 사진 찍기');

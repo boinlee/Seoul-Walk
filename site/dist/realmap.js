@@ -1,3 +1,4 @@
+import {northEnd,flightStart,iceStart} from './districts/sogang.js';
 import {inletStarts} from './districts/inletwalk.js';
 import {glassStart} from './districts/grovepath.js';
 import {dockStarts,isDockWalk,placeAt} from './districts/forestbank.js';
@@ -64,7 +65,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
 ],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,sealShop.start,...venueStarts(4)],5:[...wildStarts(5),...marketWalkStarts,gallery.start,fishView.start,['chungmuro','충무로 골목극장',8190.3,2604.65,-.205,-.049],...clothStarts,...exhibitStarts(0),cinemaStart,...plazaStarts,sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
-  ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
+  ['sogang','서강대교 북단',...northEnd,2.7365,-.091],flightStart,iceStart,
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
   ['bike','물빛광장 자전거',2503.4,6647,-2.241,.032],
@@ -73,7 +74,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
   ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[
-  ...wausanStarts,fairStart,flowerStart,...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...filmStarts[0],...muralStarts,
+  ...dockStarts(7),...wausanStarts,fairStart,flowerStart,...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...filmStarts[0],...muralStarts,
   ['sangsu','상수 음반 골목',2317.82,4688.22,-1.617,.011],
   ['dokmak','독막로 찻집 거리',2713.8,4856.75,2.774,.018],
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],
