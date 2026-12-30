@@ -1,3 +1,4 @@
+import {wetReflections,streetRain} from './rainlight.js';
 import {cartExit} from './sunsetmarket.js';
 import {exitDisplay} from './transfer.js';
 import {leaveKeys} from './bangsan.js';
@@ -50,7 +51,7 @@ export async function createSeoul(ctx,points,origin,saved){
   sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.045;sun.shadow.bias=-.00022;
   scene.add(sky,horizon,light,sun,sun.target);
   const tiles=new Map(),pending=new Map(),land=new Map(),props=new Map(),retry=new Map();
-  const arch=architecture(),kit=makeKit(new T.Group(),w.models,w.cache);
+  const rain=streetRain(),arch=architecture(),kit=makeKit(new T.Group(),w.models,w.cache);
   scene.add(kit.group);
   const water=lakeSurface(kit,0,0,560,560,false,true);water.position.y=-.09;
   const pools=[];
@@ -138,7 +139,7 @@ export async function createSeoul(ctx,points,origin,saved){
       props.set(q.id,k);scene.add(k.group)
     }else{
       const rows=getFeatures(q.x,q.z,cell,2);
-      land.set(q.id,terrain(scene,rows,q.x,q.z,w.cache,arch,transit(q.x,q.z,cell)))
+      land.set(q.id,terrain(scene,rows,q.x,q.z,w.cache,arch,transit(q.x,q.z,cell),rain))
     }
     dirty=true
   }
@@ -237,6 +238,7 @@ export async function createSeoul(ctx,points,origin,saved){
     horizon.scale.y=1+(street?.flightHeight||0)*.022;
     scene.fog.color.copy(outdoor.fog.color);scene.fog.density=outdoor.fog.density*.73;
     const actors=[ctx.hero(),ctx.extra()?.host?.obj];
+    rain.step(ctx.climate.weather===1,t,actors[0],actors[0].visible&&!street?.windowRide&&!street?.lens);
     pools.forEach((m,i)=>{
       const actor=actors[i];m.visible=!!actor?.visible;
       if(!m.visible)return;
@@ -261,6 +263,9 @@ export async function createSeoul(ctx,points,origin,saved){
       k.group.visible=hypot(k.cx-x,k.cz-z)<78;
       if(k.group.visible){
         k.season=ctx.climate.season;k.precipitation=ctx.climate.weather;
+        const wet=k.precipitation===1&&hypot(k.cx-x,k.cz-z)<63;
+        if(wet&&!k.reflect)k.reflect=wetReflections(k);
+        k.reflect?.(wet,t,night);
         k.update(t,night);for(const m of k.green)leaves(m)
       }
     }

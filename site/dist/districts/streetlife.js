@@ -76,6 +76,7 @@ export function shop(k,x,z,angle,w,n,theme,full=true,stock){
   for(const s of [-1,1]){
     const a=s*(.829+width/2);
     display(p,a,width,frame,glass);
+    k.rainSources?.push([...p.point(a,1.457,.211),width,2.191,glass,angle]);
     if(local?.yongsan)tradeWindow(p,a,width,local,s);
     else if(local?.item)eastWindow(p,a,width,local,s);
     else if(local)windowStock(p,a,width,local,s);

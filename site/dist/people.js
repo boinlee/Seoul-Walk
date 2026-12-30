@@ -470,6 +470,13 @@ export function person(index=0,hanbok=false,wardrobe=false,streetLOD=false) {
   const {arms,legs,feet}=limbs(body,hanbok?5:id,hanbok?0xffc7ac:shirt,hanbok?0xc64b5b:pants,shoes,skin,accent,wardrobe);
   if(streetLOD)walkingLOD(root,body,arms,legs);else root.traverse(pack);
   if(wardrobe){
+    // Parent the grip to the torso after mesh batching. Follow the palm's
+    // transformed centre as the body leans, without swinging the shaft.
+    root.userData.grip=item=>{
+      const arm=arms[1];arm.rotation.set(-1.197,0,.977);
+      if(item.parent!==body)body.add(item);
+      item.position.set(0,-31,.8).applyQuaternion(arm.quaternion).add(arm.position)
+    };
     let boots=[];
     root.userData.wear=pair=>{
       for(const mesh of boots){mesh.removeFromParent();mesh.geometry.dispose()}
@@ -484,6 +491,7 @@ export function person(index=0,hanbok=false,wardrobe=false,streetLOD=false) {
     tick+=delta*(6.4+5.6*k);
     const a=t+phase,step=Math.sin(tick)*k,sway=Math.cos(tick)*k,breathe=Math.sin(a*2.6);
     const riding=root.userData.cycling;
+    if(wardrobe)root.userData.planted=!riding&&k>.36?(Math.cos(tick)>0?1:-1):0;
     body.position.z=riding?-.125:0;
     body.position.y=riding?.47:.001+.001*breathe+.014*k-.038*step*step;
     body.rotation.z=riding?.007*Math.sin(root.userData.pedal||0):.009*Math.sin(a*1.83)+.036*step;

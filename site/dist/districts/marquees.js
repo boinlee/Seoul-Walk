@@ -101,6 +101,7 @@ function press(k,p,w,angle){
   for(let j=-2;j<=2;j++){
     const u=j*1.18;
     p.box(u,1.494,.112,1.111,2.823,.173,wood);
+    k.rainSources?.push([...p.point(u,1.523,.234),1.03,2.1,0xffc57d,angle]);
     p.box(u,1.551,.234,1.032,j?2.04:2.491,.101,0xffce7e,0,0,0,true);
     p.box(u,2.197,.309,1.103,.083,.127,iron);
     if(j)for(let i=0;i<6;i++){
@@ -151,6 +152,51 @@ function press(k,p,w,angle){
   attendant(k,venues[1])
 }
 
+// Suspend the lanterns from the bindery wall, without adding columns in
+// the narrow approach. Each face reads left to right from its own end.
+function printingLane(k,p,j,angle){
+  const label=j===1?'을지활판골목':j===7?'엽서인쇄':'';
+  const gold=0xffce78,apricot=0xffac83,lagoon=0x77e0db;
+  p.box(0,6.11,.14,.287,2.97,.36,iron);
+  p.box(0,5.116,3.84,.119,.143,7.693,ink);
+  for(const z of [3.36,7.589]){
+    p.rod([0,7.55,.16],[0,5.12,z],.032,iron);
+    p.box(0,5.12,z,.18,.196,.148,brass)
+  }
+  if(j!==7)strand(k,p.point(.074,5.091,7.59),p.point(20.48,5.091,7.59),.812,26,[gold,apricot,cream,lagoon],.071);
+  const count=label.length||5,step=j===7?.998:.912;
+  const inks=['#205767','#923d4a','#b65737','#18575b','#703953','#334f69'];
+  for(let i=0;i<count;i++){
+    const a=i-(count-1)*.5,v=4.427+step*a,h=4.196+.042*a*a;
+    p.rod([0,h,v],[0,5.115,v],.02,brass);
+    if(label){
+      const w=j===7?.887:.801;
+      p.box(0,h,v,.155,w+.04,w+.022,iron);
+      for(const side of [-1,1]){
+        const n=side===-1?i:count-1-i;
+        p.sign(label[n],side*.084,h,v,w-.056,w-.041,inks[n],'#ffeabb',true,side*PI*.5)
+      }
+      p.box(0,h-w/2-.03,v,.164,.04,w*.79,gold,0,0,0,true);
+      p.ball(0,h-w/2-.115,v,.055,.069,.055,i%2?lagoon:apricot,true)
+    }else{
+      // Prints clipped to opposite sides of a string, with a small gold peg.
+      p.box(0,h,v,.052,.91,.731,wood);
+      for(const side of [-1,1]){
+        const n=i%4;
+        k.sign('을지 활판소 판화 '+n,...p.point(side*.034,h,v),.696,.866,angle+side*PI*.5,null,null,false,
+          (g,W,H)=>printSheet(g,W,H,n))
+      }
+      p.box(0,h+.446,v,.15,.184,.093,brass)
+    }
+  }
+  for(const v of [1.404,7.44]){
+    p.rod([0,5.12,v],[0,4.68,v],.027,iron);
+    p.cyl(0,4.32,v,.245,.681,apricot,.247,true);
+    for(const s of [-1,1])p.cyl(0,4.324+.335*s,v,.267,.065,ink);
+    p.cyl(0,3.84,v,.037,.276,gold,.06,true);p.glow(0,4.254,v,1.84,gold)
+  }
+}
+
 const items=[
   [/시계|반지|보석|인장/,'clock','시계','금속 세공'],[/다방|다실|찻집|국수/,'coffee','다방','따뜻한 한 잔'],
   [/필름|카메라|인화|현상|사진/,'camera','사진','필름 인화'],[/양복|양장|수선/,'dress','수선','맞춤 양장',7],
@@ -167,6 +213,7 @@ export function oldFront(k,f,s,nx,nz,angle,owns,occupied){
     const t=(j+.5)/n,x=s.x+t*s.dx+nx*.086,z=s.z+t*s.dz+nz*.086;
     if(!owns(x,z))continue;
     const p=face(k,x,z,angle);
+    if(f.id===2062400&&[1,4,7].includes(j))printingLane(k,p,j,angle);
     if(name==='cinema')theatre(k,p,w);
     else if(name==='활판소')press(k,p,w,angle);
     else{

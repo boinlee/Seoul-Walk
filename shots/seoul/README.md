@@ -4,6 +4,44 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 우산을 쓰고 걷는 서울
+
+[을지 활판 골목에서 출발](https://seoul-walk-pink.vercel.app/?street=euljiprint)한 다음 **시간과 날씨 → 여름 → 22시**를 골라 보세요. 우산 색은 브라우저에 남아요. 걷다 보면 왼쪽 인쇄소 유리창의 빛과 간판이 발밑에 비치고, 빗방울과 발걸음이 자잘한 물결을 만들어요. 가로등과 전시, 가게 이름은 실제 지도 위에 꾸민 창작물이에요.
+
+| [9809669](https://github.com/boinlee/Seoul-Walk/commit/9809669bac61776b5874cb9f33aad0e5f213d9a9) | 활자를 따라 걷는 길 |
+| --- | --- |
+| ![예전 활판소 출발지](showers-lane-wide-before.jpg) | ![을지 활판 골목과 유리 우산](showers-lane-wide.jpg) |
+| ![이전 가로 화면의 날씨 메뉴](showers-menu-wide-before.jpg) | ![시간과 날씨, 우산 색을 한 화면에서 선택](showers-menu-wide.jpg) |
+
+| 이전 화면과 메뉴 | 골목 산책 | 앨범과 우산 색 |
+| --- | --- | --- |
+| ![이전 세로 출발 화면](showers-lane-before.jpg) | ![세로로 본 골목](showers-lane.jpg) | ![사진을 저장한 앨범](showers-album.jpg) |
+| ![작은 화면의 시간과 날씨](showers-menu-tall.jpg) | ![인쇄소로 걸어가는 중](showers-on-foot.jpg) | ![인쇄소 앞에서 색을 바꾼 모습](showers-soda.jpg) |
+
+화면 속 골목에서 약 45m를 직접 이동해 **활판소 구경하기 → 인쇄소에 들어가기**를 눌렀어요. 인쇄소에 들어가면 우산을 내려놓고, 거리로 돌아오면 같은 우산을 다시 들어요. 자전거, 탑승 장면, 별도 자세를 쓰는 기념 촬영에서도 손이 자유로워요.
+
+| 인쇄소 앞 | 실내 | 밖으로 나온 뒤 |
+| --- | --- | --- |
+| ![엽서 인쇄 조명](showers-door.jpg) | ![실내에서 접은 우산](showers-inside.jpg) | ![앨범에 담은 뒤 다시 연 골목](showers-restored.jpg) |
+
+### 출발선에서 만나는 이웃
+
+출발 코스가 가리키는 방향에 맞춰 주민이 설 자리를 찾아요. 익선동처럼 폭이 좁은 길에서는 앞뒤 거리와 좌우 간격을 함께 조절해요. 모바일 Chromium에서 열 동네의 가로와 세로 화면을 번갈아 보며 주민의 말풍선을 직접 누르고 대화했어요.
+
+| 익선동 수표로28길 | 홍대 와우산로23길 |
+| --- | --- |
+| ![익선동 골목에서 만난 다희](showers-ikseon.jpg) | ![조이스틱을 벗어나 오른쪽에 선 윤재](showers-hongdae-host.jpg) |
+
+### 상점과 가로등이 비치는 길
+
+아래는 같은 이동 거리에서 촬영한 51쌍 중 세 곳이에요. 비교용으로 이동 연산을 가속했고 각 지점의 위치와 시야 방향을 대조했어요. 위의 인쇄소 방문과 홍대 출발 조작은 일반 속도로 진행했어요.
+
+| 이전 | 빗물에 비친 거리 |
+| --- | --- |
+| ![홍익로2길 이전](showers-hongdae-before.jpg) | ![홍대에서 광화문 쪽으로 32m](showers-hongdae.jpg) |
+| ![을지로 출발 518m 이전](showers-eulji-before.jpg) | ![을지로에서 성수 쪽으로 518m](showers-eulji.jpg) |
+| ![잠실역 부근 이전](showers-jamsil-before.jpg) | ![잠실에서 성수 쪽으로 873m](showers-jamsil.jpg) |
+
 ## 책 한 장, 천 한 조각
 
 [새문안 달빛서가](https://seoul-walk-pink.vercel.app/?street=moonbook) · [행당 별빛 재봉소](https://seoul-walk-pink.vercel.app/?street=moonstitch)

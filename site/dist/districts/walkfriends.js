@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {person} from '../people.js';
 import {source} from './geography.js';
-import {makeKit} from './kit.js';
+import {neighborUmbrella} from '../umbrella.js';
 import {locals,corners,introductions,colorOf} from './neighborbook.js';
 import {indexWalks,clearStretch,pace} from './pavementwalk.js';
 import {el,btn,diary,save,collect} from '../journey.js';
@@ -11,37 +11,9 @@ const pool=new Map();
 let lanes;
 const grid=()=>lanes??=source('promenades').then(data=>indexWalks(data.rows)).catch(()=>{lanes=null;return null});
 
-// Alternating fabric panels follow a curved rib with a scalloped valance.
-function umbrella(tint){
-  const group=new T.Group(),k=makeKit(group),xyz=[],rgb=[];
-  const pt=(i,u,q)=>{
-    const a=(i+u)*PI/5,r=.831*q;
-    return [r*cos(a),2.119-.349*q*q-.084*sin(PI*u)*q**5,r*sin(a)]
-  };
-  for(let i=0;i<10;i++){
-    const color=new T.Color(tint).lerp(new T.Color(0xffedd1),i%2?.349:0);
-    for(let j=0;j<4;j++)for(let n=0;n<4;n++){
-      const a=pt(i,j/4,n/4),b=pt(i,(j+1)/4,n/4),c=pt(i,j/4,(n+1)/4),d=pt(i,(j+1)/4,(n+1)/4);
-      for(const v of [a,b,c,b,d,c]){xyz.push(...v);rgb.push(color.r,color.g,color.b)}
-      if(n===3)k.rod(c,d,.008,0xffe2ad)
-    }
-    k.ball(...pt(i,0,1),.022,.033,.022,0xffe1b1)
-  }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
-  geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));geo.computeVertexNormals();
-  group.add(new T.Mesh(geo,new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})));
-  k.cyl(0,1.344,0,.016,1.633,0x643d38);
-  k.cyl(0,2.155,0,.034,.086,0xffc773,.017);
-  k.cyl(0,.595,0,.026,.157,0xb56631);
-  k.rod([0,.522,0],[.07,.491,0],.022,0xb56631);
-  k.rod([.07,.491,0],[.106,.56,0],.021,0xb56631);
-  k.finish();group.position.set(.209,0,.358);group.rotation.z=-.13;
-  return group
-}
 function cast(index,contact){
   if(pool.has(index))return pool.get(index);
-  const [name,look,,tint]=locals[index],actor=person(look,false,false,true),parasol=umbrella(tint);
+  const [name,look,,tint]=locals[index],actor=person(look,false,false,true),parasol=neighborUmbrella(tint);
   actor.name='산책 이웃 · '+name;parasol.visible=false;actor.add(parasol);
   const shade=new T.Mesh(new T.PlaneGeometry(.983,1.079),contact);
   shade.rotation.x=-PI/2;shade.position.y=.033;actor.add(shade);

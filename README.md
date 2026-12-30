@@ -74,6 +74,7 @@
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
 - **지금 있는 곳에서 길 찾기** · 실제 거리에서 지도를 열고 **내 주변**의 길이나 장소 이름을 눌러 보세요. **방향만 보기**로 직접 걷거나 **따라 걷기**로 이동할 수 있어요. 가게에 들른 뒤에는 **주변 장소 → 걷던 코스**에서 원래 길로 돌아갈 수 있어요. [지도 사용법과 골목 전후 사진](shots/seoul/README.md#내-주변에서-길-찾기)
 - **종로에서 을지로까지** · [종로 달극장](https://seoul-walk-pink.vercel.app/?street=jongnocinema)에서 전차가 달리는 밤을 찍고, [을지 활판소](https://seoul-walk-pink.vercel.app/?street=euljiprint)에서 사진과 손수 쓴 문구로 엽서를 인쇄해 보세요. [을지로 빛마당](https://seoul-walk-pink.vercel.app/?street=lightcourt)에서는 천체 조형물의 빛을 직접 고를 수 있어요. [거리의 전후 모습과 엽서 보기](shots/seoul/README.md#종로-달극장과-을지-활판소)
+- **[을지 활판 골목의 빗길](https://seoul-walk-pink.vercel.app/?street=euljiprint)** · **시간과 날씨 → 여름 → 22시**를 누르고 유리, 벚꽃, 소다, 귤빛 중 내 우산을 골라 보세요. 활자 조명과 늘어놓은 판화를 지나 **엽서 인쇄** 등이 보이면 왼쪽이 활판소예요. [비 내리는 거리와 조작 화면](shots/seoul/README.md#우산을-쓰고-걷는-서울)
 - **[새문안 달빛서가](https://seoul-walk-pink.vercel.app/?street=moonbook)**와 **[행당 별빛 재봉소](https://seoul-walk-pink.vercel.app/?street=moonstitch)**에서 책과 조각보에 직접 한 줄을 남겨 보세요. 두 장소를 사진으로 담으면 수첩에 책갈피 도장이 생겨요. [골목 전후 사진](shots/seoul/README.md#책-한-장-천-한-조각) · [홍대에서 잠실까지 23.65 km 완주](shots/seoul/README.md#홍대에서-잠실까지-연속-보행)
 - **[길에서 만난 이웃](https://seoul-walk-pink.vercel.app/?street=hongdae)** · 실제 거리에서 손을 흔드는 이웃의 말풍선을 눌러 보세요. 동네 이야기를 듣고 다음에 들를 곳을 정하거나 함께 기념사진을 남길 수 있어요. [홍대·북촌·성수 산책 사진](shots/seoul/README.md#길에서-만난-이웃)
 - **[건대 소풍길과 자양 노을장](https://seoul-walk-pink.vercel.app/?street=aquariumback)** · 자양로의 한지등과 과일컵, 아차산로의 풍선 가게에 들러 보세요. 고른 기념품을 손에 들고 [상인과 사진을 찍을 수 있어요](shots/seoul/README.md#건대-소풍길과-자양-노을장).

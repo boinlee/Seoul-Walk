@@ -13,7 +13,7 @@ fs.mkdirSync(dir,{recursive:true});
  try{
   const p=await browser.newPage({viewport:{width:1120,height:684}}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(25000);
-  p.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,180))});
+  p.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,1400))});
   await p.route('**/game.js',async req=>{
    const file=await req.fetch();
    const body=(await file.text()).replace('move(dt);updateCamera(dt)',`
@@ -28,12 +28,12 @@ fs.mkdirSync(dir,{recursive:true});
       }
     }else move(dt);
     updateCamera(dt)`);
-   await req.fulfill({response:file,body:body+'\nwindow.walked=0;window.clockAt=m=>Object.assign(time,{mode:"fixed",minutes:m,weather:0,season:2});window.sample=()=>[pos.x,pos.z,yaw,extra.road,renderer.info.render.calls,renderer.info.render.triangles,renderer.info.memory.geometries,renderer.info.memory.textures]' })
+   await req.fulfill({response:file,body:body+'\nwindow.walked=0;window.clockAt=opt=>Object.assign(time,{mode:"fixed",...opt});window.sample=()=>[pos.x,pos.z,yaw,extra.road,renderer.info.render.calls,renderer.info.render.triangles,renderer.info.memory.geometries,renderer.info.memory.textures]' })
   });
   const shoot=async name=>p.screenshot({path:dir+'/'+name+'.jpg',quality:93});
   const street=process.env.STREET;
   await p.goto('http://127.0.0.1:8945/?'+(street?'street='+encodeURIComponent(street):'map=seoul'));await p.waitForSelector('#loader',{state:'hidden',timeout:55000});
-  await p.evaluate(m=>window.clockAt(m),Number(process.env.MINUTES||1068));
+  await p.evaluate(opt=>window.clockAt(opt),{minutes:Number(process.env.MINUTES||1068),weather:Number(process.env.WEATHER||0),season:Number(process.env.SEASON||2)});
   if(!street){
     await p.locator('.starts button').nth(Number(process.env.FROM||7)).click();
     await p.locator('.course').filter({hasText:process.env.TO||'광화문'}).click();

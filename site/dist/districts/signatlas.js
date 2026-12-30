@@ -82,7 +82,8 @@ export function addSignSheets(T,group,signs,size){
     geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
     geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(indices);
     const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
-    group.add(new T.Mesh(geo,new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.19})))
+    const panel=new T.Mesh(geo,new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.19}));
+    panel.userData.signSheet=true;group.add(panel)
   }
   signs.clear()
 }

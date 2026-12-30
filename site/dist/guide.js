@@ -52,22 +52,45 @@ export function guide({modal,close,go,loc,approach,openReal,weatherChange}){
     btn('다른 동네 보기',()=>atlas(),b,'main')
   }
   function climateMenu(){
-    const o=diary.climate,b=modal('시간과 날씨','climate','같은 골목을 다른 계절에 걸어 보세요.');
-    const heading=el('h3',clockText(o.minutes)+'  ·  서울');b.append(heading);
-    const row=()=>{const r=el('div','','row');b.append(r);return r};
-    const slider=el('input');slider.type='range';slider.max=1439;slider.value=Math.floor(o.minutes);slider.setAttribute('aria-label','하루 중 시각');row().append(slider);
-    function change(refresh=true){save();weatherChange();if(refresh)climateMenu()}
-    slider.oninput=()=>{o.minutes=+slider.value;o.mode='fixed';heading.textContent=clockText(o.minutes)+'  ·  서울';change(false)};
-    slider.onchange=()=>change();
-    const presets=row();for(const h of [5,16,18,20,22])btn(h+'시',()=>{o.mode='fixed';o.minutes=h*60;change()},presets,'mini '+(o.minutes===h*60?'selected':''));
-    function choose(key,labels,values){
-      const r=row();labels.forEach((s,i)=>{
-        const v=values?values[i]:i;
-        btn(s,()=>{o[key]=v;if(key==='season')o.weather=[0,1,0,2][i];change()},r,'mini '+(o[key]===v?'selected':''))
-      })
+    const o=diary.climate,b=modal('시간과 날씨','climate');
+    const time=el('section','','hours'),sky=el('section','','skies');
+    b.append(time,sky);
+    const heading=el('h3');time.append(heading);
+    const slider=el('input');slider.type='range';slider.max=1439;
+    slider.setAttribute('aria-label','하루 중 시각');time.append(slider);
+    const items=[];
+    function options(parent,labels,value,set){
+      const r=el('div','','row');parent.append(r);
+      labels.forEach((s,i)=>{
+        const option=btn(s,()=>{set(i);change()},r,'mini');
+        items.push(()=>{
+          const selected=value()===i;
+          option.classList.toggle('selected',selected);
+          option.setAttribute('aria-pressed',String(selected))
+        })
+      });
+      return r
     }
-    choose('mode',['산책 시간','서울 실시간','고정'],['walk','live','fixed']);
-    b.append(el('h3','계절'));choose('season',seasons);b.append(el('h3','날씨'));choose('weather',weathers);
+    // Keep the controls in place as the walker previews a time or colour.
+    function refresh(){
+      heading.textContent=clockText(o.minutes)+'  ·  서울';
+      slider.value=Math.floor(o.minutes);
+      slider.setAttribute('aria-valuetext',clockText(o.minutes));
+      shades.hidden=o.weather!==1;
+      for(const update of items)update()
+    }
+    function change(){save();weatherChange();refresh()}
+    function fix(minutes){o.minutes=minutes;o.mode='fixed'}
+    slider.oninput=()=>{fix(+slider.value);change()};
+    const presets=[5,16,18,20,22],modes=['walk','live','fixed'];
+    options(time,presets.map(h=>h+'시'),()=>presets.indexOf(o.minutes/60),i=>fix(presets[i]*60));
+    options(time,['산책 시간','서울 실시간','고정'],()=>modes.indexOf(o.mode),i=>o.mode=modes[i]);
+    sky.append(el('h3','계절'));
+    options(sky,seasons,()=>o.season,i=>{o.season=i;o.weather=[0,1,0,2][i]});
+    sky.append(el('h3','날씨'));options(sky,weathers,()=>o.weather,i=>o.weather=i);
+    const shades=el('section','','shades');sky.append(shades);shades.append(el('h3','내 우산'));
+    options(shades,['유리','벚꽃','소다','귤빛'],()=>diary.umbrella??0,i=>diary.umbrella=i);
+    refresh();
     btn('이 풍경으로 걷기',close,b,'main')
   }
   return {atlas,climateMenu,activities}

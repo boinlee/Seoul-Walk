@@ -30,6 +30,12 @@ export const facades=rows.map(([id,x,z,list])=>({id,x,z,names:list.split('|')}))
 export function matchFront(id,line){
   return facades.find(r=>r.id===id&&r.x===line.x&&r.z===line.z)
 }
+// The shopfront on building 2062400 runs from (7614,2622.3) to (7682,2621).
+// The closest district centroid is across the block, towards Cheonggyecheon.
+export function inPrintLane(x,z){
+  const offset=z-2622.3+(x-7614)*1.3/68;
+  return x>=7614&&x<=7682&&offset>0&&offset<8.6
+}
 export function clearVenue(x,z){
   return fair(x,z)||x>7587&&x<7676&&z>2212.48&&z<2219.59||
     x>7612&&x<7685&&z>2620&&z<2630||

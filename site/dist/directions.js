@@ -28,7 +28,7 @@ import {murals} from './districts/campusart.js';
 import {inSinchon} from './districts/sinchon.js';
 import {inVillage} from './districts/saemunan.js';
 import {localPath,validPin} from './nearby.js';
-import {lights} from './districts/downtown.js';
+import {lights,inPrintLane} from './districts/downtown.js';
 import {cats} from './districts/yeonpath.js';
 import {lotusColors} from './districts/forestpath.js';
 import {docks,paints,rideWay} from './districts/cyclepath.js';
@@ -494,6 +494,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+(view.short||view.name):photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(!view&&inPrintLane(pos.x,pos.z))space.label='을지 활판 골목';
     if(!view&&pos.x>11229&&pos.x<12042&&pos.z>2760&&pos.z<3279)space.label=(pos.x<11580?'상왕십리':'왕십리')+'  ·  '+(space.road||'역 앞 거리');
     if(!view&&pos.x>14820&&pos.x<15540&&pos.z>5458&&pos.z<5775)space.label='건대입구  ·  '+(space.road||'대학가');
     if(!view&&pos.x>8746&&pos.x<8964&&pos.z>2348&&pos.z<2550)space.label='방산시장  ·  '+(space.road||'종이 골목');
@@ -652,6 +653,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       return view.name+' · '+(view.lotus?(lotusColors[diary.lotus]||lotusColors[0])[0]+' · ':view.fireworks?skies[selection()][0]+' · ':view.fountain?fountainTints[tintOf(ctx.climate.season)][0]+' · ':'')+view.view
     }
     if(wish.caption())return wish.caption();
+    if(inPrintLane(pos.x,pos.z))return '을지 활판 골목 · 실제 서울';
     if(wasNear){
       const i=space.current;
       if(!diary.realPhotos.includes(i)){diary.realPhotos.push(i);collect(compositions[i]+' 사진')}
@@ -682,7 +684,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const near=planTo(saved.nearby);
       if(near)space.walkTo(near)
     }
-    if(route&&!saved)focus();
+    if(route&&!saved){focus();ctx.hero().rotation.y=ctx.yaw()+Math.PI}
     refresh(ctx.now());window.addEventListener('pagehide',remember);
     if(tour&&stop&&!saved?.nearby)toast(space.tourName()+'  ·  따라 걷기를 누르면 '+stop.pin.title+'에 들러요.',3580)
   }

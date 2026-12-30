@@ -79,7 +79,7 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
   }
   // Static lights in a street block can share one billboard draw. Keep
   // individually animated sprites in the original world and its interiors.
-  const glowMats=new Map();
+  const glowMats=new Map(),rainSources=street?[]:null;
   function billboard(shader){
     shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
       vec4 mvPosition=modelViewMatrix*instanceMatrix[3];
@@ -89,6 +89,7 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
   }
   function glow(x,y,z,r,c=0xffa344){
     if(street){
+      if(r>=.79&&y>.64&&y<6.5)rainSources.push([x,y,z,Math.min(1.82,r*.81),Math.min(y*1.91,r*1.94),c]);
       if(!glowMats.size){
         const mat=new T.MeshBasicMaterial({map:radial(),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
         mat.onBeforeCompile=billboard;glowMats.set('street',mat)
@@ -174,6 +175,6 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
     });
     own.forEach(a=>a.dispose());group.clear()
   }
-  return {group,shape:add,box,cyl,ball,bud,rod,sign,glow,pool,crown,shadow,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
+  return {group,rainSources,shape:add,box,cyl,ball,bud,rod,sign,glow,pool,crown,shadow,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
     update(t,night){for(const m of glowMats.values())m.opacity=.64+night*.36;for(const f of updates)f(t,night)}}
 }

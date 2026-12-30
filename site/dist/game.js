@@ -1,3 +1,4 @@
+import {carryUmbrella,neighborUmbrella} from './umbrella.js';
 import {shoeName,pairs,worn} from './shoes.js';
 import {extensions} from './extensions.js';
 import * as T from 'three';
@@ -249,11 +250,15 @@ function ensureActor(p){
   p.obj=person(p.id);attachShadow(p.obj);p.obj.position.set(p.x,height(p.x,p.z),p.z);
   p.obj.rotation.y=p.ry;scene.add(p.obj);p.startYaw=p.ry;p.walk=walker(p,street,height)
 }
+function talkLabel(name){
+  const particle=(name.charCodeAt(name.length-1)-0xac00)%28?'과':'와';
+  return name+particle+' 대화하기'
+}
 function spawn(){
   hero=outfits[diary.style]=newHero();cycleModel=bike();hero.add(cycleModel);scene.add(hero);
   for(let p of people){
     if(!p.area)ensureActor(p);
-    let b=p.tag=el('button','','bubble');b.setAttribute('aria-label',p.name+'와 대화하기');$('markers').append(b);b.onclick=()=>talk(p)
+    let b=p.tag=el('button','','bubble');b.setAttribute('aria-label',talkLabel(p.name));$('markers').append(b);b.onclick=()=>talk(p)
   }
   refreshBadges()
 }
@@ -279,24 +284,39 @@ function visitHost(dt){
     if(!hosts.has(p.id)){
       const obj=person(p.id),tag=el('button','','bubble');
       const resident={...p,obj,tag};
-      tag.setAttribute('aria-label',p.name+'와 대화하기');tag.onclick=()=>talk(resident);
+      tag.setAttribute('aria-label',talkLabel(p.name));tag.onclick=()=>talk(resident);
       $('markers').append(tag);hosts.set(p.id,resident)
     }
     const host=extra.host=hosts.get(p.id);
     host.obj.position.set(x,0,z);
-    for(const side of [-1.59,1.59,-1.08,1.08,-.71,.71]){
-      const a=x-2.86*sin(angle)+side*cos(angle),b=z-2.86*cos(angle)-side*sin(angle);
-      if([[0,0],[.38,0],[-.38,0],[0,.38],[0,-.38]].every(([dx,dz])=>
-        !extra.blocked(a+dx,b+dz,true)&&!extra.blocked(a+dx,b+dz))){
-        host.obj.position.set(a,0,b);break
+    // The route can set off in the opposite direction from the district's
+    // default postcard angle. Put the host in front, clear of the joystick.
+    const q=extra.route?.points[1];
+    const heading=q&&hypot(x-pos.x,z-pos.z)<.55?atan2(x-q[0],z-q[1]):angle;
+    // Leave more headroom on the side opposite the umbrella handle.
+    chooseHost:for(const bearing of new Set([heading,angle]))for(const side of [1.73,1.4,1.08,-1.73,-1.4,-1.08,.86,-.86,.71,-.71]){
+      for(const ahead of [2.86,3.38,2.22,1.69]){
+        if(abs(side)>1.6&&ahead<2.7)continue;
+        const a=x-ahead*sin(bearing)+side*cos(bearing),b=z-ahead*cos(bearing)-side*sin(bearing);
+        if([[0,0],[.38,0],[-.38,0],[0,.38],[0,-.38]].every(([dx,dz])=>
+          !extra.blocked(a+dx,b+dz,true)&&!extra.blocked(a+dx,b+dz))){
+          host.obj.position.set(a,0,b);host.obj.rotation.y=bearing;break chooseHost
+        }
       }
     }
-    host.obj.rotation.y=angle;extra.scene.add(host.obj)
+    extra.scene.add(host.obj)
   }
   const {obj,tag}=extra.host,v=obj.position,d=pos.distanceTo(v);
   obj.visible=camera.position.distanceToSquared(v)>.9;
   turn(obj,atan2(pos.x-v.x,pos.z-v.z),1-Math.exp(-4*dt));obj.userData.animate(elapsed,0);
-  const a=V(v.x,1.98+.04*sin(elapsed*2.4),v.z).project(camera);
+  const wet=time.weather===1||time.weather===2;
+  if(wet&&!extra.host.cover){
+    extra.host.cover=neighborUmbrella([0x236976,0x96526a,0x677fc4,0xbb6837][i%4]);
+    obj.add(extra.host.cover)
+  }
+  if(extra.host.cover)extra.host.cover.visible=wet;
+  if(wet)obj.userData.greet(elapsed,true,false);
+  const a=V(v.x,(wet?2.53:1.98)+.04*sin(elapsed*2.4),v.z).project(camera);
   tag.hidden=!obj.visible||d>8||a.z>1||a.z<0||abs(a.x)>.94||abs(a.y)>.79;
   if(!tag.hidden){
     if(!tag.firstChild||tag.classList.contains('done')!==data.progress.includes(p.id)){
@@ -519,6 +539,9 @@ function frame(stamp){
     }
     w.update(elapsed,camera);town.update(elapsed,camera,night,pos)
   }
+  // Staged portraits, cycling and transit own their own hand poses.
+  carryUmbrella(hero,time.weather===1&&hero.visible&&(!indoors()||room==='real')&&
+    !cycling&&!exp.ride&&!extra?.windowRide&&!extra?.lens&&!xr?.active,elapsed,diary.umbrella);
   network?.update(dt);renderer.render(activeScene(),camera)
 }
 

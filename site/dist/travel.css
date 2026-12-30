@@ -526,3 +526,35 @@
   .folioDesk canvas{grid-row:1/4}
   #overlay.folio textarea,.folioDesk>.option{margin:0}
 }
+
+/* Keep all weather choices visible without jumping back to the top after a tap. */
+.climate #content{--gap:7px;--key:42px}
+.climate #content .row{gap:var(--gap);flex-wrap:nowrap}
+.climate #content .mini{margin:0;min-height:var(--key);flex:1 1 0;padding:5px 1px;font-size:14px;border-radius:12px;gap:4px}
+.climate #content h3{margin:15px 0 8px}
+.climate .hours .row+.row{margin-top:var(--gap)}
+.climate #content .hours h3{font-size:21px;font-variant-numeric:tabular-nums;color:#8b4541}
+.climate .hours input{width:100%;height:26px;margin:0 0 9px;appearance:none;background:transparent;display:block;touch-action:none}
+.climate .hours input::-webkit-slider-runnable-track{height:9px;border-radius:10px;background:linear-gradient(90deg,#333360,#a279a6 18%,#ffb584 27%,#a7dbd6 49%,#ffc56c 69%,#e48083 75%,#645078 85%,#333360)}
+.climate .hours input::-webkit-slider-thumb{appearance:none;margin-top:-6px;width:21px;height:21px;border-radius:50%;background:#8e4745;border:3px solid #fff8ec;box-shadow:0 1px 6px #522a4d70}
+.climate .hours input::-moz-range-track{height:9px;border-radius:10px;background:linear-gradient(90deg,#333360,#ffb584,#a7dbd6,#e48083,#333360)}
+.climate .hours input::-moz-range-thumb{background:#8e4745;border:3px solid #fff8ec;border-radius:50%}
+.climate #content .main{margin-top:19px}
+.climate .shades button:before{content:"";width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1px #7c475433,inset 0 2px 4px #fff7;background:linear-gradient(130deg,#82dbea,#fcf0c7,#eda8c5)}
+.climate .shades button:nth-child(2):before{background:#ff83a3}
+.climate .shades button:nth-child(3):before{background:#47ceba}
+.climate .shades button:nth-child(4):before{background:#ff963a}
+@media(max-width:377px){
+ .climate #content{padding:18px 15px;--gap:5px}
+ .climate #content .mini{font-size:13px}
+}
+@media(max-height:560px) and (min-width:590px){
+ .climate #modal{width:min(734px,99%)}
+ .climate #content{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;--key:39px;--gap:6px;padding:14px 21px}
+ .climate #modalTitle{grid-column:1;grid-row:1;margin:3px 0 0}
+ .climate .hours{grid-column:1;grid-row:2;align-self:start}
+ .climate .skies{grid-column:2;grid-row:1/3}
+ .climate #content .skies>h3:first-child{margin-top:4px}
+ .climate #content h3{margin:10px 0 6px}
+ .climate #content .main{grid-column:1/3;margin-top:14px;min-height:43px}
+}

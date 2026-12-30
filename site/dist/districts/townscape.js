@@ -22,7 +22,7 @@ function texture(canvas){
   t.wrapS=t.wrapT=T.RepeatWrapping;
   return t
 }
-function ground(features,x,z,cache,transit){
+function ground(features,x,z,cache,transit,rain){
   const c=document.createElement('canvas');c.width=c.height=768;
   const g=c.getContext('2d'),r=c.width/cell;
   g.setTransform(r,0,0,r,-x*r,-z*r);
@@ -120,6 +120,7 @@ function ground(features,x,z,cache,transit){
       vec3 grit=texture2D(stone,fract(vMapUv*16.)).rgb;
       diffuseColor.rgb*=clamp(.65+grit*.79,.66,1.26);
     `)
+    rain.paint(shader,x,z,cell);
   };
   mesh.receiveShadow=true;return mesh
 }
@@ -289,8 +290,8 @@ export function buildings(features,materials){
   });
   return group
 }
-export function terrain(scene,features,x,z,cache,arch,transit=[]){
-  const floor=ground(features,x,z,cache,transit);
+export function terrain(scene,features,x,z,cache,arch,transit,rain){
+  const floor=ground(features,x,z,cache,transit,rain);
   const owned=[],release=[];
   for(const f of features){
     if(f.kind!=='b')continue;
