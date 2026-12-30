@@ -1,4 +1,6 @@
 import {upcomingStops} from './waystops.js';
+import {murals} from './districts/campusart.js';
+import {inSinchon} from './districts/sinchon.js';
 import {inVillage} from './districts/saemunan.js';
 import {localPath,validPin} from './nearby.js';
 import {lights} from './districts/downtown.js';
@@ -357,6 +359,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
     if(!view&&pos.z>3125&&pos.z<3488&&Math.abs(pos.x-.637*pos.z-35)<33)space.label='경의선숲길  ·  연남동';
+    if(!view&&inSinchon(pos.x,pos.z))space.label='신촌  ·  '+(space.road||'대학가 골목');
     if(!view&&inVillage(pos.x,pos.z))space.label='돈의문  ·  '+(space.road||'새문안 골목');
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
     if(route?.bike)space.label='한강 자전거길';
@@ -453,6 +456,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(!visited.includes(view.name)){
         visited.push(view.name);collect(view.name+' · '+view.view)
       }
+      if(view.mural&&murals.every(c=>visited.includes(c.name)))collect('대학가 두 벽화 · 고래와 배꽃 도장');
       if(view.pet&&cats.every(c=>visited.includes(c.name)))collect('연남동 세 고양이 · 발자국 도장');
       if(view.stars)return view.name+' · '+(lights[diary.starlight]||lights[0])[0]+' · '+view.view;
       return view.name+' · '+(view.lotus?(lotusColors[diary.lotus]||lotusColors[0])[0]+' · ':view.fireworks?skies[selection()][0]+' · ':view.fountain?fountainTints[tintOf(ctx.climate.season)][0]+' · ':'')+view.view

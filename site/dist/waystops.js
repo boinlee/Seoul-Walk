@@ -2,6 +2,7 @@
 // polyline, not a new vertex. Existing save steps and leg stamps stay stable.
 import {launch,viewpoints} from './districts/views.js';
 import {venues} from './districts/downtown.js';
+import {bookshop} from './districts/sinchon.js';
 import {studio} from './districts/saemunan.js';
 import {destinations,eastDoors} from './districts/eastmarket.js';
 import {ahyeonRows} from './districts/ahyeon-data.js';
@@ -17,6 +18,7 @@ const sites=[
     const [x,z]=v.approach||v.spot;
     return {x,z,title:v.name,aim:v.target||v.aim,range:v.approach?0:1.05,story:v.view+' · '+(v.button||'한강 사진 찍기')}
   }),
+  shop(bookshop.title,bookshop.door,'신촌 책방에서 이야기의 결말 고르기'),
   ...[...venues,studio].map(d=>shop(d.title,d.door,d.entrance)),
   ...destinations.map((d,i)=>shop(d.title,eastDoors[i],['신당 떡볶이 맛보기','행당동 하늘 판화 고르기','꽃다발 고르기','소풍 도시락 고르기'][i])),
   vendor(ahyeonRows,2531,2,'배꽃 리본 가게','나리의 손수 만든 리본'),

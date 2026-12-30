@@ -68,7 +68,7 @@
 
 - **출발지** 번호를 누른 뒤 자유 산책이나 12개 연결 코스 중 하나를 고르세요. 북촌에서 익선동을 지나 청계천과 을지로까지, 홍대에서 한강까지, 성수에서 석촌호수까지 걸을 수 있어요. 코스 선택 시 해당 출발지로 이동합니다.
 - **목적지 선택**에서 다른 아홉 동네 중 하나를 고르면 12개 코스 중 총거리가 가장 짧은 조합을 찾아요. [홍대에서 잠실까지](shots/seoul/trip-preview.jpg)는 광화문, 청계천, 을지로, 성수를 거쳐 약 23.65km예요. 경유지에서 다음 구간으로 이어지고 구간별 도장은 수첩에 남아요. 도중에 게임을 닫아도 **마지막 위치에서 이어 걷기**로 같은 코스에 돌아올 수 있어요.
-- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 18곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
+- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 21곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
 - **따라 걷기**를 누르면 방향과 남은 거리를 보며 길을 따라가요. 달리기로 속도를 높이거나 조이스틱, 방향키로 직접 걸을 수 있어요. 모퉁이에 가까워지면 회전 방향과 거리가 표시돼요.
 - **[내 주변](shots/seoul/map-nearby.jpg)**에서 골목 이름과 보는 방향을, **[코스 전체](shots/seoul/map-course.jpg)**에서 출발지와 목적지를 확인하세요. **서울 전체**로 바꾸면 열 동네가 모두 보여요. 길을 벗어나면 파란 점선이 현재 코스와의 간격을 표시해요.
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
@@ -76,6 +76,8 @@
 - **종로에서 을지로까지** · [종로 달극장](https://seoul-walk-pink.vercel.app/?street=jongnocinema)에서 전차가 달리는 밤을 찍고, [을지 활판소](https://seoul-walk-pink.vercel.app/?street=euljiprint)에서 사진과 손수 쓴 문구로 엽서를 인쇄해 보세요. [을지로 빛마당](https://seoul-walk-pink.vercel.app/?street=lightcourt)에서는 천체 조형물의 빛을 직접 고를 수 있어요. [거리의 전후 모습과 엽서 보기](shots/seoul/README.md#종로-달극장과-을지-활판소)
 - **돈의문 옛 골목** · 실제 서울 지도에서 광화문을 고르면 [서대문역부터 2.12 km 걷기](https://seoul-walk-pink.vercel.app/?street=saemunan)와 [119 m 사진관 골목](https://seoul-walk-pink.vercel.app/?street=donuimun)이 열려요. 극장 앞을 지나 사진관에서 정원과 네 컷 사진을 남겨 보세요. [네 컷 사진과 거리 전후 비교](shots/seoul/README.md#돈의문-골목과-서대문-사진관)
 
+- **신촌 명물길과 이대 옷장길** · 홍대 탭에서 [신촌에서 이대로](https://seoul-walk-pink.vercel.app/?street=sinchon) 또는 [이대에서 신촌으로](https://seoul-walk-pink.vercel.app/?street=sinchonback) 1.14 km를 걸어 보세요. **들를 곳**에서 [오월서림](https://seoul-walk-pink.vercel.app/?street=maybooks)을 고르면 연우가 기다려요. 세 권의 짧은 이야기에서 마지막 장을 고르고 그림 카드를 앨범에 남길 수 있어요.
+- **대학가 두 벽화** · [동교동 별고래](https://seoul-walk-pink.vercel.app/?street=whalewall)와 [이대 배꽃길](https://seoul-walk-pink.vercel.app/?street=pearwall)을 모두 찍으면 고래와 배꽃 도장을 받아요. [거리와 책방 사진 보기](shots/seoul/README.md#신촌에서-이대까지)
 - **연남동 철길 고양이 산책** · 실제 서울 지도에서 홍대를 고르면 [홍대에서 동진시장](https://seoul-walk-pink.vercel.app/?street=yeonnam)까지 이어지는 1.49 km 코스가 열려요. 철길과 시장에서 귤이, 양말이, 보리를 불러 사진을 찍고 수첩에 발자국 도장을 모아 보세요. [고양이와 골목 전후 사진](shots/seoul/README.md#연남동-철길-고양이-산책)
 
 - **서울숲 꽃그늘길** · 실제 서울 지도에서 성수를 누르고 [뚝섬역에서 서울숲호수로](https://seoul-walk-pink.vercel.app/?street=forest) 또는 [호수에서 뚝섬역으로](https://seoul-walk-pink.vercel.app/?street=forestback) 걸어 보세요. 1.53 km 길에 서울숲4길 가게와 사계절 그림 전시, [꽃사슴 가족](https://seoul-walk-pink.vercel.app/?street=deer), [거울연못 수련등](https://seoul-walk-pink.vercel.app/?street=mirror), [호수 위 오리들](https://seoul-walk-pink.vercel.app/?street=ducklings)이 있어요. 거울연못에서 수련등 색을 고르면 다음 산책에도 남아요. [밤 산책 사진과 바뀐 골목 보기](shots/seoul/README.md#서울숲-꽃그늘길)

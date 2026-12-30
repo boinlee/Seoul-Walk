@@ -4,7 +4,10 @@ import {historyFront,stringLights} from './donuimun.js';
 import {inVillage} from './saemunan.js';
 import {catGallery,railway,railBed,dongjin,sewingStall} from './yeonnam.js';
 import {lightCourt} from './lightcourt.js';
+import {wallPicture} from './campusart.js';
+import {campusFront} from './campus.js';
 import {oldFront} from './marquees.js';
+import {bookClear} from './sinchon.js';
 import {clearVenue} from './downtown.js';
 import {seoulForest,garden} from './seoulforest.js';
 import {boards} from './bridgeboards.js';
@@ -180,6 +183,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         if(owns(x,z)){recordCorner(k,x,z,angle);occupied.push([x,z])}
         continue
       }
+      if(wallPicture(k,f,s,angle,owns,occupied))continue;
+      if(campusFront(k,f,s,angle,owns,occupied))continue;
       if(historyFront(k,f,s,angle,owns))continue;
       if(oldFront(k,f,s,nx,nz,angle,owns,occupied))continue;
       // Broad north-facing wall at the elbow of Yulgok-ro 6-gil.
@@ -260,7 +265,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
-  const atDoor=(x,z)=>forecourt(x,z)||inVillage(x,z)||railBed(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

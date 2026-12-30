@@ -1,4 +1,6 @@
-// The two venues share an entrance / exit lifecycle with the other stores.
+import {library} from './reading.js';
+import {readingRoom} from './readingroom.js';
+// The venues share an entrance / exit lifecycle with the other stores.
 // The outdoor merchant is temporarily moved inside, then restored on exit.
 import * as T from 'three';
 import {makeKit} from './kit.js';
@@ -134,7 +136,9 @@ export function openStore(stall,actor,offer,ctx){
   const lamp=new T.DirectionalLight(0xffdeae,cinema?1.15:1.97);
   lamp.position.set(3,6,5);scene.background=new T.Color(ink);
   scene.add(lamp,new T.HemisphereLight(0xffede0,0xf4a68d,cinema?.87:1.568),k.group);
-  const project=cinema?auditorium(k):printRoom(k);
+  const bookstore=stall.store.key==='maybooks';
+  if(bookstore){room(k,false);readingRoom(k)}
+  const project=cinema?auditorium(k):bookstore?null:printRoom(k);
   k.finish();
   const before={scene:actor.parent,position:actor.position.clone(),angle:actor.rotation.y};
   scene.add(actor);actor.position.set(cinema?2.712:-.97,cinema?0:.418,cinema?-3.41:-3.554);
@@ -150,6 +154,7 @@ export function openStore(stall,actor,offer,ctx){
     last=undefined;ctx.close()
   }
   function order(){
+    if(bookstore){library(ctx);return}
     if(!cinema){printDesk(ctx);return}
     if(playing){playing=false;last=undefined}
     const b=ctx.modal('종로 달극장','dialog',filmTitle+'  ·  무성 영화 22초');
@@ -160,9 +165,9 @@ export function openStore(stall,actor,offer,ctx){
     if(seated)btn('자리에서 일어나기',()=>watch(false),b)
   }
   return {
-    scene,atCounter,order,reset:order,label:title,hint:cinema?'화면 아래에서 영화 관람을 눌러 보세요.':'인쇄기 앞으로 다가가 보세요.',
-    get action(){return !cinema?'엽서 인쇄하기':finished&&seated?'상영 종료':playing?'상영 일시정지':seated?'상영 이어 보기':'영화 관람'},
-    snapshot:()=>cinema?title+' · '+filmTitle+' · '+(elapsed<11?'노을':'밤'):title+' · 활자 서랍',
+    scene,atCounter,order,reset:order,label:title,hint:bookstore?'책상 앞으로 다가가 책을 펼쳐 보세요.':cinema?'화면 아래에서 영화 관람을 눌러 보세요.':'인쇄기 앞으로 다가가 보세요.',
+    get action(){return bookstore?'책 펼치기':!cinema?'엽서 인쇄하기':finished&&seated?'상영 종료':playing?'상영 일시정지':seated?'상영 이어 보기':'영화 관람'},
+    snapshot:()=>bookstore?title+' · 달빛 서가':cinema?title+' · '+filmTitle+' · '+(elapsed<11?'노을':'밤'):title+' · 활자 서랍',
     blocked(x,z,cam){
       return !cam&&(seated||Math.abs(x)>6.358||z<(cinema?-4.54:-5.371)||z>5.044||hits(k.walls,x,z)||
         cinema&&Math.hypot(x-2.712,z+3.41)<.596)

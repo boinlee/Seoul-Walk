@@ -304,3 +304,33 @@
 @media(max-height:540px) and (min-width:570px){
   #content .along:not([hidden]){margin:3px 0;padding:4px 8px;gap:3px 7px}
 }
+
+/* The pictures are drawn on the device and kept at print resolution. */
+.novella #modal{width:min(460px,100%)}
+.novella #content .bookList{display:grid;gap:10px;margin:17px 0 4px}
+.novella #content .bookChoice{display:grid;grid-template-columns:37% 1fr;grid-template-rows:1fr 1fr;
+  border-left:6px solid var(--book);color:var(--book);align-items:center;column-gap:13px;
+  background:#fffbef;text-align:left;padding:9px;margin:0}
+.novella .bookChoice canvas{width:100%;grid-row:1/3;border-radius:6px}
+.novella #content .bookChoice small{margin:0;align-self:start}
+.novella .readingPage{margin-top:13px}
+.novella .readingPage canvas{width:100%;display:block;max-height:42dvh;object-fit:contain;border-radius:9px}
+.novella #content .readingPage p{font:500 17px/1.86 "Noto Serif KR",serif;word-break:keep-all}
+.novella #content .readingPage .option{margin:6px 0 0}
+.novella .readingPage a{display:block;text-decoration:none;text-align:center}
+@media(min-width:714px),(orientation:landscape) and (max-height:540px){
+  .novella #modal{width:min(770px,100%)}
+  .novella .readingPage{display:grid;grid-template-columns:1fr 1fr;gap:21px;align-items:center}
+  .novella .readingPage canvas{max-height:calc(100dvh - 147px)}
+  .novella #content .bookList{grid-template-columns:repeat(3,1fr)}
+  .novella #content .bookChoice{display:flex;flex-direction:column;text-align:center;gap:6px}
+  .novella #content .bookChoice small{align-self:center}
+}
+@media(max-height:540px){
+  .novella #content{padding:11px 20px}
+  .novella #content .bookList{margin:8px 0 0}
+  .novella #content .bookChoice canvas{max-height:25dvh;object-fit:contain}
+  .novella #content .readingPage p{margin:3px 0 6px;font-size:15px;line-height:1.54}
+  .novella #content .option{padding-block:7px;min-height:36px;font-size:14px}
+  .novella #content h2{font-size:20px;margin:0}
+}

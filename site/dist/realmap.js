@@ -1,5 +1,7 @@
 import {upcomingStops} from './waystops.js';
-import {districtStarts,historicWalk} from './districts/saemunan.js';
+import {muralStarts} from './districts/campusart.js';
+import {sinchonStarts} from './districts/sinchon.js';
+import {districtStarts} from './districts/saemunan.js';
 import {venueStarts} from './districts/downtown.js';
 import {yeonStarts,yeonWalk,catStarts} from './districts/yeonpath.js';
 import {forestStarts,forestWalk,lake} from './districts/forestpath.js';
@@ -30,7 +32,7 @@ const byways={1:districtStarts,3:[
   ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
   ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[
-  ...yeonStarts,...catStarts,
+  ...yeonStarts,...catStarts,...sinchonStarts,...muralStarts,
   ['sangsu','상수 음반 골목',2317.82,4688.22,-1.617,.011],
   ['dokmak','독막로 찻집 거리',2713.8,4856.75,2.774,.018],
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],
@@ -165,7 +167,7 @@ export function realAtlas(ctx){
     try{
       const [{createSeoul},data]=await Promise.all([import('./districts/seoul.js'),routes()]);
       if(typeof entry==='string'){
-        entry=historicWalk(data.courses,entry);
+        entry=restoreRoute(data.courses,{from:i,id:entry});
         if(!entry)throw new Error('산책 코스와 지도의 버전이 달라요.');
         const [[x,z],[a,b]]=entry.points;
         saved={from:i,x,z,yaw:Math.atan2(x-a,z-b),pitch:.04,step:1}
@@ -374,7 +376,7 @@ export function realAtlas(ctx){
       if(!draft)actions.insertBefore(along,list);
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대와 연남동 산책 코스 · 골목 탐방':i===8?'서울숲 산책 코스와 성수·자양 골목':'잠실에서 자유 산책'));
+        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌 산책 코스':i===8?'서울숲 산책 코스와 성수·자양 골목':'잠실에서 자유 산책'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');
