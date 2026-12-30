@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {yieldSpeed,streets,vehiclePose,visibleRoads,boardAt,callsAlongRiver,laterStops} from '../site/dist/districts/busway.js';
+import {hidesWalker,yieldSpeed,streets,vehiclePose,visibleRoads,boardAt,callsAlongRiver,laterStops} from '../site/dist/districts/busway.js';
 import {decode,slice,obstructed,lineDistance} from '../site/dist/districts/geography.js';
 import {marketLayer} from '../site/dist/districts/marketplots.js';
 import {indexTransit} from '../site/dist/districts/transit.js';
@@ -70,3 +70,12 @@ for(const half of [2.34,4.93])for(const side of [-1,1]){
   }
 }
 console.log('PASS pedestrian approach, stop and restart on both sides, bus and car');
+
+// A bus sits between the walking camera and a player leaving the kerb.
+for(const s of [-1,1]){
+  assert(hidesWalker(.8,-2.3*s,-.67,2.5*s,4.93));
+  assert(hidesWalker(-6*s,1.03,6*s,.7,4.93));
+  assert(!hidesWalker(1,2.5*s,2,1.8*s,4.93));
+  assert(!hidesWalker(6.2*s,0,5.9*s,-1.9,4.93));
+  assert(!hidesWalker(4.6*s,2.95,7.7*s,.93,4.93)); // corner of the bounding box
+}

@@ -4,6 +4,23 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 삼일대로 저녁신문
+
+[실제 서울 지도](https://seoul-walk-pink.vercel.app/?map=seoul)에서 청계천을 출발지로, 을지로를 목적지로 고르세요. **들를 곳**에서 **삼일대로 저녁신문**을 고르면 두 번째 횡단보도를 건너 가판대 앞에서 잠시 멈춰요. 반대로 걸어도 같은 곳에서 사진을 남길 수 있어요.
+
+| 노을에 찍은 사진 | 비 오는 밤에 찍은 사진 |
+| --- | --- |
+| ![신문을 파는 가판대와 캐릭터](samil-sun.jpg) | ![시계 아래에서 손을 흔드는 캐릭터](samil-paper.jpg) |
+
+[우산이 진열대를 가리던 첫 구도](samil-paper-before.jpg)를 보고 캐릭터가 가판대 옆에 서도록 조정했습니다. [세로 사진](samil-portrait.jpg)도 찍어 보세요. 사진을 닫으면 걷던 자리에서 이어갈 수 있습니다.
+
+| 같은 좌표와 시야에서 본 수정 전 | 수정 후 |
+| --- | --- |
+| ![건너편 빈 모퉁이](samil-corner-before.jpg) | ![바닥 조명과 가판대](samil-corner.jpg) |
+| ![빗길에 카메라를 가린 버스](samil-bus-before.jpg) | ![차로와 캐릭터가 함께 보이는 시야](samil-bus.jpg) |
+
+위 비교 화면은 로컬에서 보행 계산을 가속해 촬영했습니다. 버스의 위치는 촬영 시점마다 달라요. 별도로 [첫 번째](samil-first.jpg), [두 번째](samil-second.jpg), [세 번째](samil-third.jpg) 건널목과 [을지로 전자상가](eulji-joystick.jpg)는 시간이나 좌표를 바꾸지 않고, 게임의 따라 걷기를 끈 상태에서 브라우저 터치로 걸었습니다. [검사 방법](../../tools/SEOUL.md#삼일대로-건널목과-저녁신문)에서 두 방식을 확인할 수 있습니다.
+
 ## 을지로 전자상가와 조명 거리
 
 [을지로에서 방산시장으로](https://seoul-walk-pink.vercel.app/?street=bangsan) · [동대문 DDP에서 을지로로](https://seoul-walk-pink.vercel.app/?street=bangsanback)

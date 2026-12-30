@@ -43,25 +43,26 @@ export function plazaLights(k,owns,occupied){
     occupied.push([x,z]);
     if(owns(x,z))marker(k,x,z,a)
   }
-  for(const [n,path] of crossings.entries()){
-    const [x,z]=path[0],[u,v]=path.at(-1),l=Math.hypot(u-x,v-z);
-    if(!owns((u+x)/2,(v+z)/2))continue;
-    const p=face(k,x,z,Math.atan2(u-x,v-z)),w=[1.55,2.39,2.39,1.92][n];
-    // Flush reflectors follow the kerb. The centre stays clear for the
-    // route arrows. The two rows of tactile studs are below the shoe sole.
-    const count=Math.round(l/1.48);
-    for(const side of [-1,1])for(let i=0;i<count;i++){
-      const d=(i+.5)*l/count;
-      p.box(side*w,.014,d,.147,.026,.48,pine);
-      p.box(side*w,.034,d,.084,.018,.365,mint,0,0,0,true);
-      if(i%2===0)p.glow(side*w,.059,d,.798,0x4edbba)
+  for(const [n,path] of crossings.entries())crossingLights(k,owns,path,[1.55,2.39,2.39,1.92][n])
+}
+export function crossingLights(k,owns,path,w){
+  const [x,z]=path[0],[u,v]=path.at(-1),l=Math.hypot(u-x,v-z);
+  if(!owns((u+x)/2,(v+z)/2))return;
+  const p=face(k,x,z,Math.atan2(u-x,v-z));
+  // Flush reflectors follow the kerb. The centre stays clear for the
+  // route arrows. The two rows of tactile studs are below the shoe sole.
+  const count=Math.round(l/1.48);
+  for(const side of [-1,1])for(let i=0;i<count;i++){
+    const d=(i+.5)*l/count;
+    p.box(side*w,.014,d,.147,.026,.48,pine);
+    p.box(side*w,.034,d,.084,.018,.365,mint,0,0,0,true);
+    if(i%2===0)p.glow(side*w,.059,d,.798,0x4edbba)
+  }
+  for(const d of [.18,l-.18]){
+    p.box(0,.016,d,w*2-.22,.026,.503,0xe9a533);
+    for(let j=-5;j<=5;j++){
+      p.box(j*(w-.22)/5,.032,d,.041,.016,.358,0xffdc79)
     }
-    for(const d of [.18,l-.18]){
-      p.box(0,.016,d,w*2-.22,.026,.503,0xe9a533);
-      for(let j=-5;j<=5;j++){
-        p.box(j*(w-.22)/5,.032,d,.041,.016,.358,0xffdc79)
-      }
-      p.box(0,.032,d+(d<1?.34:-.34),w*2,.019,.071,mint,0,0,0,true)
-    }
+    p.box(0,.032,d+(d<1?.34:-.34),w*2,.019,.071,mint,0,0,0,true)
   }
 }

@@ -2,7 +2,7 @@
 // the current view neighbourhood own a mesh. The walking mesh stays free.
 import * as T from 'three';
 import {makeKit} from './kit.js';
-import {vehiclePose,visibleRoads,yieldSpeed} from './busway.js';
+import {vehiclePose,visibleRoads,yieldSpeed,hidesWalker} from './busway.js';
 const {sin,cos,min,max,floor,abs,hypot,PI}=Math;
 const tire=0x292533,glass=0x384157,silver=0xd1c6b2,cream=0xfff1c8,white=0xfff9cc;
 const paint=[0x2670bc,0x57a143,0xed702f,0xf4ebd7,0x42776e,0x7a5263];
@@ -195,6 +195,7 @@ export function traffic(scene,touch){
         const cx=cam.position.x-q.x,cz=cam.position.z-q.z;
         if((abs(along)<half+1.64&&across<1.924)||
            (abs(cx*s+cz*c)<half+1.09&&abs(cx*c-cz*s)<1.708))continue;
+        if(!ride&&gap<half+10&&hidesWalker(along,dx*c-dz*s,cx*s+cz*c,cx*c-cz*s,half))continue;
         if(ride?.road===road&&abs(along)<half+4.8&&across<2.69)continue;
         jobs.push({...q,m,kind,gap,half})
       }

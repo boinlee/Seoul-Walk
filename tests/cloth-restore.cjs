@@ -23,7 +23,8 @@ fs.mkdirSync(dir,{recursive:true});
    for(const c of corners)for(const back of [false,true]){
      for(const r of [connect(courses,...(back?[9,7]:[7,9])),restoreRoute(courses,{from:5,id:back?'bangsanback':'bangsan'})]){
        const i=r.points.findIndex(([x,z])=>x===c.point[0]&&z===c.point[1]);
-       const step=i+(back?0:1);
+       const added=!back&&r.legs.some(l=>l.id==='2-5')?3:0;
+       const step=i+(back?0:1)-added;
        const last={from:r.from,id:r.id,x:c.old[0],z:c.old[1],yaw:back?1.54:-1.54,pitch:.04,step,
          visitedStops:[c.stop],plazaVersion:1};
        // Insert the fixture after the previous page's normal save-on-hide.
@@ -36,7 +37,7 @@ fs.mkdirSync(dir,{recursive:true});
        const now=await p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')).realLast);
        console.log(r.id,last.step,now.step,now.x,now.z);
        await p.screenshot({path:dir+'/'+c.name+'-'+r.from+'-'+(back?'west':'east')+'-'+(r.grove?'market':'city')+'.jpg',quality:93});
-       assert.equal(now.id,r.id);assert.equal(now.step,last.step+(back?-1:1)*c.shift);assert.equal(now[c.version],1);
+       assert.equal(now.id,r.id);assert.equal(now.step,last.step+added+(back?-1:1)*c.shift);assert.equal(now[c.version],1);
        assert(Math.hypot(now.x-c.target[0],now.z-c.target[1])<.03);
        assert.deepEqual(now.visitedStops,last.visitedStops)
      }

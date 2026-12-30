@@ -1,3 +1,4 @@
+import {paperHit} from './samil.js';
 import {shelfHit} from './ginkgo.js';
 import {installationAt} from './transfer.js';
 import {onKeys} from './bangsan.js';
@@ -129,7 +130,7 @@ function rail(f,x,z,features){
 }
 export function obstructed(features,x,z,cam=false){
   if(Math.abs(x-orrery[0])<2.82&&Math.hypot(x-orrery[0],z-orrery[1])<2.82)return true;
-  if(shelfHit(x,z)||installationAt(x,z)||onKeys(x,z)||tramHit(x,z)||pillar(x,z)||parkObstacle(x,z)||rackHit(x,z)||support(x,z))return true;
+  if(paperHit(x,z)||shelfHit(x,z)||installationAt(x,z)||onKeys(x,z)||tramHit(x,z)||pillar(x,z)||parkObstacle(x,z)||rackHit(x,z)||support(x,z))return true;
   let water=false,bridge=false;
   for(const f of features){
     if(x<f.x1||x>f.x2||z<f.z1||z>f.z2)continue;

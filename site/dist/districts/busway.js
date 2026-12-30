@@ -101,3 +101,14 @@ export function divided(f){
   return f.divided=(grid.get(floor(u/cell)*128+floor(v/cell))||[]).some(({s,road})=>
     !road.offset&&abs(dx*s.dx+dz*s.dz)>.95*l*s.l&&lineDistance(u,v,s)<.68)
 }
+
+// Segment vs. box in vehicle coordinates. At a crossing both the walker
+// and the lens can be outside a bus while its side fills the whole screen.
+export function hidesWalker(along,side,camAlong,camSide,half){
+  const rear=half+.47,edge=1.53;
+  if(Math.min(along,camAlong)>rear||Math.max(along,camAlong)<-rear||
+     Math.min(side,camSide)>edge||Math.max(side,camSide)<-edge)return false;
+  const dx=camAlong-along,dz=camSide-side;
+  // The third separating axis is normal to the sight line.
+  return Math.abs(dx*side-dz*along)<=rear*Math.abs(dz)+edge*Math.abs(dx)
+}

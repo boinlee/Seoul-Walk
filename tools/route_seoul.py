@@ -9,6 +9,7 @@ from shapely.geometry import LineString
 from barriers import clear, decode
 from ddp import corner
 from eulji import frontage
+from samil import samil
 from pack_seoul import WIDTH,DEPTH,OUTPUT,write,PATH,MAJOR,quantize
 
 # Targets in metres relative to (126.9,37.59). Snap to a connected OSM vertex.
@@ -97,6 +98,10 @@ def main(src):
         route=LineString(path)
         names=Counter(graph[a][b]['name'] for a,b in zip(path,path[1:]) if graph[a][b]['name'])
         line, change = quantize(route.simplify(.04).coords), 0
+        if (i,j)==(2,5):
+            pts = list(decode(line))
+            change = samil(pts, graph)
+            line = quantize(pts)
         if (i,j)==(5,8):
             line, change = plaza(line, graph)
             pts = list(decode(line))

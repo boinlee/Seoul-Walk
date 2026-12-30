@@ -9,7 +9,10 @@ fs.mkdirSync(dir,{recursive:true});
  const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1.35});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(24000);
  const tap=s=>p.locator(s).tap(),name=t=>p.getByRole('button',{name:t,exact:true}).tap();
- const ready=()=>p.waitForSelector('#loader',{state:'hidden',timeout:55000});
+ const ready=async()=>{
+   try{await p.waitForSelector('#loader',{state:'hidden',timeout:55000})}
+   catch(e){console.error(await p.locator('#loader').innerText(),errors);await shot('loader-error');throw e}
+ };
  const shot=key=>p.screenshot({path:dir+'/'+key+'.jpg',quality:94});
  const diary=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
  await p.goto(url+'?map=seoul');await ready();await p.locator('.starts button').nth(2).tap();
@@ -49,6 +52,6 @@ fs.mkdirSync(dir,{recursive:true});
  await shot('restored');await name('안내 종료');const book=await diary();
  assert.deepEqual(book.realCourses,['2-5']);assert.equal(book.realLast.id,undefined);
  assert.deepEqual(book.realVisited,[2,5]);assert.deepEqual(errors,[]);
- console.log('PASS · 741 m, continued past Euljiro, restored next leg, kept partial stamps',url,elapsed,JSON.stringify(sample))
+ console.log('PASS · 810 m, continued past Euljiro, restored next leg, kept partial stamps',url,elapsed,JSON.stringify(sample))
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
