@@ -1,3 +1,4 @@
+import {spur} from './foxpath.js';
 import {face,brass,cream} from './streets.js';
 import {crossings} from './wangwalk.js';
 
@@ -29,6 +30,10 @@ function marker(k,x,z,angle){
     p.rod([0,3.22,0],[side*.793,2.873,0],.031,brass);
     p.ball(side*1.083,2.55,0,.064,.082,.074,cream,true)
   }
+  if(x===islands[1][0]){
+    p.box(0,1.74,0,2.42,.612,.137,brass);
+    for(const side of [-1,1])p.sign('별빛정원  '+(side===1?'→':'←'),0,1.74,side*.081,2.346,.54,'#533353','#ffefaa',true,side===1?0:Math.PI)
+  }
   p.cyl(0,3.52,0,.24,.105,pine);
   p.ball(0,3.837,0,.296,.334,.296,ivory,true);
   p.cyl(0,4.109,0,.284,.136,pine,.079);
@@ -43,6 +48,7 @@ export function plazaLights(k,owns,occupied){
     occupied.push([x,z]);
     if(owns(x,z))marker(k,x,z,a)
   }
+  crossingLights(k,owns,spur.slice(0,2),1.47);
   for(const [n,path] of crossings.entries())crossingLights(k,owns,path,[1.55,2.39,2.39,1.92][n])
 }
 export function crossingLights(k,owns,path,w){

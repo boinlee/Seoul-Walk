@@ -52,6 +52,28 @@
 | 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
 | 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
 
+## 왕십리 별빛정원
+
+[시계탑에서 출발](https://seoul-walk-pink.vercel.app/?street=foxwalk) · [8번 출구에서 출발](https://seoul-walk-pink.vercel.app/?street=foxeight) · [정원 바로 가기](https://seoul-walk-pink.vercel.app/?street=starfox)
+
+세 번째 횡단보도를 건너면 초승달에 앉은 여우가 보여요. **별여우와 사진 찍기**를 열고 왼쪽 위 버튼으로 별을 하나씩 띄워 보세요. 살구빛, 민트빛, 라일락빛을 모두 모으면 산책 수첩에 **별여우의 세 가지 소원** 도장이 찍혀요. 촬영한 사진은 앨범에 담을 수 있어요.
+
+| 노을 속 민트빛 별 | 한지등 아래 라일락빛 별 |
+| --- | --- |
+| ![왕십리광장 노을과 별여우](fox-sunset.jpg) | ![밤하늘로 떠오르는 별](fox-night.jpg) |
+
+정원에서 지도를 열면 [시계탑](https://seoul-walk-pink.vercel.app/?street=foxwalkback)이나 [8번 출구](https://seoul-walk-pink.vercel.app/?street=foxeightback) 쪽으로 이어 걸을 수 있어요. 홍대에서 잠실로 걷는 중이라면 **코스 전체 → 산책 중 들를 곳**에서 왕십리 별빛정원을 골라 보세요. 사진을 찍은 뒤 **따라 걷기**를 누르면 대각선 횡단보도를 건너 원래 길을 이어요.
+
+![눈 내리는 밤 조이스틱으로 걸어 도착한 정원](fox-winter.jpg)
+
+| 같은 지점에서 비교 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 광장 보행섬과 대각선 건널목 | ![정원 조성 전](fox-sun59-north-before.jpg) | ![초승달과 반사등](fox-sun59-north.jpg) |
+| 밤에 보이는 8번 출구 | ![조명 장식 전](fox-night68-before.jpg) | ![별빛 문과 한지등](fox-night68.jpg) |
+| 568 × 320 가로 화면 | ![여우 얼굴 위에 뜬 알림](fox-small-before.jpg) | ![버튼 안의 도장 알림](fox-small.jpg) |
+
+길은 © OpenStreetMap 기여자 자료를 사용했습니다. 별빛정원과 별빛 문은 게임을 위해 만든 풍경이에요. 거리 비교는 로컬 브라우저에서 이동 계산을 가속한 뒤 같은 위치와 방향에서 촬영했습니다. 조이스틱 보행과 사진 기능은 Chromium 터치 에뮬레이션에서 기본 속도로 확인했습니다.
+
 ## 왕십리 눈꽃열차
 
 [신당에서 출발](https://seoul-walk-pink.vercel.app/?street=globewalk) · [왕십리 시계탑에서 출발](https://seoul-walk-pink.vercel.app/?street=globewalkback)

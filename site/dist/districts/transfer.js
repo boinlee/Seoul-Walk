@@ -1,3 +1,4 @@
+import {fox,foxClear} from './foxpath.js';
 import {haechi,sail} from './wordwalk.js';
 import {spoolCat,sindangGate} from './sindang.js';
 import {inletSpace} from './inletwalk.js';
@@ -58,6 +59,7 @@ export const tunnelPoint=(u,v)=>[15565.95+u*Math.cos(tunnelAngle)+v*Math.sin(tun
 export const ribs=[-28,-20,-12,-4,4,12,20,28];
 export const jellyPosts=ribs.flatMap(d=>[-1.93,2.91].map(v=>tunnelPoint(d,v)));
 function region(x,z){
+  if(foxClear(x,z))return fox;
   if(x<3000)return streetArt(x,z);
   if(x<5600)return hillRegion(x,z);
   if(x>7950&&x<8810&&z>3440&&z<5010)return clearing(x,z);
@@ -69,6 +71,7 @@ function region(x,z){
   if(x>15083&&x<15160&&z>5582&&z<5662)return exhibits[2]
 }
 export function keepClear(x,z){
+  if(foxClear(x,z))return true;
   if(inletSpace(x,z)||groveSpace(x,z)||narrowWalk(x,z)||creekClear(x,z))return true;
   if(x>14936&&x<14958&&z>5513&&z<5533){
     const a=x-whale.target[0],b=z-whale.target[1];

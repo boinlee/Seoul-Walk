@@ -1,3 +1,4 @@
+import {fox} from './foxpath.js';
 import {nearbyDeck,beneath} from './northbank.js';
 import {marketSpan,stageHit,tiger} from './marketwalk.js';
 import {namSpan} from './namwalk.js';
@@ -43,6 +44,7 @@ import {sogangArch} from './riverart.js';
 
 const {floor,ceil,hypot}=Math,lot=48;
 const index=(x,z,s)=>floor(x/s)+'-'+floor(z/s);
+const gardenId=index(...fox.target,lot);
 function around(x,z,s,r){
   const out=[];
   for(let i=Math.max(0,floor((x-r)/s));i<=Math.min(ceil(extent[0]/s)-1,floor((x+r)/s));i++)
@@ -129,6 +131,13 @@ export async function createSeoul(ctx,points,origin,saved){
     prevX=x;prevZ=z;updateRail(x,z);updateLake(x,z);
     wantTiles=new Set(around(x,z,size,264).map(q=>q.id));
     wantLand=around(x,z,cell,132);wantProps=around(x,z,lot,54);
+    // The moon is visible across the whole plaza. Request only its cell
+    // a little earlier so it cannot pop in halfway across the first road.
+    const gardenDistance=hypot(x-fox.target[0],z-fox.target[1]);
+    if(gardenDistance<101&&!wantProps.some(q=>q.id===gardenId)){
+      const [a,b]=fox.target.map(v=>floor(v/lot)*lot);
+      wantProps.push({x:a,z:b,id:gardenId,d:gardenDistance})
+    }
     for(const id of tiles.keys())if(!wantTiles.has(id))tiles.delete(id);
     for(const [active,needed] of [[land,wantLand],[props,wantProps]]){
       for(const [id,item] of active)if(!needed.some(q=>q.id===id)){
@@ -234,7 +243,7 @@ export async function createSeoul(ctx,points,origin,saved){
   }
   function update(t,cam,night,leaves,sunOffset){
     const {x,z}=pos,street=ctx.extra();
-    const plaza=marketSpan(street?.route,street?.step)||namSpan(street?.route,street?.step)||jongSpan(street?.route,street?.step)||plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step)||chungSpan(street?.route,street?.step)||arcadeSpan(street?.route,street?.step)||samilSpan(street?.route,street?.step);
+    const plaza=street?.route?.foxSpan||marketSpan(street?.route,street?.step)||namSpan(street?.route,street?.step)||jongSpan(street?.route,street?.step)||plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step)||chungSpan(street?.route,street?.step)||arcadeSpan(street?.route,street?.step)||samilSpan(street?.route,street?.step);
     if((street?.route?.local||plaza)&&!guide)guide=footlights(scene);
     guide?.update(street?.route,street?.step,pos,t,ctx.state.photo||street?.windowRide,plaza);
     if(hypot(x-prevX,z-prevZ)>5)request(x,z);
@@ -280,7 +289,7 @@ export async function createSeoul(ctx,points,origin,saved){
     show?.update(t,night);lakeTower.update(pos,night,t);
     rail?.update(t,night);towerGlow.update(night);kit.update(t,night);arch.update(night,t);
     for(const k of props.values()){
-      k.group.visible=hypot(k.cx-x,k.cz-z)<78;
+      k.group.visible=k.feature===fox.key?hypot(x-fox.target[0],z-fox.target[1])<95:hypot(k.cx-x,k.cz-z)<78;
       if(k.group.visible){
         k.season=ctx.climate.season;k.precipitation=ctx.climate.weather;
         const wet=k.precipitation===1&&hypot(k.cx-x,k.cz-z)<63;

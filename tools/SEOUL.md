@@ -146,6 +146,15 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
 
+## 왕십리 별빛정원
+
+- `districts/foxpath.js`는 기존 왕십리 건널목의 서쪽 두 횡단보도 또는 동쪽 두 횡단보도에서 광장 대각선 횡단보도로 합류한다. 11-3 타일의 도로 식별자 8322와 8308에서 건널목과 정원 앞 보행선을 가져왔다. 별여우와 역 입구 조형물은 게임 속 창작물이다.
+- `foxwalk`, `foxeight`와 각 역방향은 세 횡단보도와 두 보행섬을 지난다. 기존 코스의 경유지를 고르면 보행섬에서 기존 걸음과 목적지를 보존하고 짧은 구간으로 전환한다. 주변 지도에서 정원을 바로 선택해도 가장 가까운 보행선에서 출발한다. 건널목 도중 저장했을 때는 이미 지난 꼭짓점을 제외한다.
+- `districts/foxgarden.js`의 회전하는 별과 여우는 광장과 함께 로드하고 해제한다. 시계탑 쪽에서 초승달이 늦게 나타나지 않도록 정원 한 구역만 미리 요청한다. `foxphoto.js`에서 움직인 인물은 촬영이 끝나면 원래 위치로 돌아온다. 세 색의 수집 여부와 마지막 색을 각각 `foxStars`, `foxLight`에 저장한다.
+- `node tests/fox.mjs`는 지도 자료, 전체 건널목, 양방향 경유, 중간 위치 복원, 중복 도장 방지와 저장 실패 시 복구를 검사한다. `tests/waystops.mjs`는 도시 간 90가지 방향과 지역 코스 120개를 별도 검사한다.
+- `node tests/fox-roam.cjs`와 `REVERSE=1 SNOW=1 HOUR=22 node tests/fox-roam.cjs`는 Chromium에서 조이스틱으로 두 코스를 잇는다. 지도에서 좌표를 읽고 화면을 돌리며, 좌표를 쓰거나 따라 걷기를 켜지 않는다. 프레임 표본에는 지도와 카메라를 여는 시간도 포함한다.
+- `node tests/fox-guide.cjs`는 게임의 따라 걷기와 저장 복원을 검사한다. `DETOUR=1`은 코스 경유, `PICKER=1`은 주변 지도 경로, `REVERSE=1`은 반대편 출발이다. `node tests/fox-lights.cjs`는 별, 인물 전환, 촬영, 앨범, 새로고침을 확인하며 `SMALL=1`로 320 × 568과 568 × 320을 검사한다.
+
 ## 왕십리 눈꽃열차
 
 - `globewalk`와 `globewalkback`은 기존 `platform`의 신당 입구에서 왕십리 시계탑까지 1,607.03 m를 양방향으로 따라간다. 신당에서는 `ribbonwalkback`, 시계탑에서는 `wangwalk`로 이어진다. 실제 서울 지도에서 을지로 권역을 선택하면 두 방향이 보인다.

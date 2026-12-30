@@ -714,3 +714,6 @@
   #overlay.globeStudio .globeTools .option{margin-top:7px;padding:6px}
   #overlay.globeStudio .globeList{gap:4px 7px}
 }
+
+#photo .foxAction{font-size:13px;white-space:nowrap;min-height:44px;border-width:2px;background:#2e203ace;padding:9px 14px}
+@media(max-width:394px){#photo .foxAction{top:calc(var(--t) + 53px);left:var(--l)}}

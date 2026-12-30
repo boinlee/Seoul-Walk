@@ -52,7 +52,7 @@ fs.mkdirSync(dir,{recursive:true});
    const d=await saved(),first=d.realLast;
    assert(Math.hypot(first.x-initial.x,first.z-initial.z)>83);
    assert.equal(d.collection.filter(s=>s.includes('왕십리 건널목')).length,1);
-   await tap('#openMap');await shot('map');await tap('.continuations button');
+   await tap('#openMap');await shot('map');await p.locator('.continuations button').filter({hasText:pc?'왕십리역 8번 출구 방면':'왕십리 시계탑 방면'})[hit]();
    await p.waitForSelector('#trail');await tap('#trail');await check(1);
    await p.waitForFunction(()=>document.querySelector('#turnHint').textContent.includes('보행섬'));
    await tap('#trail');await shot('island');

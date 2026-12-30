@@ -33,8 +33,8 @@ for(const [id,from,to,len] of [['platform',5,8,2873.16],['aquarium',8,9,2951.07]
   const start=trunk.points.findIndex(q=>q[0]===forward.points[0][0]&&q[1]===forward.points[0][1]);
   assert.deepEqual(forward.points,trunk.points.slice(start,start+forward.points.length));
   const outbound=wayStops(forward).map(s=>s.pin.title);
-  assert.equal(outbound.length,id==='aquarium'?13:12);
-  if(id==='platform')assert.equal(outbound[9],'행당 별빛 재봉소');
+  assert.equal(outbound.length,13);
+  if(id==='platform')assert.deepEqual(outbound.slice(8,11),['왕십리 시계탑','왕십리 별빛정원','행당 별빛 재봉소']);
   if(id==='aquarium')assert.deepEqual(outbound.slice(9,12),['별사탕 풍선','수박 한 조각','나루 한지등']);
   assert.deepEqual(wayStops(back).map(s=>s.pin.title),outbound.reverse());
   const lines=segments(forward.points);

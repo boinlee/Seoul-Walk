@@ -1,3 +1,4 @@
+import {foxGarden,stationArch} from './foxgarden.js';
 import {plushCounter} from './charmfront.js';
 import {glassRow} from './glassfront.js';
 import {glassClear} from './glasswalk.js';
@@ -436,6 +437,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const square=X<12005&&X+width>11948&&Z<3219&&Z+width>3156;
   if(X<9562&&X+width>9500&&Z<2656&&Z+width>2628)clothLights(k,owns);
   if(square)plazaLights(k,owns,occupied);
+  foxGarden(k,owns,occupied);stationArch(k,owns,occupied);
   if(X<12768&&X+width>12731&&Z<4378&&Z+width>4240)crossingMarket(k,owns,occupied,bench);
   roadsideTransit(k,transit,owns,features,roads,occupied);
   seoulForest(k,features,roads,owns,occupied);

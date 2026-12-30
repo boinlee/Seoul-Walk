@@ -89,7 +89,7 @@ export function wayStops(route){
       if(!len)continue;
       const f=Math.max(0,Math.min(1,((pin.x-x)*dx+(pin.z-z)*dz)/len));
       const anchor=[x+f*dx,z+f*dz],gap=Math.hypot(pin.x-anchor[0],pin.z-anchor[1]);
-      if(gap>(pin.maxGap??105)||best&&best.gap<=gap)continue;
+      if(gap>Math.min(route.maxStopGap??Infinity,pin.maxGap??105)||best&&best.gap<=gap)continue;
       best={pin,step,anchor,gap,remaining:route.remaining[step]+(1-f)*Math.sqrt(len)}
     }
     if(route.interiorStops&&best&&Math.min(best.remaining,route.remaining[0]-best.remaining)<.01)continue;

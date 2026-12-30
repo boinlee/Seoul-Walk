@@ -1,3 +1,5 @@
+import {fox,foxCue} from './districts/foxpath.js';
+import {foxPhoto} from './districts/foxphoto.js';
 import {glassStops,glassTitle,onGlassWalk} from './districts/glasswalk.js';
 import {charmStops,charmRoute,charmTitle} from './districts/companionwalk.js';
 import {bookTitle,storyStops,storyRoute} from './districts/pildong.js';
@@ -267,6 +269,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       return true
     }
     if(route.grove){
+      if(auto&&route.foxBands&&route.title===fox.name)ctx.setLook(atan2(pos.x-fox.target[0],pos.z-fox.target[1]),fox.pitch);
       collect(route.grove.labels[0]+' → '+route.title+' · '+route.grove.area+' 산책 도장');
       const joined=onward(data,pos.x,pos.z).length>0;
       toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  '+(joined?'지도에서 다음 코스를 이을 수 있어요.':route.grove.area+' 도장을 찍었어요.'),3200);
@@ -653,6 +656,9 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
     if(threadWalk.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();threadPortrait(ctx,space,scene,remember)}};
     if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
+    // The station prompt lingers while approaching the garden on foot.
+    if(scene===fox)space.viewpoint=space.board&&distance(fox.spot)>3.04?null:
+      {label:fox.button,open:()=>{pause();foxPhoto(ctx,space,remember)}};
     if(exhibits.includes(scene))space.viewpoint={label:scene.button,open:exhibitPortrait};
     if(scene===typewriter)space.viewpoint={label:scene.button,open:()=>{pause();composeLine(ctx,keyPortrait)}};
     if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
@@ -701,7 +707,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
-    const crossing=!cue.offCourse&&(marketCue(route,step,remaining)||namCue(route,step,remaining)||jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
+    const crossing=!cue.offCourse&&(foxCue(route,step,remaining)||marketCue(route,step,remaining)||namCue(route,step,remaining)||jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
     const bend=!cue.offCourse&&shelfCue(route,step,remaining,stop);
     const message=bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
     if(hint.textContent!==message)hint.textContent=message;
@@ -858,6 +864,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         if(paperScenes.every(e=>visited.includes(e.name)))collect(pairStamp);
         return view.name+' · '+design(view).text
       }
+      if(view===fox)return fox.name+' · '+(space.foxCaption?.()||fox.view);
       if(exhibits.includes(view)){
         const key=view.key;
         diary.transferTimes={...diary.transferTimes,[key]:clockText(ctx.climate.minutes)};

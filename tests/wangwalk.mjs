@@ -21,8 +21,8 @@ assert(Math.hypot(station.x-exitEnd[0],station.z-exitEnd[1])<7);
 const walk=restoreRoute(courses,{from:5,id:'wangwalk'});
 assert.equal(Math.round(walk.length),104);
 assert.deepEqual(walk.points,[clockEnd,...crossings.flat(),exitEnd]);
-assert.deepEqual(onward(data,...exitEnd).map(r=>r.id),['wangwalkback']);
-assert.deepEqual(onward(data,...clockEnd).map(r=>r.id),['wangwalk','globewalkback']);
+assert.deepEqual(onward(data,...exitEnd).map(r=>r.id),['wangwalkback','foxeight']);
+assert.deepEqual(onward(data,...clockEnd).map(r=>r.id),['wangwalk','globewalkback','foxwalk']);
 assert.equal(restoreRoute(courses,{from:8,id:'wangwalk'}),null);
 assert.equal(restoreRoute([],{from:5,id:'wangwalk'}),null);
 const legacy=[[11956.9,3162.8],[11942.6,3165],[11953.7,3177.2],[11948,3188.7],

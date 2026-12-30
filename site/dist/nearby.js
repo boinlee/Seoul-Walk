@@ -1,3 +1,4 @@
+import {foxDetour} from './districts/foxpath.js';
 // Short walks on the streets that are already loaded. A weighted A* search
 // uses the same blocked() query as a walking character, including furniture,
 // bridge rails and islands. Never route across a gap in the loaded map.
@@ -66,6 +67,8 @@ export function localPath(blocked,here,pin){
     }
     if(across(at,end))return end
   }
+  const branch=foxDetour(here,pin);
+  if(branch)return branch.slice(1).every((p,i)=>across(branch[i],p))?localRoute(pin,branch):null;
   const straight=approach(here);
   if(straight)return localRoute(pin,[here,straight]);
   const left=max(-127,min(x-sx,0)-77),right=min(127,max(x-sx,0)+77);
