@@ -18,7 +18,7 @@ export const landmarks=[
     fireworks:true,view:'한강 불꽃',button:'불꽃놀이 보기',radius:10.45,pitch:-.264},
   {name:'아차산로 고가길',spot:[14127.7,5185.4],target:[14144.4,5176.4],
     train:true,view:'초록 전동차',button:'고가철도 사진 찍기',radius:7.5,pitch:-.257},
-  {name:'홍대 레드로드',spot:[2339.5,3728.48],target:[2339.8,3718],view:'기타 버스킹',
+  {name:'홍대 레드로드',spot:[2339.5,3728.48],approach:[2337,3727],target:[2339.8,3718],view:'기타 버스킹',
     button:'거리 공연 보기',concert:true,radius:10.6,pitch:-.045},
   {name:'달빛 분수',spot:[17849.9,8864.1],target:[17826,8900],view:'물 위에 뜬 초승달',
     button:'분수 빛 고르기',fountain:true,radius:10.6,pitch:-.097},

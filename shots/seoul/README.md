@@ -22,6 +22,12 @@
 |---|---|---|---|
 | ![물 위](near-river.jpg) | ![경로](near-across.jpg) | ![다리](near-bridge.jpg) | ![분수](near-laketower-arrival.jpg) |
 
+[홍대 레드로드](https://seoul-walk-pink.vercel.app/?street=redroad)에서 공연을 고르면 캐릭터와 연주자가 모두 보이는 쪽으로 안내합니다. 같은 출발지에서 출발해 도착 위치를 바꿔 비교했습니다.
+
+| 변경 전 | 변경 후 |
+|---|---|
+| ![무대 앞](near-stage-before.jpg) | ![거리 공연](near-stage.jpg) |
+
 [뚝섬역](https://seoul-walk-pink.vercel.app/?street=ttukseom)에서는 역사 반대편 7번 출구까지 건물을 돌아 걸어요.
 
 ![뚝섬역 우회 경로](near-ttukseom-wide.jpg)

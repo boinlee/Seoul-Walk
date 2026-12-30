@@ -145,7 +145,7 @@ export function streetPlan(canvas,active,here,yaw,destination,choose,preview){
     const [u,v]=xy(c.spot);
     if(u<36||u>W-36||v<42||v>H-40)continue;
     g.font='bold 27px sans-serif';
-    const target=pin(c.name,c.spot,1.05,c.target||c.aim);
+    const target=pin(c.name,c.approach||c.spot,c.approach?0:1.05,c.target||c.aim);
     const text=c.name+' 사진',width=g.measureText(text).width+36;
     const where=[[-206,-78],[206,-78],[-206,78],[206,78],[0,-107],[0,107]]
       .map(([dx,dy])=>[min(W-width/2-8,max(width/2+8,u+dx)),v+dy])
