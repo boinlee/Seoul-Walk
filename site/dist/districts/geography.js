@@ -1,3 +1,4 @@
+import {orrery} from './downtown.js';
 import {rackHit,support} from './cyclepath.js';
 import {parkObstacle} from './parkplots.js';
 import {stationBuilding,pillar} from './line2.js';
@@ -111,6 +112,7 @@ function rail(f,x,z,features){
     g.lines.some(r=>Math.abs(segment.dx*r.dz-segment.dz*r.dx)>.32*segment.l*r.l&&lineDistance(x,z,r)<g.width/2+1.67))
 }
 export function obstructed(features,x,z,cam=false){
+  if(Math.abs(x-orrery[0])<2.82&&Math.hypot(x-orrery[0],z-orrery[1])<2.82)return true;
   if(pillar(x,z)||parkObstacle(x,z)||rackHit(x,z)||support(x,z))return true;
   let water=false,bridge=false;
   for(const f of features){

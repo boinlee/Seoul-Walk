@@ -1,3 +1,4 @@
+import {lights} from './districts/downtown.js';
 import {lotusColors} from './districts/forestpath.js';
 import {docks,paints,rideWay} from './districts/cyclepath.js';
 import {skies,selection} from './districts/mulbit.js';
@@ -185,13 +186,14 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     });
     panel.append(el('small','낮에도 불꽃을 띄울 수 있어요. 야경은 시간과 날씨에서 20시를 골라 보세요.'))
   }
-  function chooseLotus(){
+  function chooseLantern(){
     pause();
-    const panel=ctx.modal('서울숲 거울연못','lotus','연못을 밝힐 수련등을 골라 보세요. 맑은 여름과 가을밤에는 반딧불도 만날 수 있어요.');
+    const key=view.stars?'starlight':'lotus',colors=view.stars?lights:lotusColors;
+    const panel=ctx.modal(view.name,'lotus',view.stars?'빛마당 한가운데, 오늘의 별을 밝혀 보세요.':'연못을 밝힐 수련등을 골라 보세요. 맑은 여름과 가을밤에는 반딧불도 만날 수 있어요.');
     const row=el('div','','row');panel.append(row);
-    lotusColors.forEach(([name,color],i)=>{
-      const b=btn(name,()=>{diary.lotus=i;save();ctx.close();frameView()},row,'mini');
-      b.classList.toggle('selected',i===(diary.lotus??0));
+    colors.forEach(([name,color],i)=>{
+      const b=btn(name,()=>{diary[key]=i;save();ctx.close();frameView()},row,'mini');
+      b.classList.toggle('selected',i===(diary[key]??0));
       b.style.borderBottom='5px solid #'+color.toString(16).padStart(6,'0')
     })
   }
@@ -237,7 +239,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }else if(forecast){forecast.remove();forecast=null}
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
-    if(scene?.lotus)space.viewpoint={label:scene.button,open:chooseLotus};
+    if(scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
     if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
@@ -302,6 +304,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(!visited.includes(view.name)){
         visited.push(view.name);collect(view.name+' · '+view.view)
       }
+      if(view.stars)return view.name+' · '+(lights[diary.starlight]||lights[0])[0]+' · '+view.view;
       return view.name+' · '+(view.lotus?(lotusColors[diary.lotus]||lotusColors[0])[0]+' · ':view.fireworks?skies[selection()][0]+' · ':view.fountain?fountainTints[tintOf(ctx.climate.season)][0]+' · ':'')+view.view
     }
     if(wish.caption())return wish.caption();

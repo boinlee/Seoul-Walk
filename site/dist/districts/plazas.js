@@ -1,3 +1,4 @@
+import {clearVenue} from './downtown.js';
 import {reserved} from './eastmarket.js';
 import {clearStop} from './busway.js';
 import {cycleClear} from './cyclepath.js';
@@ -44,7 +45,7 @@ function print(p,x,y,z,j,w){
   }
   p.box(x,y-h*.301,z+.11,w*.87,h*.179,.019,j%2?0xd79d73:0x417776)
 }
-function stall(k,x,z,a,theme,variant,seed){
+export function stall(k,x,z,a,theme,variant,seed){
   const block=(Math.floor(x/21)+2*Math.floor(z/21)+[2,0,1][variant])%4;
   const title=block?alternatives[variant][block-1]:titles[theme][variant];
   const p=face(k,x,z,a),color=colors[(seed+variant)%4];
@@ -116,7 +117,7 @@ export function plazas(k,features,roads,points,occupied,owns){
   const patches=[];
   const parks=features.filter(f=>f.kind==='p');
   const clear=(x,z)=>{
-    if(clearStop(x,z)||reserved(x,z)||cycleClear(x,z)||lawnSpace(x,z)||audience(x,z)||underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
+    if(clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||cycleClear(x,z)||lawnSpace(x,z)||audience(x,z)||underpass(x,z)||!owns(x,z)||occupied.some(([u,v])=>Math.hypot(x-u,z-v)<4.06))return false;
     if(patches.some(([u,v])=>Math.hypot(x-u,z-v)<12.2))return false;
     if(roads.some(r=>lineDistance(x,z,r.line)<r.f.width/2+3.96))return false;
     if(parks.some(f=>contains(f,x,z)))return false;

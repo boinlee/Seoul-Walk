@@ -236,3 +236,32 @@
 #content .localBus small{font-size:12px;color:#344967}
 .busPane .railTrack i{background:#ffd685}
 .busPane [aria-pressed=true]{background:#ffdf9a;color:#142f52}
+
+/* Film controls stay in the margins. No invisible joystick capture. */
+#hud.screening :is(#where,#joystick,#actions,#climateBtn,#openMenu,#openMap){display:none}
+#hud.screening #return{top:var(--t)}
+#hud.screening #nearby{bottom:calc(var(--b) + 5px)}
+#viewport:has(.screening) #toggleHero{display:none}
+#content .proofGrid{display:grid;gap:9px}
+#content .proofGrid canvas,.impression canvas{width:100%;height:auto;display:block;box-shadow:0 4px 13px #5631272e;border-radius:4px}
+#content .proofGrid input{margin:8px 0;min-height:45px;font-size:16px}
+#content .proofGrid .row{gap:4px;flex-wrap:nowrap}
+#content .proofGrid .mini{padding-inline:7px}
+#content .proofGrid .row button{font-size:13px}
+.impression{margin:14px auto;max-width:min(100%,76dvh);overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .impression canvas{animation:printSheet .8s ease-out}
+  @keyframes printSheet{from{transform:translateY(-98%)}to{transform:translateY(0)}}
+}
+@media(min-width:660px) and (orientation:landscape){
+  .press #modal{width:min(950px,98vw)}
+  #content .proofGrid{grid-template-columns:minmax(0,1fr) clamp(234px,31vw,317px);align-items:center;gap:17px}
+  #content .proofGrid canvas{max-height:calc(100dvh - 148px);object-fit:contain;box-shadow:none}
+}
+.dialog #content h2:has(.showtime){display:block;font-size:21px}
+.dialog #content h2 .showtime{font-weight:500;line-height:1.5}
+@media(max-height:535px) and (orientation:landscape){
+  .dialog #content:has(.showtime){padding:16px 24px}
+  .dialog #content:has(.showtime) p{margin:5px 0;line-height:1.4;font-size:14px}
+  .dialog #content:has(.showtime) .option{margin-top:5px;min-height:40px;padding:7px}
+}

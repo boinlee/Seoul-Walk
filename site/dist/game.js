@@ -114,8 +114,8 @@ function approach(d){
 function enterStore(stall,actor,offer){
   return transition(async()=>{
     if(room!=='real'||extra.route?.bike||extra.windowRide||!actor)return;
-    const {openStore}=await import('./districts/inside.js');
-    const space=openStore(stall,actor,offer,{modal,toast,close,photo,pos,hero,state:data,setLook,yaw:()=>yaw,pitch:()=>pitch});
+    const {openStore}=await (stall.store.entrance?import('./districts/culture.js'):import('./districts/inside.js'));
+    const space=openStore(stall,actor,offer,{modal,toast,close,photo,pos,hero,diary,state:data,setLook,yaw:()=>yaw,pitch:()=>pitch});
     extra.rememberWalk();
     streetVisit={street:extra,x:pos.x,z:pos.z,yaw,pitch,rotation:hero.rotation.y};
     if(extra.host)extra.host.tag.hidden=true;
@@ -123,7 +123,7 @@ function enterStore(stall,actor,offer){
     room='store';extra=space;roomScene=space.scene;roomScene.add(hero);
     $('return').textContent='골목으로 나가기';
     travel(0,3.21,0,.106);
-    toast('앞쪽 계산대에 다가가 보세요.',1900)
+    toast(space.hint||'앞쪽 계산대에 다가가 보세요.',1900)
   })
 }
 function backToStreet(){

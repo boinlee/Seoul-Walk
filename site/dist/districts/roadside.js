@@ -1,3 +1,6 @@
+import {lightCourt} from './lightcourt.js';
+import {oldFront} from './marquees.js';
+import {clearVenue} from './downtown.js';
 import {seoulForest,garden} from './seoulforest.js';
 import {boards} from './bridgeboards.js';
 import {marketFront,reserved} from './eastmarket.js';
@@ -109,6 +112,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
@@ -157,6 +161,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     for(const s of lines){
       if(s.l<4.12)continue;
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
+      if(oldFront(k,f,s,nx,nz,angle,owns,occupied))continue;
       // Broad north-facing wall at the elbow of Yulgok-ro 6-gil.
       if(f.id===14525000&&nz<-.95&&s.l>12){
         const x=s.x+s.dx/2,z=s.z+s.dz/2;
@@ -226,7 +231,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
-  const atDoor=(x,z)=>clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

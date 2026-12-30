@@ -1,5 +1,6 @@
 import {traffic} from './traffic.js';
 import {clearCyclePath} from './cyclepath.js';
+import {fairExit} from './downtown.js';
 import {parkExit} from './parkplots.js';
 import {floatingConcert} from './mulbit.js';
 import * as T from 'three';
@@ -158,7 +159,7 @@ export async function createSeoul(ctx,points,origin,saved){
     if(saved){
       [sx,sz]=clearPillar(sx,sz);
       [sx,sz]=clearCyclePath(...parkExit(sx,sz));
-      [sx,sz]=clearStage(sx,sz);
+      [sx,sz]=fairExit(...clearStage(sx,sz));
       const over=getFeatures(sx-1,sz-1,2).find(f=>f.booth&&contains(f,sx,sz));
       if(over)[sx,sz]=shopExit(over);
       const pier=rail?.walls.find(w=>sx>w[0]-.19&&sx<w[2]+.19&&sz>w[1]-.19&&sz<w[3]+.19);

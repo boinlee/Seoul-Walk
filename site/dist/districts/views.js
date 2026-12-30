@@ -1,3 +1,4 @@
+import {lookout,orrery} from './downtown.js';
 import {mirror,lake} from './forestpath.js';
 import {floatingStage} from './mapo-data.js';
 // Positions on a mapped footway and a subject to look towards when opening
@@ -5,6 +6,8 @@ import {floatingStage} from './mapo-data.js';
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
+  {name:'을지로 빛마당',spot:lookout,target:orrery,stars:true,
+    view:'별이 도는 밤',button:'별빛 고르기',radius:11,pitch:-.16},
   {name:'서울숲 꽃그늘길',spot:[12459.55,4987.28],target:[12451.5,4983.5],grove:true,
     view:'꽃사슴과 아기 사슴',button:'꽃사슴 사진 찍기',radius:10,pitch:.129},
   {name:'서울숲 거울연못',spot:mirror,target:[12447.22,5073.19],grove:true,lotus:true,

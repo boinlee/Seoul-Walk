@@ -63,7 +63,9 @@ const booths=[
     ['자양 노란 소국','노란 소국 사이로 은빛 유칼립투스 잎이 빼꼼 고개를 내밀어요.']],
   ['소풍 도시락','경호','다리를 건너기 전에 잠깐 쉬어 가요. 오늘은 도시락에 뭘 담을까요?',
     ['나루 꼬마김밥','고소한 참기름 냄새가 보자기 밖으로 솔솔 새어 나와요.'],
-    ['나루 만두 도시락','나무 찬합 한쪽에 노란 단무지와 간장 종지를 챙겼어요.']]
+    ['나루 만두 도시락','나무 찬합 한쪽에 노란 단무지와 간장 종지를 챙겼어요.']],
+  ['극장','은별','마지막 전차를 따라 서울의 노을에서 밤까지 가 볼래요? 상영 시간은 22초예요.'],
+  ['활판소','한결','오늘 눈에 담은 서울을 종이에 찍어 봐요. 여행 앨범에서 사진을 골라도 좋아요.']
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -87,8 +89,14 @@ export function streetMarket(ctx,space,pause){
     const [name,merchant,intro,...choices]=booths[stall.kind];
     const place=stall.title||space.road||name+' 노점';
     const panel=ctx.modal(merchant,'dialog',stall.title||place+' · '+name);
+    if(stall.store?.entrance){
+      panel.querySelector('small').classList.add('showtime');
+      const a=Math.atan2(pos.x-stall.x,pos.z-stall.z);
+      ctx.setLook(a+.313,.027);ctx.hero().rotation.y=a+Math.PI
+    }
     panel.append(el('p',intro));
-    if(stall.store)btn('가게 안으로 들어가기',()=>ctx.enterStore(stall,active.get(stall),{merchant,choices}),panel,'main');
+    if(stall.store)btn(stall.store.entrance||'가게 안으로 들어가기',()=>ctx.enterStore(stall,active.get(stall),{merchant,choices}),panel,'main');
+    if(!choices.length)return;
     const row=el('div','','reply');panel.append(row);
     choices.forEach(([item,line],i)=>btn(item,()=>{
       const fresh=!diary.collection.includes(item);
@@ -113,7 +121,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }

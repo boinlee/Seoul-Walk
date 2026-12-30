@@ -214,3 +214,12 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `districts/forest-data.js`는 지도 기반 경로이며 ODbL 1.0을 따른다. 가게 이름과 그림, 꽃그늘, 동물과 수련등은 산책을 위한 창작 연출이다. 실제 시설이나 전시 일정에 관한 안내가 아니다.
 - `node tests/forest.mjs`는 원래 코스와의 접속, 양방향 복원, 경로 12,797개 표본, 호수와 연못 수면 및 교량을 확인한다. `node tests/east-shops.mjs`는 서울숲을 포함한 15개 구역의 진열창을 확인한다.
 - Playwright Chromium에서 `node tests/forest-walk.cjs`는 키보드로 출발하고 게임의 달리기와 따라 걷기를 이용한다. 역방향은 `REVERSE=1`을 지정한다. `node tests/forest-touch.cjs`는 모바일 조이스틱, 재접속, 세 사진과 앨범, 색상 저장을 검사한다. `node tests/forest-night.cjs`는 터치 화면에서 호수부터 역까지 따라 걷고 중간에 수련등을 촬영한다. 브라우저의 애니메이션 프레임 간격과 자바스크립트 힙 표본은 단말기 GPU 성능과 구분한다.
+
+## 종로와 을지로 야간 산책 검사
+
+거리와 17개 외벽은 지도 데이터를 따릅니다. 53개 점포 전면과 등불 야시장, 극장과 인쇄소 내부는 창작한 공간입니다. 지도 자료를 교체할 때는 건물 번호와 벽 시작점이 함께 일치하는지 확인합니다.
+
+- `node tests/downtown.mjs`로 외벽과 출입 경로, 야시장과 도로의 간격, 과거 저장 위치 보정을 검사합니다.
+- Playwright와 Chromium을 설치하고 `python3 play.py --no-browser --port 8945`로 서버를 엽니다. 배포판은 환경 변수 `BASE_URL`에 끝 슬래시를 포함한 게임 주소를 지정합니다. 사진 폴더는 `SHOTS`로 지정합니다.
+- `node tests/downtown-walk.cjs`는 지도에서 세 코스를 골라 키보드와 따라 걷기로 완주합니다. `ONLY=45`는 익선동에서 을지로까지입니다.
+- `node tests/downtown-touch.cjs`는 조이스틱 접근부터 관람, 사진 촬영, 활판 엽서 제작과 새로고침까지 검사합니다. `node tests/lightcourt.cjs`는 등불길 보행과 촬영, 조형물 색상 복원을 확인합니다.

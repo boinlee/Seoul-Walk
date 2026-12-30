@@ -35,6 +35,8 @@ async function query(method,value){
     tx.oncomplete=()=>res(r.result);tx.onabort=()=>rej(tx.error);
   })
 }
+export async function albumPrints(){return (await query('getAll')).reverse()}
+export const addPrint=item=>query('add',item);
 function image(src,alt){
   const img=el('img');img.src=src;img.alt=alt;return img
 }
@@ -73,7 +75,7 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('여행 앨범','album','이 브라우저에 담아 둔 서울의 순간들');
     const grid=el('div','','albumGrid');b.append(grid);
     try{
-      const photos=(await query('getAll')).reverse();
+      const photos=await albumPrints();
       if(!photos.length)b.append(el('p','카메라로 사진을 찍고 ‘앨범에 담기’를 누르면 여기에 모여요.'));
       for(const item of photos){
         const button=el('button');button.onclick=()=>view(item);button.append(image(item.src,item.place),el('span',item.place),el('small',item.label));grid.append(button)

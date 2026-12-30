@@ -4,6 +4,31 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 종로 달극장과 을지 활판소
+
+[달극장 앞길](https://seoul-walk-pink.vercel.app/?street=jongnocinema)에서 은별을 찾아 영화를 보세요. 상영 중 카메라를 열면 그 장면에서 잠시 멈춰요. [을지 활판소](https://seoul-walk-pink.vercel.app/?street=euljiprint)에서 한결에게 말을 걸면 방금 찍은 장면에 문구와 잉크색을 더해 여행 엽서로 남길 수 있어요.
+
+| 거리 | 이전 | 변경 후 |
+|---|---|---|
+| 종로 시계와 귀금속 가게 | ![이전](downtown-jongno-before.jpg) | ![종로](downtown-jongno.jpg) |
+| 달극장 매표소 | ![이전](downtown-theater-before.jpg) | ![극장](downtown-theater.jpg) |
+| 활판소로 가는 길 | ![이전](downtown-printlane-before.jpg) | ![을지로](downtown-printlane.jpg) |
+| 을지로11길 빛마당 | ![이전](downtown-45-1060-before.jpg) | ![등불길](downtown-45-1060.jpg) |
+
+위 비교 사진은 같은 좌표와 시각, 시선 방향을 지정해 찍었습니다. 별도 보행 검사에서는 PC 키보드와 게임의 ‘따라 걷기’로 익선동→청계천, 청계천→을지로, 익선동→을지로 세 코스 약 2.93 km를 끝까지 이동했습니다. 빛마당을 설치한 뒤 익선동→을지로를 한 번 더 걸었습니다.
+
+| 22초 무성 단편 〈달을 따라가는 전차〉 | 을지 활판소 안 |
+|---|---|
+| ![영화](downtown-frame.jpg) | ![활판소](downtown-room.jpg) |
+
+| 엽서 시안 | 수첩에 저장한 엽서 | [빛마당](https://seoul-walk-pink.vercel.app/?street=lightcourt)의 바다별 |
+|---|---|---|
+| ![시안](downtown-proof.jpg) | ![저장](downtown-saved.jpg) | ![바다별](downtown-portrait.jpg) |
+
+아래는 터치 조이스틱으로 등불길을 걸은 뒤 별빛을 바꿔 촬영한 가로 화면입니다. PC와 터치 보행 검사에는 좌표 이동을 사용하지 않았습니다. 실제 지도에 맞춰 배치한 극장과 가게, 야시장, 작품은 게임을 위해 창작했습니다.
+
+![빛마당](downtown-sea.jpg)
+
 ## 서울숲 꽃그늘길
 
 [뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=forest) · [호수 다리에서 출발](https://seoul-walk-pink.vercel.app/?street=forestback) · [거울연못 바로 가기](https://seoul-walk-pink.vercel.app/?street=mirror)
