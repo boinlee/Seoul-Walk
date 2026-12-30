@@ -4,6 +4,10 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/forest-bank-play';
 fs.mkdirSync(dir,{recursive:true});
 const cases=[
+ ['ttukbike','건대입구역','ttukwalk','일감호','ilgam'],
+ ['ttukwalkback','뚝섬 나루 대여소','ttukwalkback','건대입구역','ttukwalk'],
+ ['jayangbike','자양로','jaybank','일감호','ilgamback'],
+ ['jaybankback','자양 둔치 대여소','jaybankback','자양로','jaybank'],
  ['seongsubike','서울숲호수','grovebankback','뚝섬역','forestback'],
  ['ducklings','성수 강변 대여소','grovebank','서울숲호수','grovebankback'],
  ['northbike','잠실대교 남단','dockbridge','잠실역','songpawalkback'],
@@ -50,7 +54,7 @@ const cases=[
    await tap('#trail');await p.waitForTimeout(4200);await shot(id+'-walk');
    const v=(await diary()).realLast;assert(Math.hypot(v.x-a.x,v.z-a.z)>7);
    if(!process.env.SHORT){
-     await p.waitForSelector('#trail',{state:'hidden',timeout:175000});await shot(id+'-arrival');
+     await p.waitForSelector('#trail',{state:'hidden',timeout:270000});await shot(id+'-arrival');
      const s=await diary();assert(!s.realLast.id);assert(s.collection.some(t=>t.includes(' → '+label+' · ')&&t.includes('산책 도장')));
      await choose(next,goal,id+'-onward')
    }

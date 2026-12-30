@@ -4,6 +4,29 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 뚝섬 나루와 자양 둔치
+
+[건대입구역 → 뚝섬 나루](https://seoul-walk-pink.vercel.app/?street=ttukwalkback) · [강에서 건대입구역으로](https://seoul-walk-pink.vercel.app/?street=ttukwalk) · [자양로 → 자양 둔치](https://seoul-walk-pink.vercel.app/?street=jaybankback) · [강에서 자양로로](https://seoul-walk-pink.vercel.app/?street=jaybank)
+
+![밤 여덟 시, 건대입구역에서 한강으로 걷는 길](na-night.jpg)
+
+뚝섬로의 유리 물고기와 커다란 크레용, 자양 나들목의 토끼빵을 찾아보세요. **코스 전체 → 들를 곳**에서 가게를 고르면 사진을 찍고 나서 강까지 이어 걸을 수 있어요.
+
+| [마루의 노을빛 크레용](https://seoul-walk-pink.vercel.app/?street=waxbox) | [소담의 물비늘 유리공방](https://seoul-walk-pink.vercel.app/?street=fishtail) | [정아의 자양 달빵집](https://seoul-walk-pink.vercel.app/?street=moonbun) |
+| --- | --- | --- |
+| ![노을 크레용](na-waxbox.jpg) | ![살구빛 유리 물고기](na-fishtail.jpg) | ![밤 토끼빵](na-moonbun.jpg) |
+
+| 출발점에서 걸어온 거리 | 보완 전 | 보완 후 |
+| --- | --- | --- |
+| 뚝섬 나루 1,263 m | ![노점 사이 공터](na-1263-before.jpg) | ![차양과 유리 진열창](na-1263.jpg) |
+| 뚝섬 나루 1,531 m | ![가로수 길](na-1531-before.jpg) | ![상가 모퉁이](na-1531.jpg) |
+| 뚝섬 나루 1,756 m | ![건대 방향](na-1756-before.jpg) | ![그림 간판과 색등](na-1756.jpg) |
+| 자양 둔치 1,009 m | ![차도 교차부](na-1009-before.jpg) | ![자양 나들목 난간과 방향 표지](na-1009.jpg) |
+| 자양 둔치 1,164 m | ![가로등과 가판](na-1164-before.jpg) | ![간판과 진열대](na-1164.jpg) |
+| 건대입구역 529 m | ![조명 추가 전](na-529-before.jpg) | ![처마 사이 색등](na-529.jpg) |
+
+비교 사진은 로컬에서 이동 계산을 가속해 같은 거리에서 촬영했습니다. 마지막 줄은 상가를 만든 뒤 야간 조명을 한 번 더 다듬은 장면입니다. 위의 기념사진은 상점 바로 가기에서 선물을 고른 화면입니다. 일반 속도에서 조이스틱과 따라 걷기를 함께 사용한 양방향 완주, 경유지 방문과 사진 저장은 별도로 검사했습니다.
+
 ## 서울숲에서 한강으로
 
 [서울숲호수 → 성수 강변](https://seoul-walk-pink.vercel.app/?street=grovebank) · [성수 강변 → 서울숲호수](https://seoul-walk-pink.vercel.app/?street=grovebankback) · [나비 정원 바로 가기](https://seoul-walk-pink.vercel.app/?street=glasswing)

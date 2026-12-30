@@ -1,5 +1,6 @@
+import {inletStarts} from './districts/inletwalk.js';
 import {glassStart} from './districts/grovepath.js';
-import {dockStarts,placeAt} from './districts/forestbank.js';
+import {dockStarts,isDockWalk,placeAt} from './districts/forestbank.js';
 import {northDocks} from './districts/northbank.js';
 import {whaleStart} from './districts/whalepath.js';
 import {windStart} from './districts/windpath.js';
@@ -82,7 +83,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ...northDocks.slice(0,3).map(d=>d.start),...dockStarts(8),
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
-  glassStart,['ducklings','서울숲 호수 다리',...lake,.57,.094],
+  ...inletStarts,glassStart,['ducklings','서울숲 호수 다리',...lake,.57,.094],
   ...marketStarts.slice(2),...eveningStarts,callsAlongRiver[0].start,
   ['jayangwalk','자양로 강변 산책길',16232.01,6034.41,-2.83709,.042],
   ['ttukseom','뚝섬역 2번 출구',12960.53,4705.22,-1.957,-.048],
@@ -464,7 +465,7 @@ export function realAtlas(ctx){
         const trip=guided&&restoreRoute(data.courses,{from:i,id:key});
         if(!trip)stops.push([place]);
         else if(sectionStarts.includes(place))sections.push([place,trip]);
-        else if(/^(grovebank|dockstreet|dockbridge)(back)?$/.test(key))riverside.push([place,trip]);
+        else if(isDockWalk(key))riverside.push([place,trip]);
         else walks.push([place,trip])
       }
       function group(title,rows){

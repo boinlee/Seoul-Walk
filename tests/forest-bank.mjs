@@ -16,6 +16,8 @@ const walk=(from,id)=>restoreRoute(data.courses,{from,id});
 const links=p=>onward(data,...p).map(w=>w.id);
 let tested=0;
 for(const [id,from,length,start,end] of [
+  ['ttukwalk',8,2147.97,northDocks[1].door,lakeTrail[0]],
+  ['jaybank',8,2026.35,northDocks[2].door,lakeTrail.at(-1)],
   ['grovebank',8,1247.67,lake,west.door],
   ['dockbridge',9,1079.07,east.door,southApproach],
   ['dockstreet',9,1110.65,east.door,lakeTrail.at(-1)]
@@ -27,7 +29,7 @@ for(const [id,from,length,start,end] of [
     assert(Math.abs(w.length-length)<.01);
     assert.equal(walk(17-from,w.id),null);
     assert.deepEqual(onward(data,...w.points[0]).find(v=>v.id===w.id),w);
-    assert(!wayStops(w).some(s=>s.pin===northStop));
+    assert.equal(wayStops(w).some(s=>s.pin===northStop),id==='jaybank');
     assert.equal(dockStarts(from).find(q=>q[0]===w.id)[1],w.grove.labels[0]+' → '+w.title)
   }
   for(const {x,z,dx,dz,l} of segments(f.points)){
@@ -48,12 +50,12 @@ assert.deepEqual(cross,walk(9,'dockstreet').points[2]);
 for(const path of [[northLane.at(-1),[16681.2,6881.3]],walk(9,'otterwalk').points])
   assert(segments(path).some(s=>lineDistance(...cross,s)<1e-6));
 assert.deepEqual(links(lake),['forestback','grovebank']);
-for(const d of [west,east]){
+for(const [i,d] of northDocks.entries()){
   const spawn=d.start.slice(2,4);
   assert.deepEqual(links(d.door),links(spawn));
-  assert.deepEqual(links(spawn),d===west?['grovebankback']:['dockstreet','dockbridge']);
+  assert.deepEqual(links(spawn),[['grovebankback'],['ttukwalk'],['jaybank'],['dockstreet','dockbridge']][i]);
   assert.equal(placeAt(...spawn),d.name+' 대여소');
   assert.deepEqual(links([spawn[0]+2*d.c,spawn[1]-2*d.s]),[]);
   assert.deepEqual(links([d.x,d.z]),[])
 }
-console.log('PASS 6 reversible walks, 2 rental forecourts, exact lane crossing,',tested,'collision samples')
+console.log('PASS 10 reversible walks, 4 rental forecourts, exact lane crossing,',tested,'collision samples')

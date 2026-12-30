@@ -7,7 +7,30 @@ export function souvenir(hero,market,choice){
   const prop=new T.Group(),k=makeKit(prop);
   hero.add(prop);
   const second=choice===1;
-  if(market.key==='skyvendor'){
+  if(market.key==='fishtail'){
+    const c=second?0x60e9da:0xff956e;
+    k.rod([.244,.469,.09],[.494,.315,.187],.012,0xe8ac4f);
+    k.ball(.512,.269,.201,.194,.114,.083,c,true);
+    for(const s of [-1,1])k.rod([.637,.269,.201],[.785,.269+.078*s,.201],.044,c,true);
+    k.ball(.402,.29,.272,.02,.02,.019,0x182a42);
+    k.glow(.512,.257,.217,.721,c)
+  }else if(market.key==='waxbox'){
+    k.box(.334,.484,.228,.283,.242,.102,0xffe4af);
+    k.box(.334,.492,.282,.27,.109,.012,second?0x1c7b8a:0xde6257);
+    const colors=second?[0x7fdb73,0x42b9c7,0x4e589e]:[0xffab3e,0xe76d7d,0x804b94];
+    colors.forEach((c,i)=>{
+      const x=.334+(i-1)*.088;
+      k.cyl(x,.632,.22,.039,.183,c);k.cyl(x,.76,.22,.039,.086,c,.011)
+    })
+  }else if(market.key==='moonbun'){
+    const c=second?0xffaaa6:0xffcc87;
+    k.ball(.382,.511,.207,.166,.136,.133,c);
+    for(const s of [-1,1]){
+      k.ball(.382+s*.063,.652,.21,.047,.112,.051,c);
+      k.ball(.382+s*.061,.52,.329,.012,.016,.011,0x452533)
+    }
+    k.ball(.382,.501,.337,.016,.013,.01,0xb65448)
+  }else if(market.key==='skyvendor'){
     const c=second?0x469bea:0xff80ac;
     k.rod([.226,.462,.068],[.594,1.071,.095],.009,0xfffed7);
     k.rod([.594,1.071,.095],[.78,1.681,.136],.009,0xfffed7);

@@ -13,12 +13,12 @@ fs.mkdirSync(dir,{recursive:true});
  const shot=n=>p.screenshot({path:dir+'/'+n+'.jpg',quality:94});
  try{
   const cases=[
-   ['ilgam',2,'연무장길','yeonmuback',8],
-   ['hanwalk',4,'일감호','ilgamback',8],
+   ['ilgam',3,'연무장길','yeonmuback',8],
+   ['hanwalk',5,'일감호','ilgamback',8],
    ['hanwalkback',4,'일감호','eastrambleback',9],
    ['yeonmu',6,'일감호','eastramble',8],
-   ['ilgamback',4,'잠실대교 → 석촌호수','hanwalk',9],
-   ['yeonmuback',2,'일감호','ilgam',8],
+   ['ilgamback',5,'잠실대교 → 석촌호수','hanwalk',9],
+   ['yeonmuback',3,'일감호','ilgam',8],
    ['eastrambleback',4,'잠실대교','hanwalkback',9]
   ];
   for(const [key,count,via,id,from] of cases){

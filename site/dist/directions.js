@@ -1,3 +1,4 @@
+import {onInlet} from './districts/inletwalk.js';
 import {atDock} from './districts/forestbank.js';
 import {butterfly,glassAngle,trailLabel} from './districts/grovepath.js';
 import {whale} from './districts/whalepath.js';
@@ -620,7 +621,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(!view&&inSinchon(pos.x,pos.z))space.label='신촌  ·  '+(space.road||'대학가 골목');
     if(!view&&inVillage(pos.x,pos.z))space.label='돈의문  ·  '+(space.road||'새문안 골목');
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
-    if(!view)space.label=trailLabel(pos.x,pos.z)||space.label;
+    if(!view)space.label=onInlet(pos.x,pos.z)?.name||trailLabel(pos.x,pos.z)||space.label;
     if(route?.bike)space.label=route.bike.start>=3?'한강북자전거길':'한강 자전거길';
     else if(dock)space.label=dock.name+' 대여소';
     else if(space.stall?.title)space.label=space.stall.title;

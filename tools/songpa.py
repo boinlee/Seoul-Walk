@@ -10,8 +10,11 @@ from yongsan import occupied, root, OUTPUT
 def places(pair=(8,9), east=range(16,18), south=range(7,9), start=5062, count=131, step=8.63):
     course=next(q for q in json.loads((OUTPUT/'courses.json').read_text())['courses'] if q[:2]==list(pair))
     path=LineString(list(decode(course[3])))
-    fixed=occupied(path, east, south)
-    seen=[]
+    yield from fit(path, occupied(path, east, south), start, count, step)
+
+
+def fit(path, fixed, start, count, step, reserved=()):
+    seen=list(reserved)
     for i in range(count):
         distance=start+i*step
         p=path.interpolate(distance)

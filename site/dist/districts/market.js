@@ -158,7 +158,7 @@ export function streetMarket(ctx,space,pause){
   function greet(stall){
     pause();
     if(stall.fair)return openFair(ctx,space,stall,pose);
-    const [name,merchant,intro,...choices]=pondGifts[stall.title]??booths[stall.kind];
+    const [name,merchant,intro,...choices]=stall.nightMarket?.dialog??pondGifts[stall.title]??booths[stall.kind];
     const place=stall.title||space.road||name+' 노점';
     const panel=ctx.modal(merchant,'dialog',stall.title||place+' · '+name);
     if(stall.store?.key==='photostudio'){
@@ -226,7 +226,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person(s.cinema?6:s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8][s.kind]);
+      const actor=actors[s.kind]??=person(s.cinema?6:s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8,7,4,10][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -247,6 +247,9 @@ export function streetMarket(ctx,space,pause){
           ctx.close();space.walkTo(path,true)
         })
       }};return
+    }
+    if(s.nightMarket?.dialog){
+      space.stall={title:s.title,label:s.nightMarket.dialog[0]+' 고르기',open:()=>greet(s)};return
     }
     if(pondGifts[s.title]){
       space.stall={title:s.title,label:pondGifts[s.title][0]+' 구경하기',open:()=>greet(s)};return

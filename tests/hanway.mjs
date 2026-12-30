@@ -17,13 +17,14 @@ const craft=craftWalk(false).points,lake=lakeWalk(false).points,main=connect(cou
 const start=main.findIndex(([x,z])=>x===lake.at(-1)[0]&&z===lake.at(-1)[1]);
 assert(start>0);assert.deepEqual(craft.at(-1),lake[0]);
 const tail=main.slice(start),full=[...craft,...lake.slice(1),...tail.slice(1)];
-for(const [id,from,plan,metres,count] of [['hanwalk',9,tail,3551.59,15],['eastramble',8,full,7686.22,25]]){
+for(const [id,from,plan,metres,count] of [['hanwalk',9,tail,3551.59,16],['eastramble',8,full,7686.22,26]]){
   const f=restoreRoute(courses,{from,id}),r=restoreRoute(courses,{from:9,id:id+'back'});
   assert.deepEqual(f.points,plan);assert.deepEqual(r.points,plan.slice().reverse());
   assert.equal(restoreRoute(courses,{from:7,id}),null);
   assert.equal(restoreRoute(courses,{from:8,id:id+'back'}),null);
   assert(Math.abs(f.length-metres)<.01&&Math.abs(r.length-metres)<.01);
   const stops=wayStops(f);assert.equal(stops.length,count);
+  assert(stops.some(v=>v.pin.title==='자양 달빵집'&&v.gap<4));
   const titles=stops.map(a=>a.pin.title);assert.deepEqual(wayStops(r).map(a=>a.pin.title),titles.slice().reverse());
   if(id==='eastramble')for(const v of exhibits.slice(2))assert(stops.find(s=>s.pin.title===v.name).gap<75);
   for(const v of riverScenes)assert(stops.find(s=>s.pin.title===v.name).gap<.01);

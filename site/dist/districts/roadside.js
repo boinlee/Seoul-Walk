@@ -1,3 +1,4 @@
+import {inletFront,inletSpan,spanArt} from './inletfront.js';
 import {glassGarden} from './glassgarden.js';
 import {tideWall} from './tidewalls.js';
 import {windFlowers} from './windflowers.js';
@@ -240,7 +241,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     if(f.booth){
       const {x,z,angle,width,index}=f.booth;
       if(owns(x,z)){
-        if(f.booth.creek)creekMarket(k,f);
+        if(f.booth.inlet)inletFront(k,f);
+        else if(f.booth.creek)creekMarket(k,f);
         else if(f.booth.east)marketFront(k,f);
         else if(f.booth.mapo)mapoShop(k,f);
         else if(f.booth.ahyeon)westFrontage(k,f);
@@ -411,16 +413,17 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     const start=((f.id%7+.69-s.offset)%step+step)%step;
     let u=start;
     if(f.bridge&&s.l>1){
-      const n=ceil(s.l/3.5);
+      const n=ceil(s.l/3.5),inlet=inletSpan(f,s);
       for(let i=0;i<n;i++){
         const x=s.x+dx*(i+.5)*s.l/n,z=s.z+dz*(i+.5)*s.l/n;
         if(!owns(x,z))continue;
         // Gangbyeonbuk-ro runs below this path. Only crossing streets
         // on the same level need openings in their pedestrian parapets.
         const forestBridge=f.id===51360&&x>12510&&x<12580;
-        if(forestBridge){
+        if(inlet)spanArt(k,x,z,i,n,inlet);
+        if(forestBridge||inlet){
           const p=face(k,x,z,a),length=s.l/n;
-          for(let j=0;j<12;j++)p.box(length*((j+.5)/12-.5),-.012,0,length/12-.014,.048,1.81,
+          for(let j=0;j<12;j++)p.box(length*((j+.5)/12-.5),-.012,0,length/12-.014,.048,2*w+.01,
             [0xc08760,0xcd976b,0xb67b54,0xc48c68][(j+i)%4])
         }
         if(f.crossing)deck(k,x,z,a,s.l/n);
@@ -428,12 +431,12 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
           // The source includes separate footways on both sides of some
           // bridges. A rail from a crossing way must not span another deck.
           const edgeX=x-sign*dz*w,edgeZ=z+sign*dx*w;
-          if(cycleClear(edgeX,edgeZ)||!forestBridge&&roads.some(r=>r.f.id!==f.id&&Math.abs(dx*r.line.dz-dz*r.line.dx)>.32*r.line.l&&
+          if(cycleClear(edgeX,edgeZ)||!forestBridge&&!inlet&&roads.some(r=>r.f.id!==f.id&&Math.abs(dx*r.line.dz-dz*r.line.dx)>.32*r.line.l&&
             lineDistance(edgeX,edgeZ,r.line)<r.f.width/2+1.67))continue;
           const p=face(k,edgeX,edgeZ,a);
           if(f.crossing){handrail(k,p,f.crossing,s.l/n,i);continue}
-          if(forestBridge){
-            handrail(k,p,{color:0x72dfdb},s.l/n,i);continue
+          if(forestBridge||inlet){
+            handrail(k,p,{color:inlet?.tint||0x72dfdb},s.l/n,i);continue
           }
           ordinaryRail(k,p,s.l/n)
         }
@@ -447,6 +450,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         bridgeLamp(k,r,t,atan2(dx,dz),f.crossing,floor((s.offset+u)/step),side);continue
       }
       if(f.bridge){
+        if(inletSpan(f,s))continue;
         if(n%2||f.type>=2){
           k.lamp(r,t);
           if(f.name&&n%5===1)board(face(k,r+dx*1.34,t+dz*1.34,atan2(dx,dz)),f.name)

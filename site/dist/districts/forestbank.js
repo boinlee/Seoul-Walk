@@ -1,3 +1,5 @@
+import {onInlet} from './inletwalk.js';
+import {ttukPath,jayangPath} from './inlets-data.js';
 import {trailLabel,butterfly} from './grovepath.js';
 import {lake,parkWalk} from './forestpath.js';
 import {riverPath} from './forestbank-data.js';
@@ -8,9 +10,12 @@ const west=northDocks[0],east=northDocks.at(-1);
 export const forestBank=[lake,...riverPath,west.door];
 const walks=[
   ['grovebank',8,'서울숲호수','강변 보행교','성수 강변 대여소','서울숲 한강길'],
+  ['ttukwalk',8,'뚝섬 나루 대여소','뚝섬로','건대입구역','뚝섬 나루길'],
+  ['jaybank',8,'자양 둔치 대여소','자양 나들목','자양로','자양 둔치길'],
   ['dockstreet',9,'잠실대교 북단 대여소','자양강변길','자양로','자양 나들길'],
   ['dockbridge',9,'잠실대교 북단 대여소','수달 여울','잠실대교 남단','한강 마중길']
 ];
+export const isDockWalk=id=>walks.some(([key])=>id===key||id===key+'back');
 export const dockStarts=i=>walks.filter(row=>row[1]===i).flatMap(([key,,a,,b])=>
   [[key,a+' → '+b],[key+'back',b+' → '+a]]);
 
@@ -32,7 +37,11 @@ export function dockWalk(courses,id,from){
   if(!row)return null;
   const [,,a,b,c,area]=row;
   let path=forestBank,mid=riverPath[46];
-  if(from===9){
+  if(key==='ttukwalk'){
+    path=[northDocks[1].door,...ttukPath];mid=ttukPath[55]
+  }else if(key==='jaybank'){
+    path=[northDocks[2].door,...jayangPath];mid=jayangPath[32]
+  }else if(from===9){
     const points=jamsilWalk(courses,'otterwalkback',9)?.points;
     const cut=points&&crossing(points);
     if(!cut)return null;
@@ -58,5 +67,5 @@ export function placeAt(x,z){
   if(dock)return dock.name+' 대여소';
   if(Math.hypot(x-lake[0],z-lake[1])<1.66)return '서울숲 호수 다리';
   if(Math.hypot(x-butterfly.spot[0],z-butterfly.spot[1])<butterfly.radius)return butterfly.name;
-  return trailLabel(x,z)
+  return onInlet(x,z)?.name||trailLabel(x,z)
 }

@@ -1,3 +1,4 @@
+import {inletVendors} from './districts/inletwalk.js';
 import {northStop} from './districts/northbank.js';
 import {fair} from './districts/redfair.js';
 import {eveningVendors} from './districts/sunsetmarket.js';
@@ -29,6 +30,7 @@ function vendor(rows,m,d,title,story){
 const sites=[
   northStop,
   ...fair.map(f=>f.pin),
+  ...inletVendors.map(t=>shop(t.title,t.door,t.story)),
   ...eveningVendors.map(t=>shop(t.title,t.door,t.story)),
   shop(rest.name,rest.door,'솔바람 고개에서 하람과 꽃차를 우리고 숲 도감에 꽃잎 붙이기'),
   shop(booth.name,booth.door,'내 앨범에서 골라 만드는 영화와 시사회 표'),
