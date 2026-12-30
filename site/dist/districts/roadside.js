@@ -1,3 +1,4 @@
+import {forestScenes} from './wildart.js';
 import {festivalArt} from './festivalart.js';
 import {filmFront} from './filmfront.js';
 import {mailArt} from './mailart.js';
@@ -162,6 +163,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X+width>12700&&X<13050&&Z+width>3970&&Z<4200)riverBanks(k,owns);
   if(X<13796&&X+width>13650&&Z<5320&&Z+width>5230)skyMarket(k,owns);
   if(X<15618&&X+width>15108&&Z<5770&&Z+width>5614)skyAquarium(k,owns);
+  if(X<8820&&X+width>7890&&Z<5100&&Z+width>3450)forestScenes(k,owns);
   if(X<6050&&X+width>5608&&Z<2900&&Z+width>2260)festivalArt(k,owns);
   if(X<13550&&X+width>12750&&Z<5000&&Z+width>4350)mailArt(k,owns);
   if(X<3120&&X+width>2060&&Z<3990&&Z+width>3530)wausanArt(k,owns);

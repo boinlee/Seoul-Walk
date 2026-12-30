@@ -1,3 +1,4 @@
+import {wildlife} from './districts/wildpath.js';
 import {creekScenes} from './districts/creekpath.js';
 import {exhibits} from './districts/transfer.js';
 import {landmarks} from './districts/views.js';
@@ -82,7 +83,14 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     if(fromCamera){
       btn('앨범에 담기',async e=>{
         const button=e.currentTarget;button.disabled=true;
-        try{await query('put',item);toast('여행 앨범에 사진을 담았어요.');close()}catch{button.disabled=false;toast('저장 공간이 부족해요. 기기에 저장해 주세요.')}
+        try{
+          await query('put',item);
+          const animal=wildlife.find(e=>item.place.startsWith(e.name+' · '));
+          if(animal){
+            diary.wildFrames={...diary.wildFrames,[animal.key]:item.id};save()
+          }
+          toast('여행 앨범에 사진을 담았어요.');close()
+        }catch{button.disabled=false;toast('저장 공간이 부족해요. 기기에 저장해 주세요.')}
       },b,'main');
       btn('다시 찍기',close,b)
     }else{
@@ -136,6 +144,11 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    const seen=wildlife.filter(q=>diary.landmarkPhotos.includes(q.name)).length;
+    if(seen||diary.herbalTea)btn('남산 숲 도감  ·  '+seen+'/4',async e=>{
+      const button=e.currentTarget,{fieldbook}=await import('./districts/fieldbook.js');
+      if(button.isConnected)fieldbook({modal},()=>journal(people))
+    },b,'main');
     if(diary.film)btn('별빛극장 시사회 표  ·  '+diary.film.title,async e=>{
       const button=e.currentTarget,{showTicket}=await import('./districts/cinemaclub.js');
       if(button.isConnected)showTicket({modal},()=>journal(people))

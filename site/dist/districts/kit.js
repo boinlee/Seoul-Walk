@@ -107,6 +107,21 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
     add(geo.panel,x,.021,z,w,d,1,color,angle,-Math.PI/2,0,spill)
   }
   function wall(x,z,w,d,h=3){walls.push([x-w/2,z-d/2,x+w/2,z+d/2,h])}
+  // Shrubs and layered pine boughs share each season's canopy draw.
+  function crown(x,y,z,w,h,kind,tint=0xffffff){
+    let m=trees[kind];
+    if(!m){
+      m=trees[kind]=new T.MeshBasicMaterial({map:cache.get('leaves'+kind),alphaTest:.43,side:T.DoubleSide});
+      m.userData.foliage=kind;
+      m.onBeforeCompile=billboard
+    }
+    add(geo.panel,x,y,z,w,h,1,tint,0,0,0,m)
+  }
+  let shade;
+  function shadow(x,y,z,w,d,angle=0){
+    shade??=new T.MeshBasicMaterial({map:radial(),transparent:true,depthWrite:false,opacity:.86});
+    add(geo.panel,x,y,z,w,d,1,0x251320,angle,-Math.PI/2,0,shade)
+  }
   function tree(x,z,size=1,kind=0){
     const v=V(x,2.16*size,z);
     cyl(x,size*1.28,z,.24*size,2.56*size,0x593a38,.13*size);
@@ -114,13 +129,7 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
       const a=2.4*i+x*2.97,r=i===0?0:size*(1+.47*Math.cos(i*1.287)),Y=size*(i===0?5.85:4.39+.7*Math.sin(i*6.8));
       const xx=x+r*Math.cos(a),zz=z+r*Math.sin(a);
       rod(v.toArray(),[xx,Y-.41*size,zz],.084*size,0x66433e);
-      let m=trees[kind];
-      if(!m){
-        m=trees[kind]=new T.MeshBasicMaterial({map:cache.get('leaves'+kind),alphaTest:.43,side:T.DoubleSide});
-        m.userData.foliage=kind;
-        m.onBeforeCompile=billboard
-      }
-      add(geo.panel,xx,Y,zz,3.24*size,2.86*size,1,0xffffff,a,0,0,m)
+      crown(xx,Y,zz,3.24*size,2.86*size,kind)
     }
     wall(x,z,size*.45,size*.45,3.2)
   }
@@ -155,6 +164,8 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
   for(const m of Object.values(models))m.traverse?.(o=>{if(o.geometry)shared.add(o.geometry);if(o.material)shared.add(o.material)});
   function dispose(){
     group.removeFromParent();
+    // Streamed scenery can reference a shared, lazily loaded GLB template.
+    for(const child of [...group.children])if(child.userData.sharedTemplate)child.removeFromParent();
     const keep=new Set([...shared,...Object.values(geo),...cache.values(),halo]);
     group.traverse(o=>{
       if(o.isInstancedMesh)o.dispose();
@@ -163,6 +174,6 @@ export function makeKit(group,models={},cache=new Map(),signSize=512,street=fals
     });
     own.forEach(a=>a.dispose());group.clear()
   }
-  return {group,shape:add,box,cyl,ball,bud,rod,sign,glow,pool,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
+  return {group,shape:add,box,cyl,ball,bud,rod,sign,glow,pool,crown,shadow,tree,lamp,wall,hanok,walls,tick:f=>updates.push(f),finish,dispose,
     update(t,night){for(const m of glowMats.values())m.opacity=.64+night*.36;for(const f of updates)f(t,night)}}
 }

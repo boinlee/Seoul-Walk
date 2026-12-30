@@ -1,3 +1,4 @@
+import {wildWalk,foot,fork} from './districts/wildpath.js';
 import {guidedFilm,filmWalk,westGate,eastGate} from './districts/filmwalk.js';
 import {lakeTrail} from './districts/ilgam-data.js';
 import {mailWalk,ttukseom,bridge} from './districts/airmail.js';
@@ -84,6 +85,7 @@ export function restoreRoute(courses,saved){
   }
   if(saved.from===2&&/^lanterns(back)?$/.test(saved.id))return creekWalk(courses,saved.id,unpack);
   if(saved.from===7&&/^wausan(back)?$/.test(saved.id))return wausanWalk(courses,saved.id,unpack);
+  if(/^(wildwalk|wildnorth|wildsouth|pildong)(back)?$/.test(saved.id))return wildWalk(courses,saved.id,saved.from,unpack);
   if(guidedFilm(saved.id))return filmWalk(courses,saved.id,saved.from,unpack);
   if(saved.from===7&&/^hillwalk(back)?$/.test(saved.id))return hillWalk(courses,saved.id,unpack);
   if(saved.from===7&&['sinchon','sinchonback'].includes(saved.id))return sinchonWalk(courses,saved.id);
@@ -118,6 +120,10 @@ export function onward(data,x,z){
     for(const id of ids)local.push(restoreRoute(data.courses,{from:district,id}))
   };
   if(near(ttukseom))link(8,'forest','jungnangback','railwalk');
+  if(from===5)link(5,'pildong');
+  if(near(foot)){link(3,'wildwalk','wildnorth');link(5,'pildongback')}
+  if(near(fork))link(3,'wildsouth','wildnorthback');
+  if(from===3)link(3,'wildwalkback','wildsouthback');
   if(near(westGate))link(7,'cinemawalk');
   if(near(eastGate))link(1,'donuimun','cinemawalkback');
   if(near(bridge))link(8,'airmail');

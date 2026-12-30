@@ -1,3 +1,5 @@
+import {pine} from './wildart.js';
+import {viewingLane} from './wildpath.js';
 // One low, planted verge per side of a mapped trail. The two paths drawn
 // alongside the South Circuit sometimes run only three metres apart. Reject
 // both beds in that gap so there is always room to cross.
@@ -85,6 +87,8 @@ function trailSign(p,label,seed){
     p.sign(label,0,2.23,.086*s,1.921,.545,'#284c44','#fff2c6',false,a);
     p.sign(['남산공원','한양도성','남산 숲길'][seed],0,1.643,s*.086,1.572,.352,'#714834','#ffddb0',false,a)
   }
+  // The two-sided sign extends well beyond the narrow physical post.
+  p.shade(0,2.58,.45);
   p.wall(0,0,.228,.218)
 }
 function rope(p,w,m){
@@ -213,10 +217,34 @@ export function plantBed(){
   }
   return {patch,finish}
 }
+// Place a second, irregular layer beyond the rope fence. Use the same
+// batch as foreground foliage, even on long runs between two clearings.
+function grove(k,p,seed,band){
+  const random=rng(seed);
+  const trees=seed%7;
+  if(trees===1||trees===5)pine(k,p,0,-.4,random(.86,1.51));
+  if(trees===2||trees===4){
+    for(let i=-1;i<=1;i++){
+      const x=i*1.426,h=random(.78,1.56)+(i===0?.96:0);
+      k.ball(...p.point(x,.19,-.56),1.51,h,1.31,i===0?0x645561:0x82736d);
+      k.crown(...p.point(x,h,-.56),2.82,.886,2,0xc6dea8)
+    }
+  }
+  for(let i=-2;i<=2;i++){
+    const x=i*1.22,z=random(-.32,1.28),h=random(.92,2.462);
+    k.crown(...p.point(x,h*.35,z),random(2.12,3.69),h,2,0xb1dfc7);
+    k.crown(...p.point(x+.376,h*.214,z+.828),2.283,h*.713,(i+seed)%4===2?band%2:2);
+    if(trees!==6)continue;
+    const y=h+.84;
+    p.rod([x,.03,z],[x,y,z],.044,wood);
+    k.bud(...p.point(x,y,z),.148,.243,.155,band%2?0xffc892:0xff9882,true);
+    p.glow(x,y,z,2.155,0xffb450)
+  }
+}
 export function woodland(k,features,roads,owns,occupied){
   if(!features.some(isHill))return;
   const bed=plantBed(),arches=[];
-  const open=(x,z,r)=>!summitClear(x,z)&&!obstructed(features,x,z)&&
+  const open=(x,z,r)=>!viewingLane(x,z)&&!summitClear(x,z)&&!obstructed(features,x,z)&&
     !roads.some(q=>lineDistance(x,z,q.line)<q.f.width/2+r);
   for(const {f,line:s} of roads){
     if(f.bridge||!trail(f))continue;
@@ -233,12 +261,19 @@ export function woodland(k,features,roads,owns,occupied){
           moonGate(k,x,z,a,r,floor(n/14));arches.push([x,z]);occupied.push(...ends)
         }
       }
+      const band=z<4040?4:x>8590?0:z>4750?1:x>8140?3:2;
       for(const sign of [-1,1]){
+        const seed=13*n+(sign===1?5:0);
+        if(seed%4!==0){
+          const edge=sign*(f.width*.5+5.48+.86*(seed%5)),i=x-dz*edge,j=z+dx*edge;
+          if(owns(i,j)&&open(i,j,3.46)&&!occupied.some(([u,v])=>hypot(u-i,v-j)<3.289)){
+            grove(k,face(k,i,j,a+(sign>0?PI:0)),seed,band);
+            occupied.push([i,j])
+          }
+        }
         const offset=sign*(f.width*.5+1.56),r=x-dz*offset,t=z+dx*offset;
         if(!owns(r,t)||!open(r,t,1.16)||occupied.some(([i,j])=>hypot(i-r,j-t)<1.48))continue;
         const p=face(k,r,t,a+(sign>0?PI:0));
-        const band=z<4040?4:x>8590?0:z>4750?1:x>8140?3:2;
-        const seed=13*n+(sign===1?5:0);
         if(seed%8!==3)bed.patch(p,seed,band);
         const op=seed%12;
         if(op===0||op===6)lightPost(k,p,band%3);

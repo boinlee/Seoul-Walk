@@ -161,7 +161,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 - Blender 4.5에서 `blender --background --factory-startup --python blender/palgakjeong.py`로 편집용 원본과 웹 모델을 다시 만들 수 있다. 부재의 면 법선은 로더가 셰이더에서 계산한다. 팔각정이 포함된 구역에서만 736,608바이트의 GLB를 요청하고 이후 방문 시 원본을 재사용한다.
 - `node tests/summit.mjs`는 지도에 연결한 세 지물과 Blender 모델 크기, 사진 지점 접근로 440점을 확인한다. `node tests/namsan.cjs`는 휴대폰 브라우저를 에뮬레이션해 시간 변경, 조이스틱과 카메라 회전, 두 장소의 사진 촬영, 주변 지도, 재접속, 수첩과 앨범, 원래 월드 복귀를 검사한다. 공개판도 `BASE_URL`로 지정할 수 있다.
-- `NAMSAN=1 node tests/mobile-render.cjs`는 을지로에서 남산 방향 23곳과 남산에서 한강 방향 8곳을 촬영하고 캐릭터의 가슴과 얼굴 앞을 가린 물체가 있는지 검사한다. `MOBILE=1 COURSES='5-3 3-6' FAST_STEPS=15 node tests/streets.cjs`는 두 코스 4,771m와 8,543m의 도착까지 검사한다. 두 검사는 로컬에서 이동 계산을 가속한다.
+- `NAMSAN=1 node tests/mobile-render.cjs`는 을지로에서 남산 방향 33곳과 남산에서 한강 방향 8곳을 촬영하고 캐릭터의 가슴과 얼굴 앞을 가린 물체가 있는지 검사한다. `MOBILE=1 COURSES='5-3 3-6' FAST_STEPS=15 node tests/streets.cjs`는 두 코스 4,771m와 8,543m의 도착까지 검사한다. 두 검사는 로컬에서 이동 계산을 가속한다.
 
 ## 남산에서 한강으로 내려가는 용산 구간
 
@@ -285,6 +285,14 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `MOBILE=1 node tests/hill-walk.cjs`와 `REVERSE=1 node tests/hill-walk.cjs`는 키보드 또는 터치 조이스틱으로 출발한 뒤 달리기와 따라 걷기로 두 지점을 방문하고, 사진을 앨범에 저장하고, 완주 후 다음 코스까지 이동한다. `node tests/hill-photos.cjs`는 세로와 가로, 탑승과 하차, 인물 숨기기, 새로고침을 확인한다. `NIGHT=1`로 겨울 눈과 여름비도 확인한다.
 - [같은 거리의 화면 비교](../shots/seoul/README.md#그림책-언덕)는 `FROM=7 TO=광화문 MINUTES=1110 MARKS='3383 4130 4282 4700 4750' node tests/west-walk.cjs`로 재현한다. 이 비교에서만 이동 계산을 가속한다.
 
+## 남산 숲 도감
+
+- `districts/wildpath.js`는 을지로에서 남산으로 연결되는 기존 OpenStreetMap 경로의 정점을 보존하면서 필동 입구와 솔바람 고개에서 구간을 나눈다. 을지로부터 필동까지 1,513.93 m, 북쪽 숲 1,543.51 m, 남쪽 숲 1,713.42 m이다. 필동에서 정상까지 한 번에 걷는 3,256.93 m 코스를 포함해 양방향 여덟 가지로 들어갈 수 있다. 기존 본선에서는 한 곳씩 선택해 들를 수 있다. 게임용 고개 이름과 관찰 장소, 동물, 찻집과 조경은 창작했다. 실측한 고도나 서식 정보가 아니다.
+- Blender 4.5로 `blender --background --python blender/woodland.py`를 실행하면 원본 모델과 `site/dist/assets/woodland.glb`가 생성된다. 처음 관찰 구역에 접근할 때 모델 묶음을 한 번 읽고 구역을 떠나면 복제한 장면만 분리한다. `districts/wildart.js`와 `districts/fieldbook.js`는 동물의 동작과 카메라에 같은 시계를 쓴다. 도감에는 여행 앨범의 IndexedDB 사진 키만 기록한다. 사진이 없으면 동물 그림으로 대체한다.
+- `node tests/wild.mjs`로 기존 4,771 m의 40,183개 위치와 열한 곳의 배치, 구간 연결과 복귀, 동물 모델 이름과 회전 연속성을 확인한다. `NAMSAN=1 node tests/mobile-render.cjs`는 별도로 빠르게 이동해 가림을 검사한다.
+- `MOBILE=1 node tests/wild-walk.cjs`와 `REVERSE=1 node tests/wild-walk.cjs`는 휴대폰 터치 에뮬레이션과 PC에서 각각 조이스틱과 키보드로 출발한다. 달리기와 따라 걷기로 다섯 곳을 방문해 촬영과 차 우리기, 복귀, 도착 도장을 확인한다. 좌표나 시간 진행 속도를 덮어쓰지 않는다. `PART=wildnorth` 또는 `PART=wildsouth`로 나눠서 검사할 수 있다.
+- `node tests/wild-resume.cjs`는 지도 진입, 날씨, 재접속, 경유 해제와 이어 걷기를 검사한다. `node tests/wild-touch.cjs`는 각 장소에 바로 들어가 가로·세로 사진, 도감 저장과 앨범 사진 삭제를 검사한다. [게임 화면](../shots/seoul/README.md#남산-숲-도감)
+
 ## 서대문 골목 영화제
 
 - `districts/filmwalk.js`는 기존 홍대 → 광화문 경로의 충정로와 돈의문 사이 1,200.6 m를 양방향으로 안내한다. 홍대에서 시작하는 `cinemawalk`와 광화문에서 고르는 `cinemawalkback`은 지도 탭을 구분한 이름이며 각각 충정로와 돈의문에서 출발한다. 도착한 돈의문에서는 서대문 사진관으로 이어 걸을 수 있다.
@@ -385,7 +393,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ## 산책 중 들를 곳
 
 - `waystops.js`는 고정된 상점 입구와 촬영 지점을 현재 경로에 수직으로 투영한다. 투영점까지의 거리를 목록에 표시한다. 본 코스에 정점을 끼우지 않으므로 이전 저장의 구간 번호가 유지된다. 길에서 105 m 이내인 장소만 제안하고, 갈림길에 도착하면 불러온 지도의 실제 충돌 판정을 이용해 진입 경로를 구한다. 지도에서 고른 한 곳을 다녀오면 다음 장소를 고를 수 있다.
-- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 37개에서 경유지 77곳과 서로 다른 갈림길 92개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
+- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 45개에서 경유지 82곳과 서로 다른 갈림길 98개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
 - `node tests/waystops.cjs`는 모바일 Chromium 터치 에뮬레이션으로 청계천에서 잠실 방면을 선택하고, 새로고침 후 을지 활판소까지 따라 걸어 상인에게 말을 걸고 실내에 들어갔다가 원래 구간으로 복귀한다. `FROM=5 TO=8 STOP='을지로 빛마당'` 또는 `FROM=9 TO=7 STOP='롯데월드타워'`로 다른 지점을 고를 수 있다. `AUTO_RETURN=1 node tests/nearby-detour.cjs`는 청계천 반대편에서 복귀 도중 다시 접속하는 경우를 검사한다.
 - `node tests/waystops-pc.cjs`는 서대문역부터 전차 앞까지 키보드와 게임의 따라 걷기를 사용해 이동하고 촬영 구도를 확인한 뒤 새문안길에 복귀한다. 브라우저 검사는 출발 후 좌표를 덮어쓰거나 게임 시계를 가속하지 않는다.
 - `FROM=7 TO=9 STOP='홍대 레드로드' node tests/waystops.cjs`는 홍대에서 출발해 약 424 m를 걷고 공연을 열어 사진 모드와 코스 복귀를 확인한다. 첫 비교 화면까지 약 350 m를 이동하므로 게임에서 달리기를 켜도 30초 이상 걸린다. `tests/ahyeon.mjs`는 마지막 모퉁이의 건물 앞면과 진열창 여유 폭을 확인한다.

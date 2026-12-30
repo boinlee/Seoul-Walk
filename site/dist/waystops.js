@@ -1,3 +1,4 @@
+import {rest} from './districts/wildpath.js';
 import {booth} from './districts/filmwalk.js';
 import {offices} from './districts/airmail.js';
 import {wheel,teahouse} from './districts/ceramics.js';
@@ -23,6 +24,7 @@ function vendor(rows,m,d,title,story){
   return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
 }
 const sites=[
+  shop(rest.name,rest.door,'솔바람 고개에서 하람과 꽃차를 우리고 숲 도감에 꽃잎 붙이기'),
   shop(booth.name,booth.door,'내 앨범에서 골라 만드는 영화와 시사회 표'),
   ...offices.map(e=>shop(e.title,e.door,'다음 골목의 나에게 편지를 쓰거나 도착한 엽서 받기')),
   shop(wheel.title,wheel.door,'물레에서 모양을 잡고 무늬를 입혀 도자기 굽기'),

@@ -4,6 +4,38 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 남산 숲 도감
+
+[필동에서 정상까지 3.26 km](https://seoul-walk-pink.vercel.app/?street=wildwalk) · [정상에서 내려오기](https://seoul-walk-pink.vercel.app/?street=wildwalkback) · [북쪽 숲 1.54 km](https://seoul-walk-pink.vercel.app/?street=wildnorth) · [남쪽 숲 1.71 km](https://seoul-walk-pink.vercel.app/?street=wildsouth) · [을지로에서 필동 입구까지](https://seoul-walk-pink.vercel.app/?street=pildong)
+
+지도에서 **남산 → 남산 숲 도감**을 선택해 보세요. 따라 걷기를 켜면 동물 네 곳과 중간 찻집에서 잠시 멈춰요. 가까이 보거나 함께 찍은 사진을 **앨범에 담기**로 저장해 보세요. 산책 수첩에서 네 장을 모아 도감 한 장으로 간직할 수 있어요.
+
+| [다람쥐가 도토리를 먹는 숲](https://seoul-walk-pink.vercel.app/?street=squirrel) | [두 원앙이 헤엄치는 연못](https://seoul-walk-pink.vercel.app/?street=duck) |
+| --- | --- |
+| ![도토리와 다람쥐](wild-squirrel.jpg) | ![연못과 원앙](wild-duck.jpg) |
+| [꽃향기를 맡는 꽃사슴](https://seoul-walk-pink.vercel.app/?street=fawn) | [고개를 기울이는 부엉이](https://seoul-walk-pink.vercel.app/?street=owl) |
+| ![꽃사슴 뜰](wild-fawn.jpg) | ![야간 솔숲](wild-owl.jpg) |
+
+[솔바람 찻집](https://seoul-walk-pink.vercel.app/?street=wildtea)에서 하람과 매화차, 유자차, 오미자차 중 한 가지를 우리면 도감에 꽃이 피어요. 앨범에서 사진을 삭제하면 그 칸에 동물 그림을 보여 줍니다.
+
+| 하람의 찻집 | 차 우리기 | 저장한 도감 |
+| --- | --- | --- |
+| ![솔바람 찻집](wild-tea.jpg) | ![매화차 우리기](wild-cup.jpg) | ![실제 플레이 사진으로 만든 도감](wild-book.jpg) |
+
+게임 속 보행선은 기존 OpenStreetMap 도로를 따릅니다. 실제 동물 서식지나 영업 중인 가게의 위치를 뜻하지 않아요. 동물, 찻집, 정자, 폭포와 숲 장식은 산책을 위해 만든 풍경입니다.
+
+### 길 사이에 더한 풍경
+
+을지로에서 남산으로 가는 같은 거리에서 전후를 비교했습니다. 이 표의 화면은 비교 지점까지 한 프레임에 여러 번 이동한 뒤 멈춰 촬영했어요.
+
+| 거리 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 1,605 m | ![필동 입구](wild-1605-before.jpg) | ![붉은 소나무와 관목](wild-1605-after.jpg) |
+| 2,040 m | ![북측순환로](wild-2040-before.jpg) | ![바위와 단풍](wild-2040-after.jpg) |
+| 3,925 m | ![남측순환로](wild-3925-before.jpg) | ![버섯 등불 정원](wild-3925-after.jpg) |
+
+브라우저에서 전 구간을 양방향으로 걸을 때는 조이스틱이나 키보드로 출발하고 게임의 달리기와 따라 걷기를 썼어요. 좌표와 시간 진행 속도는 바꾸지 않았습니다. [북쪽 숲 출발](wild-joystick.jpg) · [남쪽 숲에서 함께 찍기](wild-pair.jpg) · [여름밤 비](wild-rain.jpg) · [겨울 눈](wild-snow.jpg) · [고개에서 길 고르기](wild-join.jpg)
+
 ## 서대문 골목 영화제
 
 [충정로에서 출발](https://seoul-walk-pink.vercel.app/?street=cinemawalk) · [돈의문에서 출발](https://seoul-walk-pink.vercel.app/?street=cinemawalkback)
