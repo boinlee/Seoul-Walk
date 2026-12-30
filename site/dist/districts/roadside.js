@@ -16,7 +16,7 @@ import {mapoShop,mapoDoor} from './mapo.js';
 import {lawnSpace,terraces,picnicWalk} from './yeouido.js';
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {lakeGardens,lakeClear} from './lakewalk.js';
-import {audience,artWalk} from './redroad.js';
+import {audience,artWalk,recordCorner} from './redroad.js';
 import {underpass} from './namyeong.js';
 import {westFrontage,studioDoor} from './ahyeon.js';
 import {roofTrim} from './marketplots.js';
@@ -174,6 +174,11 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
       if(f.id===6894400&&s.x>=2351&&s.z>=3069&&s.l>8&&nx<-.5&&nz>.4){
         dongjin(k,s,angle,owns);continue
+      }
+      if(f.id===2235300&&s.x===2336.7&&s.z===3734.9){
+        const x=s.x+s.dx/2+nx*.082,z=s.z+s.dz/2+nz*.082;
+        if(owns(x,z)){recordCorner(k,x,z,angle);occupied.push([x,z])}
+        continue
       }
       if(historyFront(k,f,s,angle,owns))continue;
       if(oldFront(k,f,s,nx,nz,angle,owns,occupied))continue;

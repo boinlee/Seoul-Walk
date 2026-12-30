@@ -15,6 +15,15 @@ const world=[...cells.values()],plots=world.filter(f=>f.booth?.ahyeon);
 assert.equal(plots.length,ahyeonRows.length);
 const path=segments(unpack(read('courses').courses.find(c=>c[0]===7&&c[1]===1)[3]));
 const distance=(x,z)=>Math.min(...path.map(s=>lineDistance(x,z,s)));
+// Check the last turn into the pedestrian lane against the actual wall.
+const corner=cells.get('b2235300');
+const front=segments(corner.p,true).find(s=>s.x===2336.7&&s.z===3734.9);
+assert(front&&front.l>5.16&&corner.h>=6.5);
+for(let i=0;i<=10;i++){
+  const x=front.x+front.dx*i/10-.72*front.dz/front.l;
+  const z=front.z+front.dz*i/10+.72*front.dx/front.l;
+  assert(!obstructed(world,x,z));assert(distance(x,z)>1.2)
+}
 const stalls=[],signs=new Set();
 const k=new Proxy({stalls,awnings:[],sign:title=>signs.add(title)},{get:(p,key)=>p[key]||(()=>{})});
 for(const f of plots){

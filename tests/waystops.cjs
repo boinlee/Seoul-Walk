@@ -32,6 +32,13 @@ fs.mkdirSync(dir,{recursive:true});
    }
    await tap('#runBtn');await tap('#trail');
    const started=Date.now();
+   if(from===7&&to===9&&place==='홍대 레드로드')for(const metres of [23300,23270,23250,23230]){
+     await p.waitForFunction(m=>{
+       const s=document.querySelector('#routeName').textContent.match(/([.\d]+) (k?m)$/);
+       return s&&Number(s[1])*(s[2]==='km'?1000:1)<=m
+     },metres,{timeout:20000});
+     await shot('to-'+metres)
+   }
    await p.waitForFunction(()=>{const v=JSON.parse(localStorage.getItem('wander.v2')).realLast;
      return !v.stopName&&!v.nearby&&document.querySelector('#follow').textContent.includes('▶')},null,{timeout:110000});
    await shot('arrival');const there=await saved();console.log('arrived',(Date.now()-started)/1000,there,await p.locator('#trail').innerText());
@@ -39,6 +46,11 @@ fs.mkdirSync(dir,{recursive:true});
    await p.waitForTimeout(2500);await shot('look');
    const prompt=p.locator('#nearby');
    console.log('prompt',await prompt.innerText());
+   if(place==='홍대 레드로드'){
+     assert.match(await prompt.innerText(),/거리 공연/);
+     await tap('#nearby');await shot('concert');await name('공연 사진 찍기');await shot('stage');
+     await tap('#exitPhoto');
+   }
    if(place==='을지 활판소'){
      assert.match(await prompt.innerText(),/활판|인쇄/);
      await tap('#nearby');await shot('merchant');await name('인쇄소에 들어가기');

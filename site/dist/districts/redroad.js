@@ -1,3 +1,4 @@
+import {windowStock} from './westshops.js';
 // A fictional show on the Red Road pedestrian island. The approach follows
 // Wausan-ro 35-gil. Leave the whole sight line open to the shopfronts.
 import {stage,stands} from './redplots.js';
@@ -30,6 +31,39 @@ function poster(g,w,h){
   g.fillStyle='#ff97b7';g.fillRect(495,143,26,5);
   g.fillStyle='#39213f';g.font='italic bold 54px sans-serif';g.textAlign='center';
   g.fillText('LIVE',360,142)
+}
+// At the last bend the stairwell used to look like a dead end. Keep the
+// shop flush with the mapped facade and point left into the performance lane.
+export function recordCorner(k,x,z,angle){
+  const p=face(k,x,z,angle),wine=0x922945,teal=0x25565b;
+  p.shade(0,5.16,.55);
+  p.box(0,3.212,.04,5.16,6.411,.089,teal);
+  p.box(0,1.242,.113,1.084,2.47,.048,wood);
+  p.box(0,1.487,.15,.899,1.752,.042,0xffbc76,0,0,0,true);
+  p.box(.314,1.13,.231,.053,.625,.082,brass);
+  p.sign('열림',0,1.688,.207,.621,.324,'#902938','#ffdea1');
+  for(const s of [-1,1]){
+    windowStock(p,s*1.453,1.779,{n:s<0?1:2,seed:7},s);
+    p.box(s*1.453,2.235,.16,1.718,.398,.11,0xf9ba77,0,0,0,true);
+    p.sign(s<0?'기타 수리':'중고 음반',s*1.453,.291,.144,1.722,.442,'#60233a','#ffedaa');
+    p.box(s*2.471,3.247,.167,.099,6.36,.167,brass);
+    for(let j=0;j<3;j++){
+      p.box(s*(.651+j*.653),4.876,.136,.585,2.054,.079,j===1?wine:0x6b1f3b);
+      p.box(s*(.651+j*.653),4.848,.196,.102,.66+j*.409,.048,j%2?0xffc578:0xff6782,0,0,0,true)
+    }
+  }
+  p.box(0,3.042,.188,5.113,1.044,.256,wine);
+  p.sign('노 을   음 반 사',0,3.046,.333,4.857,.922,'#881937','#ffebbc',true);
+  p.box(0,3.643,.284,5.215,.134,.584,ink);
+  p.box(0,6.172,.266,5.206,.159,.583,ink);
+  for(const y of [3.757,6.05])for(let i=-10;i<=10;i++)
+    p.ball(i*.231,y,.367,.048,.048,.056,0xffda84,true);
+  let depth=.303;
+  for(const [r,c] of [[1.03,brass],[.975,ink],[.816,0x54405e],[.759,ink],[.59,0x654864],[.532,ink],[.411,0xed4b55],[.079,cream]]){
+    p.rod([0,4.917,depth],[0,4.917,depth+.029],r,c);depth+=.03
+  }
+  p.sign('←  레드로드 공연장',0,4.068,.612,4.162,.577,'#203947','#fff09a',true);
+  p.glow(-1.875,3.69,.428,1.721,0xff9661)
 }
 function redStage(k){
   const [x,z,angle,w,d]=stage,p=face(k,x,z,angle);
