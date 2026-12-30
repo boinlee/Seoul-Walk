@@ -4,6 +4,39 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 뚝섬 밤우편
+
+[성동교에서 출발](https://seoul-walk-pink.vercel.app/?street=airmail) · [성수에서 출발](https://seoul-walk-pink.vercel.app/?street=airmailback) · [비행기 바로 타러 가기](https://seoul-walk-pink.vercel.app/?street=airfield)
+
+성수에서 **밤우편**을 고르고 **따라 걷기**를 눌러 보세요. 세 곳에 차례로 멈춰요. 체험을 마치면 위쪽의 **코스 복귀**나 **따라 걷기**를 누르세요. 한 곳만 가려면 **코스 전체 → 들를 곳**을 바꾸면 돼요.
+
+1. [성동교 숲 우체국](https://seoul-walk-pink.vercel.app/?street=woodpost)에서 다람쥐가 들고 있는 편지를 찾아보세요. 송이에게 말을 걸어 다음 골목의 나에게 한 줄 쓰고 우표를 붙여요.
+2. 뚝섬역 맞은편에서 **우편 비행기 타기 → 이륙하기**를 눌러 보세요. 높은 곳까지 올라가면 편지에 날개 소인이 찍혀요. 카메라를 돌려 노을과 함께 사진을 남길 수 있어요.
+3. [성수 편지창고](https://seoul-walk-pink.vercel.app/?street=brickpost)에서 율에게 편지를 받으세요. 걸어서만 가면 발자국 소인이 찍혀요. 반대편에서 출발할 때는 율에게 맡기고 송이에게 받아요. 실제 우편 발송 없이 같은 브라우저의 수첩에 보관해요.
+
+| 숲 우체국 | 우표 선택 | 도착한 엽서 |
+| --- | --- | --- |
+| ![지붕 위 다람쥐](mail-wood.jpg) | ![별밤 우표](mail-write.jpg) | ![엽서 열기](mail-read.jpg) |
+
+| 노을 속 비행 | 밤하늘에서 |
+| --- | --- |
+| ![뚝섬 상공](mail-flight.jpg) | ![창문에 불이 켜지는 야경](mail-night.jpg) |
+| ![구름 우표 정원](mail-garden.jpg) | ![붉은 벽돌 건물 사이 편지창고](mail-alley.jpg) |
+| ![성수의 편지창고](mail-brick.jpg) | ![게임에서 내려받은 그림엽서](mail-card.jpg) |
+
+[조이스틱 출발](mail-joystick.jpg) → [조종석 탑승](mail-runway.jpg) → [성수 도착](mail-arrival.jpg). 휴대폰 가로 화면은 터치로, 역방향은 PC 키보드로 출발해 게임의 달리기와 따라 걷기로 완주했어요. 두 번 모두 위치와 보행 시간을 바꾸지 않았어요. [여름비](mail-rain.jpg)와 [겨울 눈](mail-snow.jpg), [다시 접속한 뒤 경유지](mail-resumed.jpg), [뚝섬역에서 서울숲으로 이어 걷기](mail-join.jpg)도 확인했어요.
+
+### 을지로에서 성수로 걸을 때
+
+| 변경 전 | 변경 후 |
+| --- | --- |
+| ![왕십리로 노점](mail-6840-before.jpg) | ![가로등이 시야를 가리지 않도록 정리한 숲 우체국](mail-6840-after.jpg) |
+| ![역 글자를 가리던 가지](mail-7290-before.jpg) | ![낮은 꽃 조명으로 바꾼 역 앞](mail-7290-after.jpg) |
+| ![뚝섬역 승강장 옆](mail-7340-before.jpg) | ![고개를 돌려 비행장을 보는 구간](mail-7340-after.jpg) |
+| ![성수일로의 비어 있던 벽돌 모퉁이](mail-7640-before.jpg) | ![제본소와 우편집 쇼윈도](mail-7640-after.jpg) |
+
+같은 출발점에서 6,840 m, 7,290 m, 7,340 m, 7,640 m를 걸은 화면이에요. 비교 촬영은 프레임 사이에 보행 계산을 더 실행했어요. 비행장과 정원, 두 우체국과 가게는 게임 속 창작물이고 보행선과 기존 건물 윤곽은 OpenStreetMap을 참고했어요.
+
 ## 북촌에서 익선동까지 도자기 산책
 
 [북촌에서 출발](https://seoul-walk-pink.vercel.app/?street=pottery) · [익선동에서 출발](https://seoul-walk-pink.vercel.app/?street=potteryback)

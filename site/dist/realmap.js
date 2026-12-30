@@ -1,3 +1,4 @@
+import {mailStarts} from './districts/airmail.js';
 import {northStarts,teaStart} from './districts/ceramics.js';
 import {lanternStudio} from './districts/creekshops.js';
 import {wausanStarts} from './districts/wausan.js';
@@ -52,7 +53,7 @@ const byways={0:northStarts,1:districtStarts,2:[...creekStarts,[lanternStudio.ke
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
-  longStarts[0],...craftStarts,...exhibitStarts(1),...lakeStarts,...forestStarts,...bankStarts,
+  longStarts[0],...mailStarts,...craftStarts,...exhibitStarts(1),...lakeStarts,...forestStarts,...bankStarts,
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
   ['ducklings','서울숲 호수 다리',...lake,.57,.094],
@@ -314,7 +315,7 @@ export function realAtlas(ctx){
         pick.append(new Option(s.pin.title+' · '+(d<1?'여기서':metres(d)),s.pin.title,false,s===chosen))
       }
       const text=el('div',chosen?chosen.pin.story+'  ·  '+(chosen.gap>5?'코스에서 약 '+metres(chosen.gap):'산책길에서 잠시 멈춰요.'):'가게나 명소를 고르면 따라 걷다가 잠시 멈춰요.','stopStory');
-      if(chosen&&trip===current&&active.potteryTour())text.textContent+='  ·  도자기 산책은 세 곳에 차례로 들러요. 목록을 바꾸면 개별 안내로 전환해요.';
+      if(chosen&&trip===current&&active.tourName())text.textContent+='  ·  '+active.tourName()+' 코스는 세 곳에 차례로 들러요. 목록을 바꾸면 개별 안내로 전환해요.';
       text.setAttribute('aria-live','polite');
       along.append(el('strong','들를 곳'),pick,text);
       along.hidden=false;

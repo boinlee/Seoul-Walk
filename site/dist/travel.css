@@ -463,3 +463,6 @@
   .wheelFit .jarTypes{margin:3px 0}
   .wheelFit #content .jarTypes button{min-height:31px}
 }
+#content .mini[aria-pressed="true"]{background:#813944;color:#fff7dc}
+.nightMail canvas{display:block;max-height:55dvh;object-fit:contain;margin:12px auto}
+.nightMail .row a{display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none}

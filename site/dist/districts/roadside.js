@@ -1,3 +1,5 @@
+import {mailArt} from './mailart.js';
+import {ttukseomFront} from './ttukseom.js';
 import {ceramicFront,chimeWalk} from './ceramicstreet.js';
 import {potteryClear} from './ceramics.js';
 import {creekMarket,creekFront} from './creekfront.js';
@@ -128,7 +130,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   function tree(x,z,size,kind){
     if(railBed(x,z))return;
     if(x>7544&&x<7551&&z>2399&&z<2410)return;
-    if(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25)){
+    if((!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
       k.tree(x,z,size,kind);return
     }
     // Tree crowns would pierce the swept metal canopy. Fit a low bed of
@@ -158,6 +160,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X+width>12700&&X<13050&&Z+width>3970&&Z<4200)riverBanks(k,owns);
   if(X<13796&&X+width>13650&&Z<5320&&Z+width>5230)skyMarket(k,owns);
   if(X<15618&&X+width>15108&&Z<5770&&Z+width>5614)skyAquarium(k,owns);
+  if(X<13550&&X+width>12750&&Z<5000&&Z+width>4350)mailArt(k,owns);
   if(X<3120&&X+width>2060&&Z<3990&&Z+width>3530)wausanArt(k,owns);
   if(X<5560&&X+width>4780)hillArt(k,owns);
   clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
@@ -220,6 +223,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       }
       if(wallPicture(k,f,s,angle,owns,occupied))continue;
       if(pressFront(k,f,s,angle,owns,occupied))continue;
+      if(ttukseomFront(k,f,s,angle,owns,occupied))continue;
       if(craftFront(k,f,s,angle,owns,occupied))continue;
       if(ceramicFront(k,f,s,angle,owns,occupied))continue;
       if(creekFront(k,f,s,angle,owns,occupied))continue;

@@ -1,3 +1,4 @@
+import {displays} from './airmail.js';
 import {exhibition,inGallery,wheel} from './ceramics.js';
 import {exhibitNear,creekClear} from './creekpath.js';
 import {streetArt,artFootprint,narrowWalk} from './wausan.js';
@@ -48,6 +49,7 @@ export const jellyPosts=ribs.flatMap(d=>[-1.93,2.91].map(v=>tunnelPoint(d,v)));
 function region(x,z){
   if(x<3000)return streetArt(x,z);
   if(x<5600)return hillRegion(x,z);
+  if(x>12728&&x<13559&&z>4348&&z<5016)return displays.find(e=>Math.abs(x-e.target[0])<42&&Math.abs(z-e.target[1])<42);
   if(x>11308&&x<11385&&z>2756&&z<2821)return exhibits[0];
   if(x>11910&&x<11990&&z>3110&&z<3187)return exhibits[1];
   if(x>15083&&x<15160&&z>5582&&z<5662)return exhibits[2]
@@ -58,6 +60,8 @@ export function keepClear(x,z){
   if(e){
     const u=x-e.target[0],v=z-e.target[1];
     const along=u*e.c-v*e.s,front=u*e.s+v*e.c;
+    // Keep both approaches and the orbit behind the photo mark clear.
+    if(e.mail&&front>-8&&front<25&&Math.abs(along)<22)return true;
     if(e.key==='goldfish'&&Math.abs(along)<15.8&&Math.abs(front)<5.2)return true;
     if(front>3&&front<16&&Math.abs(along)<21.5)return true;
     return Math.abs(along)<e.span+1.8&&Math.abs(front-9)<18
@@ -75,7 +79,7 @@ export function installationAt(x,z){
   const e=region(x,z);
   if(e){
     const u=x-e.target[0],v=z-e.target[1];
-    if(e.index===0?Math.abs(u*e.c-v*e.s)<e.span&&Math.abs(u*e.s+v*e.c)<e.depth:u*u+v*v<e.depth**2)return e
+    if((e.mail||e.index===0)?Math.abs(u*e.c-v*e.s)<e.span&&Math.abs(u*e.s+v*e.c)<e.depth:u*u+v*v<e.depth**2)return e
   }
   if(x>15532&&x<15600&&z>5736&&z<5766)return jellyPosts.find(([a,b])=>(a-x)**2+(b-z)**2<.16)
 }

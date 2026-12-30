@@ -6,7 +6,7 @@ fs.mkdirSync(dir,{recursive:true});
 (async()=>{
   const browser=await chromium.launch({args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
   try{
-    const cases=[[2,'0-1'],[4,'7-1'],[4,'1-2'],[2,'3-6'],[3,'4-5'],[4,'4-5'],[2,'3-6'],[3,'7-1'],[2,'5-8'],[1,'8-9']];
+    const cases=[[2,'0-1'],[4,'7-1'],[4,'1-2'],[2,'3-6'],[3,'4-5'],[4,'4-5'],[2,'3-6'],[3,'7-1'],[5,'5-8'],[1,'8-9']];
     for(const [i,[count,id]] of cases.entries()){
       const p=await browser.newPage({viewport:i%2?{width:844,height:390}:{width:375,height:812},isMobile:true,hasTouch:true,deviceScaleFactor:1.4});
       p.setDefaultTimeout(23000);

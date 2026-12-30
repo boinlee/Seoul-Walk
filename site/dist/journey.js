@@ -134,6 +134,13 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     const b=modal('산책 수첩','book','방문 '+diary.visited.length+'/10  ·  포토스팟 '+diary.found.length+'/10  ·  기념품 '+diary.collection.length);
     const row=el('div','','row');b.append(row);btn('여행 앨범',album,row,'main');btn('지도 도장',showMap,row);
     b.append(el('h3','실제 서울 산책'),el('p','방문 '+diary.realVisited.length+'/10  ·  완주 '+diary.realCourses.length+'/12  ·  골목 사진 '+diary.realPhotos.length+'/10'));
+    if(diary.mailbag)b.append(el('p','뚝섬 밤우편  ·  '+(diary.mailbag.from?'성동교 숲 우체국':'성수 편지창고')+'에서 편지를 받아 보세요.','hint'));
+    for(const {post} of diary.letters.filter(m=>m.post)){
+      btn('뚝섬 밤우편  ·  '+post.body.slice(0,14),async()=>{
+        const {openPostcard}=await import('./districts/postcard.js');
+        openPostcard({modal},post,()=>journal(people))
+      },b)
+    }
     const lanterns=creekScenes.filter(e=>diary.landmarkPhotos.includes(e.name));
     if(lanterns.length)btn('청계천 세 컷  ·  '+lanterns.length+'/3',()=>openCreekCard({modal},()=>journal(people)),b,'main');
     const punches=exhibits.filter(e=>diary.transferTimes?.[e.key]);
@@ -215,7 +222,7 @@ export function makeDiary({modal,toast,close,go,showMap,capture}){
     b.append(el('h3','산책 기념품'));
     if(!diary.collection.length)b.append(el('p','가게에 들어가거나 이웃을 만나 보세요.'));
     else{const chips=el('div','','tags');b.append(chips);diary.collection.forEach(x=>chips.append(el('span',x,'earned')))}
-    for(const note of diary.letters)b.append(el('h3',note.date),el('p',note.body,'note'))
+    for(const note of diary.letters)if(!note.post)b.append(el('h3',note.date),el('p',note.body,'note'))
   }
   function write(){
     const b=modal('북촌에서 쓴 편지','letter','수첩에 남기고 다음 엽서에도 옮길 수 있어요.');

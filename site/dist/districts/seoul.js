@@ -229,6 +229,9 @@ export async function createSeoul(ctx,points,origin,saved){
       }
     }
     sky.position.copy(cam.position);horizon.position.set(x,0,z);water.position.set(x,-.09,z);
+    // Raise the distant panorama with the pilot. At roof level its lower
+    // edge otherwise reveals the perimeter of the streamed city below.
+    horizon.scale.y=1+(street?.flightHeight||0)*.022;
     scene.fog.color.copy(outdoor.fog.color);scene.fog.density=outdoor.fog.density*.73;
     const actors=[ctx.hero(),ctx.extra()?.host?.obj];
     pools.forEach((m,i)=>{

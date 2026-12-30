@@ -116,6 +116,8 @@ export function exhibit(k,x,z,angle,w,id){
 const latin=['TTUKSEOM','SEONGSU','KONKUK UNIV.','GUUI'];
 export function stationBay(k,x,z,angle,w,i,s){
   const p=face(k,x,z,angle);
+  // Allow for the projecting station lightboxes when orbiting across the pavement.
+  p.shade(0,w,.79);
   p.box(0,3.736,.005,w+.02,7.47,.153,0x4b5b67);
   p.box(0,1.928,.12,w,3.859,.136,0x274156);
   p.box(0,2.018,.202,w-.202,3.535,.057,i%4===1?0x708893:0x495877);

@@ -1,3 +1,4 @@
+import {offices} from './districts/airmail.js';
 import {wheel,teahouse} from './districts/ceramics.js';
 import {lanternStudio} from './districts/creekshops.js';
 import {bakery} from './districts/wausan.js';
@@ -21,6 +22,7 @@ function vendor(rows,m,d,title,story){
   return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
 }
 const sites=[
+  ...offices.map(e=>shop(e.title,e.door,'다음 골목의 나에게 편지를 쓰거나 도착한 엽서 받기')),
   shop(wheel.title,wheel.door,'물레에서 모양을 잡고 무늬를 입혀 도자기 굽기'),
   shop(teahouse.title,teahouse.door,'내 작품 옆에 꽃차와 다과를 차려 사진 찍기'),
   shop(lanternStudio.title,lanternStudio.door,'내가 찍은 사진으로 청계천 세 컷 만들기'),
