@@ -19,7 +19,7 @@ export function garden(x,z){
 }
 
 // A single point cloud per clearing, with soft edges and independent pulses.
-function fireflies(k,x,z,r,n){
+export function fireflies(k,x,z,r,n){
   const rand=rng(Math.floor(11*x+73*z)),g=new T.BufferGeometry(),points=[];
   for(let i=0;i<n;i++)points.push(rand(-r,r),rand(.41,3.72),rand(-r,r));
   g.setAttribute('position',new T.Float32BufferAttribute(points,3));
@@ -241,7 +241,7 @@ function lilyPond(k){
 }
 
 // Flower clusters on the raised verge. Use the shared low-cost bud geometry.
-function border(k,x,z,a,seed){
+export function border(k,x,z,a,seed){
   const rand=rng(seed),p=face(k,x,z,a);
   const pink=[0xff996c,0xffbbdb,0xfff2c3,0xec7796],violet=[0xb597ef,0xe3bbef,0xffdc9c,0xfff2df];
   const flowers=seed%5<2?pink:violet;

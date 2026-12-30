@@ -1,3 +1,5 @@
+import {dockWalk,atDock} from './districts/forestbank.js';
+import {northDocks} from './districts/northbank.js';
 import {clothWalk,ddpEnd,loomEnd} from './districts/clothwalk.js';
 import {kiteWalk,postWalk,workshopEnd} from './districts/kitepath.js';
 import {plazaWalk,clockEnd,exitEnd} from './districts/wangwalk.js';
@@ -21,7 +23,7 @@ import {historicWalk} from './districts/saemunan.js';
 // Link verified walking courses only. Never cut across a building or a river
 // to join two streets that happen to be near one another on the map.
 import {yeonWalk} from './districts/yeonpath.js';
-import {forestWalk} from './districts/forestpath.js';
+import {forestWalk,lake} from './districts/forestpath.js';
 import {rideWay} from './districts/cyclepath.js';
 import {unpack} from './districts/geography.js';
 
@@ -80,6 +82,7 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  if(/^(grovebank|dockstreet|dockbridge)(back)?$/.test(saved.id))return dockWalk(courses,saved.id,saved.from);
   if(saved.from===8&&/^postwalk(back)?$/.test(saved.id))return postWalk(saved.id==='postwalkback');
   if(saved.from===8&&/^kitewalk(back)?$/.test(saved.id))return kiteWalk(saved.id==='kitewalkback');
   if(saved.from===5&&/^clothwalk(back)?$/.test(saved.id))return clothWalk(saved.id==='clothwalkback');
@@ -130,6 +133,10 @@ export function onward(data,x,z){
   const link=(district,...ids)=>{
     for(const id of ids)local.push(restoreRoute(data.courses,{from:district,id}))
   };
+  const dock=atDock(x,z);
+  if(near(lake))link(8,'forestback','grovebank');
+  if(dock===northDocks[0])link(8,'grovebankback');
+  if(dock===northDocks.at(-1))link(9,'dockstreet','dockbridge');
   if(near(loomEnd))link(5,'clothwalk');
   if(near(ddpEnd))link(5,'clothwalkback','bangsanback');
   if(near(clockEnd))link(5,'wangwalk');
@@ -147,14 +154,14 @@ export function onward(data,x,z){
   // Each leg keeps its own district for restoration, even at a shared
   // endpoint. In particular Jayang-ro joins a Seongsu and a Jamsil walk.
   if(near(lakeTrail[0]))link(8,'ilgam','yeonmuback');
-  if(near(lakeTrail.at(-1))){link(9,'hanwalk','otterwalkback');link(8,'ilgamback')}
+  if(near(lakeTrail.at(-1))){link(9,'hanwalk','otterwalkback');link(8,'ilgamback');link(9,'dockstreetback')}
   if(near(jamsilCrossing))link(9,'songpawalk','postcardwalkback');
-  if(near(southApproach))link(9,'otterwalk','songpawalkback');
+  if(near(southApproach))link(9,'otterwalk','songpawalkback','dockbridgeback');
   if(from===8)link(8,'railwalkback','airmailback','yeonmu','eastramble');
   if(from===9)link(9,'hanwalkback','eastrambleback','postcardwalk');
   if(from===2)link(2,'lanternsback');
   if(from===1)link(1,'saemunanback');
   if(from===7)link(7,'wausan');
   const legs=from<0?[]:data.courses.filter(row=>ends(row,from)).map(row=>itinerary(row,from));
-  return local.concat(legs).filter(w=>w&&near(w.points[0]))
+  return local.concat(legs).filter(w=>w&&(near(w.points[0])||w.points[0]===dock?.door))
 }

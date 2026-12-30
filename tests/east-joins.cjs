@@ -14,12 +14,12 @@ fs.mkdirSync(dir,{recursive:true});
  try{
   const cases=[
    ['ilgam',2,'연무장길','yeonmuback',8],
-   ['hanwalk',2,'일감호','ilgamback',8],
-   ['hanwalkback',3,'일감호','eastrambleback',9],
+   ['hanwalk',4,'일감호','ilgamback',8],
+   ['hanwalkback',4,'일감호','eastrambleback',9],
    ['yeonmu',6,'일감호','eastramble',8],
-   ['ilgamback',2,'잠실대교','hanwalk',9],
+   ['ilgamback',4,'잠실대교 → 석촌호수','hanwalk',9],
    ['yeonmuback',2,'일감호','ilgam',8],
-   ['eastrambleback',3,'잠실대교','hanwalkback',9]
+   ['eastrambleback',4,'잠실대교','hanwalkback',9]
   ];
   for(const [key,count,via,id,from] of cases){
    await p.goto(url+'?street='+key);await ready();await p.waitForSelector('#trail');await p.waitForTimeout(460);

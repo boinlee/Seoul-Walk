@@ -1,3 +1,5 @@
+import {glassStart} from './districts/grovepath.js';
+import {dockStarts,placeAt} from './districts/forestbank.js';
 import {northDocks} from './districts/northbank.js';
 import {whaleStart} from './districts/whalepath.js';
 import {windStart} from './districts/windpath.js';
@@ -77,10 +79,10 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
   longStarts[0],...kiteStarts,...mailStarts,...craftStarts,...exhibitStarts(1),whaleStart,workshopStart,...lakeStarts,...forestStarts,...bankStarts,
-  ...northDocks.slice(0,3).map(d=>d.start),
+  ...northDocks.slice(0,3).map(d=>d.start),...dockStarts(8),
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
-  ['ducklings','서울숲 호수 다리',...lake,.57,.094],
+  glassStart,['ducklings','서울숲 호수 다리',...lake,.57,.094],
   ...marketStarts.slice(2),...eveningStarts,callsAlongRiver[0].start,
   ['jayangwalk','자양로 강변 산책길',16232.01,6034.41,-2.83709,.042],
   ['ttukseom','뚝섬역 2번 출구',12960.53,4705.22,-1.957,-.048],
@@ -89,7 +91,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['guui','구의역 4번 출구',16357.3,5912.6,-1.225,-.064],
   ['greenline','아차산로 고가길',14118.33,5181.88,-1.925,-.109]
 ],9:[
-  ...bowStarts,northDocks[3].start,longStarts[1],...sectionStarts,windStart,ginkgo.start,...riverStarts,...studioStarts,
+  ...bowStarts,northDocks[3].start,...dockStarts(9),longStarts[1],...sectionStarts,windStart,ginkgo.start,...riverStarts,...studioStarts,
   ...[3,1,4].map(i=>callsAlongRiver[i].start),
   ['jamsilbridge','잠실대교 야경길',16854,7191.5,-2.50,-.107],
   ['songpa','송파대로 산책로',17528.4,8326.1,-2.58,-.077],
@@ -308,7 +310,7 @@ export function realAtlas(ctx){
     const active=ctx.room()==='real'?ctx.extra():null;
     active?.rememberWalk?.();
     const here=active?[ctx.pos.x,ctx.pos.z]:null;
-    const summary=active?'● 내 위치  ·  '+(active.road||names[active.current])+(active.route?'   →   '+(active.route.title||names[active.route.to])+' '+metres(active.remaining):''):'출발지를 누른 뒤 목적지를 고르거나 자유롭게 걸어 보세요.';
+    const summary=active?'● 내 위치  ·  '+(placeAt(...here)||active.road||names[active.current])+(active.route?'   →   '+(active.route.title||names[active.route.to])+' '+metres(active.remaining).replace(' ','\u00a0'):''):'출발지를 누른 뒤 목적지를 고르거나 자유롭게 걸어 보세요.';
     const body=ctx.modal('실제 서울 지도','realMap',summary);
     const subtitle=body.querySelector('small');
     const status=el('p','한강과 골목길을 그리는 중…');body.append(status);
@@ -455,13 +457,14 @@ export function realAtlas(ctx){
       // Keep the inter-district destination visible even when a district has
       // dozens of individual shops. Resolve distances from the same route
       // used on departure instead of maintaining a second list of lengths.
-      const stops=[],walks=[],sections=[];
+      const stops=[],walks=[],sections=[],riverside=[];
       for(const place of byways[i]||[]){
         const key=place[0];
         const guided=place.length===2||yeonStarts.includes(place)||forestStarts.includes(place);
         const trip=guided&&restoreRoute(data.courses,{from:i,id:key});
         if(!trip)stops.push([place]);
         else if(sectionStarts.includes(place))sections.push([place,trip]);
+        else if(/^(grovebank|dockstreet|dockbridge)(back)?$/.test(key))riverside.push([place,trip]);
         else walks.push([place,trip])
       }
       function group(title,rows){
@@ -477,6 +480,7 @@ export function realAtlas(ctx){
           button.replaceChildren(el('span',label),el('small',caption));button.classList.toggle('walked',!!earned)
         }
       }
+      group('한강 대여소 연결길',riverside);
       group('잠실 구간별 산책',sections);
       group(i===9?'한강을 건너는 긴 산책':names[i]+' 산책 코스',walks);
       group('가게와 명소에서 시작',stops)

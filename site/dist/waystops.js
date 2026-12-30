@@ -61,6 +61,7 @@ export function wayStops(route){
   if(cache.has(route))return cache.get(route);
   const list=[];
   for(const pin of sites){
+    if(pin===northStop&&/^dock(street|bridge)(back)?$/.test(route.id))continue;
     let best=null;
     for(let step=1;step<route.points.length;step++){
       const [x,z]=route.points[step-1],[a,b]=route.points[step];

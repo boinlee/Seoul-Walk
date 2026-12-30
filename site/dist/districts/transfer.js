@@ -1,3 +1,4 @@
+import {groveSpace} from './grovepath.js';
 import {whale} from './whalepath.js';
 import {nearPaper,clearPaper} from './pagewalk.js';
 import {clearing,viewingLane} from './wildpath.js';
@@ -62,7 +63,7 @@ function region(x,z){
   if(x>15083&&x<15160&&z>5582&&z<5662)return exhibits[2]
 }
 export function keepClear(x,z){
-  if(narrowWalk(x,z)||creekClear(x,z))return true;
+  if(groveSpace(x,z)||narrowWalk(x,z)||creekClear(x,z))return true;
   if(x>14936&&x<14958&&z>5513&&z<5533){
     const a=x-whale.target[0],b=z-whale.target[1];
     if(Math.abs(a*whale.c-b*whale.s)<5.4&&a*whale.s+b*whale.c<12.2)return true

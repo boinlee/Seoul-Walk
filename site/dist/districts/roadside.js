@@ -1,3 +1,4 @@
+import {glassGarden} from './glassgarden.js';
 import {tideWall} from './tidewalls.js';
 import {windFlowers} from './windflowers.js';
 import {pondFront} from './pondlane.js';
@@ -371,6 +372,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<12768&&X+width>12731&&Z<4378&&Z+width>4240)crossingMarket(k,owns,occupied,bench);
   roadsideTransit(k,transit,owns,features,roads,occupied);
   seoulForest(k,features,roads,owns,occupied);
+  if(X<12605&&X+width>12240&&Z<5797&&Z+width>5100)glassGarden(k,features,roads,owns,occupied);
   woodland(k,features,roads,owns,occupied);
   const crossings=transit.filter(s=>s.parts),stops=transit.filter(s=>!s.parts);
   const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(square?4.17:f.length>16?2.89:f.length>9?2.41:2.08)));
@@ -413,15 +415,26 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       for(let i=0;i<n;i++){
         const x=s.x+dx*(i+.5)*s.l/n,z=s.z+dz*(i+.5)*s.l/n;
         if(!owns(x,z))continue;
+        // Gangbyeonbuk-ro runs below this path. Only crossing streets
+        // on the same level need openings in their pedestrian parapets.
+        const forestBridge=f.id===51360&&x>12510&&x<12580;
+        if(forestBridge){
+          const p=face(k,x,z,a),length=s.l/n;
+          for(let j=0;j<12;j++)p.box(length*((j+.5)/12-.5),-.012,0,length/12-.014,.048,1.81,
+            [0xc08760,0xcd976b,0xb67b54,0xc48c68][(j+i)%4])
+        }
         if(f.crossing)deck(k,x,z,a,s.l/n);
         for(const sign of [-1,1]){
           // The source includes separate footways on both sides of some
           // bridges. A rail from a crossing way must not span another deck.
           const edgeX=x-sign*dz*w,edgeZ=z+sign*dx*w;
-          if(cycleClear(edgeX,edgeZ)||roads.some(r=>r.f.id!==f.id&&Math.abs(dx*r.line.dz-dz*r.line.dx)>.32*r.line.l&&
+          if(cycleClear(edgeX,edgeZ)||!forestBridge&&roads.some(r=>r.f.id!==f.id&&Math.abs(dx*r.line.dz-dz*r.line.dx)>.32*r.line.l&&
             lineDistance(edgeX,edgeZ,r.line)<r.f.width/2+1.67))continue;
           const p=face(k,edgeX,edgeZ,a);
           if(f.crossing){handrail(k,p,f.crossing,s.l/n,i);continue}
+          if(forestBridge){
+            handrail(k,p,{color:0x72dfdb},s.l/n,i);continue
+          }
           ordinaryRail(k,p,s.l/n)
         }
       }

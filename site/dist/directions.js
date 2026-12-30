@@ -1,3 +1,5 @@
+import {atDock} from './districts/forestbank.js';
+import {butterfly,glassAngle,trailLabel} from './districts/grovepath.js';
 import {whale} from './districts/whalepath.js';
 import {whalePhoto} from './districts/whalephoto.js';
 import {tramDesk,tramView,onTramWalk} from './districts/tramline.js';
@@ -145,6 +147,9 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const next=()=>atBranch()?stop.anchor:route?.points[step];
   const onCourse=()=>cueAt(route,step,pos.x,pos.z).onLine;
   const distance=([x,z])=>hypot(pos.x-x,pos.z-z);
+  // The kiosk shortcut faces the rack from the far edge of the lane.
+  // On the first step that apron already leads to the next waypoint.
+  const offCourse=point=>distance(point)>1.5&&!(step===1&&route.points[0]===atDock(pos.x,pos.z)?.door);
   function focus(){
     if(!next())return;
     const [x,z]=next();
@@ -165,7 +170,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     // wall after a visit. Find a walkable path back to the original segment.
     if(!auto&&!route.bike){
       const back=onCourse();
-      if(distance(back)>1.5){
+      if(offCourse(back)){
         const path=planTo({title:'걷던 코스',x:back[0],z:back[1],range:0,returning:true});
         if(path){space.walkTo(path,true);return}
         toast('복귀할 길을 찾지 못했어요. 지도를 열어 코스 가까이로 이동해 주세요.');return
@@ -246,7 +251,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(route.bike){
       const ticket=docks[route.bike.start].name+' → '+route.title+' 자전거 기념표';
       collect(ticket);
-      toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  수첩에 기념표를 담았어요.',3200);
+      const joined=onward(data,pos.x,pos.z).length>0;
+      toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  '+(joined?'지도에서 이어 걸어요.':'수첩에 기념표를 담았어요.'),3200);
       space.stopRoute();return true
     }
     const {from,to,id}=route.legs[leg];
@@ -305,6 +311,28 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       ctx.hero().rotation.y=ctx.yaw()+Math.PI
     }
     remember();ctx.photo(true)
+  }
+  function glassPortrait(){
+    pause();
+    const before=[ctx.yaw(),ctx.pitch()],hero=ctx.hero(),rotation=hero.rotation.y;
+    const [x,z]=butterfly.target;
+    ctx.photo(true);ctx.setLook(glassAngle,0);
+    space.lens=camera=>{
+      // Pose beside the lantern, even if the button was tapped from the
+      // far side of the clearing. The saved feet stay on the real footway.
+      const a=ctx.yaw(),portrait=camera.aspect<.8,r=portrait?10.75:11.29;
+      const side=portrait?-1.74:-3.42;
+      hero.visible=!ctx.state.hide;hero.rotation.y=glassAngle;
+      hero.position.set(x+sin(glassAngle)*3.15+cos(glassAngle)*side,0,z+cos(glassAngle)*3.15-sin(glassAngle)*side);
+      camera.position.set(x+r*sin(a),Math.max(.92,2.91+r*ctx.pitch()),z+r*cos(a));
+      camera.fov=Math.min(105,Math.max(43,2*Math.atan(4.29/(r*camera.aspect))*180/Math.PI));
+      camera.lookAt(x,2.58,z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      return true
+    };
+    space.photoClosed=()=>{
+      hero.position.copy(pos);hero.rotation.y=rotation;ctx.setLook(...before);
+      space.lens=null;space.photoClosed=null;remember()
+    }
   }
   function gardenPortrait(){
     pause();
@@ -551,6 +579,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       issueTicket(ctx,onward)
     }};
     if(scene===whale)space.viewpoint={label:scene.button,open:()=>{pause();whalePhoto(ctx,space,remember)}};
+    if(scene===butterfly)space.viewpoint={label:scene.button,open:glassPortrait};
     if(scene===windGarden)space.viewpoint={label:scene.button,open:gardenPortrait};
     if(scene===ginkgo)space.viewpoint={label:scene.button,open:()=>{pause();choosePoem(ctx,space,remember)}};
     if(scene===kiteHouse)space.viewpoint={label:scene.button,open:()=>{pause();chooseKite(ctx,space,remember)}};
@@ -591,6 +620,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(!view&&inSinchon(pos.x,pos.z))space.label='신촌  ·  '+(space.road||'대학가 골목');
     if(!view&&inVillage(pos.x,pos.z))space.label='돈의문  ·  '+(space.road||'새문안 골목');
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
+    if(!view)space.label=trailLabel(pos.x,pos.z)||space.label;
     if(route?.bike)space.label=route.bike.start>=3?'한강북자전거길':'한강 자전거길';
     else if(dock)space.label=dock.name+' 대여소';
     else if(space.stall?.title)space.label=space.stall.title;
@@ -609,7 +639,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const message=bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
-    follow.textContent=auto?'Ⅱ 멈춤':route.bike?'▶ 따라 타기':!route.local&&distance(cue.onLine)>1.5?'▶ 코스 복귀':'▶ 따라 걷기';
+    follow.textContent=auto?'Ⅱ 멈춤':route.bike?'▶ 따라 타기':!route.local&&offCourse(cue.onLine)?'▶ 코스 복귀':'▶ 따라 걷기';
     space.remaining=remaining;space.step=step;space.following=auto;space.leg=leg
   }
   function visit(){

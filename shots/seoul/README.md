@@ -4,6 +4,35 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 서울숲에서 한강으로
+
+[서울숲호수 → 성수 강변](https://seoul-walk-pink.vercel.app/?street=grovebank) · [성수 강변 → 서울숲호수](https://seoul-walk-pink.vercel.app/?street=grovebankback) · [나비 정원 바로 가기](https://seoul-walk-pink.vercel.app/?street=glasswing)
+
+호수 다리에서 675 m 걸으면 유리 나비가 보여요. 지도에서 나비 정원을 경유지로 고르면 사진을 찍고 앨범에 담은 뒤 다시 길을 이을 수 있어요. 대여소까지 남은 거리는 573 m예요.
+
+![해 질 무렵 유리 나비와 기념사진](wb-glass.jpg)
+
+| 나비 정원에서 정차 | 여름비 | 겨울밤 | 자전거 반납 후 도보 선택 |
+| --- | --- | --- | --- |
+| ![성수로 가는 길의 경유지](wb-stop.jpg) | ![비에 비친 꽃등](wb-rain.jpg) | ![정원의 눈](wb-winter.jpg) | ![자양로와 남단 가는 길](wb-choice.jpg) |
+
+[북단 → 자양로 1.11 km](https://seoul-walk-pink.vercel.app/?street=dockstreet) · [자양로 → 북단](https://seoul-walk-pink.vercel.app/?street=dockstreetback) · [북단 → 남단 1.08 km](https://seoul-walk-pink.vercel.app/?street=dockbridge) · [남단 → 북단](https://seoul-walk-pink.vercel.app/?street=dockbridgeback)
+
+| 성수 강변 도착 | 뚝섬 나루 쪽으로 출발 |
+| --- | --- |
+| ![1.25 km 완주와 대여소](wb-arrival.jpg) | ![자전거를 빌려 강변으로](wb-ride.jpg) |
+
+아래는 같은 시각과 이동 거리를 맞춰 촬영한 비교 화면이에요. 로컬에서만 이동 계산을 빠르게 반복했어요. 위의 정원 방문과 자전거 대여는 일반 속도의 게임 조작으로 확인했어요.
+
+| 서울숲호수에서 출발 | 꾸미기 전 | 같은 위치의 새 풍경 |
+| --- | --- | --- |
+| 195 m | ![흙길](wb-195-before.jpg) | ![방향 표지와 꽃 울타리](wb-195.jpg) |
+| 450 m | ![반복되던 수레](wb-450-before.jpg) | ![꽃길과 조명](wb-450.jpg) |
+| 655 m | ![정원 앞](wb-655-before.jpg) | ![꽃 아치 사이의 나비](wb-655.jpg) |
+| 1,116 m | ![차도에서 끊긴 난간](wb-1116-before.jpg) | ![보행교 데크와 난간등](wb-1116.jpg) |
+
+![강변에서 호수로 돌아가는 불빛](wb-night.jpg)
+
 ## 한강북자전거길과 자양로
 
 [잠실대교 북단에서 대여](https://seoul-walk-pink.vercel.app/?street=northbike) · [성수 강변에서 대여](https://seoul-walk-pink.vercel.app/?street=seongsubike) · [자양로에서 걸어서 출발](https://seoul-walk-pink.vercel.app/?street=hanwalk)

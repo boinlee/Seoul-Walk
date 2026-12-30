@@ -18,7 +18,8 @@ fs.mkdirSync(dir,{recursive:true});
  };
  const cdp=await p.context().newCDPSession(p);
  try{
-   await p.goto(url+'?street=forestback');await ready();await p.waitForSelector('#trail');await time(20);
+   const river=!!process.env.RIVER;
+   await p.goto(url+'?street='+(river?'grovebankback':'forestback'));await ready();await p.waitForSelector('#trail');await time(20);
    const profile=[];
    await tap('#runBtn');await tap('#trail');
    await p.evaluate(()=>{
@@ -30,7 +31,8 @@ fs.mkdirSync(dir,{recursive:true});
      requestAnimationFrame(frame)
    });
    const start=Date.now();
-   for(const m of [1480,1390,1319,1296,1264,1236,1206,1178,1137,1030,926,805,690,532,393,262,111,38]){
+   const marks=river?[1202,1154,1122,1058,971,867,781,670,579,535,420,356,240,139,56]:[1480,1390,1319,1296,1264,1236,1206,1178,1137,1030,926,805,690,532,393,262,111,38];
+   for(const m of marks){
      await p.waitForFunction(m=>{
        const s=document.querySelector('#routeName').textContent.match(/([.\d]+) (k?m)$/);
        return s&&Number(s[1])*(s[2]==='km'?1000:1)<=m
@@ -44,11 +46,11 @@ fs.mkdirSync(dir,{recursive:true});
        await name('수련등 색 고르기');await name('라일락빛');await shot('from-trail');
        await tap('#exitPhoto');await tap('#trail')
      }
-     if(m===1178)await p.setViewportSize(wide);
+     if(m===(river?781:1178))await p.setViewportSize(wide);
    }
    await p.waitForSelector('#trail',{state:'hidden',timeout:20000});await shot('finish');
    const saved=await diary();assert.equal(saved.realLast.id,undefined);
-   assert(saved.collection.includes('서울숲호수 → 뚝섬역 · 서울숲 산책 도장'));
+   assert(saved.collection.includes(river?'성수 강변 대여소 → 서울숲호수 · 서울숲 한강길 산책 도장':'서울숲호수 → 뚝섬역 · 서울숲 산책 도장'));
    assert.deepEqual(errors,[]);console.log('PASS',url,(Date.now()-start)/1000,'s, Chromium emulated phone, stock game timing');
    fs.writeFileSync(dir+'/profile.json',JSON.stringify(profile))
  }catch(e){await shot('error');console.error(errors,(await diary())?.realLast);throw e}finally{await browser.close()}

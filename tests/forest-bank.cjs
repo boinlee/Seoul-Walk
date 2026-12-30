@@ -1,0 +1,61 @@
+// Exercise the public controls without changing the game clock, movement or saves.
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/forest-bank-play';
+fs.mkdirSync(dir,{recursive:true});
+const cases=[
+ ['seongsubike','서울숲호수','grovebankback','뚝섬역','forestback'],
+ ['ducklings','성수 강변 대여소','grovebank','서울숲호수','grovebankback'],
+ ['northbike','잠실대교 남단','dockbridge','잠실역','songpawalkback'],
+ ['northbike','자양로','dockstreet','일감호','ilgamback'],
+ ['dockbridgeback','잠실대교 북단 대여소','dockbridgeback','자양로','dockstreet'],
+ ['dockstreetback','잠실대교 북단 대여소','dockstreetback','잠실대교 남단','dockbridge']
+];
+(async()=>{
+ const b=await chromium.launch({args:['--no-sandbox','--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+ const pc=process.env.PC==='1',viewport=pc?{width:1120,height:684}:process.env.WIDE?{width:844,height:390}:{width:390,height:844};
+ const p=await b.newPage({viewport,isMobile:!pc,hasTouch:!pc,deviceScaleFactor:pc?1:1.45});
+ const errors=[];p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,500))});p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(22000);
+ const click=l=>pc?l.click():l.tap(),tap=s=>click(p.locator(s)),name=s=>click(p.getByRole('button',{name:s,exact:true}));
+ const ready=()=>p.waitForSelector('#loader',{state:'hidden',timeout:65000});
+ const diary=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('wander.v2')));
+ const shot=async n=>{await p.waitForTimeout(460);await p.screenshot({path:dir+'/'+n+'.jpg',quality:94})};
+ const choose=async(label,id,suffix)=>{
+   await tap('#openMap');const link=p.locator('.continuations button').filter({hasText:label==='일감호'?'일감호 →':label+' 방면'});
+   await link.waitFor();await link.scrollIntoViewIfNeeded();await shot(suffix);
+   const a=(await diary()).realLast;assert(!a.id);await click(link);await p.waitForSelector('#trail');
+   const v=(await diary()).realLast;assert.equal(v.id,id);assert(Math.hypot(a.x-v.x,a.z-v.z)<.01)
+ };
+ try{
+  for(const [key,label,id,next,goal] of cases){
+   if(process.env.ONLY&&!process.env.ONLY.split(',').includes(id))continue;
+   await p.goto(url+'?street='+key);await ready();await p.waitForTimeout(480);
+   if(key===id){await p.waitForSelector('#trail');await tap('#openMap');await name('안내 종료')}
+   await choose(label,id,id+'-map');
+   await p.goto(url+'?map=seoul');await ready();await click(p.getByText(/마지막 위치에서 이어 걷기/));
+   await p.waitForSelector('#trail');assert.equal((await diary()).realLast.id,id);
+   const a=(await diary()).realLast;
+   assert.match(await p.locator('#follow').innerText(),/따라 걷기/);
+   if(await p.locator('#runBtn').getAttribute('aria-pressed')!=='true')await tap('#runBtn');
+   await tap('#trail');await p.waitForTimeout(1180);
+   if(pc){
+     await p.keyboard.down('w');await p.waitForTimeout(340);await p.keyboard.up('w')
+   }else{
+     const cdp=await p.context().newCDPSession(p),box=await p.locator('#joystick').boundingBox();
+     const x=box.x+box.width/2,y=box.y+box.height/2;
+     const touch=(type,dy)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:dy==null?[]:[{x,y:y+dy,id:0}]});
+     await touch('touchStart',0);await touch('touchMove',-43);await p.waitForTimeout(340);await touch('touchEnd');await cdp.detach()
+   }
+   await p.waitForTimeout(240);assert.match(await p.locator('#follow').innerText(),/따라 걷기|코스 복귀/);
+   await tap('#trail');await p.waitForTimeout(4200);await shot(id+'-walk');
+   const v=(await diary()).realLast;assert(Math.hypot(v.x-a.x,v.z-a.z)>7);
+   if(!process.env.SHORT){
+     await p.waitForSelector('#trail',{state:'hidden',timeout:175000});await shot(id+'-arrival');
+     const s=await diary();assert(!s.realLast.id);assert(s.collection.some(t=>t.includes(' → '+label+' · ')&&t.includes('산책 도장')));
+     await choose(next,goal,id+'-onward')
+   }
+   console.log('PASS',key,id,process.env.SHORT?'resume and walk':'stamp and join '+goal)
+  }
+  assert.deepEqual(errors,[])
+ }catch(e){console.log(errors,(await diary())?.realLast);await shot('error');throw e}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
