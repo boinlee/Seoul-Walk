@@ -1,3 +1,4 @@
+import {spoolCat,sindangGate} from './sindang.js';
 import {inletSpace} from './inletwalk.js';
 import {groveSpace} from './grovepath.js';
 import {whale} from './whalepath.js';
@@ -27,7 +28,7 @@ export const exhibits=[
   return {...q,index:i,angle,c:Math.cos(angle),s:Math.sin(angle),radius:8.37}
 });
 const trips=[
-  ['platform',5,8,[10479.2,2693.2],[12608.4,3541.1],['신당','왕십리','행당동'],'꽃열차와 시계탑'],
+  ['platform',5,8,sindangGate,[12608.4,3541.1],['신당','왕십리','행당동'],'꽃열차와 시계탑'],
   ['aquarium',8,9,[13864.7,5093.1],[16339.4,6355.6],['성수역','건대입구','자양로'],'하늘 수족관']
 ];
 export function exhibitStarts(n){
@@ -121,7 +122,8 @@ export function glance(x,z,dx,dz){
   const north=x>7720&&x<7792&&z>1291&&z<1312?exhibition:
     x>7507&&x<7523&&z>908&&z<971?{target:wheel.door}:null;
   const pod=x>14916&&x<14981&&z>5508&&z<5537?whale:null;
-  const e=pod||north||region(x,z)||exhibitNear(x,z);
+  const hoop=x>9922&&x<10001&&z>2751&&z<2781?spoolCat:null;
+  const e=pod||hoop||north||region(x,z)||exhibitNear(x,z);
   if(!e)return 0;
   const u=e.target[0]-x,v=e.target[1]-z,n=Math.hypot(dx,dz);
   if(n<.001)return 0;

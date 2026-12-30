@@ -127,10 +127,11 @@ export function streetMarket(ctx,space,pause){
         const angle=Math.max(-.54,Math.min(.54,ctx.yaw()-m.angle));
         if(stall.ribbon){
           // Keep the pair together under the enamel bow, clear of passers-by.
-          const [x,z]=m.at(4.6*Math.sin(angle)+.31,2+4.6*Math.cos(angle)),[u,v]=m.at(.31,2);
+          const {offset=.31,fov=51,span=1.552,height=1.797}=m.portrait||{};
+          const [x,z]=m.at(4.6*Math.sin(angle)+offset,2+4.6*Math.cos(angle)),[u,v]=m.at(offset,2);
           camera.position.set(x,1.249+ctx.pitch()*4.6,z);
-          camera.fov=Math.max(51,Math.atan(1.552/(4.6*camera.aspect))*360/Math.PI);
-          camera.lookAt(u,1.797,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+          camera.fov=Math.max(fov,Math.atan(span/(4.6*camera.aspect))*360/Math.PI);
+          camera.lookAt(u,height,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
           hero.visible=!ctx.state.hide;hero.userData.portraitPose(1,1);
           active.get(stall)?.userData.portraitPose(1,-1);
           return true
@@ -158,7 +159,7 @@ export function streetMarket(ctx,space,pause){
   function greet(stall){
     pause();
     if(stall.fair)return openFair(ctx,space,stall,pose);
-    const [name,merchant,intro,...choices]=stall.nightMarket?.dialog??pondGifts[stall.title]??booths[stall.kind];
+    const [name,merchant,intro,...choices]=stall.goods?.dialog??stall.ribbon?.dialog??stall.nightMarket?.dialog??pondGifts[stall.title]??booths[stall.kind];
     const place=stall.title||space.road||name+' 노점';
     const panel=ctx.modal(merchant,'dialog',stall.title||place+' · '+name);
     if(stall.store?.key==='photostudio'){
@@ -226,7 +227,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person(s.cinema?6:s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8,7,4,10,3][s.kind]);
+      const actor=actors[s.kind]??=person(s.cinema?6:s.fair?.skin??[10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8,7,4,10,3,8,6,9,10][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -247,6 +248,12 @@ export function streetMarket(ctx,space,pause){
           ctx.close();space.walkTo(path,true)
         })
       }};return
+    }
+    if(s.goods){
+      space.stall={label:s.goods.dialog[0]+' 구경하기',open:()=>greet(s)};return
+    }
+    if(s.ribbon?.dialog){
+      space.stall={title:s.title,label:s.ribbon.dialog[0]+' 고르기',open:()=>greet(s)};return
     }
     if(s.nightMarket?.dialog){
       space.stall={title:s.title,label:s.nightMarket.dialog[0]+' 고르기',open:()=>greet(s)};return

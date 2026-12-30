@@ -1,4 +1,4 @@
-// Shop-specific enamel signs on the narrow return walls in Jayang.
+// Shop-specific enamel signs on the narrow return walls in Jayang and Sindang.
 // The label and illustration come from the front window's own stock.
 const palettes=[
   ['#184c4b','#ffe9b0','#eb7043'],['#793347','#ffe5ba','#ff9265'],
@@ -21,7 +21,30 @@ export function jaySign(k,p,b,side,{name,item,caption}){
     };
     label(name,48,43,ivory);label(caption,269,28,ivory);
     for(const x of [74,326])for(let j=0;j<3;j++)dot(x,138+24*j,4,j===1?accent:ivory);
-    if(item==='coffee'){
+    if(item==='snack'&&caption==='오늘의 떡볶이'){
+      fill('M131 149H269Q254 222 200 222Q146 222 131 149',bg);
+      dot(200,156,54,'#b73923');rect(136,146,128,16,'#b73923');
+      for(let i=0;i<6;i++){
+        g.save();g.translate(165+i%3*34,136+Math.floor(i/3)*32);g.rotate(i%2?-.5:.47);
+        rect(-9,-19,18,38,accent);rect(-5,-16,4,20,ivory);g.restore()
+      }
+      fill('M129 178H271Q246 219 200 219Q154 219 129 178',bg);rect(156,194,88,6,ivory)
+    }else if(item==='snack'&&caption==='꼬마김밥 포장'){
+      for(const [x,y] of [[168,178],[231,178],[200,135]]){
+        dot(x,y,31,bg);dot(x,y,23,ivory);rect(x-11,y-9,15,18,accent);rect(x+3,y-6,9,15,bg)
+      }
+    }else if(item==='snack'&&caption==='따끈한 어묵'){
+      for(let i=0;i<3;i++){
+        const x=159+i*41;
+        rect(x-3,108,6,107,bg);
+        for(let j=0;j<4;j++)fill('M'+(x-18)+' '+(124+j*18)+'l34 -7v16l-34 7z',j%2?accent:bg)
+      }
+    }else if(item==='roll'){
+      for(let j=0;j<3;j++){
+        const x=152+34*j,y=126+(j%2)*12;
+        rect(x,y,31,72,j%2?accent:bg);dot(x+15,y,15,j%2?accent:bg);dot(x+15,y,7,ivory);rect(x+4,y+46,23,6,ivory)
+      }
+    }else if(item==='coffee'){
       dot(238,172,24,bg);dot(238,172,16,ivory);
       fill('M151 149H236Q239 208 193 208Q148 208 151 149',bg);rect(148,208,99,6,bg);
       for(const x of [177,193,209])fill('M'+x+' 143q-16 -18 3 -35q-6 17 4 34z',accent)

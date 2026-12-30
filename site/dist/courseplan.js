@@ -1,3 +1,4 @@
+import {ribbonWalk,sindangGate} from './districts/sindang.js';
 import {northEnd} from './districts/sogang.js';
 import {parkLinks} from './districts/yeouiwalk.js';
 import {dockWalk,isDockWalk,atDock} from './districts/forestbank.js';
@@ -87,6 +88,7 @@ export function restoreRoute(courses,saved){
   if(isDockWalk(saved.id))return dockWalk(courses,saved.id,saved.from);
   if(saved.from===8&&/^postwalk(back)?$/.test(saved.id))return postWalk(saved.id==='postwalkback');
   if(saved.from===8&&/^kitewalk(back)?$/.test(saved.id))return kiteWalk(saved.id==='kitewalkback');
+  if(saved.from===5&&/^ribbonwalk(back)?$/.test(saved.id))return ribbonWalk(courses,saved.id==='ribbonwalkback',unpack);
   if(saved.from===5&&/^clothwalk(back)?$/.test(saved.id))return clothWalk(saved.id==='clothwalkback');
   if(saved.from===5&&/^wangwalk(back)?$/.test(saved.id))return plazaWalk(courses,saved.id==='wangwalkback',unpack);
   if(/^(platform|aquarium)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
@@ -147,7 +149,8 @@ export function onward(data,x,z){
   if(dock===northDocks[2])link(8,'jaybank');
   if(dock===northDocks.at(-1))link(9,'dockstreet','dockbridge');
   if(near(loomEnd))link(5,'clothwalk');
-  if(near(ddpEnd))link(5,'clothwalkback','bangsanback');
+  if(near(ddpEnd))link(5,'clothwalkback','bangsanback','ribbonwalk');
+  if(near(sindangGate))link(5,'ribbonwalkback','platform');
   if(near(clockEnd))link(5,'wangwalk');
   if(near(exitEnd))link(5,'wangwalkback');
   if(near(ttukseom))link(8,'forest','jungnangback','railwalk','postwalkback');

@@ -1,3 +1,4 @@
+import {cartGoods} from './sindang.js';
 // Small-shop frontage in local coordinates, shared by illustrated and OSM streets.
 import {craftShop,craftWindow} from './northshops.js';
 import {localTrade,tradeWindow} from './yongsan.js';
@@ -178,7 +179,8 @@ function counter(p,kind){
   }
 }
 export function cart(k,x,z,a,n=0){
-  const kind=n%4,p=face(k,x,z,a),c=[0xd75c42,0x28706a,0xc25468,0xbe7829][kind];
+  const goods=cartGoods(x,z,n);
+  const kind=n%4,p=face(k,x,z,a),c=goods?.color??[0xd75c42,0x28706a,0xc25468,0xbe7829][kind];
   p.box(0,.63,0,2.671,.766,1.326,c);
   for(const side of [-1,1]){
     p.box(0,1.057,side*.542,2.838,.104,.387,0xf0c58b);
@@ -189,14 +191,40 @@ export function cart(k,x,z,a,n=0){
       p.rod([side*.982,.256,.726*d],[side*.982,.256,.742*d],.119,brass)
     }
     p.box(0,2.48,side*.36,2.98,.14,.917,c,0,.293*side);
-    p.sign(['붕 어 빵','계 절 꽃','과 일 청','군 밤'][kind],0,.685,side*.676,2.36,.48,'#ffdea4','#60312c',false,side>0?0:Math.PI);
+    p.sign(goods?.dialog[0]??['붕 어 빵','계 절 꽃','과 일 청','군 밤'][kind],0,.685,side*.676,2.36,.48,'#ffdea4','#60312c',false,side>0?0:Math.PI);
     for(let i=-4;i<=4;i++)p.box(i*.332,2.274,side*.801,.321,.24,.086,i%2?cream:c);
     for(let j=-2;j<=2;j++)p.ball(.392*j,2.124,.685*side,.042,.052,.042,0xffedaa,true);
     lantern(p,side*1.238,1.786,side*.744,kind%2?0xffc979:0xff8d42)
   }
-  counter(p,kind);k.pool(x,z,a,5.58,5.58,0xffb861);
+  if(goods){
+    for(const d of [-1,1]){
+      const u=d*.87;
+      if(goods.i===0){
+        for(let j=0;j<5;j++){
+          p.box(u,1.167+j*.115,0,.581,.103,.862,palette[j]);
+          p.box(u,1.176+j*.115,0,.063,.108,.878,cream)
+        }
+        for(const v of [-1,1])p.box(u,1.434,v*.449,.216,.216,.022,brass,0,0,.785)
+      }else if(goods.i===1){
+        p.box(u,1.163,0,.644,.106,.95,wood);
+        for(let i=-1;i<=1;i++)for(const s of [-1,1]){
+          const v=i*.28;
+          p.ball(u+s*.146,1.317,v,.139,.114,.139,d>0?0x98b47a:cream);
+          if(d<0)p.ball(u+s*.146,1.402,v,.062,.084,.059,0xff5954)
+        }
+      }else{
+        p.box(u,1.267,0,.63,.311,1.061,iron);
+        p.box(u,1.424,0,.596,.016,.994,0xd17832);
+        for(let i=-1;i<=1;i++){
+          p.rod([u,1.428,i*.282],[u+.122*d,2,i*.282],.017,cream);
+          for(let j=0;j<4;j++)p.box(u+d*.017*j,1.489+j*.079,i*.282,.218,.087,.147,d>0?cream:0xf7b552,0,0,j%2?.31:-.31)
+        }
+      }
+    }
+  }else counter(p,kind);
+  k.pool(x,z,a,5.58,5.58,0xffb861);
   p.wall(0,0,2.77,1.41,2.4);
-  k.stalls?.push({x,z,kind,wall:k.walls.at(-1)})
+  k.stalls?.push({x,z,kind:goods?.kind??kind,goods,wall:k.walls.at(-1)})
 }
 
 export function lightWalk(k,x,z,dx,dz,width,n=0,flag=false){

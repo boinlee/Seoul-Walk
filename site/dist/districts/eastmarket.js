@@ -203,7 +203,7 @@ export function marketFront(k,f){
   }
   // Printed end panels are visible through gaps in the frontage.
   for(const side of [-1,1]){
-    if(zone===2&&panel){jaySign(k,p,b,side,panel);continue}
+    if((zone===0||zone===2)&&panel){jaySign(k,p,b,side,panel);continue}
     const u=side*(w*.5+.102);
     p.sign(vendor?.title||['신당 골목장','행당 예술길','자양 나루길'][zone],u,2.843,-b.depth*.44,b.depth*.71,.72,
       ['#803d30','#284451','#13483f'][zone],'#ffdd99',true,Math.sign(u)*Math.PI/2)

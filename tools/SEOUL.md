@@ -484,7 +484,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ## 산책 중 들를 곳
 
 - `waystops.js`는 고정된 상점 입구와 촬영 지점을 현재 경로에 수직으로 투영한다. 투영점까지의 거리를 목록에 표시한다. 본 코스에 정점을 끼우지 않으므로 이전 저장의 구간 번호가 유지된다. 길에서 105 m 이내인 장소만 제안하고, 갈림길에 도착하면 불러온 지도의 실제 충돌 판정을 이용해 진입 경로를 구한다. 지도에서 고른 한 곳을 다녀오면 다음 장소를 고를 수 있다.
-- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 83개에서 경유지 118곳과 서로 다른 갈림길 148개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
+- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 85개에서 경유지 120곳과 서로 다른 갈림길 150개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
 - `node tests/waystops.cjs`는 모바일 Chromium 터치 에뮬레이션으로 청계천에서 잠실 방면을 선택하고, 새로고침 후 을지 활판소까지 따라 걸어 상인에게 말을 걸고 실내에 들어갔다가 원래 구간으로 복귀한다. `FROM=5 TO=8 STOP='을지로 빛마당'` 또는 `FROM=9 TO=7 STOP='롯데월드타워'`로 다른 지점을 고를 수 있다. `AUTO_RETURN=1 node tests/nearby-detour.cjs`는 청계천 반대편에서 복귀 도중 다시 접속하는 경우를 검사한다.
 - `node tests/waystops-pc.cjs`는 서대문역부터 전차 앞까지 키보드와 게임의 따라 걷기를 사용해 이동하고 촬영 구도를 확인한 뒤 새문안길에 복귀한다. 브라우저 검사는 출발 후 좌표를 덮어쓰거나 게임 시계를 가속하지 않는다.
 - `FROM=7 TO=9 STOP='홍대 레드로드' node tests/waystops.cjs`는 홍대에서 출발해 약 424 m를 걷고 공연을 열어 사진 모드와 코스 복귀를 확인한다. 첫 비교 화면까지 약 350 m를 이동하므로 게임에서 달리기를 켜도 30초 이상 걸린다. `tests/ahyeon.mjs`는 마지막 모퉁이의 건물 앞면과 진열창 여유 폭을 확인한다.
@@ -596,3 +596,12 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/sogang.mjs`는 원본 경로와 새 연결길의 일치, 3,717개 보행 표본, 49개 조명 구간 양쪽의 난간, 건물 15657900의 매점 위치와 세 상인의 촬영 공간을 검사한다. `node tests/forest-bank.mjs`와 `node tests/waystops.mjs`는 강변 연결과 전체 경유지의 접근 및 복귀를 검사한다.
 - `ONLY=mapowalk,wingwalk WIDE=1 node tests/forest-bank.cjs`와 `ONLY=wingwalkback,mapowalkback PC=1 node tests/forest-bank.cjs`로 직접 조작과 따라 걷기, 지도 복원, 완주 도장과 다음 안내를 확인한다. `node tests/sogang.cjs`는 다리 북단에서 종이새와 강변 매점을 들러 대여소까지 간다. `PARK=1`은 소풍 바구니와 한강 라면을 들러 공원까지 가고 `OTHER=1`은 다른 선택지를 고른다. `DIRECT=1`은 두 곳의 공유 주소를 검사한다. `SOGANG=1 node tests/forest-night.cjs`는 달리기와 따라 걷기를 켜고 일반 게임 속도에서 세로·가로 화면의 프레임 간격과 힙을 기록한다.
 - [거리별 전후 사진](../shots/seoul/README.md#홍대에서-서강대교를-건너기)은 로컬에서만 `STREET=wingwalk MINUTES=1210 MARKS="363 562 1156" node tests/west-walk.cjs`와 `FROM=7 TO=한강 MINUTES=1090 MARKS="3405" node tests/west-walk.cjs`로 이동 계산을 가속해 촬영한다. 이 사진을 찍은 실행은 성능 측정에 쓰지 않는다.
+
+## 동대문 DDP에서 신당까지 퇴계로 수예길
+
+- `districts/sindang.js`의 두 보행 코스는 기존 을지로–성수 보행선에 놓인 DDP 사진 지점에서 99~134번 꼭짓점을 지나 신당에 닿는다. 실제 길이는 833.28 m이며 게임은 미터 단위로 올림해 834 m로 표시한다. 지도상의 기존 꼭짓점과 저장 인덱스는 바꾸지 않는다. DDP에선 방산시장과 원단길로, 신당에선 왕십리와 행당동으로 이어갈 수 있다.
+- `tools/songpa.py`의 `places((5,8),range(9,11),range(2,4),2168,53)`가 찾은 빈자리 중 열다섯 곳에 수예 상점 14곳과 고양이 수틀을 놓았다. 배치 자료는 OpenStreetMap 기여자 자료를 이용한 ODbL 1.0 데이터다. 수예길의 이름, 상점, 조형물과 소품은 게임용으로 만들었다. 신당 점포 30곳은 정면 상품에 맞춰 양쪽 벽에 그림 간판을 단다.
+- `node tests/sindang.mjs`는 양 끝 연결과 양방향 경로, 보행 표본 8,389개, 15개 부지와 새 방문 지점, 저장 복원 위치, 두 리본과 세 노점을 검사한다. `node tests/east-markets.mjs`는 신당과 자양의 점포 옆면 양쪽에 그린 간판 186면과 출입구를 다룬다. `node tests/bangsan.mjs`는 서쪽에서 DDP에 도착했을 때 수예점으로 우회하지 않는지 확인한다.
+- `node tests/sindang.cjs`는 실제 서울 지도에서 수예길을 선택해 두 곳에 들른다. 첫 번째 가게에서 새로 불러온 뒤에도 다음 방문지와 리본이 남아 있는지, 인물을 숨긴 사진으로 도장을 받지 않는지, 앨범에 사진을 담고 신당에서 행당동으로 이어갈 수 있는지 검사한다. `DIRECT=1 ROSE=1 HOUR=20 SNOW=1 node tests/sindang.cjs`는 눈 오는 밤의 두 공유 주소와 리본 상자를 확인한다.
+- `node tests/sindang-stalls.cjs`는 신당에서 출발해 어묵과 찹쌀떡, 조각보를 고른 뒤 DDP까지 걷는다. `ONLY=ribbonwalk,ribbonwalkback node tests/forest-bank.cjs`는 지도 연결, 경유 생략과 복원, 직접 조작, 따라 걷기와 양쪽 도착을 확인한다. 키보드 검사는 `PC=1`, 세로·가로 야간 측정은 `STITCH=1 node tests/forest-night.cjs`로 실행한다. 브라우저 측정은 실기기 성능과 다를 수 있다.
+- [같은 위치 전후 화면](../shots/seoul/README.md#동대문에서-신당까지-퇴계로-수예길)은 `FROM=5 TO=성수 MINUTES=1090 MARKS="2320 2440 2500 3100" node tests/west-walk.cjs`와 `FROM=8 TO=을지로 MINUTES=1200 MARKS="5363" node tests/west-walk.cjs`로 재현한다. 일반 속도 완주와 달리 이 비교에만 프레임당 이동 계산 횟수를 늘렸다.

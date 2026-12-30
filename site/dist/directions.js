@@ -1,3 +1,5 @@
+import {spoolCat,ribbonStops,pairStamp as catStamp} from './districts/sindang.js';
+import {catPortrait,matchingRibbon} from './districts/spoolcat.js';
 import {flight,paperColors,iceShop} from './districts/sogang.js';
 import {yeouiPlace} from './districts/yeouiwalk.js';
 import {onInlet} from './districts/inletwalk.js';
@@ -99,11 +101,12 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   if(onTramWalk(route?.id)&&!saved?.id)stop=tramWindow();
   // Opt-in only. An ordinary Bukchon walk keeps its single chosen stop.
   let tour=route?.id==='0-4'&&saved?.pottery?craftStops:guidedMail(route?.id)&&saved?.mailTour!==false?mailStops:guidedFilm(route?.id)&&saved?.filmTour!==false?filmStops:
+    route?.id==='ribbonwalk'&&saved?.ribbonTour!==false?ribbonStops:
     guidedThread(route?.id)&&saved?.threadTour!==false?threadStops:guidedWild(route?.id)&&saved?.wildTour!==false?wildStops:null;
   const nextTourStop=()=>upcomingStops(route,step).find(s=>tour.includes(s.pin.title)&&!visitedStops.has(s.pin.title));
   if(tour&&!stop)stop=nextTourStop();
-  space.tourCount=()=>tour===threadStops?threadStops.length:tour===wildStops?upcomingStops(paused?.route||route).filter(s=>wildStops.includes(s.pin.title)).length:3;
-  space.tourName=()=>tour===threadStops?'고양이의 실타래':tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
+  space.tourCount=()=>tour===ribbonStops||tour===threadStops?tour.length:tour===wildStops?upcomingStops(paused?.route||route).filter(s=>wildStops.includes(s.pin.title)).length:3;
+  space.tourName=()=>tour===ribbonStops?'퇴계로 수예길':tour===threadStops?'고양이의 실타래':tour===wildStops?(paused?.route||route)?.grove?.area||'남산 숲 도감':tour===filmStops?'골목 영화제':tour===mailStops?'뚝섬 밤우편':tour===craftStops?'도자기 산책':'';
   space.chooseStop=selection=>{
     tour=null;
     stop=selection;last=-1;refresh(ctx.now());remember()
@@ -220,6 +223,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     tour=null;visitedStops.clear();stop=null;paused=null;
     from=trip.from;route=space.route=trip;step=1;leg=0;
     if(onTramWalk(trip.id))stop=tramWindow();
+    if(trip.id==='ribbonwalk'){tour=ribbonStops;stop=nextTourStop()}
     if(guidedThread(trip.id)){tour=threadStops;stop=nextTourStop()}
     if(guidedWild(trip.id)){tour=wildStops;stop=nextTourStop()}
     if(guidedFilm(trip.id)){tour=filmStops;stop=nextTourStop()}
@@ -276,6 +280,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
     diary.realLast={marketVersion:1,namVersion:1,jongVersion:1,chungVersion:1,samilVersion:1,arcadeVersion:1,clothVersion:1,plazaVersion:1,from:route?.bike?route.from:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
+      ribbonTour:(paused?.route||route)?.id==='ribbonwalk'?tour===ribbonStops:undefined,
       threadTour:guidedThread((paused?.route||route)?.id)?tour===threadStops:undefined,
       wildTour:guidedWild((paused?.route||route)?.id)?tour===wildStops:undefined,
       filmTour:guidedFilm((paused?.route||route)?.id)?tour===filmStops:undefined,
@@ -602,6 +607,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const onward=route?.id==='tramwalk'?()=>{space.chooseStop(null);toggle()}:museum?()=>space.followTo(museum):null;
       issueTicket(ctx,onward)
     }};
+    if(scene===spoolCat)space.viewpoint={label:scene.button,open:()=>{pause();catPortrait(ctx,space,remember)}};
     if(scene===flight)space.viewpoint={label:scene.button,open:launchFlight};
     if(scene===whale)space.viewpoint={label:scene.button,open:()=>{pause();whalePhoto(ctx,space,remember)}};
     if(scene===butterfly)space.viewpoint={label:scene.button,open:glassPortrait};
@@ -632,6 +638,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+(view.short||view.name):photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(!view&&pos.x>9711&&pos.x<10643&&pos.z>2660&&pos.z<2792)space.label=pos.x<10141?'퇴계로  ·  수예길':'신당  ·  '+(space.road||'분식 골목');
     if(!view&&pos.x>9435&&pos.x<9505&&pos.z>2626&&pos.z<2642)space.label='동대문  ·  원단길';
     if(!view&&pos.x>12724&&pos.x<12786&&pos.z>4252&&pos.z<4390)space.label=pos.z<4309?'성동교 남단  ·  광나루로':'성수  ·  바람길';
     if(!view&&inPrintLane(pos.x,pos.z))space.label='을지 활판 골목';
@@ -826,6 +833,13 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(view===comic&&diary.comicPanel)return view.name+' · '+diary.comicPanel.line;
       if(view===typewriter&&diary.skyLine)return view.name+' · '+diary.skyLine;
       if(view.flotilla)return view.name+' · '+sails[sailIndex(diary.paperBoat)][0]+(diary.boatLine?' · '+diary.boatLine:'');
+      if(view===spoolCat){
+        const ribbon=matchingRibbon();
+        if(ribbon&&!ctx.state.hide&&space.lens){
+          collect(catStamp);return view.name+' · '+ribbon.name+' · 짝꿍 사진'
+        }
+        return view.name+' · '+view.view
+      }
       if(view===flight)return view.name+' · '+(paperColors[diary.flightInk]||paperColors[0])[0]+' · '+view.view;
       if(view.wind)return view.name+' · '+(wingTints[diary.windPaper]||wingTints[0])[0]+' · '+view.view;
       if(view.mural&&murals.every(c=>visited.includes(c.name)))collect('대학가 두 벽화 · 고래와 배꽃 도장');

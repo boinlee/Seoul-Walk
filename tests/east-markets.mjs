@@ -28,7 +28,7 @@ for(const f of shops){
   for(const [x,z] of f.p)assert(!obstructed(local.filter(g=>g!==f),x,z),'overlap at '+f.id);
   const before=panels.length;
   values.add(f.booth.zone);marketFront(k,f);
-  if(f.booth.zone===2){
+  if(f.booth.zone===2||f.booth.zone===0){
     const [a,b]=panels.slice(before);
     assert.equal(panels.length-before,2);
     assert(a.t===b.t&&a.t.includes(' · ')&&!a.t.includes('undefined'));
@@ -37,7 +37,7 @@ for(const f of shops){
   }
 }
 assert.deepEqual(stalls.map(s=>s.title).sort(),destinations.map(s=>s.title).sort());
-assert.equal(panels.length,126);assert(!signs.has('자양 나루길'));
+assert.equal(panels.length,186);assert(!signs.has('신당 골목장'));assert(!signs.has('자양 나루길'));
 assert.equal(values.size,3);assert(signs.size>125);
 let checks=0;
 for(const [i,d] of destinations.entries()){

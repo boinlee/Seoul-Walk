@@ -244,9 +244,17 @@ function beret(head) {
 }
 // A full bow covers the small red knot at the nape. Its matching barrette
 // faces the portrait camera. Both are baked into one mesh on the head joint.
-function hairRibbon(head,hanbok,{silk,edge,fold,bloom}){
+function hairRibbon(head,hanbok,{silk,edge,fold,bloom,button}){
   const bow=node(head),back=hanbok?-37:-39;
   function flower(x,y,z,scale,angle){
+    if(button){
+      const c=Math.cos(angle),s=Math.sin(angle);
+      const disk=(u,v,w,r,d,col)=>egg(bow,col,x+(c*u+s*w)*scale,y+v*scale,z+(c*w-s*u)*scale,
+        r*scale,r*scale,d*scale,[0,angle,0],14);
+      disk(0,0,0,7.2,2.2,fold);disk(0,0,1.4,6.62,1.94,bloom);
+      for(const u of [-1.94,1.94])for(const v of [-1.94,1.94])disk(u,v,3.09,1.16,.52,fold);
+      return
+    }
     for(let i=0;i<5;i++){
       const a=i*TAU/5,dx=Math.sin(a)*scale*3.9;
       egg(bow,bloom,x+dx*Math.cos(angle),y+Math.cos(a)*scale*3.9,z-dx*Math.sin(angle),

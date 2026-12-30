@@ -68,7 +68,7 @@
 
 - **출발지** 번호를 누른 뒤 자유 산책이나 12개 연결 코스 중 하나를 고르세요. 북촌에서 익선동을 지나 청계천과 을지로까지, 홍대에서 한강까지, 성수에서 석촌호수까지 걸을 수 있어요. 코스 선택 시 해당 출발지로 이동합니다.
 - **목적지 선택**에서 다른 아홉 동네 중 하나를 고르면 12개 코스 중 총거리가 가장 짧은 조합을 찾아요. [홍대에서 잠실까지](shots/seoul/jangtong-plan.jpg)는 광화문, 청계천, 을지로, 성수를 거쳐 약 23.67km예요. 경유지에서 다음 구간으로 이어지고 구간별 도장은 수첩에 남아요. 도중에 게임을 닫아도 **마지막 위치에서 이어 걷기**로 같은 코스에 돌아올 수 있어요.
-- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 77곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
+- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 80곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
 - **따라 걷기**를 누르면 방향과 남은 거리를 보며 길을 따라가요. 달리기로 속도를 높이거나 조이스틱, 방향키로 직접 걸을 수 있어요. 모퉁이에 가까워지면 회전 방향과 거리가 표시돼요.
 - **[내 주변](shots/seoul/map-nearby.jpg)**에서 골목 이름과 보는 방향을, **[코스 전체](shots/seoul/map-course.jpg)**에서 출발지와 목적지를 확인하세요. **서울 전체**로 바꾸면 열 동네가 모두 보여요. 길을 벗어나면 파란 점선이 현재 코스와의 간격을 표시해요.
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
@@ -105,7 +105,8 @@
 - **[건대입구역 고래극장](https://seoul-walk-pink.vercel.app/?street=orca)** · 아차산로의 [물고기등](shots/seoul/whale-rain.jpg)을 따라가면 역 아래 작은 바다가 나와요. **고래와 사진 찍기**에서 아기 고래를 부른 뒤 [범고래 가족사진](shots/seoul/whale-family.jpg)을 찍으면 수첩에 도장이 남아요.
 - **[성수역 → 건대입구 → 자양로 2.95 km](https://seoul-walk-pink.vercel.app/?street=aquarium)** · [하늘 연못](https://seoul-walk-pink.vercel.app/?street=skypond)에서 금붕어에게 먹이를 주고 [해파리 조명 아래](https://seoul-walk-pink.vercel.app/?street=jellywalk)를 걸어 보세요. [자양로 출발](https://seoul-walk-pink.vercel.app/?street=aquariumback)
 - **[네 정거장 승차권](shots/seoul/transfer-print-4.jpg)** · 위의 네 곳에서 한 장이라도 찍었다면 메뉴에서 **산책 수첩 → 네 정거장 승차권**을 열어 보세요. 앨범에 담아 둔 사진과 촬영 시각을 모아 한 장으로 저장할 수 있어요.
-- **[동대문 원단길 397 m](https://seoul-walk-pink.vercel.app/?street=clothwalk)** · 새벽 재봉실 앞에서 진열창의 한복과 조각보를 구경하며 장충단로 건널목 세 곳을 건너 보세요. DDP에 도착하면 방산시장으로 이어 걸을 수 있어요. [DDP에서 반대쪽으로 걷기](https://seoul-walk-pink.vercel.app/?street=clothwalkback) · [같은 거리에서 본 전후 화면](shots/seoul/README.md#동대문-원단길)
+- **[동대문 원단길 397 m](https://seoul-walk-pink.vercel.app/?street=clothwalk)** · 새벽 재봉실 앞에서 진열창의 한복과 조각보를 구경하며 장충단로 건널목 세 곳을 건너 보세요. DDP에 도착하면 방산시장이나 신당으로 이어 걸을 수 있어요. [DDP에서 반대쪽으로 걷기](https://seoul-walk-pink.vercel.app/?street=clothwalkback) · [같은 거리에서 본 전후 화면](shots/seoul/README.md#동대문-원단길)
+- **[동대문 DDP에서 신당까지 수예길 834 m](https://seoul-walk-pink.vercel.app/?street=ribbonwalk)** · **따라 걷기**를 누르면 [달단추 수예점](https://seoul-walk-pink.vercel.app/?street=moonbutton)과 [실타래 고양이](https://seoul-walk-pink.vercel.app/?street=spoolcat)에 차례로 멈춰요. 다솜이 만든 단추 리본을 달고 고양이 옆에서 사진을 찍으면 짝꿍 도장을 받아요. 신당에 도착하면 **지도 → 내 주변 → 행당동 방면**으로 왕십리까지 이어 걸어 보세요. [반대로 걷기](https://seoul-walk-pink.vercel.app/?street=ribbonwalkback) · [화면 비교](shots/seoul/README.md#동대문에서-신당까지-퇴계로-수예길)
 - **[남영 빵열차](https://seoul-walk-pink.vercel.app/?street=breadtrain)**에서 단팥빵, 밤빵, 딸기빵 중 하나를 고르고 **승차권 받고 사진 찍기**를 눌러 보세요. 가게 위 기차에 고른 빵이 맨 앞에 실려요. 사진 모드를 나와 **빵열차에 빵 싣기 → 남영역 철길까지 걷기**를 누르면 건널목을 지나 역으로 안내해요. 전동차를 찍으면 마지막 표에 도장이 찍혀요. **산책 수첩 → 남영 빵열차**에서 [승차권](shots/seoul/nam-ticket.png)을 기기에 저장할 수 있어요.
 - **[종로 낙관방](https://seoul-walk-pink.vercel.app/?street=seal)**에서 한 글자부터 네 글자까지 새기고 주홍, 쪽빛, 먹빛 중 하나를 골라 보세요. 도장은 가게 진열창에 걸리고 **산책 수첩**에서도 다시 골라 그림 파일로 저장할 수 있어요.
 - **[수표교 물고기등](https://seoul-walk-pink.vercel.app/?street=supyo)**에서 청계천의 연꽃등과 열두 마리 물고기를 찾아보세요. [익선동에서 걸어 오는 두 길과 전후 화면](shots/seoul/README.md#종로-낙관방과-수표교-물고기등)도 볼 수 있어요.

@@ -232,7 +232,7 @@ function wearRibbon(name){
   return true
 }
 function openRibbons(){
-  const b=modal('내 리본 상자','shoes','이대 앞 옷장길에서 나리가 만들어 준 리본이에요.');
+  const b=modal('내 리본 상자','shoes','산책하며 모은 리본을 머리에 달거나 풀 수 있어요.');
   const current=pinnedRibbon(diary);
   for(const ribbon of [...ribbonCase(diary),null]){
     const title=ribbon?.name||'리본 풀기',active=(current??null)===ribbon;

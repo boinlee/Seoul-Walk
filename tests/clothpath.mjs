@@ -13,7 +13,7 @@ const crossings=indexTransit(read('transit'))(9495,2626,75).filter(q=>q.parts);
 const first=clothWalk(false);
 assert.equal(Math.round(first.length),396);assert.deepEqual(first.points,clothWalk(true).points.reverse());
 assert.deepEqual(onward(data,...loomEnd).map(w=>w.id),['clothwalk']);
-assert.deepEqual(onward(data,...ddpEnd).map(w=>w.id),['clothwalkback','bangsanback']);
+assert.deepEqual(onward(data,...ddpEnd).map(w=>w.id),['clothwalkback','bangsanback','ribbonwalk']);
 assert.equal(restoreRoute(courses,{from:8,id:'clothwalk'}),null);
 const legacy=[[9443.2,2597.9],[9433.6,2637.6],[9445.8,2640.2],[9462,2641.3],[9476.3,2642.4],
   [9489,2642.1],[9502.1,2639.1],[9506.5,2636.4],[9508.3,2639.2],[9509.8,2641.9]];

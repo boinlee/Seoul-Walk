@@ -4,6 +4,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/forest-bank-play';
 fs.mkdirSync(dir,{recursive:true});
 const cases=[
+ ['ribbonwalk','신당','ribbonwalk','행당동','platform'],
+ ['ribbonwalkback','동대문 DDP','ribbonwalkback','새벽 재봉실 앞','clothwalkback'],
  ['mapowalk','서강대교 북단','mapowalk','서강 나루 대여소','wingwalk'],
  ['sogang','홍대','mapowalkback','서강대교 북단','mapowalk'],
  ['sogang','서강 나루 대여소','wingwalk','여의도한강공원','sogangpark'],
@@ -48,6 +50,14 @@ const cases=[
    await choose(label,id,id+'-map');
    await p.goto(url+'?map=seoul');await ready();await click(p.getByText(/마지막 위치에서 이어 걷기/));
    await p.waitForSelector('#trail');assert.equal((await diary()).realLast.id,id);
+   if(id==='ribbonwalk'){
+     assert.equal((await diary()).realLast.stopName,'달단추 수예점');
+     await tap('#openMap');if(!await p.locator('.wayStops').isVisible())await name('코스 전체');
+     await p.selectOption('.wayStops','');await name('계속 걷기');
+     await p.goto(url+'?map=seoul');await ready();await click(p.getByText(/마지막 위치에서 이어 걷기/));
+     await p.waitForSelector('#trail');const resumed=(await diary()).realLast;
+     assert.equal(resumed.id,id);assert.equal(resumed.ribbonTour,false);assert.equal(resumed.stopName,undefined)
+   }
    const a=(await diary()).realLast;
    assert.match(await p.locator('#follow').innerText(),/따라 걷기/);
    if(await p.locator('#runBtn').getAttribute('aria-pressed')!=='true')await tap('#runBtn');

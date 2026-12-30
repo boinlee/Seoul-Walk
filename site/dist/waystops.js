@@ -1,3 +1,4 @@
+import {needleShop} from './districts/sindang.js';
 import {picnicVendors,iceShop} from './districts/sogang.js';
 import {inletVendors} from './districts/inletwalk.js';
 import {northStop} from './districts/northbank.js';
@@ -30,6 +31,9 @@ function vendor(rows,m,d,title,story){
 }
 const sites=[
   northStop,
+  // From DDP the shop is on the next walk, beyond two crossings.
+  // Offer it only on routes that actually pass its side of the street.
+  {...shop(needleShop.title,needleShop.door,'다솜의 단추 리본을 달고 실타래 고양이와 짝꿍 사진 찍기'),maxGap:6},
   ...[...picnicVendors,iceShop].map(t=>shop(t.title,t.door,t.story)),
   ...fair.map(f=>f.pin),
   ...inletVendors.map(t=>shop(t.title,t.door,t.story)),
@@ -73,7 +77,7 @@ export function wayStops(route){
       if(!len)continue;
       const f=Math.max(0,Math.min(1,((pin.x-x)*dx+(pin.z-z)*dz)/len));
       const anchor=[x+f*dx,z+f*dz],gap=Math.hypot(pin.x-anchor[0],pin.z-anchor[1]);
-      if(gap>105||best&&best.gap<=gap)continue;
+      if(gap>(pin.maxGap??105)||best&&best.gap<=gap)continue;
       best={pin,step,anchor,gap,remaining:route.remaining[step]+(1-f)*Math.sqrt(len)}
     }
     // Don't offer another stop right on top of the start or finish.

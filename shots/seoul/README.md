@@ -4,6 +4,42 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 동대문에서 신당까지 퇴계로 수예길
+
+[DDP에서 출발](https://seoul-walk-pink.vercel.app/?street=ribbonwalk) · [신당에서 거꾸로 걷기](https://seoul-walk-pink.vercel.app/?street=ribbonwalkback) · [신당에서 왕십리로](https://seoul-walk-pink.vercel.app/?street=platform)
+
+![노을 속 실타래 고양이와 같은 색의 하늘 단추 리본을 맨 산책자](sd-sun.jpg)
+
+| [달단추 수예점](https://seoul-walk-pink.vercel.app/?street=moonbutton) | [실타래 고양이](https://seoul-walk-pink.vercel.app/?street=spoolcat) |
+| --- | --- |
+| ![다솜과 함께 찍은 수예점 사진](sd-ribbon.jpg) | ![눈 오는 밤의 산딸기 단추 리본](sd-snow.jpg) |
+| ![DDP에서 신당으로 안내하는 지도](sd-map.jpg) | ![세로 사진](sd-cat-tall.jpg) |
+
+[실제 서울 지도](https://seoul-walk-pink.vercel.app/?map=seoul)에서 **을지로 → 동대문 DDP → 신당**을 고르세요. **따라 걷기**를 누르면 두 곳에 차례로 멈춰요. 첫 번째 가게에서 단추 리본을 고른 다음 다시 따라 걸어 보세요. 짝꿍 도장을 받으려면 단추 리본을 맨 채 **고양이와 사진 찍기**를 누르고 인물이 보이도록 찍으세요. 리본을 바꾸려면 **메뉴 → 내 리본 상자**를 여세요.
+
+그대로 걸으려면 **지도 → 코스 전체 → 들를 곳 → 선택 안 함**으로 두 곳을 건너뛸 수 있어요. 반대 방향은 처음부터 자유롭게 들러요. 조각보, 찹쌀떡, 꼬치 어묵 노점에서도 기념품을 고를 수 있어요.
+
+### 같은 자리에서 본 퇴계로
+
+| 촬영 위치 | 이전 화면 | 변경 후 |
+| --- | --- | --- |
+| 을지로에서 2,320 m | ![상가 옆 빈 벽](sd-2320-before.jpg) | ![무지개 지퍼 가게](sd-2320.jpg) |
+| 을지로에서 2,440 m | ![모퉁이와 광장](sd-2440-before.jpg) | ![고양이 수틀과 조각보 조명](sd-2440.jpg) |
+| 을지로에서 2,500 m | ![꽃 노점](sd-2500-before.jpg) | ![찹쌀떡과 실 가게](sd-2500.jpg) |
+| 을지로에서 3,100 m | ![분식집 측면](sd-3100-before.jpg) | ![달고추 분식 메뉴](sd-3100.jpg) |
+| 성수에서 5,363 m | ![같은 문구의 시장 간판](sd-5363-before.jpg) | ![골목 커피의 원두 간판](sd-5363.jpg) |
+
+보행 비교 화면은 캐릭터 이동 계산을 가속해 같은 위치에서 찍었습니다. 조형물과 상품, 인물은 게임용 창작물이에요. 산책길과 상가 사이 공간은 OpenStreetMap 자료를 사용했습니다.
+
+### 휴대폰 사진 구도
+
+| 첫 촬영 | 보완 후 |
+| --- | --- |
+| ![어두운 고양이와 잘린 발끝](sd-snow-before.jpg) | ![야간 조명과 전신 사진](sd-snow.jpg) |
+| ![가장자리가 잘린 간판](sd-ribbon-before.jpg) | ![세로 화면에 담긴 간판과 두 사람](sd-ribbon-tall.jpg) |
+
+노을 사진은 지도에서 산책하며 두 곳에 들러 찍었습니다. 눈 오는 밤 사진과 초기 구도 점검은 장소 바로 가기에서 찍었습니다.
+
 ## 홍대에서 서강대교를 건너기
 
 [홍대 → 서강대교 북단](https://seoul-walk-pink.vercel.app/?street=mapowalk) · [북단 → 서강 나루](https://seoul-walk-pink.vercel.app/?street=wingwalk) · [나루 → 북단](https://seoul-walk-pink.vercel.app/?street=wingwalkback) · [북단 → 홍대](https://seoul-walk-pink.vercel.app/?street=mapowalkback)
