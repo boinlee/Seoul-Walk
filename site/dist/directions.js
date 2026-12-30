@@ -1,3 +1,4 @@
+import {skies,selection} from './districts/mulbit.js';
 import {fountainTints,tintOf} from './districts/lakeart.js';
 import {diary,save,collect,btn,el,$} from './journey.js';
 import {nextService} from './districts/line2.js';
@@ -126,6 +127,19 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     btn('공연 사진 찍기',()=>{ctx.close();frameView()},panel);
     panel.append(el('small','무대에서 멀어지면 연주가 잦아들어요.'))
   }
+  function fireworks(){
+    pause();
+    const panel=ctx.modal('여의도 물빛무대','mulbit','불꽃을 고르면 공연이 시작돼요. 가장 예쁜 순간에 셔터를 눌러 보세요.');
+    const row=el('div','','row');panel.append(row);
+    skies.forEach(([name,first],i)=>{
+      const b=btn(name,()=>{
+        diary.mulbit=i;save();space.playFireworks(ctx.now());ctx.close();frameView()
+      },row,'mini');
+      b.classList.toggle('selected',i===selection());
+      b.style.borderBottom='5px solid #'+first.toString(16).padStart(6,'0')
+    });
+    panel.append(el('small','낮에도 불꽃을 띄울 수 있어요. 야경은 시간과 날씨에서 20시를 골라 보세요.'))
+  }
   function chooseLight(){
     pause();
     const panel=ctx.modal('석촌호수 달빛 분수','fountain','분수에 비출 빛을 골라 사진으로 남겨 보세요.');
@@ -156,7 +170,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(away>26)stopShow();
       else concert.volume=.67*Math.min(1,(26-away)/11)
     }
-    if(fresh&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
+    if(fresh&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
     if(scene?.train&&ctx.state.photo&&!space.trainRide){
       if(!forecast){
@@ -168,6 +182,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }else if(forecast){forecast.remove();forecast=null}
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train)space.viewpoint={label:scene.button,open:frameView};
+    if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
     if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
@@ -224,7 +239,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(!visited.includes(view.name)){
         visited.push(view.name);collect(view.name+' · '+view.view)
       }
-      return view.name+' · '+(view.fountain?fountainTints[tintOf(ctx.climate.season)][0]+' · ':'')+view.view
+      return view.name+' · '+(view.fireworks?skies[selection()][0]+' · ':view.fountain?fountainTints[tintOf(ctx.climate.season)][0]+' · ':'')+view.view
     }
     if(wish.caption())return wish.caption();
     if(wasNear){

@@ -330,6 +330,8 @@ function updateCamera(dt){
   const fov=lift*7+Math.max(camera.aspect<.79?65:camera.aspect<1.2?59:53,53+Math.min(27,Math.max(0,-pitch)*76));
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   let radius=(camera.aspect<.79?5.28:5.65),d=radius;
+  const theatre=room==='real'&&data.photo&&hypot(pos.x-2454.15,pos.z-6438.75)<10.6;
+  if(theatre)radius=d=7.4;
   if(roomKit)radius=d=4.05;
   if(room==='roof')radius=d=4.21;
   // At a corner the centre ray can be clear while a wall fills half the
@@ -356,7 +358,7 @@ function updateCamera(dt){
   const adj=1-camDist/radius;
   const closeView=1-T.MathUtils.smoothstep(camDist,1.25,2.18);
   hero.visible=!data.hide && camDist>=1.59;
-  const elev=clamp(pitch+Math.atan(.439*Math.tan(fov*PI/360))+adj*.16,-.42,1.21);
+  const elev=clamp(pitch+(theatre?.177:0)+Math.atan(.439*Math.tan(fov*PI/360))+adj*.16,-.42,1.21);
   const r=camDist*cos(elev);
   const x=pos.x+r*dx,z=pos.z+r*dz;
   let y=Math.max((room?0:land(x,z))+.68,pos.y+.922+camDist*sin(elev)+adj*.76);
@@ -365,7 +367,7 @@ function updateCamera(dt){
   if(!room&&y>2.62 && pos.z>3.7 && blocked(x+dx*1.02,z+dz*1.02,true))y=2.62;
   if(!room&&Math.abs(x)<14.3&&Math.abs(z+27)<3.15)y=Math.min(y,3.36);
   camera.position.set(x,y,z);camera.rotation.order='YXZ';
-  const tilt=Math.atan2(y-pos.y-.922,r)-Math.atan(.439*Math.tan(fov*PI/360))*(1-adj);
+  const tilt=Math.atan2(y-pos.y-.922,r)-(theatre?.098:0)-Math.atan(.439*Math.tan(fov*PI/360))*(1-adj);
   camera.rotation.set(-mix(tilt,pitch,Math.max(closeView,lift)),orbit,0);
   camera.updateMatrixWorld()
 }

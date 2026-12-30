@@ -1,8 +1,11 @@
+import {floatingStage} from './mapo-data.js';
 // Positions on a mapped footway and a subject to look towards when opening
 // the camera. Walkers can still orbit, zoom and hide their character.
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
+  {name:'여의도 물빛무대',spot:[2454.15,6438.75],target:floatingStage,
+    fireworks:true,view:'한강 불꽃',button:'불꽃놀이 보기',radius:10.45,pitch:-.264},
   {name:'아차산로 고가길',spot:[14127.7,5185.4],target:[14144.4,5176.4],
     train:true,view:'초록 전동차',button:'고가철도 사진 찍기',radius:7.5,pitch:-.257},
   {name:'홍대 레드로드',spot:[2339.5,3728.48],target:[2339.8,3718],view:'기타 버스킹',

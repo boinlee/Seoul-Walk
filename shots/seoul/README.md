@@ -4,6 +4,54 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 홍대에서 서강대교를 건너 여의도로
+
+[물빛무대 불꽃놀이](https://seoul-walk-pink.vercel.app/?street=mulbit) · [상수 음반 골목](https://seoul-walk-pink.vercel.app/?street=sangsu) · [독막로 찻집](https://seoul-walk-pink.vercel.app/?street=dokmak) · [서강대교 북단](https://seoul-walk-pink.vercel.app/?street=sogang) · [여의도 소풍길](https://seoul-walk-pink.vercel.app/?street=yeouido) · [한강 야시장](https://seoul-walk-pink.vercel.app/?street=hangangmarket)
+
+![물빛무대의 분홍 불꽃](mapo-fireworks.jpg)
+
+| 세로로 본 하트 | 가로로 본 별비와 앨범 |
+| --- | --- |
+| <img width="220" src="mapo-sky.jpg" alt="세로 화면의 하트 불꽃"> | ![불꽃과 강변](mapo-star-group.jpg) ![앨범에서 다시 보기](mapo-album.jpg) |
+
+Chromium 휴대폰 에뮬레이션의 조이스틱으로 공연장에 다가가 세 가지 불꽃을 촬영했습니다. 가로와 세로 화면을 바꾼 뒤 다시 접속해 앨범과 마지막 선택을 확인했습니다. 야시장에서는 단우에게 치즈 라면을 받고 사진을 남겼습니다.
+
+| 밤에 만난 단우 | 무대에서 본 하트 |
+| --- | --- |
+| ![푸드트럭과 불꽃](mapo-ramen.jpg) | ![벚꽃 하늘](mapo-heart.jpg) |
+
+### 가로등 뒤에 숨었던 찻집
+
+PC에서는 각 출발점을 골라 키보드로 가게에 접근했습니다. 처음 찍은 독막로 사진에서 가로등이 두 사람 사이를 가렸습니다. 가게 앞을 비우고 다시 촬영했습니다. 소풍길에서는 먼저 나타나던 다른 노점도 옮겼습니다.
+
+| 독막로 수정 전 | 수정 후 |
+| --- | --- |
+| ![시야를 가린 기둥](mapo-blocked.jpg) | ![찻집에서 보라와](mapo-dokmak-pose.jpg) |
+
+| 상수 음반점 | 소풍 바구니 |
+| --- | --- |
+| ![윤재](mapo-sangsu-pose.jpg) | ![하나](mapo-lawn-pose.jpg) |
+| 한강 라면 | 서강대교 북단 |
+| ![단우](mapo-night-pose.jpg) | ![다리 사진](mapo-bridge.jpg) |
+
+### 같은 위치에서 비교한 거리 풍경
+
+표의 첫 세 장면은 같은 출발점과 시간으로 맞췄습니다. 거리 숫자가 붙은 장면은 홍대에서 한강까지 로컬 자동 보행의 이동 계산을 늘려 같은 누적 거리에서 촬영했습니다. 직접 걸어 본 구간은 위의 상점, 다리와 공연장 주변입니다.
+
+| 위치 | 변경 전 | 변경 후 |
+| --- | --- | --- |
+| 상수 | ![변경 전](mapo-sangsu-before.jpg) | ![변경 후](mapo-sangsu-after.jpg) |
+| 한강 야시장 | ![변경 전](mapo-night-before.jpg) | ![변경 후](mapo-night-after.jpg) |
+| 여의도 물빛무대 | ![변경 전](mapo-mulbit-before.jpg) | ![변경 후](mapo-mulbit-after.jpg) |
+| 727m | ![변경 전](mapo-727-before.jpg) | ![변경 후](mapo-727-after.jpg) |
+| 930m | ![변경 전](mapo-930-before.jpg) | ![변경 후](mapo-930-after.jpg) |
+| 999m | ![변경 전](mapo-999-before.jpg) | ![변경 후](mapo-999-after.jpg) |
+| 1,057m | ![변경 전](mapo-1057-before.jpg) | ![변경 후](mapo-1057-after.jpg) |
+| 1,433m | ![변경 전](mapo-1433-before.jpg) | ![변경 후](mapo-1433-after.jpg) |
+| 3,473m | ![변경 전](mapo-3473-before.jpg) | ![변경 후](mapo-3473-after.jpg) |
+| 4,103m | ![변경 전](mapo-4103-before.jpg) | ![변경 후](mapo-4103-after.jpg) |
+| 4,420m | ![변경 전](mapo-4420-before.jpg) | ![변경 후](mapo-4420-after.jpg) |
+
 ## 노을 속 2호선 창가 여행
 
 [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=seongsustation) · [뚝섬역](https://seoul-walk-pink.vercel.app/?street=ttukseom) · [건대입구역](https://seoul-walk-pink.vercel.app/?street=kkustation) · [구의역](https://seoul-walk-pink.vercel.app/?street=guui) · [고가길에서 사진 찍기](https://seoul-walk-pink.vercel.app/?street=greenline)

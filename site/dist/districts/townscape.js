@@ -1,3 +1,4 @@
+import {stageFloor} from './yeouido.js';
 // Ground layers are drawn north-up in metres. Cut the river out of the paving
 // before drawing the bridges, so water animation and walking share one shore.
 import * as T from 'three';
@@ -74,7 +75,7 @@ function ground(features,x,z,cache,transit){
       g.lineCap='round'
     }
   }
-  paint(0);islandPaint(g,x,z,cell);
+  paint(0);islandPaint(g,x,z,cell);stageFloor(g,x,z,cell);
   if(plaza)for(const f of roads)if(f===plaza||f.id===12334){
     path(f);stroke(f.width,'#bc4444');stroke(.167,'#ffcf93',[.66,.58])
   }

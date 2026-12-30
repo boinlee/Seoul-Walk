@@ -1,3 +1,4 @@
+import {parkObstacle} from './parkplots.js';
 import {stationBuilding,pillar} from './line2.js';
 import {streamWays} from './stream-data.js';
 import {identifyCrossing} from './crossings.js';
@@ -109,7 +110,7 @@ function rail(f,x,z,features){
     g.lines.some(r=>Math.abs(segment.dx*r.dz-segment.dz*r.dx)>.32*segment.l*r.l&&lineDistance(x,z,r)<g.width/2+1.67))
 }
 export function obstructed(features,x,z,cam=false){
-  if(pillar(x,z))return true;
+  if(pillar(x,z)||parkObstacle(x,z))return true;
   let water=false,bridge=false;
   for(const f of features){
     if(x<f.x1||x>f.x2||z<f.z1||z>f.z2)continue;

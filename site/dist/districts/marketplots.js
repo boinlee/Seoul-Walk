@@ -1,3 +1,4 @@
+import {mapoRows} from './mapo-data.js';
 // Pre-fitted creative market rows are kept apart from OSM building data.
 import {ahyeonRows} from './ahyeon-data.js';
 import {marketRows} from './yongsan-data.js';
@@ -6,19 +7,20 @@ import {face,iron,wood,brass} from './streets.js';
 const {sin,cos,floor}=Math;
 let cells;
 export function marketLayer(id){
-  if(!/^([3-5]-[23]|[4-7]-[4-6]|1[67]-[78])$/.test(id))return [];
+  if(!/^(2-4|[3-5]-[23]|[4-7]-[4-6]|1[67]-[78])$/.test(id))return [];
   if(!cells){
     cells=new Map();
-    [...marketRows,...songpaRows,...ahyeonRows].forEach(([a,b,r,w,d,metres],i)=>{
+    [...marketRows,...songpaRows,...ahyeonRows,...mapoRows].forEach(([a,b,r,w,d,metres],i)=>{
       const x=a/10,z=b/10,angle=r/10000,s=sin(angle),c=cos(angle);
       const xy=(u,v)=>[x+u*c+v*s,z-u*s+v*c];
       const p=[xy(-w/20,0),xy(w/20,0),xy(w/20,-d/10),xy(-w/20,-d/10)];
       const xs=p.map(q=>q[0]),zs=p.map(q=>q[1]),[cx,cz]=xy(0,-d/20);
-      const ahyeon=i>=marketRows.length+songpaRows.length;
+      const westStart=marketRows.length+songpaRows.length;
+      const mapo=i>=westStart+ahyeonRows.length,ahyeon=i>=westStart&&!mapo;
       const h=[4.13,7.39,4.19,4.46,7.64][(floor(metres/45)+i)%5];
       const unit={kind:'b',id:820000000+i*100,h,p,cx,cz,holes:[],style:i%3?2:0,name:'',
         x1:Math.min(...xs),x2:Math.max(...xs),z1:Math.min(...zs),z2:Math.max(...zs),
-        booth:{x,z,angle,width:w/10,depth:d/10,index:i,metres,ahyeon,songpa:!ahyeon&&i>=marketRows.length}};
+        booth:{x,z,angle,width:w/10,depth:d/10,index:i,metres,ahyeon,mapo,songpa:i>=marketRows.length&&i<westStart}};
       for(let u=floor(unit.x1/1024);u<=floor(unit.x2/1024);u++)
         for(let v=floor(unit.z1/1024);v<=floor(unit.z2/1024);v++){
           const tile=u+'-'+v;

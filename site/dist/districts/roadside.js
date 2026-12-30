@@ -1,3 +1,5 @@
+import {mapoShop,mapoDoor} from './mapo.js';
+import {lawnSpace,terraces,picnicWalk} from './yeouido.js';
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
 import {lakeGardens,lakeClear} from './lakewalk.js';
 import {audience,artWalk} from './redroad.js';
@@ -101,6 +103,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);
   if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
   lakeGardens(k,features,owns,X,Z,width);
@@ -129,7 +132,8 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     if(f.booth){
       const {x,z,angle,width,index}=f.booth;
       if(owns(x,z)){
-        if(f.booth.ahyeon)westFrontage(k,f);
+        if(f.booth.mapo)mapoShop(k,f);
+        else if(f.booth.ahyeon)westFrontage(k,f);
         else{
           const n=(index*7+floor(index/13))%12;
           const local=f.booth.songpa?songpaShop(k,f,n):null;
@@ -209,11 +213,13 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   woodland(k,features,roads,owns,occupied);
   const crossings=transit.filter(s=>s.parts),stops=transit.filter(s=>!s.parts);
   const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(f.length>16?2.89:f.length>9?2.41:2.08)));
-  const vendors=X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
+  const vendors=X>2020&&X<2830&&Z>4400&&Z<5110?features.map(mapoDoor).filter(Boolean):
+    X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
-  const atDoor=(x,z)=>vendors.some(([a,b])=>hypot(a-x,b-z)<3.88);
+  const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
+  const atDoor=(x,z)=>vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
-    if(atDoor(x,z))return false;
+    if(atDoor(x,z)||lawnSpace(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.
     if(x>14115&&x<14156&&z>5163&&z<5189)return false;
     // Keep the picture plane clear between the photo stop and the screen.

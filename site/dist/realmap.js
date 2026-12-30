@@ -12,7 +12,14 @@ const byways={3:[
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
+],6:[
+  ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
+  ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
+  ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
+  ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[
+  ['sangsu','상수 음반 골목',2317.82,4688.22,-1.617,.011],
+  ['dokmak','독막로 찻집 거리',2713.8,4856.75,2.774,.018],
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
@@ -274,7 +281,7 @@ export function realAtlas(ctx){
       detail.replaceChildren();
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===7?'홍대에서 북아현까지 자유 산책':i===8?'2호선 고가길에서 자유 산책':'잠실에서 자유 산책'));
+        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·상수·북아현에서 자유 산책':i===8?'2호선 고가길에서 자유 산책':'잠실에서 자유 산책'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');
@@ -315,7 +322,7 @@ export function realAtlas(ctx){
       const route=restoreRoute(data.courses,saved);
       btn('마지막 위치에서 이어 걷기'+(route?'  ·  '+names[route.to]+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
     }
-    body.append(el('p','실제 지도에 게임 속 상가와 노점을 더했어요. 붉은 건물은 용산과 잠실의 창작 상가예요. 게임용 산책 코스입니다.','note'));
+    body.append(el('p','실제 지도에 게임 속 상가와 노점을 더했어요. 붉은색 건물은 게임에서 만든 상가예요. 게임용 산책 코스입니다.','note'));
     render()
   }
   return {map,start,byway}
