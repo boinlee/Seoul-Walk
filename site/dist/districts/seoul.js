@@ -1,3 +1,4 @@
+import {clearCyclePath} from './cyclepath.js';
 import {parkExit} from './parkplots.js';
 import {floatingConcert} from './mulbit.js';
 import * as T from 'three';
@@ -154,7 +155,7 @@ export async function createSeoul(ctx,points,origin,saved){
     await Promise.all([...wantTiles].map(fetchTile));
     if(saved){
       [sx,sz]=clearPillar(sx,sz);
-      [sx,sz]=parkExit(sx,sz);
+      [sx,sz]=clearCyclePath(...parkExit(sx,sz));
       [sx,sz]=clearStage(sx,sz);
       const over=getFeatures(sx-1,sz-1,2).find(f=>f.booth&&contains(f,sx,sz));
       if(over)[sx,sz]=shopExit(over);

@@ -140,10 +140,12 @@ function enter(id,newSpace){
     travel(...(extra?.spawn||[0,3,0,.132]))
   })
 }
-function cycle(enable=!cycling){
+function cycle(enable=!cycling,paint=1){
+  $('hud').classList.toggle('onBicycle',enable);
+  if(enable)cycleModel.userData.tint(paint);
   cycling=enable;cycleModel.visible=enable;hero.userData.cycling=enable;
   $('dismount').hidden=!enable;
-  if(enable){collect('한강 자전거 이용권');toast('조이스틱으로 달려 보세요.')}
+  if(enable&&room!=='real'){collect('한강 자전거 이용권');toast('조이스틱으로 달려 보세요.')}
 }
 function dress(){
   const b=modal('한복 체험','story','고른 옷을 입고 서울을 걸어 보세요.');
@@ -289,6 +291,7 @@ function prompts(){
   if(room==='real'&&extra.board)nearDoor=['transit',extra.board.label,extra.board.open];
   if(room==='real'&&extra.stall)nearDoor=['market',extra.stall.label,extra.stall.open];
   if(room==='real'&&extra.viewpoint)nearDoor=['bridgeView',extra.viewpoint.label,extra.viewpoint.open];
+  if(extra?.route?.bike)nearDoor=null;
   if(!room&&!exp?.ride){
     let d=2.94;
     for(const door of doors){
@@ -332,6 +335,9 @@ function updateCamera(dt){
   let radius=(camera.aspect<.79?5.28:5.65),d=radius;
   const theatre=room==='real'&&data.photo&&hypot(pos.x-2454.15,pos.z-6438.75)<10.6;
   if(theatre)radius=d=7.4;
+  const posed=data.photo&&data.bikeAngle;
+  if(posed)radius=d=camera.aspect<.79?4.33:3.63;
+  const framing=posed?.036:.439;
   if(roomKit)radius=d=4.05;
   if(room==='roof')radius=d=4.21;
   // At a corner the centre ray can be clear while a wall fills half the
@@ -358,7 +364,7 @@ function updateCamera(dt){
   const adj=1-camDist/radius;
   const closeView=1-T.MathUtils.smoothstep(camDist,1.25,2.18);
   hero.visible=!data.hide && camDist>=1.59;
-  const elev=clamp(pitch+(theatre?.177:0)+Math.atan(.439*Math.tan(fov*PI/360))+adj*.16,-.42,1.21);
+  const elev=clamp(pitch+(theatre?.177:0)+Math.atan(framing*Math.tan(fov*PI/360))+adj*.16,-.42,1.21);
   const r=camDist*cos(elev);
   const x=pos.x+r*dx,z=pos.z+r*dz;
   let y=Math.max((room?0:land(x,z))+.68,pos.y+.922+camDist*sin(elev)+adj*.76);
@@ -367,7 +373,7 @@ function updateCamera(dt){
   if(!room&&y>2.62 && pos.z>3.7 && blocked(x+dx*1.02,z+dz*1.02,true))y=2.62;
   if(!room&&Math.abs(x)<14.3&&Math.abs(z+27)<3.15)y=Math.min(y,3.36);
   camera.position.set(x,y,z);camera.rotation.order='YXZ';
-  const tilt=Math.atan2(y-pos.y-.922,r)-(theatre?.098:0)-Math.atan(.439*Math.tan(fov*PI/360))*(1-adj);
+  const tilt=Math.atan2(y-pos.y-.922,r)-(theatre?.098:0)-Math.atan(framing*Math.tan(fov*PI/360))*(1-adj);
   camera.rotation.set(-mix(tilt,pitch,Math.max(closeView,lift)),orbit,0);
   camera.updateMatrixWorld()
 }
@@ -377,7 +383,7 @@ function move(dt){
     dz=stick.y+Number(keys.has('KeyS')||keys.has('ArrowDown'))-Number(keys.has('KeyW')||keys.has('ArrowUp'));
   const n=hypot(dx,dz),sprint=data.sprint||keys.has('ShiftLeft')||keys.has('ShiftRight');
   const guided=!busy&&!data.tab&&!data.photo&&extra?.steer?.(dt,n>.085,sprint,cameraDrag.size);
-  const speed=cycling?9.45:extra?.speed??(room==='real'?(sprint?11.2:4.28):sprint?5.75:3.29);
+  const speed=cycling?(room==='real'?13.8:9.45):extra?.speed??(room==='real'?(sprint?11.2:4.28):sprint?5.75:3.29);
   if(!busy&&!data.tab&&!data.photo&&(n>.085||guided)){
     if(!cameraDrag.size&&pitch<-.13)pitch=mix(pitch,.08,1-Math.exp(-.66*dt));
     const d=dt*speed/Math.max(1,n),x=guided?guided.x:(cos(yaw)*dx+sin(yaw)*dz)*d,z=guided?guided.z:(-sin(yaw)*dx+cos(yaw)*dz)*d;
@@ -400,6 +406,7 @@ function move(dt){
   const dest=floor(pos.x,pos.z);
   pos.y=mix(pos.y,dest,1-Math.exp(-24*dt));hero.position.copy(pos);
   let amount=hypot(pos.x-feet.x,pos.z-feet.z)/Math.max(.001,dt);
+  if(cycling)hero.userData.pedal=cycleModel.userData.roll(amount*dt);
   feet.copy(pos);walk=mix(walk,clamp(amount/4.8,0,1),1-Math.exp(-13*dt));hero.userData.animate(elapsed,walk);
 
 }
@@ -513,11 +520,18 @@ function controls(){
   $('talkBtn').onclick=interact;
   $('nearby').onclick=visitNearby;
   $('climateBtn').onclick=plan.climateMenu;$('return').onclick=leave;
-  $('dismount').onclick=()=>cycle(false);$('rideExit').onclick=()=>exp.off();
+  $('dismount').onclick=()=>extra?.route?.bike?extra.stopRoute():cycle(false);$('rideExit').onclick=()=>exp.off();
   $('runBtn').onclick=()=>{$('runBtn').setAttribute('aria-pressed',String(data.sprint=!data.sprint));toast(data.sprint?'달리기':'걷기',950)};
   $('where').onclick=$('openMap').onclick=()=>room==='real'?environment.map():plan.atlas();$('openMenu').onclick=menu;
   $('exit').onclick=close;$('overlay').onclick=e=>{if(e.target===$('overlay'))close()};
   $('openPhoto').onclick=()=>photo(true);$('exitPhoto').onclick=()=>photo(false);
+  $('bikeAngle').onclick=()=>{
+    if(!data.bikeAngle)data.rideView=[yaw,pitch];
+    data.bikeAngle=(data.bikeAngle+1)%3;
+    if(data.bikeAngle)setLook(hero.rotation.y+(data.bikeAngle===1?1.08:-1.08),.082);
+    else setLook(...data.rideView);
+    $('bikeAngle').textContent=['자전거 구도','반대편 구도','주행 구도'][data.bikeAngle]
+  };
   $('zoom').oninput=()=>{data.zoom=Number($('zoom').value);resize()};
   $('toggleHero').onclick=()=>{data.hide=!data.hide;hero.visible=!data.hide;hero.userData.shadow.visible=hero.visible;$('toggleHero').textContent=!data.hide?'인물 숨기기':'인물 보이기'};
   $('shutter').onclick=book.snap;
@@ -598,8 +612,11 @@ function menu(){
 }
 
 function photo(on){
+  if(!on&&data.bikeAngle)setLook(...data.rideView);
+  data.bikeAngle=0;
+  $('bikeAngle').hidden=!cycling;$('bikeAngle').textContent='자전거 구도';
   if(!on)extra?.photoClosed?.();
-  if(on){clearTimeout(toastTimer);$('toast').hidden=true}
+  if(on){extra?.rememberWalk?.();clearTimeout(toastTimer);$('toast').hidden=true}
   resetControls();data.photo=on;$('photo').hidden=!on;$('hud').hidden=$('markers').hidden=on;
   $('toggleHero').hidden=!!extra?.trainRide&&on;
   data.hide=false;hero.visible=!extra?.trainRide;$('toggleHero').textContent='인물 숨기기';data.zoom=1;$('zoom').value=1;resize()
@@ -643,7 +660,7 @@ async function start(){
   exp=experiences({scene,modal,toast,close,travel,enter,rebuild,setLook,photo,subway:()=>plan.atlas(true),write:book.write,room:()=>room,
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);
-  const context={modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
+  const context={cycle,modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
     viewYaw:()=>yaw+aside,yaw:()=>yaw,pitch:()=>pitch,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
   ({environment,network,xr}=extensions(context));
   window.addEventListener('pagehide',save);

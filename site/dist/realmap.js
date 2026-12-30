@@ -1,3 +1,4 @@
+import {docks} from './districts/cyclepath.js';
 import {stops as greenStops} from './districts/line2.js';
 import {streetPlan} from './streetplan.js';
 import {btn,el,diary,collect} from './journey.js';
@@ -15,6 +16,9 @@ const byways={3:[
 ],6:[
   ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
+  ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],
+  ['bike','물빛광장 자전거',2503.4,6647,-2.241,.032],
+  ['bikeeast','여의나루 자전거',3028,6882.9,-2.268,.032],
   ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
   ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[
@@ -48,11 +52,12 @@ async function basemap(){
 // short Cheonggyecheon–Euljiro section still reads on a 24 km overview.
 function stopLabels(g,route,points,xy,targets,here){
   g.font='bold 28px sans-serif';
-  const pins=route.stops.map(i=>[...xy(points[i]),i]);
+  const pins=route.bike?[route.bike.start,route.bike.end].map(i=>[...xy(docks[i].door),i]):route.stops.map(i=>[...xy(points[i]),i]);
+  const caption=i=>route.bike?docks[i].name:names[i];
   const dots=here?[...pins,xy(here)]:pins,labels=[];
   const path=route.points.map(xy);
   for(const [u,v,i] of pins){
-    const w=g.measureText(names[i]).width/2+16;
+    const w=g.measureText(caption(i)).width/2+16;
     let best=Infinity,label;
     for(let y=33;y<=465;y+=8)for(let x=Math.max(w+7,u-165);x<=Math.min(953-w,u+165);x+=10){
       const cost=(x-u)**2+(y-v)**2;
@@ -62,7 +67,7 @@ function stopLabels(g,route,points,xy,targets,here){
       const overPath=path.some(([a,b])=>Math.abs(x-a)<w+5&&Math.abs(y-b)<29);
       const score=cost+(overPath?7100:0);
       if(score<best){
-        best=score;label={i,u,v,x,y,w,color:i===route.from?'#226c67':i===route.to?'#a74134':'#704546'}
+        best=score;label={i,u,v,x,y,w,color:i===(route.bike?.start??route.from)?'#226c67':i===(route.bike?.end??route.to)?'#a74134':'#704546'}
       }
     }
     if(label)labels.push(label)
@@ -71,11 +76,11 @@ function stopLabels(g,route,points,xy,targets,here){
     g.beginPath();g.moveTo(u,v);g.lineTo(x,y);g.strokeStyle=color;g.lineWidth=3;g.stroke()
   }
   for(const {i,u,v,x,y,w,color} of labels){
-    targets[i]=[x,y];
+    if(!route.bike)targets[i]=[x,y];
     g.fillStyle=color;g.strokeStyle='#fff9e8';g.lineWidth=4;
     g.beginPath();g.arc(u,v,10,0,Math.PI*2);g.fill();g.stroke();
     g.beginPath();g.roundRect(x-w,y-23,w*2,46,17);g.fill();g.stroke();
-    g.fillStyle='#fffbe8';g.fillText(names[i],x,y+1)
+    g.fillStyle='#fffbe8';g.fillText(caption(i),x,y+1)
   }
 }
 function draw(canvas,lines,points,selected,route,here,view,choose,step){
@@ -89,7 +94,7 @@ function draw(canvas,lines,points,selected,route,here,view,choose,step){
     const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...zs),b=Math.max(...zs);
     center=[(l+r)/2,(t+b)/2];scale=Math.min((W-165)/(r-l),(H-134)/(b-t))
   }
-  canvas.setAttribute('aria-label',view==='course'&&route?route.stops.map(i=>names[i]).join(' → ')+' · '+metres(route.length):'서울 도로와 열 곳의 출발지');
+  canvas.setAttribute('aria-label',view==='course'&&route?(route.bike?docks[route.bike.start].name+' → '+route.title:route.stops.map(i=>names[i]).join(' → '))+' · '+metres(route.length):'서울 도로와 열 곳의 출발지');
   const xy=([x,z])=>[W/2+(x-center[0])*scale,H/2+(z-center[1])*scale];
   g.fillStyle='#f1e0c3';g.fillRect(0,0,W,H);g.lineCap=g.lineJoin='round';
   function line(path,col,w){
@@ -199,8 +204,9 @@ export function realAtlas(ctx){
   }
   async function map(){
     const active=ctx.room()==='real'?ctx.extra():null;
+    active?.rememberWalk?.();
     const here=active?[ctx.pos.x,ctx.pos.z]:null;
-    const summary=active?'● 내 위치  ·  '+(active.road||names[active.current])+(active.route?'   →   '+names[active.route.to]+' '+metres(active.remaining):''):'출발지를 누른 뒤 목적지를 고르거나 자유롭게 걸어 보세요.';
+    const summary=active?'● 내 위치  ·  '+(active.road||names[active.current])+(active.route?'   →   '+(active.route.title||names[active.route.to])+' '+metres(active.remaining):''):'출발지를 누른 뒤 목적지를 고르거나 자유롭게 걸어 보세요.';
     const body=ctx.modal('실제 서울 지도','realMap',summary);
     const subtitle=body.querySelector('small');
     const status=el('p','한강과 골목길을 그리는 중…');body.append(status);
@@ -254,7 +260,7 @@ export function realAtlas(ctx){
         })
       }
       if(view==='near'){
-        streetPlan(canvas,active,here,ctx.viewYaw(),names[active.route?.to]);
+        streetPlan(canvas,active,here,ctx.viewYaw(),active.route?.title||names[active.route?.to]);
         return
       }
       // A slow city overview must not hold up the nearby street plan or stop
@@ -315,12 +321,12 @@ export function realAtlas(ctx){
     const saved=diary.realLast;
     if(active){
       const row=el('div','','row mapActions');body.insertBefore(row,plan);
-      btn('계속 걷기',ctx.close,row,'mini');
-      if(active.route)btn('안내 종료',()=>{active.stopRoute();ctx.close()},row,'mini');
+      btn(active.route?.bike?'계속 타기':'계속 걷기',ctx.close,row,'mini');
+      if(active.route)btn(active.route.bike?'자전거 반납':'안내 종료',()=>{active.stopRoute();ctx.close()},row,'mini');
       btn('원래 산책으로',ctx.leave,row,'mini')
     }else if(saved&&data.points[saved.from]&&Number.isFinite(saved.x)&&Number.isFinite(saved.z)){
       const route=restoreRoute(data.courses,saved);
-      btn('마지막 위치에서 이어 걷기'+(route?'  ·  '+names[route.to]+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
+      btn((route?.bike?'마지막 위치에서 이어 타기':'마지막 위치에서 이어 걷기')+(route?'  ·  '+(route.title||names[route.to])+' 방면':''),e=>start(saved.from,route,e.currentTarget,saved),actions,'mini')
     }
     body.append(el('p','실제 지도에 게임 속 상가와 노점을 더했어요. 붉은색 건물은 게임에서 만든 상가예요. 게임용 산책 코스입니다.','note'));
     render()

@@ -2,20 +2,7 @@ import * as T from 'three';
 import {makeKit} from './districts/kit.js';
 import {diary,collect,save,btn,el,$} from './journey.js';
 import {roomNames} from './districts/city.js';
-export function bike(){
-  const g=new T.Group(),k=makeKit(g),c=0xbc383a;
-  for(let z of [-.634,.634]){
-    const m=new T.Mesh(new T.TorusGeometry(.367,.042,8,32),new T.MeshStandardMaterial({color:0x352435}));
-    m.rotation.y=Math.PI/2;m.position.set(0,.405,z);g.add(m);
-    for(let l=0;l<12;l++)k.rod([0,.405,z],[0,.405+.354*Math.sin(l*Math.PI/6),z+.354*Math.cos(l*Math.PI/6)],.008,0xe5e2c7)
-  }
-  const a=[0,.405,-.634],b=[0,.932,-.17],d=[0,.415,0],f=[0,.83,.49];
-  for(const [p,q] of [[a,b],[b,d],[d,a],[b,f],[d,f],[f,[0,.405,.634]],[f,[0,1.165,.39]]])k.rod(p,q,.033,c);
-  k.rod([-.34,1.165,.39],[.34,1.165,.39],.029,0x412c2b);k.ball(0,.935,-.153,.143,.056,.212,0x613c2d);
-  k.box(0,.926,.731,.388,.233,.321,0xa56942);
-  for(let i=0;i<3;i++)k.box(0,.832+i*.082,.731,.396,.027,.335,0xdda268);
-  k.finish();g.visible=false;return g
-}
+export {bike} from './districts/bicycle.js';
 export function experiences(api){
   const {scene,modal,toast,close,travel,enter,rebuild,setLook,photo,subway,write}=api;
   const busk=new Audio(new URL('./assets/hongdae.mp3',import.meta.url));busk.preload='none';

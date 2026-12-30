@@ -4,6 +4,34 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 한강남자전거길을 따라 여의나루까지
+
+[서강 나루에서 시작](https://seoul-walk-pink.vercel.app/?street=bikewest) · [물빛광장에서 시작](https://seoul-walk-pink.vercel.app/?street=bike) · [여의나루에서 시작](https://seoul-walk-pink.vercel.app/?street=bikeeast)
+
+| 꽃바구니 자전거 | 반대편에서 찍은 사진 | 중간에 이어 타기 |
+| --- | --- | --- |
+| ![물빛 민트](ride-photo.jpg) | ![오른쪽](ride-other-side.jpg) | ![저장 복원](ride-restored.jpg) |
+
+PC에서는 지도에서 서강 나루를 고른 뒤 키보드로 대여소까지 걸었다. 직접 출발한 뒤 게임의 따라 타기로 여의나루까지 약 1.32km를 이동해 기념표를 받았다. 휴대폰 에뮬레이션에서는 물빛광장에서 출발해 조이스틱으로 안내 주행을 중단하고 앨범에 사진을 저장했다. 새로 접속해 같은 위치에서 이어 달린 다음 반대 방향 중간 반납도 확인했다. 두 주행에는 좌표 이동을 쓰지 않았다.
+
+| 서강 나루 출발 | 꽃길과 노점 |
+| --- | --- |
+| ![탑승](ride-ride.jpg) | ![노점](ride-remaining-980.jpg) |
+| ![전체 코스](ride-route.jpg) | ![기념표](ride-arrival.jpg) |
+| ![교량 하부의 밤 조명](ride-bridge-night.jpg) | ![여의나루 안내](ride-east-turn.jpg) |
+
+같은 위치와 시간에 시야를 비교한 아래 정지 화면은 별도로 카메라 좌표를 지정해 찍었다.
+
+| 위치 | 변경 전 | 변경 후 |
+| --- | --- | --- |
+| 서강 나루 | ![이전](ride-west-old.jpg) | ![이후](ride-west-new.jpg) |
+| 물빛광장 | ![이전](ride-middle-old.jpg) | ![이후](ride-middle-new.jpg) |
+| 여의나루 | ![이전](ride-east-old.jpg) | ![이후](ride-east-new.jpg) |
+| 노을 꽃길 | ![이전](ride-lane7-old.jpg) | ![이후](ride-lane7-new.jpg) |
+| 교량 진입 | ![이전](ride-lane24-old.jpg) | ![이후](ride-lane24-new.jpg) |
+| 마포대교 아래 | ![이전](ride-lane25-old.jpg) | ![이후](ride-lane25-new.jpg) |
+| 밤길 | ![이전](ride-lane30-old.jpg) | ![이후](ride-lane30-new.jpg) |
+
 ## 홍대에서 서강대교를 건너 여의도로
 
 [물빛무대 불꽃놀이](https://seoul-walk-pink.vercel.app/?street=mulbit) · [상수 음반 골목](https://seoul-walk-pink.vercel.app/?street=sangsu) · [독막로 찻집](https://seoul-walk-pink.vercel.app/?street=dokmak) · [서강대교 북단](https://seoul-walk-pink.vercel.app/?street=sogang) · [여의도 소풍길](https://seoul-walk-pink.vercel.app/?street=yeouido) · [한강 야시장](https://seoul-walk-pink.vercel.app/?street=hangangmarket)

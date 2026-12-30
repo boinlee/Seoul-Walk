@@ -23,6 +23,8 @@ python tools/line2.py /tmp/korea.osm.pbf
 node tests/line2.mjs
 python tools/mapo.py /tmp/korea.osm.pbf
 node tests/mapo.mjs
+python tools/yeouido.py /tmp/korea.osm.pbf
+node tests/cycle.mjs
 node tests/ahyeon.mjs
 node tests/seokchon.mjs
 node tests/yongsan.mjs
@@ -178,3 +180,10 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - [배치 도구](mapo.py)는 홍대–한강 보행 경로와 [OSM 물빛무대 위치](https://www.openstreetmap.org/node/2669689424)를 사용한다. [위치 데이터](../site/dist/districts/mapo-data.js)는 ODbL 1.0으로 배포한다. 서울시의 [물빛무대 소개](https://hangang.seoul.go.kr/www/contents/801.do?mid=523)를 참고해 강을 향한 곡면과 조명을 디자인했다. 불꽃의 모양과 주기, 매대와 가게 상호는 게임용이다.
 - 기존 건물·보행로·공원·물과 교통 시설을 피해 지상 상가 63채를 놓았다. 잔디에는 공원 안에 들어가는 자리 45곳을 골라 푸드트럭과 돗자리, 그늘막을 배치했다. 야시장 가구는 건물과 구분하며 회전된 면에 맞춰 충돌과 저장 복귀 위치를 계산한다.
 - `node tests/mapo.mjs`로 가게 출입구, 노점, 이전 저장 위치, 강변과 출발점 여섯 곳을 검사한다. `node tests/mapo.cjs`는 키보드로 상인 네 명을 찾아가 기념품을 받고 서강대교까지 확인한다. `node tests/mulbit.cjs`는 터치로 무대와 야시장에 접근해 불꽃 세 종류와 기념사진을 저장하고, 새로 접속해 앨범과 불꽃 선택을 검사한다. 브라우저 검사는 `BASE_URL`로 공개 주소를 지정할 수 있다.
+
+## 여의도 자전거길
+
+[추출 도구](yeouido.py)는 위 PBF의 [대여소 1](https://www.openstreetmap.org/node/5841467531)과 [대여소 2](https://www.openstreetmap.org/node/5841467530), 게임 지도에 실린 한강남자전거길 5개 선형을 잇는다. [경로 데이터](../site/dist/districts/yeouido-data.js)는 © OpenStreetMap contributors, ODbL 1.0이다. 실제 자전거길 구간은 약 1,200m다. 동쪽 공원 접근로 약 112m에는 인접한 두 경로 사이의 약 2.5m 연결이 포함된다. 대여소 앞까지의 전체 게임 코스는 약 1,324m다. 도로는 게임에서 보기 쉽게 넓혔다. 서강 나루 대여소, 대여소 이름과 외형, 교량 하부의 조명과 기둥은 게임용으로 디자인했다. 현실의 주행 허용 구간이나 대여 서비스 안내용으로 사용할 수 없다.
+
+- `node tests/cycle.mjs`로 세 대여소의 여섯 방향 경로, 복원과 충돌을 확인한다. `node tests/real-network.mjs`로 기존 보행 코스도 검사한다.
+- 로컬 서버를 8945번 포트에서 실행하거나 `BASE_URL`을 지정한다. Playwright Chromium으로 `node tests/bike-ride.cjs`는 서강 나루 대여와 여의나루 도착, `node tests/cycle.cjs`는 터치, 사진, 재접속, 중간 반납을 확인한다. 두 테스트 모두 게임의 따라 타기를 사용한다.

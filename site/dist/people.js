@@ -408,10 +408,11 @@ export function person(index=0,hanbok=false) {
     const k=T.MathUtils.clamp(strength,0,1),delta=Math.max(0,Math.min(.1,t-last));last=t;
     tick+=delta*(6.4+5.6*k);
     const a=t+phase,step=Math.sin(tick)*k,sway=Math.cos(tick)*k,breathe=Math.sin(a*2.6);
-    body.position.z=root.userData.cycling?-.125:0;
-    body.position.y=(root.userData.cycling?.48:0)+.001+.001*breathe+.014*k-.038*step*step;
-    body.rotation.z=.009*Math.sin(a*1.83)+.036*step;
-    body.rotation.y=sway*.073;
+    const riding=root.userData.cycling;
+    body.position.z=riding?-.125:0;
+    body.position.y=riding?.47:.001+.001*breathe+.014*k-.038*step*step;
+    body.rotation.z=riding?.007*Math.sin(root.userData.pedal||0):.009*Math.sin(a*1.83)+.036*step;
+    body.rotation.y=riding?0:sway*.073;
     neck.rotation.y=.104*Math.sin(a*.93)*(1-k)-sway*.082;
     neck.rotation.x=.026*Math.sin(a*1.67)-.08*k;
     neck.rotation.z=.024*Math.sin(a*1.61)-.043*step;
@@ -429,7 +430,14 @@ export function person(index=0,hanbok=false) {
       arms[j].rotation.x=-.07+s*(.54*step+.036*Math.sin(a*2.35));
       arms[j].rotation.z=s*(.16+.032*breathe+.06*k);
       legs[j].rotation.x=-s*(id===0?.64:.43)*step-.057*k;
-      if(root.userData.cycling){legs[j].rotation.x=-.53+s*.43*step;arms[j].rotation.x=-1.18}
+      if(riding){
+        // Two-link inverse kinematics, targeting the opposite crank pins.
+        const t=root.userData.pedal||0,down=.281-s*.083*Math.cos(t),forward=.078+s*.083*Math.sin(t);
+        const knee=Math.acos(T.MathUtils.clamp((down*down+forward*forward-.187**2-.224**2)/(2*.187*.224),-1,1));
+        legs[j].rotation.x=-Math.atan2(forward,down)-Math.atan2(.224*Math.sin(knee),.187+.224*Math.cos(knee));
+        feet[j].rotation.x=knee;arms[j].rotation.x=-1.3;arms[j].rotation.z=s*.184;
+        continue
+      }
       feet[j].rotation.x=.48*Math.max(0,-s*sway)+.059*k;
     }
   };

@@ -1,3 +1,4 @@
+import {docks} from './districts/cyclepath.js';
 import {tracks} from './districts/line2-data.js';
 import {launch,viewpoints} from './districts/views.js';
 // North-up detail map. All geometry comes from the same nearby tiles as the
@@ -147,7 +148,7 @@ export function streetPlan(canvas,active,here,yaw,destination){
   // the player, tuck the label to one side so the direction arrow stays clear.
   const creek=[];
   const featuresAlongWater=roads.filter(f=>f.stream).map(f=>[f.name,[f.cx,f.cz]]);
-  featuresAlongWater.unshift(['소원등',launch]);
+  featuresAlongWater.unshift(['소원등',launch],...docks.map(d=>[d.name+' 자전거',[d.x,d.z]]));
   for(const [title,pt] of featuresAlongWater){
     const [u,v]=xy(pt);
     if(u<20||u>W-20||v<20||v>H-20)continue;

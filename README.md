@@ -72,6 +72,7 @@
 - **[내 주변](shots/seoul/map-nearby.jpg)**에서 골목 이름과 보는 방향을, **[코스 전체](shots/seoul/map-course.jpg)**에서 출발지와 목적지를 확인하세요. **서울 전체**로 바꾸면 열 동네가 모두 보여요. 길을 벗어나면 파란 점선이 현재 코스와의 간격을 표시해요.
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
 - **버스와 지하철**도 이용해 보세요. [내 주변 지도](shots/seoul/transit-map.jpg)에서 파란 버스 표지나 초록색 지하철 출구를 찾고, 가까이에서 **버스 타기** 또는 **지하철 타기**를 누르세요. 도착지를 고르고 **내리기**를 누르면 그 동네의 산책 출발점으로 이동하고 수첩에 승차권이 남아요. 이동하면 기존 걷기 안내가 끝나요. 완주한 구간의 도장은 유지되고 건너뛴 구간은 완주로 세지 않아요. 게임 속 급행은 실제 교통 노선과 다릅니다.
+- **한강 자전거길** · [서강 나루](https://seoul-walk-pink.vercel.app/?street=bikewest), [물빛광장](https://seoul-walk-pink.vercel.app/?street=bike), [여의나루](https://seoul-walk-pink.vercel.app/?street=bikeeast)에서 대여소 앞으로 걸어가 **자전거 빌리기**를 누르세요. 세 가지 색 중 하나와 도착지를 고르고, 조이스틱이나 WASD로 직접 달리거나 **따라 타기**를 눌러 보세요. 직접 조작하면 자동 안내 주행이 멈춰요. 사진 모드의 **자전거 구도**로 양쪽에서 촬영하고, 끝까지 달리면 수첩에서 기념표를 확인할 수 있어요. 중간에 나갔다면 실제 서울 지도에서 **마지막 위치에서 이어 타기**를 누르세요.
 - **홍대에서 여의도까지** · [상수 음반 골목](https://seoul-walk-pink.vercel.app/?street=sangsu), [독막로 찻집 거리](https://seoul-walk-pink.vercel.app/?street=dokmak), [서강대교 북단](https://seoul-walk-pink.vercel.app/?street=sogang)을 지나 [여의도 소풍길](https://seoul-walk-pink.vercel.app/?street=yeouido)과 [한강 야시장](https://seoul-walk-pink.vercel.app/?street=hangangmarket)으로 이어져요. [물빛무대](https://seoul-walk-pink.vercel.app/?street=mulbit)에서 앞으로 조금 걸으면 불꽃놀이를 고를 수 있어요. 야경을 보려면 **시간과 날씨 → 20시**를 선택하세요.
 - **2호선 창가 여행** · [성수역 3번 출구](https://seoul-walk-pink.vercel.app/?street=seongsustation)에서 앞으로 조금 걸어 **지하철 타기 → 건대입구역까지 타기**를 고르세요. 뚝섬·성수·건대입구·구의 사이를 한 역씩 이동하며 앞창과 옆창을 바꾸고 사진을 남길 수 있어요. PC에서는 V로 창을 바꾸고 Esc로 바로 도착해요. [아차산로 고가길](https://seoul-walk-pink.vercel.app/?street=greenline)에서는 전동차가 올 때 셔터를 눌러 보세요.
 - **홍대 골목 산책** · 실제 서울 지도에서 홍대를 누르면 [레드로드](https://seoul-walk-pink.vercel.app/?street=redroad), [이대 앞 옷장길](https://seoul-walk-pink.vercel.app/?street=ewha), [북아현 예술 골목](https://seoul-walk-pink.vercel.app/?street=ahyeon)에서 시작할 수 있어요. 거리 공연을 듣고 티켓을 모으거나, 나리와 유진에게 선물을 받고 함께 앨범 사진을 찍어 보세요.
@@ -87,7 +88,7 @@
 - **한강 다리 사진**은 홍대에서 한강으로 가는 서강대교, 남산에서 한강으로 가는 원효대교, 성수에서 잠실로 가는 잠실대교에서 모을 수 있어요. [내 주변 지도](shots/seoul/river-map.jpg)에 표시된 곳에서 **한강 사진 찍기**를 누르면 걸음을 멈춰요. 셔터를 누르면 수첩에 기록되고 **앨범에 담기**로 사진을 저장할 수 있어요.
 - **야외 장터**의 책방, 사진전과 도예 가게에서는 책과 엽서, 찻잔을 골라 수첩에 간직할 수 있어요. [청계천 사진전](shots/seoul/plaza-photos.jpg)은 어느 쪽에서 다가가도 주인을 만날 수 있어요.
 - **사진 지점** 알림이 뜰 때 카메라로 담아 보세요. 방문 기록, 완주 도장, 사진 지점과 이웃의 친밀도가 산책 수첩에 남아요. 사진 파일을 보관하려면 **앨범에 담기**를 누르세요.
-- **원래 산책으로**를 누르면 들어오기 전 위치로 돌아가요. 실내와 가게 체험, 자전거는 기존 산책 월드에서 이용합니다. 다음 방문에는 실제 서울 지도에서 **마지막 위치에서 이어 걷기**를 누르세요.
+- **원래 산책으로**를 누르면 들어오기 전 위치로 돌아가요. 기존 산책 월드의 건물 내부와 가게 체험도 그대로 이용할 수 있어요. 다음 방문에는 실제 서울 지도에서 **마지막 위치에서 이어 걷기**를 누르세요.
 
 **나의 3D 공간**에서 외부 파일 참조가 없는 GLB, Gaussian Splatting PLY·SPLAT·SPZ, 또는 직조공의 계곡에서 만든 장면 폴더를 열 수 있습니다. 폴더에서 `world.json`, `scene/scene.ply`, `scene/camera.json`을 찾아 배경과 시점 설정을 읽습니다. 개별 파일 선택 시 카메라 JSON도 같이 선택할 수 있습니다. 원본 작업의 배우·애니메이션 트랙은 가져오지 않습니다.
 

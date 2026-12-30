@@ -1,3 +1,5 @@
+import {bicycleStops} from './riverside.js';
+import {cycleClear} from './cyclepath.js';
 import {mapoShop,mapoDoor} from './mapo.js';
 import {lawnSpace,terraces,picnicWalk} from './yeouido.js';
 // Furnish mapped street edges, keeping the centre line and bridge deck clear.
@@ -103,7 +105,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
-  terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
+  bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);
   if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
   lakeGardens(k,features,owns,X,Z,width);
@@ -219,7 +221,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
   const atDoor=(x,z)=>vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
-    if(atDoor(x,z)||lawnSpace(x,z))return false;
+    if(atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.
     if(x>14115&&x<14156&&z>5163&&z<5189)return false;
     // Keep the picture plane clear between the photo stop and the screen.
@@ -256,7 +258,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
           // The source includes separate footways on both sides of some
           // bridges. A rail from a crossing way must not span another deck.
           const edgeX=x-sign*dz*w,edgeZ=z+sign*dx*w;
-          if(roads.some(r=>r.f.id!==f.id&&Math.abs(dx*r.line.dz-dz*r.line.dx)>.32*r.line.l&&
+          if(cycleClear(edgeX,edgeZ)||roads.some(r=>r.f.id!==f.id&&Math.abs(dx*r.line.dz-dz*r.line.dx)>.32*r.line.l&&
             lineDistance(edgeX,edgeZ,r.line)<r.f.width/2+1.67))continue;
           const p=face(k,edgeX,edgeZ,a);
           if(f.crossing){handrail(k,p,f.crossing,s.l/n,i);continue}
@@ -267,7 +269,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     for(;u<s.l;u+=step){
       const x=s.x+u*dx,z=s.z+u*dz,n=(floor(x*.193)+floor(z*.379)+f.id)%43;
       const side=n%2===0?1:-1,offset=w+(f.bridge?.33:1.13),r=x-side*dz*offset,t=z+side*dx*offset;
-      if(!owns(r,t))continue;
+      if(!owns(r,t)||cycleClear(r,t))continue;
       if(f.crossing){
         bridgeLamp(k,r,t,atan2(dx,dz),f.crossing,floor((s.offset+u)/step),side);continue
       }

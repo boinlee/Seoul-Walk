@@ -1,3 +1,4 @@
+import {docks,paints,rideWay} from './districts/cyclepath.js';
 import {skies,selection} from './districts/mulbit.js';
 import {fountainTints,tintOf} from './districts/lakeart.js';
 import {diary,save,collect,btn,el,$} from './journey.js';
@@ -22,7 +23,8 @@ function photoPoint(courses,from){
   }
 }
 export function navigation(ctx,space,data,from,course,open,saved,boarding){
-  const {pos,toast}=ctx,route=space.route=itinerary(course,from);
+  const {pos,toast}=ctx;
+  let route=space.route=itinerary(course,from);
   space.points=data.points;
   const spots=data.points.map((_,i)=>photoPoint(data.courses,i));
   const hint=$('turnHint'),hud=$('trail'),arrow=$('bearing'),label=$('routeName'),follow=$('follow');
@@ -41,11 +43,48 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     auto=!auto;stall=0;
     if(auto)focus();last=-1;refresh(ctx.now())
   }
+  function rent(dock){
+    pause();
+    const panel=ctx.modal(dock.name+' 자전거','rental','색과 도착지를 고르세요. 직접 운전하거나 화면 위의 따라 타기를 누르면 돼요.');
+    let paint=paints[diary.paint]?diary.paint:0;
+    const row=el('div','','row');panel.append(row);
+    const options=paints.map(([name,color],i)=>{
+      const b=btn(name,()=>{paint=i;mark()},row,'mini');
+      b.style.borderBottom='5px solid #'+color.toString(16).padStart(6,'0');
+      return b
+    });
+    function mark(){
+      options.forEach((b,i)=>{
+        b.classList.toggle('selected',paint===i);
+        b.setAttribute('aria-pressed',String(paint===i))
+      })
+    }
+    mark();
+    for(const dest of docks){
+      const ride=rideWay(dock.id,dest.id);
+      if(!ride)continue;
+      btn(dest.name+'까지 타기  ·  '+metres(ride.length),()=>{
+        ctx.close();diary.paint=paint;
+        route=space.route=ride;leg=0;step=1;auto=false;stall=0;last=record=-1;
+        ctx.cycle(true,paint);space.viewpoint=null;hud.hidden=false;
+        focus();refresh(ctx.now())
+      },panel,'main')
+    }
+    panel.append(el('small',(space.route?'기존 걷기 안내는 종료돼요. ':'')+'도착하면 수첩에 기념표가 남아요. 중간 반납도 가능해요.'))
+  }
   space.stopRoute=()=>{
+    if(space.route?.bike)ctx.cycle(false);
+    route=null;last=-1;
     space.route=null;space.following=auto=false;hud.hidden=true;
     remember()
   };
   function arrive(){
+    if(route.bike){
+      const ticket=docks[route.bike.start].name+' → '+route.title+' 자전거 기념표';
+      collect(ticket);
+      toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  수첩에 기념표를 담았어요.',3200);
+      space.stopRoute();return true
+    }
     const {from,to,id}=route.legs[leg];
     if(!diary.realVisited.includes(to))diary.realVisited.push(to);
     if(!diary.realCourses.includes(id)){
@@ -61,8 +100,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     last=-1;record=-1;return false
   }
   function remember(){
-    if(space.portrait||space.trainRide)return; // The camera pose is temporary. Keep the saved walking direction.
-    diary.realLast={from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),step,id:space.route?.id};
+    if(space.portrait||space.trainRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
+    diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),step,id:space.route?.id};
     save()
   }
   space.rememberWalk=remember;
@@ -186,21 +225,25 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
     if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
+    const dock=docks.find(d=>distance(d.door)<6.2&&(pos.x-d.x)*d.s+(pos.z-d.z)*d.c>1.54);
+    if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(route?.bike)space.label='한강 자전거길';
+    else if(dock)space.label=dock.name+' 대여소';
     if(t>=record){record=t+4;remember()}
     if(!space.route)return;
     const remaining=route.remaining[step]+distance(next());
     const [x,z]=next();
     arrow.style.transform='rotate('+(ctx.viewYaw()-atan2(pos.x-x,pos.z-z))+'rad)';
-    label.textContent=names[route.to]+'  '+metres(remaining);
+    label.textContent=(route.title||names[route.to])+'  '+metres(remaining);
     const nextLeg=route.legs[leg];
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
     const message=cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
-    follow.textContent=auto?'Ⅱ 멈춤':'▶ 따라 걷기';
+    follow.textContent=auto?'Ⅱ 멈춤':route.bike?'▶ 따라 타기':'▶ 따라 걷기';
     space.remaining=remaining;space.step=step;space.following=auto;space.leg=leg
   }
   // Move toward a waypoint through game.js's ordinary collision substeps.
@@ -222,7 +265,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       return
     }
     const [a,b]=next(),dx=a-pos.x,dz=b-pos.z,d=hypot(dx,dz);
-    const fraction=Math.min(1,dt*(sprint?11.2:4.28)/Math.max(.001,d));
+    const fraction=Math.min(1,dt*(route.bike?13.8:sprint?11.2:4.28)/Math.max(.001,d));
     if(!drag){
       const turn=atan2(-dx,-dz)-ctx.yaw();ctx.rotate(atan2(sin(turn),cos(turn))*(1-Math.exp(-5*dt)))
     }
@@ -232,6 +275,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     return {x:dx*fraction,z:dz*fraction}
   };
   space.snapshot=()=>{
+    if(route?.bike)return docks[route.bike.start].name+' → '+route.title+' · '+paints[diary.paint]?.[0]+' 자전거';
     if(space.trainRide)return space.trainRide.caption();
     if(space.portrait)return space.portrait.caption;
     if(view){
@@ -257,11 +301,15 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       window.removeEventListener('pagehide',stopShow);
       stopShow();concert.removeAttribute('src');concert.load();concert=null
     }
-    wish.dispose();remember();space.trainRide?.dispose();window.removeEventListener('pagehide',remember);
+    wish.dispose();remember();if(route?.bike)ctx.cycle(false);space.trainRide?.dispose();window.removeEventListener('pagehide',remember);
     hud.hidden=true;hud.onclick=null;dispose()
   };
   space.reset=()=>view?frameView():wasNear?ctx.photo(true):open();
   space.activate=()=>{
+    if(route?.bike){
+      if(!paints[diary.paint])diary.paint=0;
+      ctx.cycle(true,diary.paint)
+    }
     hud.hidden=!route;hud.onclick=toggle;
     if(route&&!saved)focus();
     refresh(ctx.now());window.addEventListener('pagehide',remember)

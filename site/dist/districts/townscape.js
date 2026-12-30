@@ -1,3 +1,4 @@
+import {bikePaint} from './riverside.js';
 import {stageFloor} from './yeouido.js';
 // Ground layers are drawn north-up in metres. Cut the river out of the paving
 // before drawing the bridges, so water animation and walking share one shore.
@@ -83,7 +84,7 @@ function ground(features,x,z,cache,transit){
     path(f);stroke(1.16,'#b18a74');stroke(.58,'#f2d9ae');
     g.globalCompositeOperation='destination-out';g.fill('evenodd');g.globalCompositeOperation='source-over'
   }
-  paint(1);markings(g,transit);
+  paint(1);bikePaint(g,x,z,cell);markings(g,transit);
   const map=texture(c);map.wrapS=map.wrapT=T.ClampToEdgeWrapping;
   const mesh=new T.Mesh(new T.PlaneGeometry(cell,cell),new T.MeshLambertMaterial({map,alphaTest:.47}));
   mesh.rotation.x=-Math.PI/2;mesh.position.set(x+cell/2,-.018,z+cell/2);
