@@ -16,6 +16,8 @@ python tools/route_seoul.py /tmp/seoul.jsonl
 python tools/barriers.py
 python tools/forest.py /tmp/seoul.jsonl
 node tests/forest.mjs
+python tools/yeonnam.py /tmp/seoul.jsonl
+node tests/yeonnam.mjs
 python tools/transit.py /tmp/korea.osm.pbf
 python tools/stream.py /tmp/korea.osm.pbf
 python tools/yongsan.py /tmp/korea.osm.pbf
@@ -232,3 +234,9 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - 새로고침하면 현재 위치와 목적지로 다시 계산합니다. 안내 도중 새 노점이 불러와져 막히면 한 차례 다시 계산하고, 여전히 막혀 있으면 멈춥니다. 장거리 코스와 기존 진행 단계는 따로 유지합니다.
 - `node tests/nearby.mjs`는 열 출발점에서 가까운 지점, 장통교와 징검다리, 뚝섬역, 닫힌 공간과 저장 입력을 확인합니다.
 - 위와 같은 브라우저 테스트 환경에서 `node tests/nearby-touch.cjs`는 아홉 장소, `node tests/nearby-counter.cjs`는 세 노점과 조이스틱 개입, `node tests/nearby-detour.cjs`는 물 위 거절과 다리 왕복, 저장과 장거리 코스 복원을 검사합니다. `ONLY=ttukseom,redroad`로 첫 검사에서 일부만 선택할 수 있습니다.
+
+## 홍대와 연남동 철길
+
+- `tools/yeonnam.py`는 위의 같은 추출본에서 홍대 출발점, 홍대입구역 3번 출구 부근, 경의선숲길, 동교로 골목과 동진시장 앞을 잇는다. 양방향 코스는 동일한 58개 점을 순서만 바꿔 사용한다. `districts/yeonnam-data.js`는 ODbL 1.0을 따른다. 전시와 철길, 매대와 고양이는 게임용 연출이다.
+- `node tests/yeonnam.mjs`는 홍대 출발점의 접속, 양방향 복원, 고양이 사진 지점과 시장 가판대, 1,492.58 m 코스의 12,521개 표본에서 건물과 수면 등 지도 충돌을 검사한다. 거리 소품은 별도로 브라우저에서 확인한다.
+- `node tests/yeonnam-walk.cjs`와 `REVERSE=1 node tests/yeonnam-walk.cjs`는 실제 키보드 입력을 보낸 뒤 게임의 따라 걷기와 달리기를 켜고 도착 도장을 확인한다. `node tests/yeonnam-touch.cjs`는 Chromium 모바일 에뮬레이션에서 지도, 조이스틱 접근, 세로·가로 촬영, 수집품, 시장 대화, 코스 재개와 앨범을 확인한다. 테스트 대상은 `BASE_URL`, 화면 저장 경로는 `SHOTS`로 바꿀 수 있다.

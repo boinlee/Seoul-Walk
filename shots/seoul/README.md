@@ -4,6 +4,31 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 연남동 철길 고양이 산책
+
+[홍대에서 동진시장으로](https://seoul-walk-pink.vercel.app/?street=yeonnam) 걸으면 홍대입구역 3번 출구 근처에서 꽃이 핀 철길이 시작돼요. [시장 쪽에서 출발](https://seoul-walk-pink.vercel.app/?street=yeonnamback)해 선아의 가게에서 매듭을 하나 골라도 좋아요. 한 방향으로 1.49 km를 완주하면 수첩에 그 방향의 도장이 찍혀요.
+
+| 코스 전체 | [귤이](https://seoul-walk-pink.vercel.app/?street=yeoncat) | [양말이](https://seoul-walk-pink.vercel.app/?street=railcat) | [보리](https://seoul-walk-pink.vercel.app/?street=marketcat) | 매듭 가게 | 여행 앨범 |
+|---|---|---|---|---|---|
+| ![지도](yeon-whole.jpg) | ![귤이 이야기](yeon-0-story.jpg) | ![양말이](yeon-1-portrait.jpg) | ![보리](yeon-2-portrait.jpg) | ![선아와 대화](yeon-greet.jpg) | ![앨범](yeon-album.jpg) |
+
+세로 화면에서는 지도에서 세 장소를 각각 선택하고 조이스틱으로 다가갔어요. **이름 부르기 → 고양이 사진 찍기 → 셔터** 순서로 세 마리를 담으면 발자국 도장이 남아요. **앨범에 담기**로 저장한 사진 세 장은 다시 접속해 확인했어요.
+
+| 경의선숲길을 걷는 중 | 동진시장 도착 |
+|---|---|
+| ![철길](yeon-park.jpg) | ![완주](yeon-market.jpg) |
+
+PC에서는 키보드로 출발한 다음 게임의 달리기와 따라 걷기를 켜서 양방향을 끝까지 이동했어요. 아래 비교 사진은 같은 좌표에서 같은 방향과 시각을 지정해 따로 찍었어요.
+
+| 위치 | 이전 | 수정 후 |
+|---|---|---|
+| 숲길의 저녁 | ![저녁 이전](yeon-800-before.jpg) | ![꽃과 철길](yeon-800.jpg) |
+| 밤 산책 | ![밤 이전](yeon-1000-before.jpg) | ![고양이 조명](yeon-1000.jpg) |
+| 동교로 골목 | ![창문](yeon-1150-before.jpg) | ![그림 전시](yeon-1150.jpg) |
+| 시장 입구 | ![입구 이전](yeon-1486-before.jpg) | ![입구 조명](yeon-1486.jpg) |
+
+도로와 건물 윤곽은 OpenStreetMap 자료를 사용했어요. 철길 장식, 고양이, 가게와 전시는 게임을 위해 창작했어요.
+
 ## 내 주변에서 길 찾기
 
 [서울 지도](https://seoul-walk-pink.vercel.app/?map=seoul)에서 홍대를 선택해 거리에 들어가고, 지도를 다시 열어 **독립 서점**을 눌러 보세요. **방향만 보기**를 고르면 직접 걸어갈 수 있어요. **따라 걷기**를 켠 뒤에도 조이스틱을 움직이면 바로 직접 조작할 수 있어요. 카메라를 열면 길 위의 화살표와 별 핀이 사라집니다.

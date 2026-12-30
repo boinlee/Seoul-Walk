@@ -65,7 +65,10 @@ const booths=[
     ['나루 꼬마김밥','고소한 참기름 냄새가 보자기 밖으로 솔솔 새어 나와요.'],
     ['나루 만두 도시락','나무 찬합 한쪽에 노란 단무지와 간장 종지를 챙겼어요.']],
   ['극장','은별','마지막 전차를 따라 서울의 노을에서 밤까지 가 볼래요? 상영 시간은 22초예요.'],
-  ['활판소','한결','오늘 눈에 담은 서울을 종이에 찍어 봐요. 여행 앨범에서 사진을 골라도 좋아요.']
+  ['활판소','한결','오늘 눈에 담은 서울을 종이에 찍어 봐요. 여행 앨범에서 사진을 골라도 좋아요.'],
+  ['매듭','선아','가게 앞에 보리가 앉아 있던가요? 요즘은 저 고양이 발을 닮은 매듭을 지어요. 어떤 색이 좋아요?',
+    ['보리 발바닥 매듭','살구색 실 다섯 가닥을 동그랗게 맺어 작은 발자국을 만들었어요.'],
+    ['숲길 초록 매듭','철길처럼 가지런한 초록 실 두 줄을 가방 고리에 걸었어요.']]
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -89,8 +92,8 @@ export function streetMarket(ctx,space,pause){
     const [name,merchant,intro,...choices]=booths[stall.kind];
     const place=stall.title||space.road||name+' 노점';
     const panel=ctx.modal(merchant,'dialog',stall.title||place+' · '+name);
-    if(stall.store?.entrance){
-      panel.querySelector('small').classList.add('showtime');
+    if(stall.store?.entrance||stall.kind===22){
+      if(stall.store)panel.querySelector('small').classList.add('showtime');
       const a=Math.atan2(pos.x-stall.x,pos.z-stall.z);
       ctx.setLook(a+.313,.027);ctx.hero().rotation.y=a+Math.PI
     }
@@ -121,7 +124,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }

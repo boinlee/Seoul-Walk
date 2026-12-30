@@ -1,5 +1,6 @@
 import {localPath,validPin} from './nearby.js';
 import {lights} from './districts/downtown.js';
+import {cats} from './districts/yeonpath.js';
 import {lotusColors} from './districts/forestpath.js';
 import {docks,paints,rideWay} from './districts/cyclepath.js';
 import {skies,selection} from './districts/mulbit.js';
@@ -135,8 +136,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       endNearby();return true
     }
     if(route.grove){
-      collect(route.grove.labels[0]+' → '+route.title+' · 서울숲 산책 도장');
-      toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  서울숲 도장을 찍었어요.',3200);
+      collect(route.grove.labels[0]+' → '+route.title+' · '+route.grove.area+' 산책 도장');
+      toast(route.title+' 도착  ·  '+metres(route.length)+' 완주  ·  '+route.grove.area+' 도장을 찍었어요.',3200);
       space.stopRoute();return true
     }
     if(route.bike){
@@ -160,7 +161,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     last=-1;record=-1;return false
   }
   function remember(){
-    if(ctx.room()==='store'||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
+    if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
     diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
       step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local};
     save()
@@ -196,6 +197,36 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       ctx.hero().rotation.y=ctx.yaw()+Math.PI
     }
     remember();ctx.photo(true)
+  }
+  function callCat(){
+    pause();
+    const cat=view;
+    const panel=ctx.modal(cat.pet,'dialog',cat.view+'  ·  연남동 철길 고양이');
+    panel.append(el('p',cat.story));
+    const missing=cats.filter(c=>!diary.landmarkPhotos.includes(c.name));
+    panel.append(el('small',missing.length?'사진 '+(3-missing.length)+'/3  ·  남은 곳은 '+missing.map(c=>c.view).join(', '):'세 고양이의 발자국 도장을 모았어요.'));
+    const yaw=ctx.yaw(),pitch=ctx.pitch(),hero=ctx.hero(),rotation=hero.rotation.y;
+    const [x,z]=cat.target,base=atan2(pos.x-x,pos.z-z);
+    // Leave room for the story card and return to the exact approach
+    // heading after the portrait, including when the user closes the card.
+    space.lens=camera=>{
+      const story=ctx.state.tab==='dialog'&&!ctx.state.photo;
+      if(!story&&!ctx.state.photo){space.lens=null;return false}
+      if(!story&&!ctx.state.hide)return false;
+      const a=cat.angle+(story?0:ctx.yaw()-base);
+      const d=story?3.81:camera.aspect<.8?3.45:2.73;
+      camera.fov=camera.aspect<.8?51:40;
+      camera.position.set(x+sin(a)*d,1.48+(story?0:ctx.pitch()+.167)*d,z+cos(a)*d);
+      camera.lookAt(x,story ? .68 : 1.15,z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      hero.visible=false;return true
+    };
+    btn('고양이 사진 찍기',()=>{
+      ctx.close();frameView();
+      ctx.state.hide=true;$('toggleHero').textContent='인물 보이기';
+      space.photoClosed=()=>{
+        ctx.setLook(yaw,pitch);hero.rotation.y=rotation;space.lens=null;space.photoClosed=null;remember()
+      }
+    },panel,'main')
   }
   let concert,forecast;
   function stopShow(){concert?.pause()}
@@ -281,7 +312,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(away>26)stopShow();
       else concert.volume=.67*Math.min(1,(26-away)/11)
     }
-    if(fresh&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
+    if(fresh&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
     if(scene?.train&&ctx.state.photo&&!space.windowRide){
       if(!forecast){
@@ -296,12 +327,14 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
     if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
+    if(scene?.pet)space.viewpoint={label:scene.button,open:callCat};
     if(scene?.fountain)space.viewpoint={label:scene.button,open:chooseLight};
     if(wish.near()&&!space.stall)space.viewpoint={label:'소원등 띄우기',open:wish.compose};
     const dock=docks.find(d=>distance(d.door)<6.2&&(pos.x-d.x)*d.s+(pos.z-d.z)*d.c>1.54);
     if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+view.name:photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(!view&&pos.z>3125&&pos.z<3488&&Math.abs(pos.x-.637*pos.z-35)<33)space.label='경의선숲길  ·  연남동';
     if(!view&&pos.x>12100&&pos.x<12490&&pos.z>4830&&pos.z<5150)space.label='서울숲  ·  성수';
     if(route?.bike)space.label='한강 자전거길';
     else if(dock)space.label=dock.name+' 대여소';
@@ -361,11 +394,13 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(route?.bike)return docks[route.bike.start].name+' → '+route.title+' · '+paints[diary.paint]?.[0]+' 자전거';
     if(space.windowRide)return space.windowRide.caption();
     if(space.portrait)return space.portrait.caption;
+    if(view?.pet&&!space.lens)return view.view+' · 연남동 산책';
     if(view){
       const visited=view.target?diary.landmarkPhotos:diary.riverPhotos;
       if(!visited.includes(view.name)){
         visited.push(view.name);collect(view.name+' · '+view.view)
       }
+      if(view.pet&&cats.every(c=>visited.includes(c.name)))collect('연남동 세 고양이 · 발자국 도장');
       if(view.stars)return view.name+' · '+(lights[diary.starlight]||lights[0])[0]+' · '+view.view;
       return view.name+' · '+(view.lotus?(lotusColors[diary.lotus]||lotusColors[0])[0]+' · ':view.fireworks?skies[selection()][0]+' · ':view.fountain?fountainTints[tintOf(ctx.climate.season)][0]+' · ':'')+view.view
     }

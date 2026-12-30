@@ -27,6 +27,7 @@ export function indexTransit({walks,stops}){
     const platform=type===2&&entrance(u,v);
     if(platform){pt.station=platform.name;pt.line2=platform}
     // Entrance node 3404991268 belongs to the station building.
+    if(type===2&&[22352,22932,23842,24185,21103,21310,20034].includes(u)&&v>34500&&v<37500)pt.station='홍대입구역';
     if(type===2&&u===63008&&v===53654)pt.station='남영역';
     record(pt,pt.x-7,pt.z-7,pt.x+7,pt.z+7)
   }

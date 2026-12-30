@@ -40,10 +40,11 @@ function ground(features,x,z,cache,transit){
   for(const f of features)if(f.kind==='p'){
     path(f);g.fillStyle=['#a2af68','#a4ac68','#b4ad74','#94a06b'][f.id%4];g.fill('evenodd')
   }
-  if(features.some(isHill)){
+  const textured=f=>isHill(f)||f.id===23001102||f.id===23001249;
+  if(features.some(textured)){
     // Union of the visible park rings. Adjacent 128 m cells share a world
     // origin for the fine trail texture.
-    for(const f of features)if(isHill(f)){
+    for(const f of features)if(textured(f)){
       g.save();path(f);g.clip('evenodd');forestFloor(g,x,z,cell,cache);g.restore()
     }
   }

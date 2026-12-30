@@ -8,7 +8,8 @@ from pack_seoul import OUTPUT, quantize, osm_credit
 from barriers import clear, decode
 
 
-def paths(raw):
+def paths(raw, bounds=(11750, 4280, 13200, 5500)):
+    left, top, right, bottom = bounds
     graph = nx.Graph()
     for line in raw:
         row = json.loads(line)
@@ -20,7 +21,7 @@ def paths(raw):
         cost = 1 if kind in ('footway', 'steps', 'path', 'pedestrian', 'cycleway') else (
             1.14 if kind in ('residential', 'living_street', 'service') else 3.3)
         for a, b in zip(points, points[1:]):
-            if a != b and 11750 < a[0] < 13200 and 4280 < a[1] < 5500:
+            if a != b and left < a[0] < right and top < a[1] < bottom:
                 graph.add_edge(tuple(a), tuple(b), cost=math.dist(a, b)*cost)
     return graph
 

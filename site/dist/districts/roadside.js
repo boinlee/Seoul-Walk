@@ -1,3 +1,4 @@
+import {catGallery,railway,railBed,dongjin,sewingStall} from './yeonnam.js';
 import {lightCourt} from './lightcourt.js';
 import {oldFront} from './marquees.js';
 import {clearVenue} from './downtown.js';
@@ -93,6 +94,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const plaza=features.find(f=>f.name==='동대문디자인플라자');
   const eaves=plaza&&segments(plaza.p,true);
   function tree(x,z,size,kind){
+    if(railBed(x,z))return;
     if(x>7544&&x<7551&&z>2399&&z<2410)return;
     if(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25)){
       k.tree(x,z,size,kind);return
@@ -108,10 +110,14 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     }
     k.pool(x,z,0,4.3,4.3,0xffb695)
   }
+  const exhibits=[];
   const station=features.find(f=>f.metro);
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  if(X<2410&&X+width>2010&&Z<3480&&Z+width>3050){
+    railway(k,features,owns);sewingStall(k,owns)
+  }
   lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
@@ -161,6 +167,9 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     for(const s of lines){
       if(s.l<4.12)continue;
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
+      if(f.id===6894400&&s.x>=2351&&s.z>=3069&&s.l>8&&nx<-.5&&nz>.4){
+        dongjin(k,s,angle,owns);continue
+      }
       if(oldFront(k,f,s,nx,nz,angle,owns,occupied))continue;
       // Broad north-facing wall at the elbow of Yulgok-ro 6-gil.
       if(f.id===14525000&&nz<-.95&&s.l>12){
@@ -184,6 +193,10 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
           teaWindow(k,face(k,x,z,angle),x>7877?5:2,w,1.2);continue
         }
         const hit=nearestRoad(x,z,roads);
+        if(x>2050&&x<2365&&z>2990&&z<3130&&hit&&hit.d>.53&&hit.d<5.67&&
+          nx*hit.dx+nz*hit.dz>hit.d*.57&&!obstructed(features,x+nx*.28,z+nz*.28)){
+          exhibits.push([x,z,angle,w,floor(f.id/100)+j+floor(z)])
+        }
         if(hit&&hit.d<5.8&&nx*hit.dx+nz*hit.dz>hit.d*.35&&f.h<9&&
            ((theme===4&&districtDist<164)||(theme===0&&districtDist<460))){
           const p=face(k,x,z,angle),top=Math.min(3.59,f.h);
@@ -222,6 +235,11 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     shop(k,x,z,angle,w,n,theme,occupied.length<8);
     occupied.push([x,z])
   }
+  for(const v of exhibits){
+    const [x,z]=v;
+    if(occupied.some(([a,b])=>hypot(x-a,z-b)<4.04))continue;
+    catGallery(k,...v);occupied.push([x,z])
+  }
   roadsideTransit(k,transit,owns,features,roads,occupied);
   seoulForest(k,features,roads,owns,occupied);
   woodland(k,features,roads,owns,occupied);
@@ -231,7 +249,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
-  const atDoor=(x,z)=>clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>railBed(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.
