@@ -4,6 +4,43 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 밤의 간판길
+
+[을지로에서 방산시장을 돌아 동대문 DDP까지](https://seoul-walk-pink.vercel.app/?street=bangsan) · [동대문 DDP에서 출발](https://seoul-walk-pink.vercel.app/?street=bangsanback) · [하늘 타자기에 편지 쓰기](https://seoul-walk-pink.vercel.app/?street=typewriter)
+
+을지로 인쇄 골목에서 빛을 따라 시장 안으로 들어가 보세요. 도로와 건물 자리는 OpenStreetMap을 따랐습니다. 골목의 가게와 주인, 조명과 설치물은 게임에 맞춰 만들었어요.
+
+| 여름비 속의 전구 골목 | 봄 저녁의 방산시장 종이꽃길 | 눈 내리는 동대문 비단길 |
+| --- | --- | --- |
+| ![을지로18길 전구](bangsan-light-photo.jpg) | ![방산시장 꽃장식](bangsan-paper-photo.jpg) | ![비단 천장](bangsan-silk-photo.jpg) |
+
+[간판 편집 화면](bangsan-neontube-editor.jpg)에서 열두 글자 이내의 문구와 네 가지 색, 세 가지 문양 중 마음에 드는 조합을 골라 보세요. 간판을 건 다음 주인과 함께 기념사진을 찍을 수 있어요.
+
+| 을지 달전구 | 방산 종이새 | 새벽 재봉실 |
+| --- | --- | --- |
+| ![민트 종이학](bangsan-neontube-photo.jpg) | ![라일락 조각보](bangsan-paperbird-other.jpg) | ![호박빛 달과 별](bangsan-stitch-photo.jpg) |
+
+[하늘 타자기 앞 기념사진](bangsan-letter.jpg)과 위의 세로 사진 및 아래 가로 사진은 지도에서 촬영 장소를 직접 연 화면이에요. 같은 브라우저에서 다시 들어오면 써 둔 글이 그대로 보여요.
+
+![을지로 타자기 위를 도는 종이비행기](bangsan-planes.jpg)
+
+### 같은 위치에서 본 변화
+
+오후 8시로 고정하고 이동 계산을 가속해 같은 길을 같은 거리만큼 걸은 화면입니다. 왼쪽이 변경 전, 오른쪽이 변경 후예요.
+
+| 변경 전 | 변경 후 |
+| --- | --- |
+| ![388 m의 공터](bangsan-before-388.jpg) | ![하늘 타자기와 종이비행기](bangsan-final-388.jpg) |
+| ![540 m의 간판](bangsan-before-540.jpg) | ![전구 골목과 공구 상점](bangsan-final-540.jpg) |
+| ![1300 m의 골목](bangsan-before-1300.jpg) | ![방산시장 종이꽃과 포장지](bangsan-final-1300.jpg) |
+| ![1920 m의 보도](bangsan-before-1920.jpg) | ![바람에 움직이는 비단](bangsan-final-1920.jpg) |
+
+별도로 키보드와 휴대폰 조이스틱 에뮬레이션으로 각각 출발해 게임의 **달리기**와 **따라 걷기**로 2.61 km를 양방향 완주했습니다. 매번 사진 세 곳과 간판 가게 세 곳에 들렀어요. 이때는 시간을 가속하거나 위치를 옮기지 않았어요. 타자기를 추가한 뒤에는 을지로부터 다시 걸어가 편지를 저장하고 코스에 복귀했습니다.
+
+| [동대문 DDP 도착](bangsan-full-arrival.jpg) | [을지로 도착](bangsan-reverse-arrival.jpg) |
+| --- | --- |
+| ![PC 정방향](bangsan-full-arrival.jpg) | ![터치 역방향](bangsan-reverse-arrival.jpg) |
+
 ## 잠실대교와 송파대로
 
 [성수에서 석촌호수까지 7.69 km](https://seoul-walk-pink.vercel.app/?street=eastramble) · [석촌호수에서 성수로](https://seoul-walk-pink.vercel.app/?street=eastrambleback) · [자양로에서 석촌호수까지 3.55 km](https://seoul-walk-pink.vercel.app/?street=hanwalk) · [석촌호수에서 자양로로](https://seoul-walk-pink.vercel.app/?street=hanwalkback)

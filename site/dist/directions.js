@@ -1,3 +1,5 @@
+import {composeLine} from './districts/skyletter.js';
+import {garlands,typewriter,keyAngle} from './districts/bangsan.js';
 import {foldCard} from './rivercard.js';
 import {riverScenes,sails,sailIndex} from './districts/jamsilway.js';
 import {starChart} from './starchart.js';
@@ -225,6 +227,25 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     remember();ctx.photo(true)
   }
+  function keyPortrait(){
+    const before=[ctx.yaw(),ctx.pitch()],hero=ctx.hero(),rotation=hero.rotation.y;
+    const [x,z]=typewriter.target;
+    ctx.photo(true);ctx.setLook(keyAngle,0);
+    space.lens=camera=>{
+      // Pose in front of the keyboard without changing the saved path or the walker's position.
+      hero.position.set(x+sin(keyAngle)*5.5+cos(keyAngle)*.47,0,z+cos(keyAngle)*5.5-sin(keyAngle)*.47);
+      hero.rotation.y=keyAngle;
+      const a=ctx.yaw(),r=23.3;
+      camera.position.set(x+r*sin(a),Math.max(1.6,7.08+r*ctx.pitch()),z+r*cos(a));
+      camera.fov=Math.min(96,Math.max(34,Math.atan(7.338/(r*camera.aspect))*360/Math.PI));
+      camera.lookAt(x,4.23,z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      return true
+    };
+    space.photoClosed=()=>{
+      hero.position.copy(pos);hero.rotation.y=rotation;
+      ctx.setLook(...before);space.lens=null;space.photoClosed=null;remember()
+    }
+  }
   function riverPortrait(){
     const hero=ctx.hero(),yaw=ctx.yaw(),pitch=ctx.pitch(),rotation=hero.rotation.y;
     const {spot:[a,b],target:[x,z],pitch:tilt}=view;
@@ -373,6 +394,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     space.viewpoint=fresh?{label:scene.button||'한강 사진 찍기',open:frameView}:null;
     if(scene?.train||scene?.grove)space.viewpoint={label:scene.button,open:frameView};
     if(scene?.wind||scene?.lotus||scene?.stars)space.viewpoint={label:scene.button,open:chooseLantern};
+    if(scene===typewriter)space.viewpoint={label:scene.button,open:()=>{pause();composeLine(ctx,keyPortrait)}};
     if(scene?.fireworks)space.viewpoint={label:scene.button,open:fireworks};
     if(scene?.concert)space.viewpoint={label:scene.button,open:openConcert};
     if(scene?.egret||scene?.otters)space.viewpoint={label:scene.button,open:riverPortrait};
@@ -385,6 +407,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(dock&&!route?.bike)space.viewpoint={label:'자전거 빌리기',open:()=>rent(dock)};
     const near=distance(data.points[i])<210;
     space.label=view?'📷 '+(view.short||view.name):photo?'📷 '+names[i]:near?names[i]+'  ·  실제 거리':space.road||names[i]+' 방면';
+    if(!view&&pos.x>8746&&pos.x<8964&&pos.z>2348&&pos.z<2550)space.label='방산시장  ·  '+(space.road||'종이 골목');
     if(!view&&pos.z>3125&&pos.z<3488&&Math.abs(pos.x-.637*pos.z-35)<33)space.label='경의선숲길  ·  연남동';
     if(!view&&pos.x>12335&&pos.x<12792&&pos.z>3380&&pos.z<3980)space.label='행당동  ·  '+(space.road||'대학가 골목');
     if(!view&&pos.x>12534&&pos.x<12566&&pos.z>3406&&pos.z<3544)space.label='행당동  ·  필름 산책길';
@@ -433,7 +456,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const facing=atan2(pos.x-x,pos.z-z);
       const counter=pin.range>2.5&&space.stalls().find(s=>s.x===pin.x&&s.z===pin.z);
       const pitch=subject?.pitch??.015;
-      const offset=counter?.store?.paperRoom?counter.store.viewOffset:counter ? .32 : 0;
+      const offset=counter?.maker?counter.maker.angle-facing+.027:counter?.store?.paperRoom?counter.store.viewOffset:counter ? .32 : 0;
       ctx.setLook(facing+offset,pitch<-.45?pitch-.127:pitch);
       ctx.hero().rotation.y=facing+Math.PI
     }
@@ -490,6 +513,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       }
       if((view.wind||view.egret)&&riverViews.every(c=>visited.includes(c.name)))collect('중랑천 두 다리 · 백로와 바람개비 도장');
       if((view.otters||view.flotilla)&&riverScenes.every(v=>visited.includes(v.name)))collect('잠실대교 · 한강 물빛 사진 도장');
+      if(garlands.includes(view)&&garlands.every(v=>visited.includes(v.name)))collect('을지로에서 동대문까지 · 세 골목 사진 도장');
+      if(view===typewriter&&diary.skyLine)return view.name+' · '+diary.skyLine;
       if(view.flotilla)return view.name+' · '+sails[sailIndex(diary.paperBoat)][0]+(diary.boatLine?' · '+diary.boatLine:'');
       if(view.wind)return view.name+' · '+(wingTints[diary.windPaper]||wingTints[0])[0]+' · '+view.view;
       if(view.mural&&murals.every(c=>visited.includes(c.name)))collect('대학가 두 벽화 · 고래와 배꽃 도장');

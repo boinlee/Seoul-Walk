@@ -1,3 +1,7 @@
+import {skyLetter} from './skyletter.js';
+import {awningWalk} from './awningwalk.js';
+import {pressFront} from './pressfront.js';
+import {underSign,showLane,nearKeys} from './bangsan.js';
 import {spanLights} from './riverlights.js';
 import {starWalk} from './starwalk.js';
 import {inFrame} from './ilgam.js';
@@ -131,6 +135,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  if(X<9210&&X+width>8340&&Z<2695&&Z+width>2330)awningWalk(k,owns);
   if(X<17110&&X+width>16724&&Z<7600&&Z+width>6995)spanLights(k,owns);
   if(X<15742&&X+width>15370&&Z<5651&&Z+width>5255)starWalk(k,features,owns,occupied);
   if(X<2410&&X+width>2010&&Z<3480&&Z+width>3050){
@@ -139,7 +144,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<6180&&X+width>6030&&Z<2390&&Z+width>2290)stringLights(k,owns);
   if(X+width>12700&&X<13050&&Z+width>3970&&Z<4200)riverBanks(k,owns);
   if(X<13796&&X+width>13650&&Z<5320&&Z+width>5230)skyMarket(k,owns);
-  filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
+  skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
@@ -197,6 +202,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         continue
       }
       if(wallPicture(k,f,s,angle,owns,occupied))continue;
+      if(pressFront(k,f,s,angle,owns,occupied))continue;
       if(craftFront(k,f,s,angle,owns,occupied))continue;
       if(wangsimniFront(k,f,s,angle,owns,occupied))continue;
       if(campusFront(k,f,s,angle,owns,occupied))continue;
@@ -280,7 +286,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
-  const atDoor=(x,z)=>inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

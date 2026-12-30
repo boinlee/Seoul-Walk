@@ -408,3 +408,15 @@
  #overlay.songpaPrint #shot{margin:0;max-height:calc(100dvh - 136px);object-fit:contain}
  #overlay.songpaPrint .option{margin-top:4px}
 }
+#overlay.nightSign #modal{width:min(480px,96vw)}
+#overlay.nightSign canvas{display:block;width:100%;height:auto;border-radius:12px;margin:14px 0 5px}
+#overlay.nightSign textarea{height:48px;min-height:48px;white-space:nowrap;overflow-x:auto}
+#overlay.nightSign .row{flex-wrap:nowrap;gap:5px}
+#overlay.nightSign .row button{padding:10px 2px;font-size:clamp(11px,3.17vw,14px);min-height:41px}
+@media(max-height:505px) and (min-width:565px){
+ #overlay.nightSign #modal{width:min(809px,97vw);padding:16px 21px}
+ #overlay.nightSign #content{display:grid;grid-template-columns:1.2fr minmax(254px,1fr);align-items:center;column-gap:17px}
+ #overlay.nightSign #content>h2,#overlay.nightSign #content>small{grid-column:1/-1;margin:0 0 3px}
+ #overlay.nightSign #content .option{margin-top:4px}
+ #overlay.nightSign .row button{font-size:12px}
+}
