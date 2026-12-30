@@ -36,6 +36,21 @@ fs.mkdirSync(dir,{recursive:true});
    await shot('north');const other=await saved();console.log('arrived',other);
    assert(other.z<2382);assert.equal(other.id,first.id);assert.equal(other.step,first.step);
    assert.deepEqual((await diary()).realCourses,[]);assert.match(await p.locator('#routeName').innerText(),/잠실/);
+   if(process.env.AUTO_RETURN){
+     assert.match(await p.locator('#follow').innerText(),/코스 복귀/);
+     await tap('#trail');await p.waitForTimeout(1900);await shot('way-home');
+     assert.equal((await saved()).nearby.returning,true);
+     await p.reload();await ready();await p.getByText(/마지막 위치에서 이어 걷기.*걷던 코스/).tap();
+     await p.waitForSelector('#trail');await shot('home-resume');await tap('#trail');
+     await p.waitForFunction(()=>{
+       const s=JSON.parse(localStorage.getItem('wander.v2')).realLast;
+       return !s.nearby&&s.step>1&&s.z>2405
+     },null,{timeout:35000});
+     await shot('joined');assert.equal((await saved()).id,first.id);
+     assert.match(await p.locator('#follow').innerText(),/멈춤/);
+     assert.deepEqual((await diary()).realCourses,[]);assert.deepEqual(errors,[]);
+     console.log('PASS',url,'automatic crossing with reload and continuous follow');return
+   }
    await tap('#openMap');await shot('return-map');
    const places=await p.locator('.pinList option').allTextContents();console.log(places);
    const index=places.findIndex(t=>t.startsWith('걷던 코스'));

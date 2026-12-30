@@ -1,0 +1,62 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {localPath,clearLine,validPin} from '../site/dist/nearby.js';
+import {decode,obstructed,slice,unpack} from '../site/dist/districts/geography.js';
+import {marketLayer} from '../site/dist/districts/marketplots.js';
+import {wayStops,upcomingStops} from '../site/dist/waystops.js';
+import {connect,restoreRoute} from '../site/dist/courseplan.js';
+const load=id=>JSON.parse(readFileSync(new URL('../site/dist/assets/seoul/'+id+'.json',import.meta.url)));
+const {points,courses}=load('courses');
+function surroundings([x,z]){
+  const rows=[];
+  for(let a=Math.floor((x-136)/1024);a<=Math.floor((x+136)/1024);a++)
+    for(let b=Math.floor((z-136)/1024);b<=Math.floor((z+136)/1024);b++){
+      const id=a+'-'+b;
+      rows.push(...slice([...decode(load(id)),...marketLayer(id)],x-136,z-136,272))
+    }
+  return (a,b,cam)=>obstructed(rows,a,b,cam)
+}
+const unique=new Set(),places=new Set(),failures=[];
+function check(route){
+  const list=wayStops(route);
+  assert.equal(new Set(list.map(s=>s.pin.title)).size,list.length);
+  assert.deepEqual(upcomingStops(route),list);
+  for(const [i,stop] of list.entries()){
+    const {pin,anchor,remaining,step,gap}=stop;
+    assert(validPin(pin));
+    if(i)assert(remaining<=list[i-1].remaining);
+    assert(!upcomingStops(route,step+1,remaining).includes(stop));
+    assert(!upcomingStops(route,step,remaining-1).includes(stop));
+    const [x,z]=route.points[step];
+    assert(Math.abs(Math.hypot(x-anchor[0],z-anchor[1])+route.remaining[step]-remaining)<1e-5);
+    const key=pin.title+' '+anchor.map(x=>x.toFixed(2)).join(',');
+    if(unique.has(key))continue;
+    unique.add(key);places.add(pin.title);
+    const blocked=surroundings(anchor);
+    assert(!blocked(...anchor),key);
+    if(gap<=pin.range+.16)continue;
+    const detour=localPath(blocked,anchor,pin);
+    if(!detour){failures.push('out '+key);continue}
+    const end=detour.points.at(-1);
+    const back=localPath(surroundings(end),end,{x:anchor[0],z:anchor[1],title:'걷던 코스',range:0});
+    if(!back)failures.push('back '+key);
+    for(const route of [detour,back].filter(Boolean))
+      for(let i=1;i<route.points.length;i++)assert(clearLine(blocked,route.points[i-1],route.points[i]),key)
+  }
+}
+for(let from=0;from<points.length;from++)for(let to=0;to<points.length;to++){
+  if(from===to)continue;
+  const trip=connect(courses,from,to);check(trip);
+  const restored=restoreRoute(courses,{id:trip.id,from});
+  assert.deepEqual(wayStops(restored),wayStops(trip))
+}
+for(const [from,id] of [[1,'saemunan'],[1,'saemunanback'],[1,'donuimun'],[7,'yeonnam'],[7,'yeonnamback'],[8,'forest'],[8,'forestback']])
+  check(restoreRoute(courses,{from,id}));
+assert(places.has('을지 활판소')&&places.has('서울역사박물관 앞')&&places.has('자양 온실'));
+assert.deepEqual(wayStops({bike:true}),[]);assert.deepEqual(wayStops({local:true}),[]);
+const outward=wayStops(connect(courses,7,9)).map(s=>s.pin.title);
+assert.equal(outward.length,18);
+assert.deepEqual(wayStops(connect(courses,9,7)).map(s=>s.pin.title),outward.reverse());
+assert.equal(places.size,33);
+assert.deepEqual(failures,[]);
+console.log('PASS 90 ordered city pairs and 7 local walks,',places.size,'stops,',unique.size,'distinct branches');

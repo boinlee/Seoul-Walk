@@ -67,6 +67,27 @@ export function palaceGate(f){
 export function oldTram(k,owns){
   const [x,z,a]=tram;if(!owns(x,z))return;
   const p=face(k,x,z,a),ochre=0xe8a649;
+  // A shallow apron around the rails. Keep the mapped diagonal path
+  // clear of props and the flower beds inside their existing footprint.
+  p.box(0,.004,-1.326,17.71,.023,8.124,0x988776);
+  for(let j=0;j<5;j++)for(let i=-7;i<=7;i++){
+    const color=[0xcda689,0xd6b194,0xd6b898,0xc79879,0xdcbda7][(i+8+j*3)%5];
+    p.box(i*1.17,.018,-5.002+j*.611,1.157,.018,.593,color)
+  }
+  for(const side of [-1,1]){
+    p.box(side*8.782,.021,-1.326,.123,.021,8.11,0xf3d697);
+    p.box(0,.021,-1.326+side*3.993,17.59,.021,.116,0xf3d697);
+    // A pair of enamel route signs on the original traction poles.
+    const u=side*7.413;
+    p.rod([u,4.778,1.311],[u,4.778,-.15],.046,teal);
+    p.rod([u,4.778,-.12],[u,3.754,-.12],.036,iron);
+    p.rod([u,3.733,-.054],[u,3.733,-.184],.717,teal);
+    p.rod([u,3.733,-.189],[u,3.733,-.207],.64,cream,true);
+    p.sign('381',u,3.741,-.227,1.041,.617,'#9b352d','#fff3bc',true,PI);
+    p.box(u,2.638,-.117,1.97,.535,.106,teal);
+    p.sign(side<0?'서 울 전 차':'새 문 안 로',u,2.64,-.182,1.898,.471,'#15524e','#ffefbf',true,PI);
+    p.glow(u,3.9,-.234,2.49,0xffc87c)
+  }
   for(let j=-9;j<=9;j++)p.box(j*.872,.049,0,.244,.087,2.24,wood);
   for(const s of [-1,1]){
     p.box(0,.115,s*.752,17,.109,.071,iron);

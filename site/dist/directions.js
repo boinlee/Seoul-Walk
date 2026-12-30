@@ -1,3 +1,4 @@
+import {upcomingStops} from './waystops.js';
 import {inVillage} from './districts/saemunan.js';
 import {localPath,validPin} from './nearby.js';
 import {lights} from './districts/downtown.js';
@@ -37,6 +38,13 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   let step=route&&Number.isInteger(saved?.step)&&saved.step>0&&saved.step<route.points.length?saved.step:1,auto=false,last=-2,record=-1,wasNear=false;
   let leg=route?.legs.findIndex(l=>step<=l.end),view=null;
   let anchorX,anchorZ,stall=0,paused=null,rerouted=false;
+  const visitedStops=new Set(Array.isArray(saved?.visitedStops)?saved.visitedStops:[]);
+  space.availableStops=()=>upcomingStops(route,step,space.remaining).filter(s=>!visitedStops.has(s.pin.title));
+  let stop=upcomingStops(route,step).find(s=>s.pin.title===(saved?.stopName??route?.stopName));
+  space.chooseStop=selection=>{
+    stop=selection;last=-1;refresh(ctx.now());remember()
+  };
+  space.chosenStop=()=>stop;
   // The detour has no course ID. Suspend the exact leg and step, so a
   // visit to a shop cannot award stamps or reset a long walk.
   const planTo=space.planTo=pin=>{
@@ -68,7 +76,9 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     auto=space.following=false;stall=0;hud.hidden=!route;
     last=record=-1;refresh(ctx.now())
   }
-  const next=()=>route?.points[step];
+  const atBranch=()=>!route?.local&&stop?.step===step;
+  const next=()=>atBranch()?stop.anchor:route?.points[step];
+  const onCourse=()=>cueAt(route,step,pos.x,pos.z).onLine;
   const distance=([x,z])=>hypot(pos.x-x,pos.z-z);
   function focus(){
     if(!next())return;
@@ -85,6 +95,16 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         return
       }
       space.walkTo(updated,true);return
+    }
+    // Following the next distant bend directly can cut across water or a
+    // wall after a visit. Find a walkable path back to the original segment.
+    if(!auto&&!route.bike){
+      const back=onCourse();
+      if(distance(back)>1.5){
+        const path=planTo({title:'걷던 코스',x:back[0],z:back[1],range:0,returning:true});
+        if(path){space.walkTo(path,true);return}
+        toast('복귀할 길을 찾지 못했어요. 지도를 열어 코스 가까이로 이동해 주세요.');return
+      }
     }
     auto=!auto;stall=0;
     if(auto)focus();last=-1;refresh(ctx.now())
@@ -111,7 +131,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(!ride)continue;
       btn(dest.name+'까지 타기  ·  '+metres(ride.length),()=>{
         ctx.close();diary.paint=paint;
-        paused=null;route=space.route=ride;leg=0;step=1;auto=false;stall=0;last=record=-1;
+        paused=null;stop=null;route=space.route=ride;leg=0;step=1;auto=false;stall=0;last=record=-1;
         ctx.cycle(true,paint);space.viewpoint=null;hud.hidden=false;
         focus();refresh(ctx.now())
       },panel,'main')
@@ -120,7 +140,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   }
   space.stopRoute=(resume=false)=>{
     if(resume&&route?.local){endNearby();return}
-    paused=null;
+    paused=null;stop=null;
     if(space.route?.bike)ctx.cycle(false);
     route=null;last=-1;
     space.route=null;space.following=auto=false;hud.hidden=true;
@@ -129,12 +149,11 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   function arrive(){
     if(route.local){
       const pin=route.local;
-      if(pin.aim||pin.range>2.5){
-        const [x,z]=pin.aim||[pin.x,pin.z];
-        ctx.setLook(atan2(pos.x-x,pos.z-z),.015)
-      }
-      toast(pin.title+' 도착'+(paused?'  ·  원래 코스를 다시 안내해요.':''),2600);
-      endNearby();return true
+      const resume=pin.returning===true&&auto&&paused;
+      endNearby();
+      if(resume){auto=true;focus();last=-1;refresh(ctx.now())}
+      else arriveHere(pin);
+      return true
     }
     if(route.grove){
       collect(route.grove.labels[0]+' → '+route.title+' · '+route.grove.area+' 산책 도장');
@@ -164,7 +183,8 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   function remember(){
     if(ctx.room()==='store'||space.lens||space.portrait||space.windowRide||ctx.state.bikeAngle)return; // The camera pose is temporary. Keep the saved walking direction.
     diary.realLast={from:route?.bike?6:from,x:pos.x,z:pos.z,yaw:ctx.yaw(),pitch:ctx.pitch(),
-      step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local};
+      step:paused?.step??step,id:(paused?.route||space.route)?.id,nearby:route?.local,
+      stopName:stop?.pin.title,visitedStops:route&&!route.bike&&visitedStops.size?[...visitedStops]:undefined};
     save()
   }
   space.rememberWalk=remember;
@@ -344,18 +364,46 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     else if(space.stall?.title)space.label=space.stall.title;
     if(t>=record){record=t+4;remember()}
     if(!space.route)return;
-    const remaining=route.remaining[step]+distance(next());
+    const remaining=route.remaining[step]+distance(route.points[step]);
     const [x,z]=next();
     arrow.style.transform='rotate('+(ctx.viewYaw()-atan2(pos.x-x,pos.z-z))+'rad)';
     streetTitle.textContent=route.title||names[route.to];measure.data='  '+metres(remaining);
     const nextLeg=route.legs[leg];
     const nextDistance=remaining-route.remaining[nextLeg.end];
     const cue=cueAt(route,step,pos.x,pos.z);
-    const message=cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
+    const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
+    const message=toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):'');
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
-    follow.textContent=auto?'Ⅱ 멈춤':route.bike?'▶ 따라 타기':'▶ 따라 걷기';
+    follow.textContent=auto?'Ⅱ 멈춤':route.bike?'▶ 따라 타기':!route.local&&distance(cue.onLine)>1.5?'▶ 코스 복귀':'▶ 따라 걷기';
     space.remaining=remaining;space.step=step;space.following=auto;space.leg=leg
+  }
+  function visit(){
+    const {pin}=stop;stop=null;
+    if(distance([pin.x,pin.z])<=pin.range+.16){
+      arriveHere(pin);return
+    }
+    const path=planTo(pin);
+    if(path){space.walkTo(path,auto);return}
+    auto=false;last=-1;refresh(ctx.now());remember();
+    toast(pin.title+'까지 가는 길이 막혔어요. 내 주변 지도를 확인해 주세요.')
+  }
+  function arriveHere(pin){
+    auto=false;
+    if(stop?.pin.title===pin.title)stop=null;
+    if(route&&upcomingStops(route).some(s=>s.pin.title===pin.title))visitedStops.add(pin.title);
+    if(pin.aim||pin.range>2.5){
+      const [x,z]=pin.aim||[pin.x,pin.z];
+      const subject=viewpoints.find(v=>v.name===pin.title);
+      // Leave the shopkeeper visible over the walker's shoulder.
+      const facing=atan2(pos.x-x,pos.z-z);
+      const counter=pin.range>2.5&&space.stalls().some(s=>s.x===pin.x&&s.z===pin.z);
+      const pitch=subject?.pitch??.015;
+      ctx.setLook(facing+(counter ? .32 : 0),pitch<-.45?pitch-.127:pitch);
+      ctx.hero().rotation.y=facing+Math.PI
+    }
+    last=-1;refresh(ctx.now());remember();
+    toast(pin.title+' 도착'+(route?'  ·  위쪽 안내를 누르면 산책을 이어가요.':''),2600)
   }
   // Move toward a waypoint through game.js's ordinary collision substeps.
   // Direct joystick or keyboard input always hands steering back to the player.
@@ -366,13 +414,15 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     // waypoint tolerance while the player is actively steering by hand.
     const tolerance=manual?(route.local?.range>2.5 ? .72 : 1.65):.03;
     while(distance(next())<tolerance){
+      if(atBranch()){visit();return}
       if(step===route.legs[leg].end&&arrive())return
       step++;stall=0
     }
     if(!auto){
       if(!manual)return;
       // When a walker cuts across a plaza, rejoin the next few waypoints.
-      for(let n=step+1;n<Math.min(step+9,route.legs[leg].end+1);n++)
+      const limit=route.local||!stop?Infinity:stop.step+1;
+      for(let n=step+1;n<Math.min(step+9,route.legs[leg].end+1,limit);n++)
         if(distance(route.points[n])<2.1)step=n;
       return
     }

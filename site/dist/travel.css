@@ -293,3 +293,14 @@
   #content .nearPanel:not([hidden]){padding:5px 8px;gap:3px 6px}
   #trail #routeName{max-width:24vw}
 }
+
+#content .along:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+  grid-column:1/-1;background:#e1ede1;color:#215957;border:1px solid #b6d1bd;border-radius:13px;
+  margin:6px 0;padding:8px 10px;gap:5px 9px;font-size:13px;text-align:left}
+#content .wayStops{min-width:0;width:100%;font:inherit;font-weight:700;min-height:38px;padding:5px 6px;
+  border:1px solid #96b9ab;border-radius:10px;background:#fffdf6;color:#175956;cursor:pointer}
+#content .wayStops:focus-visible{outline:3px solid #2d706d;outline-offset:2px}
+#content .stopStory{grid-column:1/-1;line-height:1.45;word-break:keep-all;font-size:12px}
+@media(max-height:540px) and (min-width:570px){
+  #content .along:not([hidden]){margin:3px 0;padding:4px 8px;gap:3px 7px}
+}

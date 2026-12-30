@@ -72,7 +72,31 @@ function theatre(k,p,w){
   attendant(k,venues[0])
 }
 
-function press(k,p,w){
+// Two-colour art prints drying above the paper stock. Draw the silhouettes
+// once per motif into the existing street atlas, including their paper border.
+function printSheet(g,W,H,i){
+  g.save();g.scale(W/160,H/200);
+  const paper='#fff1cb',ink=['#244954','#692b4b','#304568','#105351'][i];
+  g.fillStyle=paper;g.fillRect(0,0,160,200);
+  g.fillStyle=['#f58b57','#ec6979','#6697ab','#e7ad52'][i];g.fillRect(10,10,140,158);
+  g.fillStyle=paper;g.beginPath();g.arc(53+i*17,56,30,0,7);g.fill();
+  g.fillStyle=ink;
+  for(let x=10;x<150;x+=10){
+    const h=25+Math.floor(19*(1+sin(x*3.1+i*.94)));
+    g.fillRect(x,168-h,10,h)
+  }
+  if(i%2===0){
+    g.fillRect(93,54,7,87);g.fillRect(94,19,4,44);
+    g.fillRect(81,47,31,20);g.fillRect(88,39,17,9);
+    g.fillStyle=paper;g.fillRect(82,51,29,4)
+  }else{
+    g.fillRect(10,115,140,53);g.fillStyle=paper;g.fillRect(10,130,140,2);
+    for(let j=0;j<11;j++)g.fillRect(31+((27*j)%91),138+2.4*j,18,1.8)
+  }
+  g.fillStyle=ink;g.font='bold 13px sans-serif';g.textAlign='center';g.fillText('S E O U L   /   0'+(i+1),80,189);
+  g.restore()
+}
+function press(k,p,w,angle){
   p.shade(0,w,1.38);p.box(0,2.006,.038,w,4.009,.127,peacock);
   for(let j=-2;j<=2;j++){
     const u=j*1.18;
@@ -85,9 +109,37 @@ function press(k,p,w){
       p.box(u,.66+i*.161,.692,.788,.02,.024,cream)
     }
   }
+  // The second-floor bindery stays visible above the awning from the
+  // opposite pavement. Brass frames pick up the last light of the day.
+  p.box(0,5.162,.084,w-.12,2.236,.187,0x713c35);
+  for(let i=-2;i<=2;i++){
+    const u=i*1.18;
+    p.box(u,5.173,.215,1.109,1.59,.104,ink);
+    for(const side of [-1,1]){
+      p.box(u+side*.258,5.164,.279,.448,1.415,.053,i%2?0xfead62:0xffd28b,0,0,0,true);
+      p.box(u+side*.258,5.503,.321,.496,.06,.048,wood)
+    }
+    p.box(u,4.453,.393,1.2,.112,.56,brass);
+    if(!i)continue;
+    const n=i<0?i+2:i+1;
+    p.box(u,2.42,.359,.041,.394,.044,brass);
+    p.box(u,1.892,.371,.565,.69,.045,wood);
+    k.sign('을지 활판소 판화 '+n,...p.point(u,1.892,.398),.526,.651,angle,null,null,false,
+      (g,W,H)=>printSheet(g,W,H,n));
+    p.box(u,2.224,.422,.079,.112,.063,brass);
+    if(Math.abs(i)===1)planter(p,u,1,.307,i<0?0xe95454:0xfbb54e)
+  }
+  for(const y of [4.189,6.25])p.box(0,y,.224,w,.169,.476,peacock);
+  p.box(0,6.223,.491,w,.047,.064,0xffbf62,0,0,0,true);
   p.box(0,2.97,.74,w,.132,1.382,peacock);
   p.box(0,3.619,.261,w-.113,1.012,.29,brass);
-  p.sign('을 지  활 판 소',0,3.626,.418,w-.22,.931,'#1d5253','#ffeabe',true);
+  p.box(0,3.62,.392,w-.218,.929,.065,0x1d5253);
+  p.sign('을지 활판소',0,3.626,.431,3.615,.859,'#1d5253','#ffeabe',true);
+  for(const side of [-1,1]){
+    p.box(side*.417,1.361,.349,.043,.611,.074,brass);
+    p.box(side*(w*.5-.127),1.483,.243,.121,2.96,.352,brass)
+  }
+  p.sign('영업 중',0,2.051,.345,.624,.256,'#a32f36','#ffedbe');
   blade(p,'인\n쇄',2.724,4.423,.922,2.37,'#a02f33','#ffe2a1');
   for(let j=-2;j<=2;j++){
     p.cyl(j*1.174,2.813,1.222,.165,.189,brass,.115);
@@ -116,7 +168,7 @@ export function oldFront(k,f,s,nx,nz,angle,owns,occupied){
     if(!owns(x,z))continue;
     const p=face(k,x,z,angle);
     if(name==='cinema')theatre(k,p,w);
-    else if(name==='활판소')press(k,p,w);
+    else if(name==='활판소')press(k,p,w,angle);
     else{
       const [,item,blade,caption,stock]=items.find(([re])=>re.test(name));
       const seed=Math.floor(x*.873+z*3.4+j*5);

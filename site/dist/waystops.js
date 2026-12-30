@@ -1,0 +1,54 @@
+// Index only fixed, named places. The branch is a point on the original
+// polyline, not a new vertex. Existing save steps and leg stamps stay stable.
+import {launch,viewpoints} from './districts/views.js';
+import {venues} from './districts/downtown.js';
+import {studio} from './districts/saemunan.js';
+import {destinations,eastDoors} from './districts/eastmarket.js';
+import {ahyeonRows} from './districts/ahyeon-data.js';
+import {mapoRows} from './districts/mapo-data.js';
+
+const shop=(title,[x,z],story)=>({title,x,z,range:2.82,story});
+function vendor(rows,m,d,title,story){
+  const [x,z,a]=rows.find(r=>r[5]===m);
+  return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
+}
+const sites=[
+  ...viewpoints.map(v=>{
+    const [x,z]=v.approach||v.spot;
+    return {x,z,title:v.name,aim:v.target||v.aim,range:v.approach?0:1.05,story:v.view+' · '+(v.button||'한강 사진 찍기')}
+  }),
+  ...[...venues,studio].map(d=>shop(d.title,d.door,d.entrance)),
+  ...destinations.map((d,i)=>shop(d.title,eastDoors[i],['신당 떡볶이 맛보기','행당동 하늘 판화 고르기','꽃다발 고르기','소풍 도시락 고르기'][i])),
+  vendor(ahyeonRows,2531,2,'배꽃 리본 가게','나리의 손수 만든 리본'),
+  vendor(ahyeonRows,3664,2,'북아현 그림방','유진의 골목 수채화'),
+  vendor(mapoRows,929,1.86,'상수 노을 레코드','윤재의 음반 책갈피'),
+  vendor(mapoRows,1473,1.86,'강바람 다실','보라의 독막로 꽃차'),
+  {x:launch[0],z:launch[1],title:'청계천 소원등',story:'물길에 소원 띄우기',range:1.1}
+];
+
+const cache=new WeakMap();
+export function wayStops(route){
+  if(!route||route.local||route.bike)return [];
+  if(cache.has(route))return cache.get(route);
+  const list=[];
+  for(const pin of sites){
+    let best=null;
+    for(let step=1;step<route.points.length;step++){
+      const [x,z]=route.points[step-1],[a,b]=route.points[step];
+      const dx=a-x,dz=b-z,len=dx*dx+dz*dz;
+      if(!len)continue;
+      const f=Math.max(0,Math.min(1,((pin.x-x)*dx+(pin.z-z)*dz)/len));
+      const anchor=[x+f*dx,z+f*dz],gap=Math.hypot(pin.x-anchor[0],pin.z-anchor[1]);
+      if(gap>105||best&&best.gap<=gap)continue;
+      best={pin,step,anchor,gap,remaining:route.remaining[step]+(1-f)*Math.sqrt(len)}
+    }
+    // Don't offer another stop right on top of the start or finish.
+    if(best&&(best.gap>4||best.remaining>3&&route.remaining[0]-best.remaining>3))list.push(best)
+  }
+  list.sort((a,b)=>b.remaining-a.remaining);
+  cache.set(route,list);
+  return list
+}
+export function upcomingStops(route,step=1,remaining=route?.remaining[0]){
+  return wayStops(route).filter(s=>s.step>=step&&s.remaining<=remaining+.25)
+}

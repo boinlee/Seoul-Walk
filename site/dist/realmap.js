@@ -1,3 +1,4 @@
+import {upcomingStops} from './waystops.js';
 import {districtStarts,historicWalk} from './districts/saemunan.js';
 import {venueStarts} from './districts/downtown.js';
 import {yeonStarts,yeonWalk,catStarts} from './districts/yeonpath.js';
@@ -98,13 +99,15 @@ function stopLabels(g,route,points,xy,targets,here){
     g.fillStyle='#fffbe8';g.fillText(caption(i),x,y+1)
   }
 }
-function draw(canvas,lines,points,selected,route,here,view,choose,step){
+function draw(canvas,lines,points,selected,route,here,view,choose,step,stop){
   const g=canvas.getContext('2d'),W=canvas.width=960,H=canvas.height=498;
   const zoom=view!=='city';
   let center=zoom?(here||points[selected]):[10240,5120],scale=zoom?.229:.0462;
   const routePath=route?.points;
   if(view==='course'&&routePath){
-    const bounds=here?[...routePath,here]:routePath;
+    const bounds=routePath.slice();
+    if(here)bounds.push(here);
+    if(stop)bounds.push([stop.pin.x,stop.pin.z]);
     const xs=bounds.map(p=>p[0]),zs=bounds.map(p=>p[1]);
     const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...zs),b=Math.max(...zs);
     center=[(l+r)/2,(t+b)/2];scale=Math.min((W-165)/(r-l),(H-134)/(b-t))
@@ -126,7 +129,15 @@ function draw(canvas,lines,points,selected,route,here,view,choose,step){
   g.textAlign='center';g.textBaseline='middle';g.font='bold 24px sans-serif';
   if(view==='course'){
     points.forEach(()=>targets.push([Infinity,Infinity]));
-    stopLabels(g,route,points,xy,targets,here)
+    stopLabels(g,route,points,xy,targets,here);
+    if(stop){
+      const {pin}=stop,[u,v]=xy([pin.x,pin.z]);
+      canvas.setAttribute('aria-label',canvas.getAttribute('aria-label')+' · 들를 곳 '+pin.title);
+      g.beginPath();g.moveTo(u,v);g.bezierCurveTo(u-6,v-10,u-22,v-20,u-22,v-34);
+      g.arc(u,v-34,22,Math.PI,2*Math.PI);g.bezierCurveTo(u+22,v-20,u+6,v-10,u,v);
+      g.fillStyle='#176260';g.fill();g.strokeStyle='#fff7d6';g.lineWidth=4;g.stroke();
+      g.fillStyle='#ffdd86';g.beginPath();g.arc(u,v-34,9,0,Math.PI*2);g.fill()
+    }
   }else points.forEach((p,i)=>{
     const [x,z]=xy(p),[a,b]=zoom?[0,0]:offsets[i],u=x+a,v=z+b;
     const col=i===selected?'#a44132':diary.realVisited.includes(i)?'#216561':'#674443';
@@ -266,6 +277,32 @@ export function realAtlas(ctx){
     const modes=el('div','','mapModes');
     const current=active?.route;
     let draft=null,tabs,switches;
+    const along=el('div','','along');along.hidden=true;
+    function renderStops(trip){
+      along.replaceChildren();along.hidden=true;
+      if(!trip||trip.local||trip.bike)return;
+      const stops=trip===current?active.availableStops():upcomingStops(trip);
+      if(!stops.length)return;
+      const chosen=trip===current?active.chosenStop():stops.find(s=>s.pin.title===trip.stopName);
+      const pick=el('select','','wayStops');
+      pick.setAttribute('aria-label','산책 중 들를 곳');
+      pick.append(new Option('선택 안 함 · 후보 '+stops.length+'곳',''));
+      const left=trip===current?active.remaining:trip.remaining[0];
+      for(const s of stops){
+        const d=Math.max(0,left-s.remaining);
+        pick.append(new Option(s.pin.title+' · '+(d<1?'여기서':metres(d)),s.pin.title,false,s===chosen))
+      }
+      const text=el('div',chosen?chosen.pin.story+'  ·  '+(chosen.gap>5?'코스에서 약 '+metres(chosen.gap):'산책길에서 잠시 멈춰요.'):'가게나 명소를 고르면 따라 걷다가 잠시 멈춰요.','stopStory');
+      text.setAttribute('aria-live','polite');
+      along.append(el('strong','들를 곳'),pick,text);
+      along.hidden=false;
+      pick.onchange=()=>{
+        const stop=stops.find(s=>s.pin.title===pick.value);
+        if(trip===current)active.chooseStop(stop);
+        else trip.stopName=stop?.pin.title;
+        view='course';paint();along.querySelector('select')?.focus({preventScroll:true})
+      }
+    }
     function setTabs(){
       const trip=(current&&!current.local||draft)?[['course','코스 전체']]:[];
       tabs=active?[['near','내 주변'],...trip,['city','서울 전체']]:[['city','서울 전체'],['area','출발지 확대'],...trip];
@@ -281,7 +318,7 @@ export function realAtlas(ctx){
     const progress=el('div','','tripProgress');progress.hidden=true;
     const nearby=el('div','','nearPanel');nearby.hidden=true;
     const display=active&&nearMap(ctx,active,here,canvas,nearby);
-    plan.append(modes,canvas,tools,progress,status);actions.append(nearby,list,detail);body.append(plan,actions);
+    plan.append(modes,canvas,tools,progress,status);actions.append(nearby,along,list,detail);body.append(plan,actions);
     function choose(i){selected=i;draft=null;if(view!=='area')view='city';render()}
     const items=names.map((name,i)=>btn((i+1)+' '+name,()=>choose(i),list,'mini'));
     function paint(preview=draft||current){
@@ -304,6 +341,7 @@ export function realAtlas(ctx){
         })
       }
       nearby.hidden=view!=='near';
+      renderStops(draft||current);
       if(view==='near'){
         display(active.route?.title||names[active.route?.to]);
         return
@@ -312,7 +350,8 @@ export function realAtlas(ctx){
       // the walker from ending a course. Both use the already resident tiles.
       canvas.classList.remove('chooseStreet');
       if(preview?.local)preview=null;
-      draw(canvas,lines||[],data.points,selected,preview,draft?null:here,view,choose,preview===current?active?.step:null);
+      draw(canvas,lines||[],data.points,selected,preview,draft?null:here,view,choose,preview===current?active?.step:null,
+        draft?upcomingStops(draft).find(s=>s.pin.title===draft.stopName):active?.chosenStop());
       if(lines)return;
       status.hidden=false;status.textContent='서울 전체 지도를 불러오고 있어요.';
       if(loadingOverview)return;
@@ -332,6 +371,7 @@ export function realAtlas(ctx){
       const options=data.courses.filter(c=>ends(c,i));
       setTabs();paint();
       detail.replaceChildren();
+      if(!draft)actions.insertBefore(along,list);
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
         detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대와 연남동 산책 코스 · 골목 탐방':i===8?'서울숲 산책 코스와 성수·자양 골목':'잠실에서 자유 산책'));
@@ -353,7 +393,7 @@ export function realAtlas(ctx){
       };
       if(draft){
         const path=draft.stops.map(j=>names[j]).join(' → ');
-        detail.append(el('div',path,'tripPath'));
+        detail.append(el('div',path,'tripPath'),along);
         const go=draft;
         btn(names[go.to]+'까지 걷기  ·  '+metres(go.length),e=>start(i,go,e.currentTarget),detail,'main depart');
         return
