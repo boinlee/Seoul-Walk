@@ -1,3 +1,4 @@
+import {eveningStarts} from './districts/sunsetmarket.js';
 import {wildStarts,animalStarts} from './districts/wildpath.js';
 import {filmStarts} from './districts/filmwalk.js';
 import {mailStarts} from './districts/airmail.js';
@@ -60,7 +61,7 @@ const byways={0:northStarts,1:[...districtStarts,...filmStarts[1]],2:[...creekSt
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
   ['ducklings','서울숲 호수 다리',...lake,.57,.094],
-  ...marketStarts.slice(2),callsAlongRiver[0].start,
+  ...marketStarts.slice(2),...eveningStarts,callsAlongRiver[0].start,
   ['jayangwalk','자양로 강변 산책길',16232.01,6034.41,-2.83709,.042],
   ['ttukseom','뚝섬역 2번 출구',12960.53,4705.22,-1.957,-.048],
   ['seongsustation','성수역 3번 출구',13849.8,5087.8,-1.915,-.044],

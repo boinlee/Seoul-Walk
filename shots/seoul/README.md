@@ -4,6 +4,26 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 건대 소풍길과 자양 노을장
+
+[자양로에서 건대입구로 걷기](https://seoul-walk-pink.vercel.app/?street=aquariumback) · [성수역에서 출발하기](https://seoul-walk-pink.vercel.app/?street=aquarium)
+
+지도에서 **코스 전체 → 들를 곳**을 열고 노점을 선택하세요. 따라 걷기로 도착하면 상인과 이야기하고 마음에 드는 기념품을 고를 수 있어요. **같이 사진 찍기**를 누르면 손에 든 물건까지 사진에 남습니다. 앨범에 담고 산책으로 돌아와 다음 가게를 골라 보세요.
+
+| [나루 한지등](https://seoul-walk-pink.vercel.app/?street=paperlamp) | [수박 한 조각](https://seoul-walk-pink.vercel.app/?street=fruitcup) | [별사탕 풍선](https://seoul-walk-pink.vercel.app/?street=skyvendor) |
+| --- | --- | --- |
+| ![온유와 달빛 한지등](jayang-paperlamp.jpg) | ![청이와 망고컵](jayang-fruitcup.jpg) | ![나래와 소다 풍선](jayang-skyvendor.jpg) |
+| ![살구빛 한지등](jayang-paperlamp-day.jpg) | ![수박컵](jayang-fruitcup-day.jpg) | ![딸기우유 풍선](jayang-skyvendor-day.jpg) |
+
+위쪽 사진은 밤에 자양로에서 출발해 세 곳을 차례로 들르며 찍었습니다. 게임의 달리기와 따라 걷기를 사용했고 중간에 좌표나 시간 진행 속도를 바꾸지 않았습니다. 아래쪽은 노점별로 바로 들어가 다른 기념품을 선택한 휴대폰 세로 화면입니다. OpenStreetMap에 기록된 도로와 건물 사이의 빈 곳에 게임용 노점과 간판, 조명을 더했어요. 실제 노점의 위치나 상호와는 다를 수 있습니다.
+
+| 성수에서 잠실 방향 | 이전 | 노을장이 열린 뒤 |
+| --- | --- | --- |
+| 낮의 자양로 | ![자양로 상점가](jayang-before.jpg) | ![자양 노을장 입구](jayang-after.jpg) |
+| 밤의 자양로 | ![밤길](jayang-dark-before.jpg) | ![야시장 등불](jayang-dark-after.jpg) |
+
+비교 화면은 같은 거리까지 보행 계산을 빠르게 진행한 뒤 멈춰서 촬영했습니다.
+
 ## 남산 숲 도감
 
 [필동에서 정상까지 3.26 km](https://seoul-walk-pink.vercel.app/?street=wildwalk) · [정상에서 내려오기](https://seoul-walk-pink.vercel.app/?street=wildwalkback) · [북쪽 숲 1.54 km](https://seoul-walk-pink.vercel.app/?street=wildnorth) · [남쪽 숲 1.71 km](https://seoul-walk-pink.vercel.app/?street=wildsouth) · [을지로에서 필동 입구까지](https://seoul-walk-pink.vercel.app/?street=pildong)

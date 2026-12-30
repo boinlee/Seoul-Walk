@@ -1,3 +1,4 @@
+import {souvenir} from './marketsouvenir.js';
 import {brewTea} from './fieldbook.js';
 import {editFilm} from './cinemaclub.js';
 import {mailDesk} from './postcard.js';
@@ -89,7 +90,16 @@ const booths=[
   ['숲 우체국','송이','성수까지 걸어갈 나에게 한 줄 남겨 볼래요? 뚝섬역에서 비행기를 타면 날개 소인을 찍어 드려요.'],
   ['편지창고','율','벽돌 창고에서 출발한 편지는 성동교 숲 우체국으로 가요. 우표를 붙여 볼까요?'],
   ['필름상회','윤슬','마음에 든 순간이 있었나요? 찍어 둔 사진으로 영화를 만들어 봐요.'],
-  ['솔바람 찻집','하람','산바람에 손이 차가워졌죠? 향이 좋은 꽃과 열매를 준비했어요.']
+  ['솔바람 찻집','하람','산바람에 손이 차가워졌죠? 향이 좋은 꽃과 열매를 준비했어요.'],
+  ['별사탕 풍선','나래','여기서 한강까지 어떤 색으로 채워 볼까요?',
+    ['딸기우유 풍선','지상철이 지나갈 때마다 분홍 풍선이 한 뼘씩 날아올랐어요.'],
+    ['파란 소다 풍선','유리창에 비친 구름 옆에 작은 파란 점을 더했어요.']],
+  ['수박 한 조각','청이','해가 기울어도 한낮의 단맛은 남아 있어요. 한 컵 드릴까요?',
+    ['빨간 수박컵','작은 나무 포크로 마지막 한 조각까지 콕 찍어 먹었어요.'],
+    ['노란 망고컵','강바람을 기다리며 벤치에서 망고를 나누어 먹었어요.']],
+  ['나루 한지등','온유','창호지 틈으로 비치는 빛은 참 편안하죠. 마음에 드는 불빛을 골라 보세요.',
+    ['살구빛 한지등','둥근 살구 한 알이 종이 안에서 환하게 익어 가요.'],
+    ['달빛 한지등','처마 밑에 걸어 두고 싶은 보름달 한 조각이에요.']]
 ];
 const actors=[];
 export function streetMarket(ctx,space,pause){
@@ -97,13 +107,14 @@ export function streetMarket(ctx,space,pause){
   let next=0;
   // Turn both walkers to the lens only for the souvenir portrait. Going
   // back to the walk restores the approach heading, including on a course.
-  function pose(stall,caption){
+  function pose(stall,caption,choice){
     const yaw=ctx.yaw(),pitch=ctx.pitch(),hero=ctx.hero(),rotation=hero.rotation.y;
     const a=Math.atan2(pos.x-stall.x,pos.z-stall.z)+.372;
     ctx.close();ctx.setLook(a,.046);hero.rotation.y=a;
     space.portrait={stall,caption};
-    if(stall.maker||stall.baker){
-      const m=stall.maker||stall.baker;
+    const release=stall.nightMarket&&souvenir(hero,stall.nightMarket,choice);
+    if(stall.maker||stall.baker||stall.nightMarket){
+      const m=stall.maker||stall.baker||stall.nightMarket;
       ctx.setLook(m.angle,0);hero.rotation.y=m.angle;
       space.lens=camera=>{
         // Pose for the picture beside the maker. Only move the displayed
@@ -115,15 +126,16 @@ export function streetMarket(ctx,space,pause){
         const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle)),[u,v]=m.at(0,0);
         camera.position.set(x,Math.max(.32,(stall.baker?2.95:1.334)+ctx.pitch()*radius),z);
         hero.visible=!ctx.state.hide;
-        if(stall.baker)camera.fov=Math.min(104,Math.atan(Math.max(4.42,5.19/camera.aspect)/radius)*360/Math.PI);
+        if(stall.nightMarket)camera.fov=Math.min(104,Math.atan(Math.max(3.12,2.832/camera.aspect)/radius)*360/Math.PI);
+        else if(stall.baker)camera.fov=Math.min(104,Math.atan(Math.max(4.42,5.19/camera.aspect)/radius)*360/Math.PI);
         else camera.fov=portrait?Math.min(99,Math.max(79,2*Math.atan(3.27/(camera.aspect*(radius-.5)))*180/Math.PI)):54;
-        camera.lookAt(u,stall.baker?3:2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+        camera.lookAt(u,stall.nightMarket?1.699:stall.baker?3:2.389,v);camera.updateProjectionMatrix();camera.updateMatrixWorld();
         return true
       }
     }
     space.photoClosed=()=>{
-      ctx.setLook(yaw,pitch);hero.rotation.y=rotation;
-      if(stall.maker||stall.baker){space.lens=null;hero.position.copy(pos)}
+      release?.();ctx.setLook(yaw,pitch);hero.rotation.y=rotation;
+      if(stall.maker||stall.baker||stall.nightMarket){space.lens=null;hero.position.copy(pos)}
       space.portrait=null;space.photoClosed=null
     };
     ctx.photo(true)
@@ -143,7 +155,7 @@ export function streetMarket(ctx,space,pause){
         camera.lookAt(stall.x,camera.aspect<.8?.55:.76,stall.z);
         camera.updateMatrixWorld();ctx.hero().visible=false;return true
       }
-    }else if(stall.store?.entrance||stall.kind===22){
+    }else if(stall.store?.entrance||stall.kind===22||stall.nightMarket){
       if(stall.store)panel.querySelector('small').classList.add('showtime');
       const a=Math.atan2(pos.x-stall.x,pos.z-stall.z);
       ctx.setLook(a+.313,.027);ctx.hero().rotation.y=a+Math.PI
@@ -178,7 +190,7 @@ export function streetMarket(ctx,space,pause){
       collect(item);
       const receipt=ctx.modal(item,'dialog',place);
       receipt.append(el('p',line),el('small',fresh?'산책 수첩에 기념품을 담았어요.':'산책 수첩에 이미 담아 둔 기념품이에요.'));
-      if(stall.title)btn('같이 사진 찍기',()=>pose(stall,place+' · '+merchant+' · '+item),receipt);
+      if(stall.title)btn('같이 사진 찍기',()=>pose(stall,place+' · '+merchant+' · '+item,i),receipt);
       btn('산책 계속하기',ctx.close,receipt,'main')
     },row,i?'':'main'))
   }
@@ -196,7 +208,7 @@ export function streetMarket(ctx,space,pause){
     }
     for(const s of needed){
       if(active.has(s))continue;
-      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4][s.kind]);
+      const actor=actors[s.kind]??=person([10,7,9,8,11,8,7,6,4,3,5,9,2,8,4,6,5,10,8,3,9,2,5,7,4,9,8,11,7,5,7,8,3,9,5,11,6,4,9,1,8][s.kind]);
       actor.position.set(s.x,s.y??.46,s.z);actor.rotation.y=Math.atan2(pos.x-s.x,pos.z-s.z);
       space.scene.add(actor);active.set(s,actor)
     }
@@ -208,7 +220,7 @@ export function streetMarket(ctx,space,pause){
     for(let j=.15;j<.86;j+=.15){
       if(space.blocked(pos.x+(s.x-pos.x)*j,pos.z+(s.z-pos.z)*j,true,s.wall))return
     }
-    space.stall={title:s.tea?.name||s.festival?.name||s.post?.title||s.store?.title||s.maker?.title||s.baker?.title||s.printshop?.title,label:s.tea?'하람과 차 우리기':s.festival?'윤슬의 필름상회':s.post?'밤우편 창구':s.printshop?'은호의 등불 사진관':s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
+    space.stall={title:s.nightMarket?.title||s.tea?.name||s.festival?.name||s.post?.title||s.store?.title||s.maker?.title||s.baker?.title||s.printshop?.title,label:s.tea?'하람과 차 우리기':s.festival?'윤슬의 필름상회':s.post?'밤우편 창구':s.printshop?'은호의 등불 사진관':s.baker?'소미와 붕어빵 굽기':booths[s.kind][0]+' 구경하기',open:()=>greet(s)}
   }
   return t=>{
     if(t>=next){next=t+.12;scan()}

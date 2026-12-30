@@ -22,7 +22,11 @@ for(const r of [route,back]){
   assert.deepEqual(restoreRoute(courses,{id:r.id,from:8}),r);
   assert.equal(restoreRoute(courses,{id:r.id,from:9}),null);
   assert.equal(r.grove.pins[2],r.points.at(-1));
-  const stops=wayStops(r);
+  const all=wayStops(r);
+  const stall=r===back?all[0]:all.at(-1);
+  assert.equal(stall.pin.title,'별사탕 풍선');
+  assert(stall.gap>92&&stall.gap<93);
+  const stops=all.filter(s=>s!==stall);
   const views=[exhibits[2],...skyViews,exhibits[3]];
   assert.deepEqual(stops.map(q=>q.pin.title),(r===back?views.reverse():views).map(v=>v.name));
   assert(stops.slice(1,-1).every(s=>s.gap<.01));

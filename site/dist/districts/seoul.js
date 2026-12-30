@@ -1,3 +1,4 @@
+import {cartExit} from './sunsetmarket.js';
 import {exitDisplay} from './transfer.js';
 import {leaveKeys} from './bangsan.js';
 import {riverPortraits} from './riverportraits.js';
@@ -165,6 +166,7 @@ export async function createSeoul(ctx,points,origin,saved){
   try{
     await Promise.all([...wantTiles].map(fetchTile));
     if(saved){
+      [sx,sz]=cartExit(sx,sz);
       [sx,sz]=exitDisplay(...leaveKeys(...clearPillar(...clearTram(sx,sz))));
       [sx,sz]=clearCyclePath(...parkExit(sx,sz));
       [sx,sz]=fairExit(...clearStage(sx,sz));
