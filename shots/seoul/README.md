@@ -4,6 +4,32 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 서울숲 꽃그늘길
+
+[뚝섬역에서 출발](https://seoul-walk-pink.vercel.app/?street=forest) · [호수 다리에서 출발](https://seoul-walk-pink.vercel.app/?street=forestback) · [거울연못 바로 가기](https://seoul-walk-pink.vercel.app/?street=mirror)
+
+| 산책 지도 | 밤에 지나가는 꽃그늘길 | 꽃사슴 가족 | 라일락빛 수련등 |
+|---|---|---|---|
+| ![코스 전체](forest-course.jpg) | ![호수에서 역으로 따라 걷기](forest-lights.jpg) | ![꽃밭의 두 사슴](forest-stag.jpg) | ![거울연못의 초승달](forest-violet.jpg) |
+
+PC에서는 뚝섬역에서 키보드로 출발해 게임의 따라 걷기로 호수까지 이동했다. 터치 화면에서는 조이스틱으로 걸은 뒤 저장한 위치에서 다시 시작했다. 밤에는 반대 방향으로 걸으며 연못 앞에서 멈춰 수련등 색을 바꿨다. 사진은 꽃사슴 길과 연못, 호수 다리에서 각각 직접 카메라를 열어 촬영했다.
+
+![호수 다리에서 바라본 오리 가족](forest-lake.jpg)
+
+### 같은 위치에서 본 변화
+
+아래 여섯 장은 로컬 비교용으로 카메라 위치와 시각을 고정했다. 위의 연속 보행 기록과 구분했다.
+
+| 이전 | 변경 후 |
+|---|---|
+| ![거리를 가리던 큰 전시판](forest-alley-before.jpg) | ![서울숲4길의 작은 액자와 매장 조명](forest-alley.jpg) |
+| ![잔디 사이 산책로](forest-arch-before.jpg) | ![꽃그늘과 낮은 화단](forest-arch.jpg) |
+| ![거울연못 난간](forest-pond-before.jpg) | ![거울연못에 뜬 수련과 달](forest-pond.jpg) |
+
+| 여름 저녁의 비 | 겨울밤의 눈 |
+|---|---|
+| ![빗속의 연못](forest-rain.jpg) | ![눈 내리는 연못](forest-snow.jpg) |
+
 ## 자양동에서 잠실역까지 노을버스 타기
 
 [자양동에서 출발](https://seoul-walk-pink.vercel.app/?street=jaybus) · [잠실역에서 출발](https://seoul-walk-pink.vercel.app/?street=songpabus) · [전망쉼터 서편](https://seoul-walk-pink.vercel.app/?street=viewbus) · [전망쉼터 동편](https://seoul-walk-pink.vercel.app/?street=vieweast)

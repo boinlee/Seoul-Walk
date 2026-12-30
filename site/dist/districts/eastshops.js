@@ -35,6 +35,8 @@ const names=[
   'coffee clock print light flower camera bread radio silk camera book paper',
   'paper coffee clock bag radio camera dress light flower bread book shoe'
 ];
+quarters.unshift([12270,12780,4550,4910,'서울숲','숲길 원두|꽃잎 사진실|초록문 서가|노을 꽃집|유리 온실|소풍 제과|숲길 가죽공방|나무 그늘|산책자 필름|아틀리에 숲|버터와 소금|잎새 조명']);
+names.unshift('coffee camera book flower light bread bag coffee camera print bread light');
 const stores=quarters.map(([l,r,t,b,place,line],i)=>({l,r,t,b,place,signs:line.split('|'),items:names[i].split(' ')}));
 const goods={
   clock:['시계','시계 수리'],silk:['등공방','한지등 수업'],

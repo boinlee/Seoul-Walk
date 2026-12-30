@@ -1,3 +1,4 @@
+import {forestStarts,forestWalk,lake} from './districts/forestpath.js';
 import {boardAt,callsAlongRiver,laterStops} from './districts/busway.js';
 import {destinations} from './districts/eastmarket.js';
 import {docks} from './districts/cyclepath.js';
@@ -8,8 +9,7 @@ import {names,metres,navigation} from './directions.js';
 import {source,unpack} from './districts/geography.js';
 import {connect,ends,other,keyOf,restoreRoute,itinerary} from './courseplan.js';
 
-// Free walks along mapped streets and paths. Starting here
-// never sets a course leg or awards a long-distance completion stamp.
+// Street starts, including the guided spur. No city stamp on entry.
 const marketStarts=destinations.map(d=>[d.key,d.label,...d.spawn]);
 const byways={3:[
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
@@ -31,6 +31,10 @@ const byways={3:[
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
+  ...forestStarts,
+  ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
+  ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
+  ['ducklings','서울숲 호수 다리',...lake,.57,.094],
   ...marketStarts.slice(2),callsAlongRiver[0].start,
   ['jayangwalk','자양로 강변 산책길',16232.01,6034.41,-2.83709,.042],
   ['ttukseom','뚝섬역 2번 출구',12960.53,4705.22,-1.957,-.048],
@@ -58,8 +62,8 @@ async function basemap(){
 // short Cheonggyecheon–Euljiro section still reads on a 24 km overview.
 function stopLabels(g,route,points,xy,targets,here){
   g.font='bold 28px sans-serif';
-  const pins=route.bike?[route.bike.start,route.bike.end].map(i=>[...xy(docks[i].door),i]):route.stops.map(i=>[...xy(points[i]),i]);
-  const caption=i=>route.bike?docks[i].name:names[i];
+  const pins=route.grove?route.grove.pins.map((p,i)=>[...xy(p),i]):route.bike?[route.bike.start,route.bike.end].map(i=>[...xy(docks[i].door),i]):route.stops.map(i=>[...xy(points[i]),i]);
+  const caption=i=>route.grove?route.grove.labels[i]:route.bike?docks[i].name:names[i];
   const dots=here?[...pins,xy(here)]:pins,labels=[];
   const path=route.points.map(xy);
   for(const [u,v,i] of pins){
@@ -73,7 +77,7 @@ function stopLabels(g,route,points,xy,targets,here){
       const overPath=path.some(([a,b])=>Math.abs(x-a)<w+5&&Math.abs(y-b)<29);
       const score=cost+(overPath?7100:0);
       if(score<best){
-        best=score;label={i,u,v,x,y,w,color:i===(route.bike?.start??route.from)?'#226c67':i===(route.bike?.end??route.to)?'#a74134':'#704546'}
+        best=score;label={i,u,v,x,y,w,color:i===(route.grove?0:route.bike?.start??route.from)?'#226c67':i===(route.grove?2:route.bike?.end??route.to)?'#a74134':'#704546'}
       }
     }
     if(label)labels.push(label)
@@ -82,7 +86,7 @@ function stopLabels(g,route,points,xy,targets,here){
     g.beginPath();g.moveTo(u,v);g.lineTo(x,y);g.strokeStyle=color;g.lineWidth=3;g.stroke()
   }
   for(const {i,u,v,x,y,w,color} of labels){
-    if(!route.bike)targets[i]=[x,y];
+    if(!route.bike&&!route.grove)targets[i]=[x,y];
     g.fillStyle=color;g.strokeStyle='#fff9e8';g.lineWidth=4;
     g.beginPath();g.arc(u,v,10,0,Math.PI*2);g.fill();g.stroke();
     g.beginPath();g.roundRect(x-w,y-23,w*2,46,17);g.fill();g.stroke();
@@ -100,7 +104,7 @@ function draw(canvas,lines,points,selected,route,here,view,choose,step){
     const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...zs),b=Math.max(...zs);
     center=[(l+r)/2,(t+b)/2];scale=Math.min((W-165)/(r-l),(H-134)/(b-t))
   }
-  canvas.setAttribute('aria-label',view==='course'&&route?(route.bike?docks[route.bike.start].name+' → '+route.title:route.stops.map(i=>names[i]).join(' → '))+' · '+metres(route.length):'서울 도로와 열 곳의 출발지');
+  canvas.setAttribute('aria-label',view==='course'&&route?(route.grove?route.grove.labels.join(' → '):route.bike?docks[route.bike.start].name+' → '+route.title:route.stops.map(i=>names[i]).join(' → '))+' · '+metres(route.length):'서울 도로와 열 곳의 출발지');
   const xy=([x,z])=>[W/2+(x-center[0])*scale,H/2+(z-center[1])*scale];
   g.fillStyle='#f1e0c3';g.fillRect(0,0,W,H);g.lineCap=g.lineJoin='round';
   function line(path,col,w){
@@ -161,7 +165,8 @@ export function realAtlas(ctx){
     const place=byways[from]?.find(q=>q[0]===key);
     if(!place)return;
     const [,,x,z,yaw,pitch]=place;
-    return start(from,null,button,{from,x,z,yaw,pitch,step:1})
+    const guide=forestStarts.some(([id])=>id===key)?forestWalk(key==='forestback'):null;
+    return start(from,guide,button,{from,x,z,yaw,pitch,step:1})
   };
   function boarding(stop){
     const space=ctx.extra(),metro=stop.type===2,mode=metro?'지하철':'버스';
@@ -311,7 +316,7 @@ export function realAtlas(ctx){
       detail.replaceChildren();
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===5?'신당과 행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·상수·북아현에서 자유 산책':i===8?'2호선 고가길과 자양로에서 자유 산책':'잠실에서 자유 산책'));
+        detail.append(el('h3',i===3?'용산 골목에서 자유 산책':i===5?'신당과 행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·상수·북아현에서 자유 산책':i===8?'서울숲 산책 코스와 성수·자양 골목':'잠실에서 자유 산책'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');

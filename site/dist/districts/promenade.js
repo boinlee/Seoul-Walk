@@ -8,6 +8,8 @@ export function promenade(k,features,owns,X,Z,width,rand){
   const roads=features.filter(f=>f.kind==='r');
   const near=(x,z)=>roads.some(f=>x>=f.x1-.7&&x<=f.x2+.7&&z>=f.z1-.7&&z<=f.z2+.7&&f.lines.some(s=>lineDistance(x,z,s)<f.width/2+.45));
   for(const f of features)if(f.kind==='a'){
+    // A low rim and garden lanterns edge the shallow Mirror Pond.
+    if(f.cx>12457&&f.cx<12461&&f.cz>5075&&f.cz<5079)continue;
     const lines=segments(f.p,true),sign=Math.sign(lines.reduce((a,s)=>a+s.x*s.dz-s.dx*s.z,0));
     for(const s of lines){
       if(s.dx===0&&s.x%size===0||s.dz===0&&s.z%size===0)continue;

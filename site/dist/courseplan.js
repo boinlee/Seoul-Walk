@@ -1,5 +1,6 @@
 // Link verified walking courses only. Never cut across a building or a river
 // to join two streets that happen to be near one another on the map.
+import {forestWalk} from './districts/forestpath.js';
 import {rideWay} from './districts/cyclepath.js';
 import {unpack} from './districts/geography.js';
 
@@ -58,6 +59,7 @@ export function connect(courses,from,to){
 }
 export function restoreRoute(courses,saved){
   if(typeof saved?.id!=='string')return null;
+  if(saved.from===8&&['forest','forestback'].includes(saved.id))return forestWalk(saved.id==='forestback');
   const ride=/^cycle\/([012])\/([012])$/.exec(saved.id);
   if(ride&&saved.from===6)return rideWay(+ride[1],+ride[2]);
   if(!saved.id.startsWith('via/')){

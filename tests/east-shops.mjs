@@ -2,7 +2,7 @@
 import {eastShop,eastWindow} from '../site/dist/districts/eastshops.js';
 import assert from 'node:assert/strict';
 const points=[[7721,2183],[7567,2310],[7118,2402],[7601,2611],[8202,2666],[9336,2569],[10813,2719],[11490,2840],[11999,3214],
-  [12603,3541],[13610,4988],[14958,5527],[16217,5984],[17750,8670]];
+  [12603,3541],[12573,4784],[13610,4988],[14958,5527],[16217,5984],[17750,8670]];
 const seen=new Set(),items=new Set();
 let objects=0;
 const p=new Proxy({}, {get:()=> (...args)=>{

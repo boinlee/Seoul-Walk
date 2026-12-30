@@ -1,9 +1,16 @@
+import {mirror,lake} from './forestpath.js';
 import {floatingStage} from './mapo-data.js';
 // Positions on a mapped footway and a subject to look towards when opening
 // the camera. Walkers can still orbit, zoom and hide their character.
 import {crossings} from './crossings.js';
 export const launch=[7547.58,2409.52];
 export const landmarks=[
+  {name:'서울숲 꽃그늘길',spot:[12459.55,4987.28],target:[12451.5,4983.5],grove:true,
+    view:'꽃사슴과 아기 사슴',button:'꽃사슴 사진 찍기',radius:10,pitch:.129},
+  {name:'서울숲 거울연못',spot:mirror,target:[12447.22,5073.19],grove:true,lotus:true,
+    view:'수련등과 반딧불',button:'수련등 색 고르기',radius:17,pitch:.093},
+  {name:'서울숲 호수',spot:lake,target:[12231.5,5015.6],grove:true,
+    view:'오리 가족의 소풍',button:'오리 가족 사진 찍기',radius:12.5,pitch:.208},
   {name:'여의도 물빛무대',spot:[2454.15,6438.75],target:floatingStage,
     fireworks:true,view:'한강 불꽃',button:'불꽃놀이 보기',radius:10.45,pitch:-.264},
   {name:'아차산로 고가길',spot:[14127.7,5185.4],target:[14144.4,5176.4],

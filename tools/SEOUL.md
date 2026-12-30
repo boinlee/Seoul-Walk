@@ -14,6 +14,8 @@ python tools/extract_seoul.py /tmp/korea.osm.pbf /tmp/seoul.jsonl
 python tools/pack_seoul.py /tmp/seoul.jsonl
 python tools/route_seoul.py /tmp/seoul.jsonl
 python tools/barriers.py
+python tools/forest.py /tmp/seoul.jsonl
+node tests/forest.mjs
 python tools/transit.py /tmp/korea.osm.pbf
 python tools/stream.py /tmp/korea.osm.pbf
 python tools/yongsan.py /tmp/korea.osm.pbf
@@ -204,3 +206,11 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - 차량은 보행자 가까이에서 감속하고 촬영 시야를 막을 때 숨긴다. 128m 공간 인덱스로 주변 도로만 조회하고 화면 근처에서 모바일 최대 9대, 일반 화면 최대 13대를 표시한다. 교차로의 실제 신호 주기와 교통량은 모사하지 않는다.
 - 노을버스는 실제 정류장 6곳과 자양로·송파대로의 두 차도를 활용한 게임 속 노선이다. 양 끝에서 전망쉼터 또는 반대편까지, 전망쉼터에서는 해당 방향의 종점까지 이용할 수 있다. 배차, 좌석 시점, 속도, 간판은 연출이다. 중간에 새로고침하면 마지막으로 안전하게 서 있던 승차 지점에서 다시 시작한다.
 - `node tests/busway.mjs`가 여섯 정류장과 여섯 구간, 양방향 버스 궤적 9,168곳의 충돌을 검사한다. `node tests/bus-stops.cjs`는 지도에서 네 출발점을 선택한 뒤 키보드로 걷고 중간 정류장에서 하차·환승한다. `node tests/sunset-bus.cjs`는 터치 조이스틱, 3배속 전 구간 주행, 앞창·옆창 촬영과 복귀를 검사한다. `OFFLINE_ARRIVAL=recover` 또는 `OFFLINE_ARRIVAL=exit`을 주면 도착 타일 실패 후 재시도와 안전 복귀를 따로 검사한다. `BASE_URL`과 `SHOTS`로 주소와 이미지 폴더를 지정한다.
+
+
+## 뚝섬역과 서울숲
+
+- `tools/forest.py`는 같은 OSM 추출본에서 통행 가능한 길을 연결하고 큰 도로보다 보행로에 우선순위를 준다. 을지로–성수 코스 위의 뚝섬역에서 시작해 서울숲4길, 서울숲2길, 거울연못 입구를 지나 호수 보행교 위까지 1,525.8 m다. 마지막에 10 cm 단위로 반올림한 경로를 게임용 건물과 수면에 다시 대조한다.
+- `districts/forest-data.js`는 지도 기반 경로이며 ODbL 1.0을 따른다. 가게 이름과 그림, 꽃그늘, 동물과 수련등은 산책을 위한 창작 연출이다. 실제 시설이나 전시 일정에 관한 안내가 아니다.
+- `node tests/forest.mjs`는 원래 코스와의 접속, 양방향 복원, 경로 12,797개 표본, 호수와 연못 수면 및 교량을 확인한다. `node tests/east-shops.mjs`는 서울숲을 포함한 15개 구역의 진열창을 확인한다.
+- Playwright Chromium에서 `node tests/forest-walk.cjs`는 키보드로 출발하고 게임의 달리기와 따라 걷기를 이용한다. 역방향은 `REVERSE=1`을 지정한다. `node tests/forest-touch.cjs`는 모바일 조이스틱, 재접속, 세 사진과 앨범, 색상 저장을 검사한다. `node tests/forest-night.cjs`는 터치 화면에서 호수부터 역까지 따라 걷고 중간에 수련등을 촬영한다. 브라우저의 애니메이션 프레임 간격과 자바스크립트 힙 표본은 단말기 GPU 성능과 구분한다.

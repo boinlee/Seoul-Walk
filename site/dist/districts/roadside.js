@@ -1,3 +1,4 @@
+import {seoulForest,garden} from './seoulforest.js';
 import {boards} from './bridgeboards.js';
 import {marketFront,reserved} from './eastmarket.js';
 import {clearStop} from './busway.js';
@@ -206,8 +207,9 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   }
   stores.sort((a,b)=>a.d-b.d);
   const used=new Set();
+  const limit=X>12240&&X<12780&&Z>4500&&Z<4910?19:14;
   for(const {x,z,angle,w,id,theme} of stores){
-    if(occupied.length>=14)break;
+    if(occupied.length>=limit)break;
     if(occupied.some(([a,b])=>hypot(x-a,z-b)<4.35))continue;
     let n=id%12;
     for(let j=0;j<12&&used.has(n);j++)n=(n+1)%12;
@@ -216,6 +218,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     occupied.push([x,z])
   }
   roadsideTransit(k,transit,owns,features,roads,occupied);
+  seoulForest(k,features,roads,owns,occupied);
   woodland(k,features,roads,owns,occupied);
   const crossings=transit.filter(s=>s.parts),stops=transit.filter(s=>!s.parts);
   const onStripes=(x,z)=>crossings.some(f=>f.parts.some(s=>lineDistance(x,z,s)<(f.length>16?2.89:f.length>9?2.41:2.08)));
@@ -225,7 +228,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:3.88;
   const atDoor=(x,z)=>clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
-    if(atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
+    if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.
     if(x>14115&&x<14156&&z>5163&&z<5189)return false;
     // Keep the picture plane clear between the photo stop and the screen.

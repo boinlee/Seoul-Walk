@@ -111,6 +111,15 @@ export function shop(k,x,z,angle,w,n,theme,full=true,stock){
     p.box(0,2.472,.394,w+.08,.118,.861,iron);
     p.box(0,2.416,.789,w-.12,.052,.086,0xffdf9c,0,0,0,true)
   }
+  if(local?.place==='서울숲'){
+    const edge=w/2-.16;
+    strand(k,p.point(-edge,2.346,.93),p.point(edge,2.346,.93),.245,9,[0xffd79b,0xffeecc],.045);
+    for(const s of [-1,1])for(let j=0;j<9;j++){
+      const u=s*(edge-.064*j),y=3.37-.041*j+.117*Math.sin(j*5);
+      k.bud(...p.point(u,y,.33),.152,.138,.126,j%2?0x58744d:0x86a54c);
+      if(j%2)k.bud(...p.point(u,y+.03,.407),.082,.061,.071,n%2?0xfdb194:0xeaccff,true)
+    }
+  }
   if(full&&neon)blade(p,(local?.blade||name.split(' ').at(-1).slice(-3)).split('').join('\n'),w*.411,3.92,.749,2.22,'#362640',n%2?'#ff7398':'#66eae4');
   if(full&&n%4===2){
     const u=w*.317;

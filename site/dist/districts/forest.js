@@ -8,7 +8,7 @@ import {rng} from './waterfront.js';
 import {summitClear} from './summit.js';
 
 const {sin,cos,PI,atan2,floor,hypot}=Math;
-const hills=new Set([83000045,83000426,74000016,84000036,84000267]);
+const hills=new Set([124000534,83000045,83000426,74000016,84000036,84000267]);
 const footways=new Set([8151,200866,200840,200842,200843,8150,8153,8126,209433,
   199891,199892,208902,116003,8158,30429,199927,203790,178797,120267,178788]);
 export const isHill=f=>f.kind==='p'&&hills.has(f.id);
@@ -107,7 +107,7 @@ function rope(p,w,m){
 }
 // No transparent petals, shared canvases or per-flower draw calls. Each patch
 // contributes coloured triangles to one opaque flower mesh in its own block.
-function plantBed(){
+export function plantBed(){
   const vertices=[],colors=[],seeds=[];
   const palette=[0xed9376,0xffcc69,0xffeaa4,0xd28099,0xe4b0eb,0xffeed1,
     0x677435,0x586938,0x94a33d,0xb8aa43,0xcc8254].map(v=>new T.Color(v));

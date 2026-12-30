@@ -1,6 +1,6 @@
 // A fitted art lightbox for paths too close to a wall for a shop awning.
 // All of the fittings stay within 15 cm of the footprint.
-import {face,iron,ink,brass,cream} from './streets.js';
+import {face,iron,ink,brass,cream,wood} from './streets.js';
 
 const prints=[
   ['을지로 인쇄전','EULJIRO PRINTS','#423556','#de807c','#ffd890'],
@@ -48,7 +48,56 @@ function draw(g,w,h,theme,n){
   rect(27,37,344,90,sky);
   txt(title,36,69,39,paper);txt(sub,39,109,18,sun);txt('0'+(n+1),41,193,69,paper)
 }
+// Pocket-sized prints set into the wall of Seoul Forest's narrow lanes.
+// The four landscapes share one atlas per block with the shop signs.
+function grovePrint(g,w,h,n){
+  const [sky,haze,far,leaf,ink]=[
+    ['#7e91ae','#ffd9c7','#ac7285','#fbaba3','#53384d'],
+    ['#658b9b','#e0efb6','#2b6261','#5d9690','#203d44'],
+    ['#bc6d6d','#ffdfa0','#90504c','#ee8d43','#532e3e'],
+    ['#45537f','#ffd8bf','#796690','#cbc1d7','#303149']
+  ][n];
+  g.scale(w/320,h/384);
+  const disk=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()};
+  g.fillStyle='#ffefd4';g.fillRect(0,0,320,384);
+  g.beginPath();g.rect(12,12,296,360);g.clip();
+  const wash=g.createLinearGradient(0,12,0,287);
+  wash.addColorStop(0,sky);wash.addColorStop(1,haze);g.fillStyle=wash;g.fillRect(0,0,320,388);
+  disk(201,112,58,'#fff0b6');
+  for(let j=0;j<3;j++){
+    g.fillStyle=[leaf,far,ink][j];g.beginPath();g.moveTo(0,400);
+    for(let i=0;i<=320;i+=4)g.lineTo(i,195+j*49+21*Math.cos(i*.026+j+n)+9*Math.sin(i*.044-j));
+    g.lineTo(320,400);g.fill()
+  }
+  for(let i=0;i<9;i++){
+    const x=23+i*35,y=213+Math.sin(i+n)*37;
+    g.fillStyle=ink;g.fillRect(x-3,y,6,102);
+    for(let j=0;j<7;j++)disk(x+14*Math.sin(j*5),y-j*6,21-j*1.1,j%3?leaf:far)
+  }
+  for(let i=0;i<97;i++)disk((i*31)%318,19+(i*53+n*39)%315,1+i%3,i%3?'#ffecbe':haze);
+  g.fillStyle='#fff0da';g.font='bold 22px "Noto Sans CJK KR", sans-serif';
+  g.fillText(['봄의 편지','숲의 숨결','금빛 오후','첫눈 내린 날'][n],29,350)
+}
+function pocketGallery(k,x,z,angle,w,id){
+  const p=face(k,x,z,angle),n=(id+Math.floor(x*.21+z*.57))%4;
+  p.shade(0,w,.67);
+  p.box(0,1.59,.017,w-.04,3.14,.096,n%2?0x354641:0x714636);
+  for(let j=0;j<Math.floor(w/.217);j++)p.box(-w/2+.11+j*.217,1.568,.077,.053,3.06,.029,0x452f32);
+  for(const s of [-1,1]){
+    const u=s*w*.209,v=(n+(s>0?1:0))%4;
+    p.box(u,1.64,.102,1.441,1.739,.056,brass);
+    k.sign('숲의 계절 '+v,...p.point(u,1.64,.139),1.381,1.67,angle,null,null,false,
+      (g,W,H)=>grovePrint(g,W,H,v));
+    p.box(u,2.69,.13,.549,.076,.183,iron);
+    p.box(u,2.639,.185,.492,.033,.11,0xffdd91,0,0,0,true);
+    p.glow(u,2.552,.23,.813,0xffaa5e)
+  }
+  p.box(0,.496,.086,w,.09,.116,wood);
+  p.box(0,3.07,.079,w,.184,.082,iron)
+}
+
 export function exhibit(k,x,z,angle,w,id){
+  if(x>12270&&x<12800&&z>4540&&z<4920)return pocketGallery(k,x,z,angle,w,id);
   const theme=[9040,9890,11020,12300,12700,14400,15480,16870,18700].findIndex(end=>x<end);
   if(theme<0)return;
   const p=face(k,x,z,angle),v=id%3,width=Math.min(w-.27,3.79);
