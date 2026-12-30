@@ -1,3 +1,4 @@
+import {beds,windGarden} from '../site/dist/districts/windpath.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {restoreRoute,onward} from '../site/dist/courseplan.js';
@@ -35,6 +36,16 @@ assert.equal(restoreRoute([],{from:9,id:'postcardwalk'}),null);
 assert.deepEqual(decode(read('17-8')).find(f=>f.kind==='r'&&f.id===196078).p.slice(-4),stationEdge);
 const route=segments(walk('songpawalk').points);
 assert(route.some(s=>lineDistance(...ginkgo.spot,s)<.001));
+const south=decode(read('16-7')),lanes=south.filter(f=>f.kind==='r');
+assert.equal(visits.filter(s=>s===windGarden.name).length,1);
+assert(route.some(s=>lineDistance(...windGarden.spot,s)<.001));
+assert(!obstructed(south,...windGarden.spot));
+assert.equal(beds.length,13);
+for(const {x,z,r} of beds){
+  assert(!obstructed(south,x,z));
+  for(const road of lanes)for(const segment of road.lines)assert(lineDistance(x,z,segment)>r+road.width/2+3);
+  assert(route.every(s=>lineDistance(x,z,s)>r+3.9))
+}
 const roads=decode(read('17-7')).filter(f=>f.kind==='r'&&f.type===0);
 for(let j=-37;j<=37;j++)for(let i=-7;i<=11;i++){
   const p=ginkgo.at(j/10,i/10+.01);

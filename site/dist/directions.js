@@ -1,3 +1,4 @@
+import {windGarden} from './districts/windpath.js';
 import {orderBread} from './districts/bakery.js';
 import {punch,flavours,ticketIndex,tickets} from './districts/breadpass.js';
 import {namCue,bakery,stationPath,stationPin} from './districts/namwalk.js';
@@ -294,6 +295,27 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     remember();ctx.photo(true)
   }
+  function gardenPortrait(){
+    pause();
+    const before=[ctx.yaw(),ctx.pitch()],hero=ctx.hero(),rotation=hero.rotation.y;
+    const {target:[x,z],angle}=windGarden;
+    ctx.photo(true);ctx.setLook(angle,0);
+    space.lens=camera=>{
+      // Frame the flowers from inside the verge. The path and its guard
+      // rail stay intact. Only the visible model poses beside the sign.
+      const portrait=camera.aspect<.8,r=8.617,a=ctx.yaw(),side=portrait?-1.12:-1.82;
+      hero.position.set(x+sin(angle)*3.384+cos(angle)*side,0,z+cos(angle)*3.384-sin(angle)*side);
+      hero.rotation.y=angle;hero.visible=!ctx.state.hide;
+      camera.position.set(x+r*sin(a),Math.max(.95,3.125+r*ctx.pitch()),z+r*cos(a));
+      camera.fov=portrait?Math.min(103,Math.max(81,2*Math.atan(3.868/(r*camera.aspect))*180/Math.PI)):79;
+      camera.lookAt(x,3.884,z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      return true
+    };
+    space.photoClosed=()=>{
+      hero.position.copy(pos);hero.rotation.y=rotation;ctx.setLook(...before);
+      space.lens=null;space.photoClosed=null;remember()
+    }
+  }
   function keyPortrait(){
     const before=[ctx.yaw(),ctx.pitch()],hero=ctx.hero(),rotation=hero.rotation.y;
     const [x,z]=typewriter.target;
@@ -510,6 +532,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene===gallery)space.viewpoint={label:scene.button,open:()=>{pause();choosePrint(ctx,space,remember)}};
     if(scene===tiger||scene===eveningPaper||scene===alleyTheatre||scene===fishView)space.viewpoint={label:scene.button,open:()=>{pause();streetPortrait(ctx,space,remember,scene)}};
     if(scene===sealShop)space.viewpoint={label:scene.button,open:()=>{pause();carveSeal(ctx,space,remember)}};
+    if(scene===windGarden)space.viewpoint={label:scene.button,open:gardenPortrait};
     if(scene===ginkgo)space.viewpoint={label:scene.button,open:()=>{pause();choosePoem(ctx,space,remember)}};
     if(scene===kiteHouse)space.viewpoint={label:scene.button,open:()=>{pause();chooseKite(ctx,space,remember)}};
     if(scene===airfield)space.viewpoint={label:scene.button,open:()=>{pause();pilotPhoto(ctx,space,remember)}};

@@ -1,3 +1,4 @@
+import {windFlowers} from './windflowers.js';
 import {pondFront} from './pondlane.js';
 import {railGarden} from './railgarden.js';
 import {fairWall} from './fairwalls.js';
@@ -177,6 +178,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
   if(X<7980&&X+width>7460&&Z<1790&&Z+width>774)chimeWalk(k,owns);
   if(X<9210&&X+width>8340&&Z<2695&&Z+width>2330)awningWalk(k,owns);
+  if(X<17300&&X+width>17200&&Z<7925&&Z+width>7795)windFlowers(k,owns,occupied);
   if(X<17110&&X+width>16724&&Z<7600&&Z+width>6995)spanLights(k,owns);
   if(X<15742&&X+width>15370&&Z<5651&&Z+width>5255)starWalk(k,features,owns,occupied);
   if(X<2410&&X+width>2010&&Z<3480&&Z+width>3050){

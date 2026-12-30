@@ -1,3 +1,4 @@
+import {windStart} from './districts/windpath.js';
 import {workshopStart} from './districts/pondlane.js';
 import {cinemaStart} from './districts/marquee.js';
 import {flowerStart} from './districts/railgarden.js';
@@ -85,7 +86,7 @@ const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1
   ['guui','구의역 4번 출구',16357.3,5912.6,-1.225,-.064],
   ['greenline','아차산로 고가길',14118.33,5181.88,-1.925,-.109]
 ],9:[
-  ...bowStarts,longStarts[1],...sectionStarts,ginkgo.start,...riverStarts,...studioStarts,
+  ...bowStarts,longStarts[1],...sectionStarts,windStart,ginkgo.start,...riverStarts,...studioStarts,
   ...[3,1,4].map(i=>callsAlongRiver[i].start),
   ['jamsilbridge','잠실대교 야경길',16854,7191.5,-2.50,-.107],
   ['songpa','송파대로 산책로',17528.4,8326.1,-2.58,-.077],
