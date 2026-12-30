@@ -4,6 +4,44 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 책 한 장, 천 한 조각
+
+[새문안 달빛서가](https://seoul-walk-pink.vercel.app/?street=moonbook) · [행당 별빛 재봉소](https://seoul-walk-pink.vercel.app/?street=moonstitch)
+
+새문안로9길의 펼친 책에 한 줄을 남기거나 왕십리로 옆의 커다란 재봉틀로 조각보에 문구를 수놓을 수 있어요. 살구빛, 쪽빛, 라일락 중 하나를 고르고 사진 찍기 버튼을 누르면 내 기기에서 다시 방문했을 때도 글과 색이 남아요. 두 곳에서 셔터를 한 번씩 누르면 **두 골목의 책갈피**가 수첩에 찍혀요. 사진은 **앨범에 담기**로 보관해요.
+
+| 새문안로9길의 밤 | 왕십리로의 노을 |
+| --- | --- |
+| ![책에 새긴 문구](folio-moonbook-wide.jpg) | ![재봉틀과 조각보](folio-moonstitch-wide.jpg) |
+| ![책에 남길 한 줄 편집](folio-moonbook-editor.jpg) | ![조각보 색과 글 선택](folio-moonstitch-editor.jpg) |
+
+좀 더 오래 걷고 싶다면 [광화문에서 서대문역 방향](https://seoul-walk-pink.vercel.app/?street=saemunanback) 또는 [행당동에서 신당 방향](https://seoul-walk-pink.vercel.app/?street=platformback)으로 출발하세요. **지도 → 코스 전체 → 들를 곳**에서 전시를 고른 뒤 따라 걷기를 켜세요. 사진을 찍은 뒤에도 같은 길에서 산책을 이어갈 수 있어요.
+
+### 거리의 변화
+
+| 출발점과 거리 | 이전 | 개선 후 |
+| --- | --- | --- |
+| 홍대 4,920 m | ![서대문역 사거리 이전](folio-4920-before.jpg) | ![길 건너에 보이는 작은 가게들](folio-4920.jpg) |
+| 홍대 6,410 m | ![새문안로9길 빈 벽](folio-6410-before.jpg) | ![달빛서가와 문구점](folio-6410.jpg) |
+| 을지로 4,922 m | ![왕십리로 사거리 이전](folio-4922-before.jpg) | ![옷감과 조명이 보이는 진열창](folio-4922.jpg) |
+| 을지로 5,050 m | ![행당동 건너편 이전](folio-5050-before.jpg) | ![조각보 창을 밝힌 상점들](folio-5050.jpg) |
+
+위 비교 사진은 가을 17시 48분으로 고정하고 같은 거리까지 이동 계산을 가속한 화면이에요. 전시 앞에서 따라 걷기의 시선이 잠깐 돌아갈 수 있어요. 44개 외벽의 위치와 방향은 게임의 OpenStreetMap 건물 윤곽에서 가져왔고, 진열창 98칸의 상호와 전시는 창작했어요. 해당 진열창은 외관 장식이에요.
+
+## 홍대에서 잠실까지 연속 보행
+
+[92b46cc 공개판](https://github.com/boinlee/Seoul-Walk/commit/92b46cc0f08512c5f575064d616777840fc66602)에서 모바일 Chromium의 조이스틱으로 출발해 게임 안의 달리기와 따라 걷기로 23.65 km를 이동했어요. 출발 지점 이후 좌표를 건너뛰거나 프레임을 가속하지 않았어요. 달리기를 켠 후 35분 18초에 다섯 구간 도장과 잠실 도착 기록을 확인했어요. 길에서 만난 이웃과 책·재봉틀 전시가 추가되기 전 버전이에요.
+
+| 홍대 출발 | 광화문 | 청계천 |
+| --- | --- | --- |
+| ![조이스틱으로 출발](through-joystick.jpg) | ![광화문 도착](through-0190.jpg) | ![청계천 도착](through-0231.jpg) |
+| 을지로 | 성수 | 잠실 도착 |
+| ![을지로 도착](through-0251.jpg) | ![성수 도착](through-0475.jpg) | ![23.65 km 완주](through-arrival.jpg) |
+
+[측정 표본 96개](through-samples.jsonl) · [브라우저 재현 코드](../../tests/across-seoul.cjs)
+
+표본 구간별 브라우저 애니메이션 프레임 콜백 평균은 59.5~60 fps였고 100 ms를 초과한 간격은 한 번이었어요. JS 힙 표본은 34~63 MB였어요. 휴대폰 실기기의 GPU 메모리나 배터리 소모량은 측정하지 않았어요.
+
 ## 길에서 만난 이웃
 
 [홍대에서 시작하기](https://seoul-walk-pink.vercel.app/?street=hongdae) · [북촌 한옥 골목](https://seoul-walk-pink.vercel.app/?street=bukchon) · [성수의 밤](https://seoul-walk-pink.vercel.app/?street=seongsu)

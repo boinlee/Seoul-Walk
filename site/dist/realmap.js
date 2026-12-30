@@ -1,3 +1,4 @@
+import {bookScene,sewingScene} from './districts/pagewalk.js';
 import {eveningStarts} from './districts/sunsetmarket.js';
 import {wildStarts,animalStarts} from './districts/wildpath.js';
 import {filmStarts} from './districts/filmwalk.js';
@@ -35,13 +36,13 @@ import {onward,connect,ends,other,keyOf,restoreRoute,itinerary} from './coursepl
 
 // Street starts, including the guided spur. No city stamp on entry.
 const marketStarts=destinations.map(d=>[d.key,d.label,...d.spawn]);
-const byways={0:northStarts,1:[...districtStarts,...filmStarts[1]],2:[...creekStarts,[lanternStudio.key,lanternStudio.title,...lanternStudio.spawn]],3:[
+const byways={0:northStarts,1:[...districtStarts,bookScene.start,...filmStarts[1]],2:[...creekStarts,[lanternStudio.key,lanternStudio.title,...lanternStudio.spawn]],3:[
   ...wildStarts(3),...animalStarts,
   ['haebangchon','해방촌 뜨개 골목',7434.2,4871.5,.83,.048],
   ['huam','후암동 책방길',7101.4,4749.6,1.87,.048],
   ['namyeong','남영역 철길',6338.2,5342.6,1.89,-.078],
   ['wonhyo','원효로 전자 골목',4865.7,6271.7,1.91,.048]
-],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,...venueStarts(4)],5:[...wildStarts(5),...marketWalkStarts,...exhibitStarts(0),...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
+],4:[['potteryback','도자기 산책 · 익선동 → 안국 → 북촌'],teaStart,...venueStarts(4)],5:[...wildStarts(5),...marketWalkStarts,...exhibitStarts(0),sewingScene.start,...venueStarts(5),['lightcourt','을지로 빛마당',8031.96,2439.61,3.062,-.052],...marketStarts.slice(0,2),['hangfilm',filmStand.name,...filmStand.spawn],['toegye','퇴계로 분식 산책길',10473.79,2693.85,-1.53587,.042]],6:[
   ['sogang','서강대교 북단',2536.996,5208.141,2.7365,-.091],
   ['yeouido','여의도 소풍길',2344.31,6411.04,-2.077,.019],
   ['bikewest','서강 나루 자전거',2023,6301.8,-1.712,.032],

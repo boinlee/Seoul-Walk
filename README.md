@@ -68,12 +68,13 @@
 
 - **출발지** 번호를 누른 뒤 자유 산책이나 12개 연결 코스 중 하나를 고르세요. 북촌에서 익선동을 지나 청계천과 을지로까지, 홍대에서 한강까지, 성수에서 석촌호수까지 걸을 수 있어요. 코스 선택 시 해당 출발지로 이동합니다.
 - **목적지 선택**에서 다른 아홉 동네 중 하나를 고르면 12개 코스 중 총거리가 가장 짧은 조합을 찾아요. [홍대에서 잠실까지](shots/seoul/trip-preview.jpg)는 광화문, 청계천, 을지로, 성수를 거쳐 약 23.65km예요. 경유지에서 다음 구간으로 이어지고 구간별 도장은 수첩에 남아요. 도중에 게임을 닫아도 **마지막 위치에서 이어 걷기**로 같은 코스에 돌아올 수 있어요.
-- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 55곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
+- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 57곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
 - **따라 걷기**를 누르면 방향과 남은 거리를 보며 길을 따라가요. 달리기로 속도를 높이거나 조이스틱, 방향키로 직접 걸을 수 있어요. 모퉁이에 가까워지면 회전 방향과 거리가 표시돼요.
 - **[내 주변](shots/seoul/map-nearby.jpg)**에서 골목 이름과 보는 방향을, **[코스 전체](shots/seoul/map-course.jpg)**에서 출발지와 목적지를 확인하세요. **서울 전체**로 바꾸면 열 동네가 모두 보여요. 길을 벗어나면 파란 점선이 현재 코스와의 간격을 표시해요.
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
 - **지금 있는 곳에서 길 찾기** · 실제 거리에서 지도를 열고 **내 주변**의 길이나 장소 이름을 눌러 보세요. **방향만 보기**로 직접 걷거나 **따라 걷기**로 이동할 수 있어요. 가게에 들른 뒤에는 **주변 장소 → 걷던 코스**에서 원래 길로 돌아갈 수 있어요. [지도 사용법과 골목 전후 사진](shots/seoul/README.md#내-주변에서-길-찾기)
 - **종로에서 을지로까지** · [종로 달극장](https://seoul-walk-pink.vercel.app/?street=jongnocinema)에서 전차가 달리는 밤을 찍고, [을지 활판소](https://seoul-walk-pink.vercel.app/?street=euljiprint)에서 사진과 손수 쓴 문구로 엽서를 인쇄해 보세요. [을지로 빛마당](https://seoul-walk-pink.vercel.app/?street=lightcourt)에서는 천체 조형물의 빛을 직접 고를 수 있어요. [거리의 전후 모습과 엽서 보기](shots/seoul/README.md#종로-달극장과-을지-활판소)
+- **[새문안 달빛서가](https://seoul-walk-pink.vercel.app/?street=moonbook)**와 **[행당 별빛 재봉소](https://seoul-walk-pink.vercel.app/?street=moonstitch)**에서 책과 조각보에 직접 한 줄을 남겨 보세요. 두 장소를 사진으로 담으면 수첩에 책갈피 도장이 생겨요. [골목 전후 사진](shots/seoul/README.md#책-한-장-천-한-조각) · [홍대에서 잠실까지 23.65 km 완주](shots/seoul/README.md#홍대에서-잠실까지-연속-보행)
 - **[길에서 만난 이웃](https://seoul-walk-pink.vercel.app/?street=hongdae)** · 실제 거리에서 손을 흔드는 이웃의 말풍선을 눌러 보세요. 동네 이야기를 듣고 다음에 들를 곳을 정하거나 함께 기념사진을 남길 수 있어요. [홍대·북촌·성수 산책 사진](shots/seoul/README.md#길에서-만난-이웃)
 - **[건대 소풍길과 자양 노을장](https://seoul-walk-pink.vercel.app/?street=aquariumback)** · 자양로의 한지등과 과일컵, 아차산로의 풍선 가게에 들러 보세요. 고른 기념품을 손에 들고 [상인과 사진을 찍을 수 있어요](shots/seoul/README.md#건대-소풍길과-자양-노을장).
 - **[필동에서 남산 정상까지 숲 도감 산책 3.26 km](https://seoul-walk-pink.vercel.app/?street=wildwalk)** · 다람쥐와 원앙, 꽃사슴과 부엉이를 촬영하고 솔바람 찻집에서 꽃차를 우려 보세요. 수첩에서 [내 사진으로 만든 숲 도감](shots/seoul/README.md#남산-숲-도감)을 저장할 수 있어요. [북쪽 숲](https://seoul-walk-pink.vercel.app/?street=wildnorth)과 [남쪽 숲](https://seoul-walk-pink.vercel.app/?street=wildsouth)을 따로 걸어도 좋아요.

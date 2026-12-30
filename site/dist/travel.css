@@ -513,3 +513,16 @@
   .streetTalk .option{min-height:38px;padding-block:7px}
   .streetTalk p{margin:7px 0}
 }
+
+.folioDesk canvas{display:block;border-radius:11px;width:100%;box-shadow:0 4px 9px #56233125}
+#overlay.folio textarea{resize:none;margin:14px 0 8px;height:48px;min-height:48px;white-space:nowrap;overflow-x:auto}
+.folioTones{display:flex;gap:7px}
+.folioTones .option{margin:0;flex:1;gap:6px;justify-content:center}
+.folioTones .option::before{content:"";background:var(--dye);width:13px;height:13px;border-radius:50%}
+#content .folioTones .option[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--dye);color:var(--dye);background:#fff7e7}
+@media(max-height:480px) and (min-width:660px){
+  #overlay.folio #modal{width:min(94vw,820px)}
+  .folioDesk{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:8px 15px}
+  .folioDesk canvas{grid-row:1/4}
+  #overlay.folio textarea,.folioDesk>.option{margin:0}
+}

@@ -1,3 +1,5 @@
+import {windowRow} from './shopwindows.js';
+import {windowMap,windowUV} from './windowatlas.js';
 import {isGate} from './historyplots.js';
 import {palaceGate} from './history.js';
 import {divided} from './busway.js';
@@ -156,7 +158,19 @@ function curtainWall(){
     }
     g.fillStyle=j%4===0?'#e2b697':'#84758a';g.fillRect(0,y+60,512,j%4===0?4:2)
   }
-  return new T.MeshLambertMaterial({side:T.DoubleSide,map:texture(c),vertexColors:true,emissive:0xffffff,emissiveMap:texture(lit)})
+  const glass=new T.MeshLambertMaterial({side:T.DoubleSide,map:texture(c),vertexColors:true,emissive:0xffffff,emissiveMap:texture(lit)});
+  // Very long mapped blocks can extend behind the mountain backdrop. Keep
+  // a hint of their windows instead of a solid rectangle of sunset fog.
+  // The foreground, low-rise streets and all weather densities stay intact.
+  glass.onBeforeCompile=shader=>{
+    shader.vertexShader=shader.vertexShader.replace('#include <fog_vertex>',`
+      #include <fog_vertex>
+      #ifdef USE_FOG
+        vFogDepth = min(vFogDepth, 102. + max(0., vFogDepth - 102.) * .23);
+      #endif
+    `)
+  };
+  return glass
 }
 
 // A repeating two-storey shop-house elevation. Only the amber panes emit light.
@@ -198,6 +212,7 @@ export function architecture(){
   const materials=Array.from({length:4},(_,i)=>facade(i));
   materials.push(new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true}));
   materials.push(new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true,map:texture(roofMap())}));
+  materials.push(new T.MeshBasicMaterial({side:T.DoubleSide}));
   // A large building can cover the walker while the cell containing its
   // centre is out of range. Give every intersecting cell a reference to the
   // same mesh. Release it only after the last such cell leaves the scene.
@@ -245,8 +260,20 @@ export function buildings(features,materials){
       if(style===3)eaves(lines,h,i>0,batches[5],tri);
       for(const s of lines){
         const x=s.x,z=s.z,X=x+s.dx,Z=z+s.dz,w=Math.max(1,Math.round(s.l/3.18))/repeat;
-        const a=[x,0,z],b=[X,0,Z],d=[X,h,Z],e=[x,h,z];
-        tri(batch,c,a,b,d,[0,0],[w,0],[w,levels]);tri(batch,c,d,e,a,[w,levels],[0,levels],[0,0])
+        const row=i===0&&windowRow(f.id,x,z),base=row?Math.min(3.31,h):0;
+        if(row){
+          materials[6].map??=texture(windowMap());
+          const reverse=lines.reduce((n,r)=>n+r.x*r.dz-r.z*r.dx,0)>0;
+          const count=row.bays.length;
+          for(let j=0;j<count;j++){
+            const vertex=(q,y)=>[x+s.dx*q/count,y,z+s.dz*q/count];
+            const a=vertex(j,0),b=vertex(j+1,0),d=vertex(j+1,base),e=vertex(j,base);
+            const [l,r,t,u]=windowUV(row.first+j,reverse);
+            tri(batches[6],c,a,b,d,[l,t],[r,t],[r,u]);tri(batches[6],c,d,e,a,[r,u],[l,u],[l,t])
+          }
+        }
+        const a=[x,base,z],b=[X,base,Z],d=[X,h,Z],e=[x,h,z],v=levels*base/h;
+        tri(batch,c,a,b,d,[0,v],[w,v],[w,levels]);tri(batch,c,d,e,a,[w,levels],[0,levels],[0,v])
       }
     }
     const [outer,...holes]=rings.map(p=>p.map(([x,z])=>new T.Vector2(x,z)));

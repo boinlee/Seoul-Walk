@@ -1,3 +1,5 @@
+import {openPrint,design} from './districts/folio.js';
+import {paperScenes,pairStamp} from './districts/pagewalk.js';
 import {walkFriends} from './districts/walkfriends.js';
 import {wildlife,wildStops,guidedWild} from './districts/wildpath.js';
 import {observe} from './districts/fieldbook.js';
@@ -475,6 +477,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(scene===airfield)space.viewpoint={label:scene.button,open:()=>{pause();pilotPhoto(ctx,space,remember)}};
     if(scene===exhibition)space.viewpoint={label:scene.button,open:()=>{pause();ceramicPhoto(ctx,space,remember)}};
     if(creekScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();creekPhoto(ctx,space,scene,remember)}};
+    if(scene?.paper)space.viewpoint={label:scene.button,open:()=>{pause();openPrint(ctx,space,scene,remember)}};
     if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
     if(hillScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();hillPortrait(ctx,space,scene,remember)}};
     if(exhibits.includes(scene))space.viewpoint={label:scene.button,open:exhibitPortrait};
@@ -618,6 +621,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if((view.otters||view.flotilla)&&riverScenes.every(v=>visited.includes(v.name)))collect('잠실대교 · 한강 물빛 사진 도장');
       if(garlands.includes(view)&&garlands.every(v=>visited.includes(v.name)))collect('을지로에서 동대문까지 · 세 골목 사진 도장');
       if(hillScenes.includes(view)&&hillScenes.every(e=>visited.includes(e.name)))collect(hillStamp);
+      if(view.paper){
+        if(paperScenes.every(e=>visited.includes(e.name)))collect(pairStamp);
+        return view.name+' · '+design(view).text
+      }
       if(exhibits.includes(view)){
         const key=view.key;
         diary.transferTimes={...diary.transferTimes,[key]:clockText(ctx.climate.minutes)};

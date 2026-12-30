@@ -198,7 +198,14 @@ export function walkFriends(ctx,space,pause){
       const dx=actor.position.x-pos.x,dz=actor.position.z-pos.z,dist=hypot(dx,dz);
       const side=(a*dx+b*dz)/d2;
       const close=side>0&&side<1.18&&hypot(dx-a*side,dz-b*side)<(rain?1.18:.622);
-      actor.visible=chat===f||(!close&&dist>.57&&!(ctx.state.photo&&(space.lens||dist<3.26)));
+      // On a turn a passer-by can miss the centre ray but fill the
+      // joystick with a cropped face. Check head height in screen space.
+      let clipped=false;
+      if(side>.24&&dist<8){
+        anchor.copy(actor.position);anchor.y=1.14*actor.scale.x;anchor.project(cam);
+        clipped=anchor.z>0&&anchor.z<1&&anchor.y<-.34||hypot(dx-a,dz-b)<1.86
+      }
+      actor.visible=chat===f||(!close&&!clipped&&dist>.57&&!(ctx.state.photo&&(space.lens||dist<3.26)));
       if(!ctx.state.near&&!space.stall&&!space.board&&!space.viewpoint&&!chat&&!ctx.state.photo&&!ctx.state.tab&&!space.route?.bike&&actor.visible&&dist<nearest&&side<.231){
         anchor.copy(actor.position);anchor.y=1.2;anchor.project(cam);
         let clear=anchor.z>0&&anchor.z<1&&Math.abs(anchor.x)<.97&&Math.abs(anchor.y)<.91;

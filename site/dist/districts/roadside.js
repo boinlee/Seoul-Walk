@@ -1,3 +1,4 @@
+import {streetWindow,pageDisplays} from './bookloom.js';
 import {eveningMarket,marketSpace} from './sunsetmarket.js';
 import {forestScenes} from './wildart.js';
 import {festivalArt} from './festivalart.js';
@@ -171,7 +172,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   if(X<13550&&X+width>12750&&Z<5000&&Z+width>4350)mailArt(k,owns);
   if(X<3120&&X+width>2060&&Z<3990&&Z+width>3530)wausanArt(k,owns);
   if(X<5560&&X+width>4780)hillArt(k,owns);
-  clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
+  pageDisplays(k,owns);clockwork(k,owns);skyLetter(k,owns);filmCart(k,owns);oldTram(k,owns);lightCourt(k,owns);
   bicycleStops(k,owns,X,Z);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if(X<2410&&X+width>2330&&Z<3732&&Z+width>3700)artWalk(k,owns);
@@ -231,6 +232,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
         if(owns(x,z)){recordCorner(k,x,z,angle);occupied.push([x,z])}
         continue
       }
+      if(streetWindow(k,f,s,angle,owns,occupied))continue;
       if(wallPicture(k,f,s,angle,owns,occupied))continue;
       if(pressFront(k,f,s,angle,owns,occupied))continue;
       if(ttukseomFront(k,f,s,angle,owns,occupied))continue;
