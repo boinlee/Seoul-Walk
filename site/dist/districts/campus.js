@@ -98,7 +98,7 @@ function bookstore(k,p,w){
   k.stalls.push({x,z,y:0,kind:bookshop.kind,title:bookshop.title,store:bookshop})
 }
 
-export function campusFront(k,f,s,angle,owns,occupied){
+export function campusFront(k,f,s,angle,owns,occupied,plushCounter){
   const row=byId.get(f.id)?.find(r=>r.x===s.x&&r.z===s.z);
   if(!row)return false;
   const count=row.units.length,w=s.l/count-.083;
@@ -110,13 +110,15 @@ export function campusFront(k,f,s,angle,owns,occupied){
     else{
       const n=Number(name[0]),seed=Math.floor(x+z+i*1.34);
       const item={name:name.slice(1),n,seed,blade:signs[n],caption:['새 음반','기타 수리','오늘의 음악','갓 구운 빵','시와 소설','편지지','새 옷','치수 수선','오늘의 꽃','그림 전시'][n]};
-      if(f.id===6146200){
+      const counter=plushCounter?.(k,x,z,angle,w,item);
+      if(counter)shop(k,x,z,angle,w,n,7,true,counter);
+      else if(f.id===6146200){
         // The pavement narrows to 1.48 m here. Use inset cases only.
         p.box(0,1.787,.026,w,3.574,.094,pine);
         p.sign(item.name,0,2.854,.129,w-.36,.911,'#922d40','#ffdc9d',true);
         for(const j of [-1,0,1])windowStock(p,j*1.887,1.814,item,j)
       }else shop(k,x,z,angle,w,n,7,true,item);
-      if(f.h>6.09){
+      if(!counter&&f.h>6.09){
         const trim=[pine,red,oak,0x384965][seed%4],bays=Math.round(w/1.72);
         p.box(0,4.789,.012,w-.07,2.374,.138,trim);
         for(let j=0;j<bays;j++){

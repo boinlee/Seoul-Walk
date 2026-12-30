@@ -1,3 +1,4 @@
+import {charmWalk,charmGates} from './districts/companionwalk.js';
 import {southLinks,southLink} from './districts/wonhyo.js';
 import {ribbonWalk,sindangGate} from './districts/sindang.js';
 import {northEnd} from './districts/sogang.js';
@@ -106,6 +107,7 @@ export function restoreRoute(courses,saved){
     if(walk)return walk
   }
   if(saved.from===2&&/^lanterns(back)?$/.test(saved.id)||saved.from===1&&/^wordwalk(back)?$/.test(saved.id))return creekWalk(courses,saved.id,unpack);
+  if(saved.from===7&&/^(westtoy|charmwalk|easttoy)(back)?$/.test(saved.id))return charmWalk(courses,saved.id,unpack);
   if(saved.from===7&&/^wausan(back)?$/.test(saved.id))return wausanWalk(courses,saved.id,unpack);
   if(/^(wildwalk|wildnorth|wildsouth|pildong)(back)?$/.test(saved.id))return wildWalk(courses,saved.id,saved.from,unpack);
   if(guidedFilm(saved.id))return filmWalk(courses,saved.id,saved.from,unpack);
@@ -200,7 +202,10 @@ export function onward(data,x,z){
   if(from===2)link(2,'lanternsback');
   if(from===1)link(1,'saemunanback','wordwalk');
   if(near(plazaGate)){link(1,'wordwalkback');link(2,'lanterns')}
-  if(from===7)link(7,'wausan','yeonnam');
+  if(from===7)link(7,'wausan','yeonnam','westtoy');
+  if(near(charmGates[0]))link(7,'westtoyback','charmwalk');
+  if(near(charmGates[1]))link(7,'charmwalkback','easttoy');
+  if(near(charmGates[2]))link(7,'easttoyback');
   if(near(yeonPath.at(-1)))link(7,'yeonnamback');
   const legs=from<0?[]:data.courses.filter(row=>ends(row,from)).map(row=>itinerary(row,from));
   return local.concat(legs).filter(w=>w&&(near(w.points[(w.startStep??1)-1])||w.points[0]===dock?.door))

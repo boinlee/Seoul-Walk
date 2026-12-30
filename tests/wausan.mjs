@@ -35,7 +35,7 @@ for(const [i,walk] of walks.entries()){
 }
 assert.deepEqual(joined,complete.points);
 const pins=wayStops(a);
-assert.deepEqual(pins.map(s=>s.pin.title),['홍대 레드로드',...fair.map(m=>m.pin.title),comic.name,bakery.title,'동교동 별고래']);
+assert.deepEqual(pins.map(s=>s.pin.title),['홍대 레드로드',...fair.map(m=>m.pin.title),comic.name,bakery.title,'동교동 별고래','강의실 레코드','파랑 만화방','하교 기타']);
 assert.deepEqual(pins.map(s=>s.pin.title).reverse(),wayStops(b).map(s=>s.pin.title));
 const blocks=['1-3','2-3','3-3','1-4','2-4'].flatMap(id=>[...decode(read(id)),...marketLayer(id)]);
 const walls=new Map();

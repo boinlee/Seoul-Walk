@@ -52,6 +52,36 @@
 | 잉어 사진 | ![인물 앞 난간](ny-fish-before.jpg) | ![난간 뒤에서 인물까지 보이는 구도](ny-fish.jpg) |
 | 두텁길 서가 | ![간판을 덮은 맞은편 차양](ny-book-before.jpg) | ![모자이크 책과 인물](ny-book.jpg) |
 
+## 신촌 인형 산책
+
+[홍대 출발](https://seoul-walk-pink.vercel.app/?street=westtoy) · [동교동 출발](https://seoul-walk-pink.vercel.app/?street=charmwalk) · [명물길 출발](https://seoul-walk-pink.vercel.app/?street=charmwalkback) · [이대 출발](https://seoul-walk-pink.vercel.app/?street=easttoyback)
+
+헤드폰을 쓴 고양이가 보이면 레코드 가게에 들러 보세요. 길 건너 만화방에선 토끼가 책을 읽고, 꽃집 옆에선 곰이 기타를 치고 있어요. **따라 걷기**를 누르면 동교동과 명물길 사이 803 m에서 다섯 가게 앞에 차례로 멈춰요. 직접 걷고 싶으면 조이스틱을 움직이세요.
+
+![치즈 고양이와 레코드 가게에서](toy-cat.jpg)
+
+창가의 인형 둘 중 하나를 고르면 가방이나 한복에 달려요. 가게마다 한 마리씩 모으면 수첩에 **신촌 · 다섯 단짝을 만난 날** 도장이 찍혀요. 다시 들르면 다른 색 친구도 데려올 수 있어요. 밖에서 **메뉴 → 내 인형 상자**를 열면 함께 걷는 친구를 바꾸고 사진도 남길 수 있어요.
+
+| [가방에 단 새벽 고양이](toy-walk.jpg) | [내 인형 상자](toy-case.jpg) | [눈송이 곰 안고 찍기](toy-hug.jpg) |
+| --- | --- | --- |
+| ![새벽 고양이](toy-walk.jpg) | ![인형 다섯 마리](toy-case.jpg) | ![눈송이 곰](toy-hug.jpg) |
+
+[기타 가게 앞](toy-guitar.jpg) · [자두 부엉이와 기념사진](toy-owl.jpg) · [한복에 단 새벽 고양이](toy-hanbok.jpg) · [눈 내리는 문구점](toy-shop.jpg)
+
+### 같은 자리에서 본 신촌로와 연세로5길
+
+| 바로 가기 | 이전 | 지금 |
+| --- | --- | --- |
+| [강의실 레코드](https://seoul-walk-pink.vercel.app/?street=catrecord) | ![레코드 간판](toy-sun1090-before.jpg) | ![헤드폰을 쓴 고양이](toy-sun1090.jpg) |
+| [파랑 만화방](https://seoul-walk-pink.vercel.app/?street=comicbun) | ![이전 만화방](toy-sun1161-before.jpg) | ![토끼가 책을 읽는 창가](toy-sun1161.jpg) |
+| [하교 기타](https://seoul-walk-pink.vercel.app/?street=bearguitar) | ![이전 기타 가게](toy-sun1257-before.jpg) | ![곰이 기타를 치는 무대](toy-sun1257.jpg) |
+| [연세로 고서](https://seoul-walk-pink.vercel.app/?street=owlbooks) | ![이전 헌책방](toy-sun1428-before.jpg) | ![안경 쓴 부엉이](toy-sun1428.jpg) |
+| [오늘의 공책](https://seoul-walk-pink.vercel.app/?street=pencilpup) | ![이전 모퉁이](toy-sun1558-before.jpg) | ![강아지와 문구점](toy-sun1558.jpg) |
+| 밤의 만화방 | ![이전 만화방 야경](toy-night1161-before.jpg) | ![창가의 토끼](toy-night1161.jpg) |
+| 밤의 문구점 | ![이전 문구점 야경](toy-night1558-before.jpg) | ![강아지 간판 조명](toy-night1558.jpg) |
+
+지도 © OpenStreetMap contributors · ODbL. 가게와 인물은 게임을 위해 만들었어요. 거리 비교는 로컬 Chromium에서 이동 계산을 가속해 같은 위치와 방향에서 촬영했어요. 터치 보행과 코스 확인은 모바일 브라우저 에뮬레이션에서 게임의 원래 속도로 진행했어요.
+
 ## 필동 산책 · 보리의 첫 배달
 
 [을지로 출발](https://seoul-walk-pink.vercel.app/?street=pildong) · [필동 숲 입구 출발](https://seoul-walk-pink.vercel.app/?street=pildongback) · [다람쥐에게 보낸 편지](pd-book.jpg) · [고양이의 답장](pd-reply.jpg)

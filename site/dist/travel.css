@@ -658,3 +658,21 @@
   .folioDesk:is(.boriDesk,.boriBook){display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:15px}
   .folioDesk:is(.boriDesk,.boriBook) canvas{grid-row:auto;max-height:52vh}
 }
+
+/* The preview is rendered from the same pattern as the wearable. */
+#overlay.companions #modal{width:min(94vw,495px)}
+#overlay.companions #content p{margin:11px 0;line-height:1.55}
+.toyShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#content .toyShelf .plushTile{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:center;min-width:0;margin:0;text-align:center;padding:10px 6px;background:#f7e6d3;border:1px solid #e9caa7;color:#512c2c}
+#content .toyShelf .plushTile[aria-pressed=true]{background:#24585b;color:#fff4d9;border-color:#215351}
+#content .toyShelf .plushTile[aria-pressed=true] small{color:#ffe6ac}
+#content .toyShelf .plushTile small{font-size:11px}
+.toyReceipt{display:flex;align-items:center;gap:15px}
+.toyShelf img,.toyReceipt img{width:102px;height:102px;object-fit:contain;flex:none;filter:drop-shadow(1px 3px 3px #54252733)}
+@media(max-height:490px) and (orientation:landscape){
+  #overlay.companions #modal{width:min(92vw,564px)}
+  #overlay.companions #content{padding:13px 21px}
+  .toyShelf img,.toyReceipt img{width:65px;height:65px}
+  #overlay.companions #content p{margin:6px 0;font-size:14px}
+  #overlay.companions .toyShelf{margin:7px 0}
+}

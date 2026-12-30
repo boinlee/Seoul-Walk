@@ -1,3 +1,6 @@
+import {clasp,charmCase,charmShops,wornCharm} from './districts/companionwalk.js';
+import {openCase} from './districts/charmcase.js';
+import {plush,releasePlush} from './districts/plush.js';
 import {carryUmbrella,neighborUmbrella} from './umbrella.js';
 import {ribbonCase,pinnedRibbon,fasten} from './ribbons.js';
 import {shoeName,pairs,worn} from './shoes.js';
@@ -49,6 +52,7 @@ const indoors=()=>!!roomScene;
 function setLook(a,b){yaw=a;pitch=b}
 function invalidate(){lastShadow.x=1000}
 
+let friendPose;
 let scene,camera,renderer,w,hero,keyLight,aim,point,camDist=5.24,aside=0,walk=0,yaw=0,pitch=.09,elapsed=0,clock=0,steady=0,scaleFactor=1;
 const pos=V(),feet=V(),keys=new Set(),stick=new T.Vector2(),cameraDrag=new Map();
 const nearMobile=navigator.maxTouchPoints>0||innerWidth<720;
@@ -218,12 +222,23 @@ const outfits={};
 function newHero(){
   const model=person(0,diary.style==='hanbok',true);
   model.userData.pin(pinnedRibbon(diary));
+  const companion=wornCharm(diary);
+  if(companion)model.userData.clip(plush(companion));
   model.userData.wear(shoeName(worn(diary)));attachShadow(model);return model
 }
 function wearShoes(id){
   diary.wearing=id;
   for(const model of Object.values(outfits))model.userData.wear(shoeName(id));
   save()
+}
+function wearCharm(name,acquire=false){
+  const before=wornCharm(diary);
+  if(!clasp(diary,name,save,acquire)){toast('인형을 보관할 수 없어요. 저장 공간을 확인해 주세요.');return false}
+  const next=wornCharm(diary);
+  if(before!==next)for(const model of Object.values(outfits)){
+    releasePlush(model.userData.clip(next?plush(next):null))
+  }
+  return true
 }
 function wearRibbon(name){
   if(!fasten(diary,name,save)){toast('리본을 저장할 공간이 부족해요.');return false}
@@ -443,7 +458,8 @@ function updateCamera(dt){
   if(theatre)radius=d=7.4;
   const posed=data.photo&&data.bikeAngle;
   if(posed)radius=d=camera.aspect<.79?4.33:3.63;
-  const framing=posed?.036:.439;
+  if(friendPose)radius=d=friendPose.back?2.617:3.147;
+  const framing=friendPose ? .02 : posed ? .036 : .439;
   if(roomKit||streetVisit)radius=d=4.05;
   if(room==='roof')radius=d=4.21;
   // At a corner the centre ray can be clear while a wall fills half the
@@ -528,7 +544,11 @@ function frame(stamp){
   if(extra?.windowRide){
     extra.windowRide.advance(dt);updateCamera(dt)
   }else if(!rideCam){
-    move(dt);updateCamera(dt)
+    move(dt);updateCamera(dt);
+    if(friendPose){
+      hero.rotation.y=yaw+aside+(friendPose.back?PI:0);
+      if(!friendPose.back)hero.userData.portraitPose(1,-1)
+    }
   }else{
     hero.visible=false;camera.position.copy(rideCam);
     if(exp.ride.id.startsWith('cable')){
@@ -562,7 +582,7 @@ function frame(stamp){
   }
   // Staged portraits, cycling and transit own their own hand poses.
   carryUmbrella(hero,time.weather===1&&hero.visible&&(!indoors()||room==='real')&&
-    !cycling&&!exp.ride&&!extra?.windowRide&&!extra?.lens&&!xr?.active,elapsed,diary.umbrella);
+    !cycling&&!exp.ride&&!extra?.windowRide&&!extra?.lens&&!friendPose&&!xr?.active,elapsed,diary.umbrella);
   network?.update(dt);renderer.render(activeScene(),camera)
 }
 
@@ -705,6 +725,8 @@ function menu(){
   const b=modal('Seoul Wander','help','내가 기억하고 싶은 서울');
   const row=el('div','','row');b.append(row);
   btn('산책 수첩',()=>book.journal(people),row,'main');btn('여행 앨범',book.album,row);
+  const canPose=(!room||room==='real')&&!cycling&&!exp.ride&&!extra?.windowRide&&!extra?.lens&&!xr?.active;
+  if(charmCase(diary).length)btn('내 인형 상자',()=>openCase({renderer,modal,close,toast,portrait:canPose?friendPhoto:null},wearCharm),b);
   if(ribbonCase(diary).length)btn('내 리본 상자',openRibbons,b);
   if(pairs(diary).length)btn('내 신발장',shoeRack,b);
   btn('동네별 즐길 거리',()=>plan.activities(),b);
@@ -722,7 +744,31 @@ function menu(){
   btn('산책으로 돌아가기',close,b)
 }
 
+// Keep the player's feet on the path. The normal orbit still checks walls,
+// signs and awnings. Only the pose, the hand prop and the lens are temporary.
+function friendPhoto(style,back){
+  close();photo(true);
+  const toy=back?null:plush(style);
+  if(toy){toy.position.set(.369,.601,.243);toy.scale.setScalar(.496);hero.add(toy)}
+  friendPose={back,style,toy,rotation:hero.rotation.y,yaw,pitch};
+  // Start with a clear gap between the two faces. Only adjust the
+  // initial portrait angle at a counter, leaving the orbit free to drag.
+  if(room==='real'&&!back)for(const {door:[x,z]} of charmShops){
+    const dx=pos.x-x,dz=pos.z-z,d=hypot(dx,dz);
+    if(d<1.25||d>4.3)continue;
+    const side=dx*cos(yaw)-dz*sin(yaw),depth=dx*sin(yaw)+dz*cos(yaw);
+    if(depth>0&&abs(side)<1.14){
+      yaw+=atan2(side,depth)-(side>0?1:-1)*Math.asin(1.14/d);
+      break
+    }
+  }
+  pitch=back ? .141 : .047
+}
 function photo(on){
+  if(!on&&friendPose){
+    releasePlush(friendPose.toy);hero.rotation.y=friendPose.rotation;
+    setLook(friendPose.yaw,friendPose.pitch);friendPose=null
+  }
   if(!on&&data.bikeAngle)setLook(...data.rideView);
   data.bikeAngle=0;
   $('bikeAngle').hidden=!cycling;$('bikeAngle').textContent='자전거 구도';
@@ -745,7 +791,9 @@ function capture(){
     g.textAlign='right';g.fillStyle='white';g.shadowColor='#160c19';g.shadowBlur=4;
     g.fillText('© OpenStreetMap contributors · ODbL',c.width-11,c.height-10);image=c
   }
-  return {src:image.toDataURL('image/jpeg',.965),place:extra?.snapshot?.()||$('district').textContent}
+  const place=extra?.snapshot?.()||$('district').textContent;
+  const together=friendPose&&hero.visible;
+  return {src:image.toDataURL('image/jpeg',.965),place:together?place+' · '+friendPose.style.name+(friendPose.back?' · 뒷모습':' · 함께 산책'):place}
 }
 function rideUI(on){
   for(const id of ['joystick','actions','openMap','where','openMenu','climateBtn'])$(id).hidden=on;
@@ -773,7 +821,7 @@ async function start(){
   exp=experiences({scene,modal,toast,close,travel,enter,rebuild,setLook,photo,subway:()=>plan.atlas(true),write:book.write,room:()=>room,
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);
-  const context={enterStore,wearRibbon,cycle,modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
+  const context={enterStore,wearCharm,wearRibbon,cycle,modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
     viewYaw:()=>yaw+aside,yaw:()=>yaw,pitch:()=>pitch,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
   ({environment,network,xr}=extensions(context));
   window.addEventListener('pagehide',save);

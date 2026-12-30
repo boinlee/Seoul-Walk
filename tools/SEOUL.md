@@ -146,6 +146,15 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `SHOTS=/tmp/after node tests/mobile-render.cjs`로 좌표 지정 없이 네 코스에서 멈춰 촬영하고 렌더러 통계를 기록합니다. 비교 대상은 같은 방식으로 별도 로컬 서버에서 `BASELINE=1 BASE_URL=http://127.0.0.1:8938/ SHOTS=/tmp/before node tests/mobile-render.cjs`를 실행합니다. `FROM=0 PAUSE_TEST=1`을 더하면 90m에서 쉬었다가 93m에서 회전 위치와 시야를 검사합니다.
 - `FAST_STEPS=14 node tests/yulgok.cjs`는 로컬에서 전시 직전까지만 이동 계산을 추가합니다. `BASE_URL=https://seoul-walk-pink.vercel.app/ node tests/yulgok.cjs`는 공개판에서 터치로 달리기와 따라 걷기를 선택하고 원래 속도로 걸어 사진, 주변 지도, 수첩, 앨범과 재접속을 확인합니다.
 
+## 신촌 인형 산책과 세 구간 이어 걷기
+
+- 홍대부터 이대까지 기존 7 → 1 본선의 좌표를 그대로 사용한다. `westtoy` 952 m, `charmwalk` 803 m, `easttoy` 757 m를 각자 양방향으로 열 수 있다. 반대 방향은 주소 끝에 `back`을 붙인다. 중간에 합류해도 걸은 구간만 완주로 기록한다. `charmwalk`에서 지도 경유지를 직접 고르거나 해제하면 재접속 후에도 그 선택이 유지된다.
+- `districts/companionwalk.js`는 건물 번호와 실제 외벽의 점포 위치를 구분한다. `charmfront.js`는 기존 점포 다섯 곳에 진열창과 움직이는 간판을 붙인다. 동교동 별고래에서 오월서림까지 약 746 m였던 경유지 간격은 124, 72, 97, 170, 130, 153 m로 나뉜다. 본선에 투영한 거리이며 가게 입구까지의 왕복은 제외했다.
+- `plush.js`의 같은 모형을 진열창, 손, 가방과 한복에 쓴다. 상자는 기존 렌더러로 그린 작은 이미지만 캐시한다. 수첩의 소장품과 착용 인형은 함께 저장하고 실패 시 둘 다 되돌린다. 다섯 가게에서 하나씩 모으면 도장을 한 번만 준다. [신촌 인형 산책 사진](../shots/seoul/README.md#신촌-인형-산책)
+- `node tests/charms.mjs`로 보행선 표본 25,299개, 가게와 카메라 표본 2,555개, 첫 선택 32가지와 추가 수집, 복원과 저장 실패를 확인한다. `node tests/waystops.mjs`로 전체 경유지 순서를 검사한다.
+- `HOUR=18 node tests/charms.cjs`와 `REVERSE=1 ALT=1 HOUR=20 SNOW=1 node tests/charms.cjs`는 양방향으로 두 곳을 들른 뒤 이어 걷기, 다음 세 가게 사진, 코스 연결, 인형 교체와 보관, 앨범 복원을 확인한다. `DIRECT=1`은 다섯 가게 바로 가기, `MANUAL=1`은 자동 경유 해제를 확인한다. `node tests/charm-links.cjs`와 `REVERSE=1 node tests/charm-links.cjs`는 지도에서 각각 홍대와 이대를 골라 달리기와 따라 걷기로 첫 구간을 지나 인형 가게까지 간다.
+- `node tests/charm-roam.cjs`는 레코드 가게에서 만화방을 지나 기타 가게까지 약 180 m를 안내 없이 조이스틱과 화면 드래그로 이동한다. 가방과 포옹 사진을 찍은 뒤 원래 좌표와 각도, 앨범, 브라우저 프레임 간격과 JS 힙 표본을 확인한다. `HANBOK=1 SHORT=1`은 별도 브라우저의 초기 복장만 한복으로 지정해 두 구도를 확인한다. 모두 물리 기기가 아닌 Chromium 모바일 에뮬레이션이다. 공개판은 `BASE_URL=https://seoul-walk-pink.vercel.app/`을 앞에 붙인다.
+
 ## 을지로에서 필동까지 보리의 첫 배달
 
 - 기존 5 → 3 본선의 첫 58개 지점과 1,513.2 m의 보행선을 그대로 쓴다. `districts/pildong.js`가 실제 건물 외벽 29면을 따라 가상의 점포 65곳을 배치한다. 여섯 경유지를 추가해 하늘 타자기부터 다람쥐 숲까지 1,436 m였던 상호작용 간격을 최대 423 m로 줄였다. `boristreet.js`는 진열창, 날갯짓하는 간판, 편지등 12줄을 주변 셀과 함께 생성한다.

@@ -1,3 +1,5 @@
+import {plushCounter} from './charmfront.js';
+import {charmClear} from './companionwalk.js';
 import {storyClear} from './pildong.js';
 import {storyFront,postalLights} from './boristreet.js';
 import {seaFront} from './seasigns.js';
@@ -122,10 +124,11 @@ function bench(p){
     p.box(s*.71,.401,0,.073,.073,.57,iron)
   }
 }
-// Move these three fixtures along the same curb so the camera can turn
+// Move these fixtures along the same curb so the camera can turn
 // towards the shopfronts from the opposite pavement. Keys are packed road
 // ids. The centre, nearby crossings and the street tile remain unchanged.
 const curbOffsets=new Map([
+  [33594,[3228.166,3657.283,3.52]],  // Yeonse-ro 5-gil, stationery shop
   [172447,[2917.506,3701.978,2.92]], // Sinchon-ro, comic book shop
   [60743,[3003.694,3736.556,3.28]],  // Sinchon-ro, guitar shop
   [143273,[11226.859,2769.386,3.24]] // Wangsimni-ro, direction board
@@ -350,12 +353,12 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(tideWall(k,f,s,angle,owns,occupied))continue;
       if(ceramicFront(k,f,s,angle,owns,occupied))continue;
       if(creekFront(k,f,s,angle,owns,occupied))continue;
-      if(wausanShop(k,f,s,angle,owns,occupied))continue;
+      if(wausanShop(k,f,s,angle,owns,occupied,plushCounter))continue;
       if(hillShop(k,f,s,angle,owns,occupied))continue;
       if(filmFront(k,f,s,angle,owns,occupied))continue;
       if(platformShop(k,f,s,angle,owns,occupied,seaFront))continue;
       if(wangsimniFront(k,f,s,angle,owns,occupied))continue;
-      if(campusFront(k,f,s,angle,owns,occupied))continue;
+      if(campusFront(k,f,s,angle,owns,occupied,plushCounter))continue;
       if(historyFront(k,f,s,angle,owns))continue;
       if(oldFront(k,f,s,nx,nz,angle,owns,occupied))continue;
       // Broad north-facing wall at the elbow of Yulgok-ro 6-gil.
@@ -441,7 +444,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
     X>17150&&X<17800&&Z>7850&&Z<8760?features.map(vendorPoint).filter(Boolean):
     X>3880&&X<5370&&Z>2720&&Z<3540?features.map(studioDoor).filter(Boolean):[];
   const doorGap=X>2020&&X<2830&&Z>4400&&Z<5110?10.87:X>17150&&X<17800&&Z>7850&&Z<8760?10.44:3.88;
-  const atDoor=(x,z)=>storyClear(x,z)||seaClear(x,z)||shopClear(x,z)||trainSight(x,z)||shopSight(x,z)||fairSpace(x,z)||wordClear(x,z)||sewingClear(x,z)||marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
+  const atDoor=(x,z)=>charmClear(x,z)||storyClear(x,z)||seaClear(x,z)||shopClear(x,z)||trainSight(x,z)||shopSight(x,z)||fairSpace(x,z)||wordClear(x,z)||sewingClear(x,z)||marketClear(x,z)||namSpace(x,z)||jongSpace(x,z)||chungSpace(x,z)||samilSpace(x,z)||arcadeSpace(x,z)||shelfSpace(x,z)||marketSpace(x,z)||keepClear(x,z)||Math.abs(x-lanternStudio.door[0])<7&&Math.abs(z-lanternStudio.door[1])<9||nearKeys(x,z)||showLane(x,z)||underSign(x,z)||inFrame(x,z)||atWorkshop(x,z)||forecourt(x,z)||inVillage(x,z)||railBed(x,z)||bookClear(x,z)||potteryClear(x,z)||clearVenue(x,z)||clearStop(x,z)||reserved(x,z)||vendors.some(([a,b])=>hypot(a-x,b-z)<doorGap);
   const fits=(x,z,gap=2.9)=>{
     if(garden(x,z)||atDoor(x,z)||lawnSpace(x,z)||cycleClear(x,z))return false;
     // Keep the tree crowns out of the view from the Achasan-ro photo stop.

@@ -1,3 +1,4 @@
+import {openCounter} from './charmcase.js';
 import {openChapter} from './boriclub.js';
 import {seaRecord} from './seabays.js';
 import {shopRecord} from './yongsanwalk.js';
@@ -134,7 +135,8 @@ export function streetMarket(ctx,space,pause){
           // The bookshop's opposite awning extends into this narrow lane.
           const radius=m.portraitRadius??(m.key==='hillbook'?6.825:m.book===3?7.19:8.348);
           const short=stall.chapter&&radius<6;
-          const [hx,hz]=short?m.at(-1.01,1.62):m.at(-1.3,2.52);
+          // Keep the two window toys on either side of the walkers' heads.
+          const [hx,hz]=stall.companion?m.at(-.842,2.07):short?m.at(-1.01,1.62):m.at(-1.3,2.52);
           const [x,z]=m.at(radius*Math.sin(angle),radius*Math.cos(angle));
           hero.position.set(hx,0,hz);hero.visible=!ctx.state.hide;hero.userData.portraitPose(1,-1);
           const seller=active.get(stall);
@@ -191,6 +193,7 @@ export function streetMarket(ctx,space,pause){
   }
   function greet(stall){
     pause();
+    if(stall.companion)return openCounter(ctx,space,stall,pose);
     if(stall.chapter)return openChapter(ctx,space,stall,pose);
     if(stall.fair)return openFair(ctx,space,stall,pose);
     const [name,merchant,intro,...choices]=stall.goods?.dialog??stall.ribbon?.dialog??stall.nightMarket?.dialog??pondGifts[stall.title]??booths[stall.kind];

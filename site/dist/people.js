@@ -522,6 +522,24 @@ export function person(index=0,hanbok=false,wardrobe=false,streetLOD=false) {
       if(item.parent!==body)body.add(item);
       item.position.set(-2,-34,1).applyQuaternion(arm.quaternion).add(arm.position)
     };
+    // Keep the familiar rabbit when no workshop charm is selected.
+    // A hanbok carries its ornament at the waist instead of on the satchel.
+    const original=swing.children[0];
+    if(hanbok)swing.position.set(18,59,-18);
+    const clip=node(swing);
+    hoop(clip,0xffc560,0,-1,-1,2.38,.67,1,1,null,10);
+    line(clip,0xffcb70,.54,[[0,0,0],[0,-4,-3],[0,-9,-5]],5,5);
+    pack(clip);clip.visible=false;
+    let companion;
+    root.userData.clip=toy=>{
+      if(original)original.visible=!toy;
+      const old=companion;companion=toy;clip.visible=!!toy;
+      if(toy){
+        toy.rotation.y=Math.PI;toy.scale.setScalar(18.7);
+        toy.position.set(1.5,-16.2,-6.1);clip.add(toy)
+      }
+      return old
+    };
     let ribbon;
     root.userData.pin=style=>{
       if(ribbon){

@@ -1,3 +1,4 @@
+import {heldPlush} from './plush.js';
 import {boriGift} from './boristreet.js';
 import {seaGift} from './seasigns.js';
 import {hillGift} from './hillgift.js';
@@ -10,7 +11,8 @@ export function souvenir(hero,market,choice){
   const prop=new T.Group(),k=makeKit(prop);
   hero.add(prop);
   const second=choice===1;
-  if(market.scene!==undefined)boriGift(k,market,second);
+  if(market.styles)heldPlush(prop,market.styles[choice]);
+  else if(market.scene!==undefined)boriGift(k,market,second);
   else if(market.sea!==undefined)seaGift(k,market.sea,second);
   else if(market.book!==undefined)hillGift(k,market,second);
   else if(market.key==='watchmaker'){

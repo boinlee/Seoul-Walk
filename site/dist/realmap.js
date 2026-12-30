@@ -1,3 +1,4 @@
+import {charmShops,companionStarts} from './districts/companionwalk.js';
 import {storyShops} from './districts/pildong.js';
 import {seaBays} from './districts/seabays.js';
 import {hillShops,riverStands} from './districts/yongsanwalk.js';
@@ -84,7 +85,9 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
   ['mulbit','여의도 물빛무대',2445.28,6453.36,-.5064,-.167],
   ['hangangmarket','한강 야시장',2513.19,6504.46,-2.062,.024]
 ],7:[
-  ...dockStarts(7),...wausanStarts,fairStart,flowerStart,...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...filmStarts[0],...muralStarts,
+  ...dockStarts(7),...wausanStarts,
+  ...companionStarts,
+  ...charmShops.map(b=>b.start),fairStart,flowerStart,...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...filmStarts[0],...muralStarts,
   ['sangsu','상수 음반 골목',2317.82,4688.22,-1.617,.011],
   ['dokmak','독막로 찻집 거리',2713.8,4856.75,2.774,.018],
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],
@@ -470,12 +473,13 @@ export function realAtlas(ctx){
       // Keep the inter-district destination visible even when a district has
       // dozens of individual shops. Resolve distances from the same route
       // used on departure instead of maintaining a second list of lengths.
-      const stops=[],walks=[],sections=[],riverside=[];
+      const stops=[],walks=[],sections=[],riverside=[],companions=[];
       for(const place of byways[i]||[]){
         const key=place[0];
         const guided=place.length===2||yeonStarts.includes(place)||forestStarts.includes(place);
         const trip=guided&&restoreRoute(data.courses,{from:i,id:key});
         if(!trip)stops.push([place]);
+        else if(companionStarts.includes(place))companions.push([place,trip]);
         else if(sectionStarts.includes(place))sections.push([place,trip]);
         else if(isDockWalk(key))riverside.push([place,trip]);
         else walks.push([place,trip])
@@ -493,6 +497,7 @@ export function realAtlas(ctx){
           button.replaceChildren(el('span',label),el('small',caption));button.classList.toggle('walked',!!earned)
         }
       }
+      group('신촌 인형 산책 · 다섯 가게는 동교동과 명물길 사이에 있어요',companions);
       group('한강 대여소 연결길',riverside);
       group('잠실 구간별 산책',sections);
       group(i===9?'한강을 건너는 긴 산책':names[i]+' 산책 코스',walks);

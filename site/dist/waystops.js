@@ -1,3 +1,4 @@
+import {charmShops} from './districts/companionwalk.js';
 import {storyShops} from './districts/pildong.js';
 import {seaBays} from './districts/seabays.js';
 import {allShops} from './districts/yongsanwalk.js';
@@ -35,6 +36,7 @@ function vendor(rows,m,d,title,story){
   return shop(title,[x/10+d*Math.sin(a/10000),z/10+d*Math.cos(a/10000)],story)
 }
 const sites=[
+  ...charmShops.map(b=>b.pin),
   ...storyShops.map(s=>s.pin),
   ...allShops.map(v=>v.pin),
   ...railShops.map(v=>v.pin),...seaBays.map(v=>v.pin),
@@ -88,6 +90,7 @@ export function wayStops(route){
       if(gap>(pin.maxGap??105)||best&&best.gap<=gap)continue;
       best={pin,step,anchor,gap,remaining:route.remaining[step]+(1-f)*Math.sqrt(len)}
     }
+    if(route.interiorStops&&best&&Math.min(best.remaining,route.remaining[0]-best.remaining)<.01)continue;
     // Don't offer another stop right on top of the start or finish.
     if(best&&(best.gap>4||best.remaining>3&&route.remaining[0]-best.remaining>3))list.push(best)
   }

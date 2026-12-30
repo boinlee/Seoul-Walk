@@ -73,7 +73,7 @@ function posterStrip(k,s,angle,owns,album){
     p.box(0,.246,.096,w-.04,.06,.043,t,0,0,0,true)
   }
 }
-export function wausanShop(k,f,s,angle,owns,occupied){
+export function wausanShop(k,f,s,angle,owns,occupied,plushCounter){
   if(s.x<2060||s.x>3110||s.z<3520||s.z>3990)return false;
   if(f.id===10750100&&s.x===2611.4||f.id===10748300&&s.x===2631.6){
     posterStrip(k,s,angle,owns,f.id===10750100);return true
@@ -84,8 +84,9 @@ export function wausanShop(k,f,s,angle,owns,occupied){
   for(const [j,item] of bays.entries()){
     const m=(j+.5)/bays.length,x=s.x+s.dx*m,z=s.z+s.dz*m;
     if(!owns(x,z))continue;
-    shop(k,x,z,angle,w,item.n,7,f.h>5.53&&item.seed%4!==2,item);
-    if(f.h>=6.52)upstairs(k,face(k,x,z,angle),w,zone,item);
+    const counter=plushCounter?.(k,x,z,angle,w,item);
+    shop(k,x,z,angle,w,item.n,7,!!counter||f.h>5.53&&item.seed%4!==2,counter||item);
+    if(!counter&&f.h>=6.52)upstairs(k,face(k,x,z,angle),w,zone,item);
     occupied.push([x,z])
   }
   return true
