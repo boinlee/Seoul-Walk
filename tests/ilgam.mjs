@@ -26,7 +26,9 @@ for(const r of [route,back]){
   const stall=r===back?all[0]:all.at(-1);
   assert.equal(stall.pin.title,'별사탕 풍선');
   assert(stall.gap>92&&stall.gap<93);
-  const stops=all.filter(s=>s!==stall);
+  const stage=all.find(s=>s.pin.title==='건대입구역 고래극장');
+  assert(stage&&stage.gap<.02);
+  const stops=all.filter(s=>s!==stall&&s!==stage);
   const views=[exhibits[2],...skyViews,exhibits[3]];
   assert.deepEqual(stops.map(q=>q.pin.title),(r===back?views.reverse():views).map(v=>v.name));
   assert(stops.slice(1,-1).every(s=>s.gap<.01));

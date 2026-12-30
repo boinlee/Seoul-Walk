@@ -1,5 +1,6 @@
 // A fitted art lightbox for paths too close to a wall for a shop awning.
 // All of the fittings stay within 15 cm of the footprint.
+import {aquariumBay} from './whaletheatre.js';
 import {face,iron,ink,brass,cream,wood} from './streets.js';
 
 const prints=[
@@ -140,6 +141,8 @@ export function stationBay(k,x,z,angle,w,i,s){
     p.box(0,2.19,.338,w*.417,2.597,.106,0x222939);
     for(let j=-2;j<=2;j++)p.box(j*w*.072,2.177,.402,w*.065,2.478,.023,j%2?0xffc575:0xba8064,0,0,0,true);
     p.sign('↑  타는 곳',0,3.257,.455,w*.478,.512,'#26495c','#fff4b5',true)
+  }else if(s.i===2&&w>4.3){
+    aquariumBay(k,p,angle,w,i,x,z)
   }else{
     p.box(0,1.922,.32,w-.286,.122,.089,cream);
     if(w>4.3){

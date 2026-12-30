@@ -1,3 +1,4 @@
+import {tideLights} from './tidelights.js';
 // Stream the elevated route in independent 112 m bays. The real track axes
 // determine both train and camera paths. Heights, materials and timing are art.
 import * as T from 'three';
@@ -10,6 +11,7 @@ const {hypot,abs,atan2,min,max,floor,PI}=Math;
 const length=112,teal=0x17685e,green=0x16a567,steel=0x5b6575,concrete=0xae9e95,lit=0xffdfa0;
 function pier(k,{x,z,d,yaw}){
   const p=face(k,x,z,yaw);
+  tideLights(k,p,d,yaw);
   p.cyl(0,2.643,0,.878,5.286,concrete);
   p.cyl(0,.559,0,1.163,1.118,steel,1.081);
   p.cyl(0,1.134,0,1.09,.176,brass);

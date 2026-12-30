@@ -1,3 +1,5 @@
+import {whale} from './districts/whalepath.js';
+import {whalePhoto} from './districts/whalephoto.js';
 import {tramDesk,tramView,onTramWalk} from './districts/tramline.js';
 import {issueTicket,tramPortrait} from './districts/tramride.js';
 import {threadWalk,threadStamp,threadPortrait,guidedThread,threadStops} from './districts/threadwalk.js';
@@ -547,6 +549,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       const onward=route?.id==='tramwalk'?()=>{space.chooseStop(null);toggle()}:museum?()=>space.followTo(museum):null;
       issueTicket(ctx,onward)
     }};
+    if(scene===whale)space.viewpoint={label:scene.button,open:()=>{pause();whalePhoto(ctx,space,remember)}};
     if(scene===windGarden)space.viewpoint={label:scene.button,open:gardenPortrait};
     if(scene===ginkgo)space.viewpoint={label:scene.button,open:()=>{pause();choosePoem(ctx,space,remember)}};
     if(scene===kiteHouse)space.viewpoint={label:scene.button,open:()=>{pause();chooseKite(ctx,space,remember)}};
@@ -749,6 +752,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(view.wild){
         if(wildlife.every(e=>visited.includes(e.name)))collect('남산 숲 도감 · 네 동물 사진 도장');
         return view.name+' · '+(space.wildCaption?.()||view.view)
+      }
+      if(view===whale&&space.whaleFamily?.()){
+        collect('건대입구역 고래극장 · 범고래 가족사진 도장');
+        return view.name+' · 엄마를 찾은 아기 범고래'
       }
       if(view===kiteHouse&&space.kiteCaption)return view.name+' · '+space.kiteCaption();
       if(view===cinema&&space.filmCaption)return view.name+' · '+space.filmCaption;

@@ -4,6 +4,25 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 건대입구역 고래극장
+
+[고래극장 앞에서 시작](https://seoul-walk-pink.vercel.app/?street=orca) · [성수역에서 출발](https://seoul-walk-pink.vercel.app/?street=aquarium) · [건대입구역에서 출발](https://seoul-walk-pink.vercel.app/?street=ilgam)
+
+아차산로에서 2호선 고가와 상점 사이에 물고기등 80개를 달았어요. 역 맞은편 좁은 인도에서는 여섯 폭의 그림 속 열차가 파도 아래로 들어갔다 나옵니다. 길과 건물, 철도 위치는 OpenStreetMap을 따랐고 등과 그림, 고래극장은 게임을 위해 만들었어요.
+
+| 바꾸기 전 | 같은 구간을 다시 걸은 화면 |
+| --- | --- |
+| ![아차산로의 가로수](whale-775-before.jpg) | ![고가와 상점 사이에 매단 물고기등](whale-775-after.jpg) |
+| ![교차로 직전 상점 옆벽](whale-835-before.jpg) | ![해파리 등방](whale-835-after.jpg) |
+| ![역 맞은편 포스터](whale-1300-before.jpg) | ![파도 속으로 들어가는 전동차 판화](whale-1300-after.jpg) |
+| ![승강장 아래 반복되던 광고판](whale-1390-before.jpg) | ![거북이와 해파리 전시창](whale-1390-after.jpg) |
+
+| 비 오는 밤의 아차산로 | 아기 범고래를 불러 찍은 사진 |
+| --- | --- |
+| ![물고기등과 빗길](whale-rain.jpg) | ![범고래 가족사진](whale-family.jpg) |
+
+전후 비교는 성수에서 잠실로 가는 코스의 같은 거리에서 게임 시간을 빠르게 진행해 촬영했어요. 별도로 보행 속도를 바꾸지 않은 브라우저에서 성수역부터 [자양로 도착](whale-arrival.jpg)까지 2.95 km를 이동했어요. 조이스틱으로 출발해 **따라 걷기**를 켜고 고래극장, 하늘 연못, 해파리길에서 차례로 멈춰 사진을 저장했어요. [건대입구역부터 극장까지 약 90 m](whale-joystick.jpg)는 터치 조이스틱만 썼어요. [세로 화면의 비 오는 밤](whale-night.jpg)도 확인했습니다.
+
 ## 돈의문 전차길
 
 [돈의문 골목에서 출발](https://seoul-walk-pink.vercel.app/?street=tramwalk) · [박물관에서 출발](https://seoul-walk-pink.vercel.app/?street=tramwalkback) · [검표한 달빛 승차권](tram-pass.png)

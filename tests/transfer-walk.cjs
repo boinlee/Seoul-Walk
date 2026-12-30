@@ -18,6 +18,8 @@ fs.mkdirSync(dir,{recursive:true});
    const back=!!process.env.REVERSE,fish=!!process.env.FISH;
    const key=(fish?'aquarium':'platform')+(back?'back':'');
    const stops=fish?['건대입구 하늘 연못','아차산로 해파리길']:['상왕십리 꽃열차','왕십리 시계탑'];
+   const theatre='건대입구역 고래극장';
+   if(fish&&process.env.WHALE)stops.unshift(theatre);
    const labels=fish?['성수역','자양로']:['신당','행당동'];
    if(back){stops.reverse();labels.reverse()}
    await p.goto(url+'?street='+key);await p.waitForSelector('#loader',{state:'hidden',timeout:60000});
@@ -55,9 +57,14 @@ fs.mkdirSync(dir,{recursive:true});
      assert.deepEqual(q.visitedStops,stops.slice(0,i+1));
      await press('#nearby');
      await p.waitForSelector('#shutter');await p.waitForTimeout(570);await sampled('photo-'+i);
+     if(title===theatre){
+       await click('아기 고래 부르기');await p.waitForTimeout(1830);
+       await shot('family');assert.equal((await saved()).realLast.step,q.step)
+     }
      await press('#shutter');await p.waitForSelector('#shot');await click('앨범에 담기');
      await press('#exitPhoto');
      assert((await saved()).landmarkPhotos.includes(title));
+     if(title===theatre)assert((await saved()).collection.includes(theatre+' · 범고래 가족사진 도장'));
      if(i<stops.length-1){
        await press('#openMap');
        if(!await p.locator('.wayStops').isVisible())await click('코스 전체');

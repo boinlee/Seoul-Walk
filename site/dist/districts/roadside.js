@@ -1,3 +1,4 @@
+import {tideWall} from './tidewalls.js';
 import {windFlowers} from './windflowers.js';
 import {pondFront} from './pondlane.js';
 import {railGarden} from './railgarden.js';
@@ -284,6 +285,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       if(electronics(k,f,s,angle,owns,occupied)||pressFront(k,f,s,angle,owns,occupied))continue;
       if(ttukseomFront(k,f,s,angle,owns,occupied,transom))continue;
       if(craftFront(k,f,s,angle,owns,occupied))continue;
+      if(tideWall(k,f,s,angle,owns,occupied))continue;
       if(ceramicFront(k,f,s,angle,owns,occupied))continue;
       if(creekFront(k,f,s,angle,owns,occupied))continue;
       if(wausanShop(k,f,s,angle,owns,occupied))continue;

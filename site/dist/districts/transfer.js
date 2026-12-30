@@ -1,3 +1,4 @@
+import {whale} from './whalepath.js';
 import {nearPaper,clearPaper} from './pagewalk.js';
 import {clearing,viewingLane} from './wildpath.js';
 import {filmLots,carousel} from './filmwalk.js';
@@ -62,6 +63,10 @@ function region(x,z){
 }
 export function keepClear(x,z){
   if(narrowWalk(x,z)||creekClear(x,z))return true;
+  if(x>14936&&x<14958&&z>5513&&z<5533){
+    const a=x-whale.target[0],b=z-whale.target[1];
+    if(Math.abs(a*whale.c-b*whale.s)<5.4&&a*whale.s+b*whale.c<12.2)return true
+  }
   if(x>9431&&x<9509&&z>2627&&z<2642)return true;
   if(x>12734&&x<12756&&z>4246&&z<4259)return true;
   if(x>12742&&x<12780&&z>4348&&z<4377)return true;
@@ -113,12 +118,13 @@ export function exitDisplay(x,z){
 export function glance(x,z,dx,dz){
   const north=x>7720&&x<7792&&z>1291&&z<1312?exhibition:
     x>7507&&x<7523&&z>908&&z<971?{target:wheel.door}:null;
-  const e=north||region(x,z)||exhibitNear(x,z);
+  const pod=x>14916&&x<14981&&z>5508&&z<5537?whale:null;
+  const e=pod||north||region(x,z)||exhibitNear(x,z);
   if(!e)return 0;
   const u=e.target[0]-x,v=e.target[1]-z,n=Math.hypot(dx,dz);
   if(n<.001)return 0;
   const along=(dx*u+dz*v)/n,side=(dz*u-dx*v)/n;
-  if(along<0||along>32||Math.abs(side)<5||Math.abs(side)>27)return 0;
+  if(along<0||along>32||Math.abs(side)<(pod?3:5)||Math.abs(side)>27)return 0;
   const ramp=Math.min(1,(32-along)/15,along/7);
   return Math.sign(side)*Math.min(.866,Math.atan2(Math.abs(side),along)*.945)*ramp*ramp*(3-2*ramp)
 }

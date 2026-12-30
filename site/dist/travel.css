@@ -635,3 +635,4 @@
   #hud:has(#trail:not([hidden])) #where{padding-inline:11px}
   #trail{gap:5px;padding-inline:6px}
 }
+.whaleCall{background:#0a4859ed;color:#fff2c5;border-color:#87eadb;min-height:44px}
