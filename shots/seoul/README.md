@@ -4,6 +4,25 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 일감호 별빛길
+
+[건대입구역에서 출발](https://seoul-walk-pink.vercel.app/?street=ilgam) · [자양로에서 출발](https://seoul-walk-pink.vercel.app/?street=ilgamback)
+
+호숫가에서 별을 하나씩 이어 보세요. 숫자 순서대로 모두 누르면 물 위에 같은 모양의 별자리가 떠요. 조형물과 상점은 게임 속 창작물입니다. 아래 사진은 지도의 출발지를 골라 터치로 촬영했습니다.
+
+| [달토끼](https://seoul-walk-pink.vercel.app/?street=moonboat) | [가오리연](https://seoul-walk-pink.vercel.app/?street=kites) | [고래](https://seoul-walk-pink.vercel.app/?street=starwhale) |
+| --- | --- | --- |
+| ![노을 속 종이배](ilgam-boat.jpg) | ![비 오는 날의 가오리연](ilgam-kite.jpg) | ![눈 내리는 밤의 고래](ilgam-whale.jpg) |
+| ![숫자 순서대로 누르기](ilgam-drawing.jpg) | ![완성된 달토끼 별자리](ilgam-complete.jpg) | ![세 장을 저장한 여행 앨범](ilgam-album.jpg) |
+
+별자리를 찍으러 가는 길입니다. 새 경로만 연결한 때와 전시·가게를 더한 뒤 같은 거리에서 촬영했습니다. 아래 비교에는 로컬 이동 가속을 썼습니다.
+
+| 거리 | 추가 전 | 추가 후 |
+| --- | --- | --- |
+| 700 m | ![기존 골목](ilgam-alley-before.jpg) | ![별 조명과 동아리 가게](ilgam-alley.jpg) |
+| 1,400 m | ![동쪽 산책로](ilgam-east-before.jpg) | ![가오리연 벽화와 물가 안내판](ilgam-east.jpg) |
+| 1,600 m | ![기존 호숫가](ilgam-pier-before.jpg) | ![책과 그림을 진열한 호숫가](ilgam-pier.jpg) |
+
 ## 연무장길 수제화 거리
 
 [성수에서 건대입구역까지](https://seoul-walk-pink.vercel.app/?street=yeonmu) 가는 길이에요. 연무장길에서 알록달록한 우산을 올려다보고 아차산로에서 [성수 한 켤레](https://seoul-walk-pink.vercel.app/?street=cobbler)에 들러 보세요. 민재가 기다리는 공방에서 구두를 돌려 보고 가죽과 끈을 고를 수 있어요. 완성한 구두를 신고 원래 산책으로 나가도 메뉴의 **내 신발장**에서 갈아 신을 수 있어요.

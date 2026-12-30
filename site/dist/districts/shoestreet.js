@@ -1,3 +1,5 @@
+import {charts,closedChart} from './ilgam.js';
+import {lakeShopWalls} from './ilgamshops.js';
 import {shop} from './streetlife.js';
 import {face,iron,wood,brass,ink,cream,blade,planter,strand} from './streets.js';
 import {cobbler} from './yeonmu.js';
@@ -91,7 +93,7 @@ function entrance(k,p,w){
 }
 
 export function craftFront(k,f,s,angle,owns,occupied){
-  const row=craftWalls.get(f.id);
+  const row=craftWalls.get(f.id)||lakeShopWalls.get(f.id);
   if(!row||s.x!==row.x||s.z!==row.z)return gable(k,f,s,angle,owns,occupied);
   const n=row.list.length,w=s.l/n-.083;
   for(let j=0;j<n;j++){
@@ -122,6 +124,13 @@ export function craftFront(k,f,s,angle,owns,occupied){
 // Hand-painted, flush gable signs along approaches where a second line of
 // awnings could intrude on the adjacent lane.
 const art=new Map([
+ [14478600,[15407.4,5632.8,'일감호','달토끼의 종이배','#3a3458','#9d5282','moonboat']],
+ [4429100,[15667.1,5413.3,'가오리연','동쪽 물가','#17525c','#237f78','kites']],
+ [14873700,[15577.1,5684.3,'섬 전망길','은하를 헤엄치는 고래','#213e60','#3c6e9b','starwhale']],
+ [13763900,[15757.5,5721.2,'별빛길','세 별자리 산책','#3a335b','#7c4f8a','moonboat']],
+ [13764100,[15798.1,5721.7,'고래의 꿈','자양동 그림 골목','#1e3c5a','#307891','starwhale']],
+ [13765600,[15827,5714.9,'연의 노래','소풍 가는 날','#235359','#b25b49','kites']],
+ [15263600,[15537.3,5746,'물가의 별','일감호 저녁 산책','#353354','#8e4a64','moonboat']],
  [18684900,[13983.4,5137,'한 켤레','수제화 공방  20 m','#194e54','#e76645']],
  [7565000,[13665.4,5127.5,'연무장길','우산 정원  ↑','#823b42','#61c0b7']],
  [8392600,[14079.9,5182.3,'판화 교실','일곱 가지 잉크','#4b4368','#ea8a37']],
@@ -130,13 +139,21 @@ const art=new Map([
  [8393800,[14364.2,5282.1,'산책자의 책','시집과 소설','#823a41','#e6a649']],
  [2350500,[14641.4,5398.6,'건대 앞','화양동 사진전','#275065','#c5595e']]
 ]);
-function workshopSign(g,w,h,title,caption,bg,accent){
+function workshopSign(g,w,h,title,caption,bg,accent,chart){
   g.save();g.scale(w/640,h/480);
   const pale='#ffe7b9';
   g.fillStyle=bg;g.fillRect(0,0,640,480);g.strokeStyle=pale;g.lineWidth=5;g.strokeRect(13,13,614,454);
   g.fillStyle=accent;g.beginPath();g.arc(320,156,121,0,2*Math.PI);g.fill();
   g.fillStyle=pale;g.lineWidth=12;g.lineJoin='round';g.lineCap='round';
-  if(title==='한 켤레'){
+  if(chart){
+    const points=charts[chart].map(([x,y])=>[110+x*4.2,33+y*2.65]);
+    g.strokeStyle=pale;g.lineWidth=6;g.beginPath();
+    for(const [x,y] of points)g.lineTo(x,y);
+    if(closedChart(chart))g.closePath();
+    g.stroke();g.shadowBlur=12;g.shadowColor='#ffbb67';
+    for(const [x,y] of points){g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fill()}
+    g.shadowBlur=0
+  }else if(title==='한 켤레'){
     g.beginPath();g.moveTo(191,102);g.lineTo(191,210);g.lineTo(454,210);g.quadraticCurveTo(463,168,385,165);
     g.lineTo(292,89);g.lineTo(278,99);g.quadraticCurveTo(248,134,191,102);g.closePath();g.fill();
     g.strokeStyle=bg;g.beginPath();g.moveTo(191,190);g.lineTo(454,190);g.stroke();
@@ -159,7 +176,7 @@ function gable(k,f,s,angle,owns,occupied){
   if(owns(x,z)){
     const p=face(k,x,z,angle),w=Math.min(6.61,s.l-.46),height=w*.75;
     p.box(0,3.154,.109,w+.32,height+.27,.241,wood);
-    k.sign('성수 벽화 '+r[2],...p.point(0,3.154,.243),w,height,angle,null,null,false,(g,a,b)=>workshopSign(g,a,b,...r.slice(2)));
+    k.sign('거리 벽화 '+r[2],...p.point(0,3.154,.243),w,height,angle,null,null,false,(g,a,b)=>workshopSign(g,a,b,...r.slice(2)));
     for(const side of [-1,1]){
       p.box(side*.35*w,3.504+height/2,.58,.118,.116,1.18,ink);
       p.cyl(side*.35*w,3.407+height/2,1.041,.312,.211,brass,.16);

@@ -1,3 +1,4 @@
+import {lakeStarts} from './districts/ilgam.js';
 import {craftStarts} from './districts/yeonmu.js';
 import {filmStand} from './districts/wangsimni.js';
 import {bankStarts} from './districts/jungnang.js';
@@ -42,7 +43,7 @@ const byways={1:districtStarts,3:[
   ['ewha','이대 앞 옷장길',4048.62,3465.47,-1.528,.048],
   ['ahyeon','북아현 예술 골목',4985.46,3012.29,-1.199,.048]
 ],8:[
-  ...craftStarts,...forestStarts,...bankStarts,
+  ...craftStarts,...lakeStarts,...forestStarts,...bankStarts,
   ['deer','서울숲 꽃사슴 길',12459.55,4987.28,1.132,.129],
   ['mirror','서울숲 거울연못',12430.91,5067.55,-1.903,.093],
   ['ducklings','서울숲 호수 다리',...lake,.57,.094],
@@ -379,7 +380,7 @@ export function realAtlas(ctx){
       if(!draft)actions.insertBefore(along,list);
       if(!draft)btn(names[i]+'  ·  '+data.points[i][3]+'에서 걷기',e=>start(i,null,e.currentTarget),detail,'main');
       if(!draft&&byways[i]){
-        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌 산책 코스':i===8?'서울숲·중랑천 두 다리와 성수·자양 골목':'잠실에서 자유 산책'));
+        detail.append(el('h3',i===1?'서대문과 돈의문 산책 코스':i===3?'용산 골목에서 자유 산책':i===4?'종로에서 자유 산책':i===5?'을지로와 신당·행당동에서 자유 산책':i===6?'여의도와 서강대교에서 자유 산책':i===7?'홍대·연남동·신촌 산책 코스':i===8?'성수·건대·일감호·자양과 서울숲·중랑천 산책':'잠실에서 자유 산책'));
         for(const [key,title] of byways[i])btn(title,e=>byway(key,e.currentTarget),detail,'mini')
       }
       const heading=el('div','','tripHeading'),destination=el('select','','destination');

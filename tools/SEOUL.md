@@ -19,6 +19,8 @@ node tests/forest.mjs
 python tools/jungnang.py /tmp/seoul.jsonl
 node tests/jungnang.mjs
 python tools/yeonmu.py /tmp/seoul.jsonl
+python tools/ilgam.py /tmp/seoul.jsonl
+node tests/ilgam.mjs
 node tests/yeonmu.mjs
 python tools/yeonnam.py /tmp/seoul.jsonl
 node tests/yeonnam.mjs
@@ -262,6 +264,15 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 - `node tests/sinchon-photos.cjs`는 홍대 탭에서 두 벽화로 들어가 18시와 20시에 가로와 세로로 촬영하고 두 사진을 모은 도장을 확인한다.
 - `MARKS='965 1460 2220' node tests/west-walk.cjs`는 [전후 비교](../shots/seoul/README.md#신촌에서-이대까지)를 위한 가속 촬영 전용이다. 일반 보행 성능 측정에서는 제외한다.
 
+## 일감호 별빛길
+
+`tools/ilgam.py`는 연무장길 코스가 끝나는 건대입구역에서 일감호 서쪽·북쪽·동쪽 물가와 자양동 골목을 지나 성수–잠실 본선의 자양로 접점까지 OSM 보행로를 추출한다. 두 경로가 접하는 좌표를 검증하기 위해 먼저 같은 원본으로 `tools/yeonmu.py`를 실행한다. 호수·섬·도로·건물은 지도에서 가져왔고 점포 이름, 별자리 조형물과 전시는 게임을 위해 창작했다. 게임 속 코스는 현실의 통행 가능 여부를 안내하지 않는다.
+
+- `node tests/ilgam.mjs`는 양방향 저장 복원, 2,466.22 m 경로의 보행 충돌 24,802개 표본, 산책로 조명 지주와의 간격, 호수와 섬의 구분, 별자리 세 곳의 경유 위치, 건물 외벽 51면과 상점 진열 185곳을 검사한다.
+- `node tests/ilgam-walk.cjs`와 `MOBILE=1 REVERSE=1 node tests/ilgam-walk.cjs`는 각각 18시 키보드와 20시 터치 조이스틱으로 출발한다. 게임의 달리기와 따라 걷기로 이동해 중간에 별을 잇고 사진을 저장한 뒤 종점에서 산책 도장을 확인한다. 시간을 바꾸거나 좌표를 지정해 중간을 건너뛰지 않는다.
+- `node tests/ilgam-touch.cjs`는 실제 서울 지도에서 세 지점을 각각 연다. 가을 노을, 여름비, 겨울눈 아래서 터치 오입력과 재시작, 선의 표시 크기, 별자리 완성, 사진 3장, 재접속 후 도장을 검사한다. 휴대폰은 Chromium 에뮬레이션이다.
+- `STREET=ilgam MARKS='700 1205 1400 1600 1723' node tests/west-walk.cjs`는 같은 거리의 [전후 비교](../shots/seoul/README.md#일감호-별빛길)에 쓴다. 로컬 이동 계산을 가속하므로 실시간 기기 성능을 측정하는 용도에는 맞지 않는다.
+
 ## 연무장길 수제화 거리
 
 `tools/yeonmu.py`는 성수 출발점에서 연무장7길로 내려가 연무장길과 연무장11길을 거쳐 아차산로로 돌아오는 OSM 보행로를 추출한다. 끝점은 건대입구역 6번 출구 앞의 기존 성수–잠실 경로에 맞췄다. 실제 도로와 건물에 게임 속 점포와 전시를 더했다. 상호, 민재의 공방과 실내, 공중 우산 전시는 창작이다.
@@ -284,7 +295,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 ## 산책 중 들를 곳
 
 - `waystops.js`는 고정된 상점 입구와 촬영 지점을 현재 경로에 수직으로 투영한다. 투영점까지의 거리를 목록에 표시한다. 본 코스에 정점을 끼우지 않으므로 이전 저장의 구간 번호가 유지된다. 길에서 105 m 이내인 장소만 제안하고, 갈림길에 도착하면 불러온 지도의 실제 충돌 판정을 이용해 진입 경로를 구한다. 지도에서 고른 한 곳을 다녀오면 다음 장소를 고를 수 있다.
-- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 13개에서 경유지 41곳과 서로 다른 갈림길 46개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
+- `node tests/waystops.mjs`는 열 동네의 방향별 90가지 조합과 지역 산책로 15개에서 경유지 44곳과 서로 다른 갈림길 49개를 확인한다. 원본 지도와 게임 상가 외곽을 기준으로 갈림길에서 접근하고 복귀할 수 있는지 계산한다. 실행 중 나타나는 가판대와 카메라 구도는 브라우저에서 따로 검사한다.
 - `node tests/waystops.cjs`는 모바일 Chromium 터치 에뮬레이션으로 청계천에서 잠실 방면을 선택하고, 새로고침 후 을지 활판소까지 따라 걸어 상인에게 말을 걸고 실내에 들어갔다가 원래 구간으로 복귀한다. `FROM=5 TO=8 STOP='을지로 빛마당'` 또는 `FROM=9 TO=7 STOP='롯데월드타워'`로 다른 지점을 고를 수 있다. `AUTO_RETURN=1 node tests/nearby-detour.cjs`는 청계천 반대편에서 복귀 도중 다시 접속하는 경우를 검사한다.
 - `node tests/waystops-pc.cjs`는 서대문역부터 전차 앞까지 키보드와 게임의 따라 걷기를 사용해 이동하고 촬영 구도를 확인한 뒤 새문안길에 복귀한다. 브라우저 검사는 출발 후 좌표를 덮어쓰거나 게임 시계를 가속하지 않는다.
 - `FROM=7 TO=9 STOP='홍대 레드로드' node tests/waystops.cjs`는 홍대에서 출발해 약 424 m를 걷고 공연을 열어 사진 모드와 코스 복귀를 확인한다. 첫 비교 화면까지 약 350 m를 이동하므로 게임에서 달리기를 켜도 30초 이상 걸린다. `tests/ahyeon.mjs`는 마지막 모퉁이의 건물 앞면과 진열창 여유 폭을 확인한다.

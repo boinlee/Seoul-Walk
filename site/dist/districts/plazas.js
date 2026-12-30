@@ -52,7 +52,9 @@ function print(p,x,y,z,j,w){
 export function stall(k,x,z,a,theme,variant,seed){
   const block=(Math.floor(x/21)+2*Math.floor(z/21)+[2,0,1][variant])%4;
   const series=(Math.floor(x/8)+Math.floor(z/13)*3+seed)%4;
-  const title=block?alternatives[variant][block-1+series*3]:titles[theme][variant];
+  const local=x>15368&&x<15731&&z>5220&&z<5653?['일감호 시집','가오리연 그림','달토끼 찻잔']:
+    x>14830&&x<16220&&z>5400&&z<5970?(x<15457?['화양동 문고','대학가 엽서','캠퍼스 그릇']:['자양 헌책','별빛 사진전','물결 도예']):titles[theme];
+  const title=block?alternatives[variant][block-1+series*3]:local[variant];
   const p=face(k,x,z,a),color=colors[(seed+variant)%4];
   const shade=['#28524c','#883938','#394f69','#835327'][(seed+variant)%4];
   // Give each approach a working display, including narrow side views.

@@ -1,3 +1,4 @@
+import {inFrame} from './ilgam.js';
 // Lakeside and stream banks follow mapped water polygons. Do not put fences on
 // the artificial cut at a tile edge, on a bridge, or across an approach path.
 import {lakesidePath} from './lakewalk.js';
@@ -31,7 +32,7 @@ export function promenade(k,features,owns,X,Z,width,rand){
           p.box(-w*.5,.997,0,.17,.14,.167,0xffda85,0,0,0,true);
           for(let y of [.38,.68,.95])p.box(0,y,0,w+.077,y>.9?.094:.041,.106,y>.9?wood:iron)
         }
-        if(lakesidePath(x,z)){
+        if(lakesidePath(x,z)||f.id===155000080){
           strand(k,p.point(-w/2,.922,.108),p.point(w/2,.922,.108),.287,5,[0xffae69,0xffedbe,0xff9ba5],.049);
           if(j%2===1)p.glow(-w/2,.995,.121,1.294,0xffbd66)
         }
@@ -44,7 +45,7 @@ export function promenade(k,features,owns,X,Z,width,rand){
           }
         }
         const a=x+nx*1.34,b=z+nz*1.34;
-        if(j%5===1&&!near(a,b)&&!contains(f,a,b)){
+        if(j%5===1&&!inFrame(a,b)&&!near(a,b)&&!contains(f,a,b)){
           if(j%10===1)k.lamp(a,b);
           else{
             for(let i=-2;i<=2;i++)p.box(.025,.505,1.48+i*.116,2.17,.08,.1,wood);
