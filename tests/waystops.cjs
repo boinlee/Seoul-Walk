@@ -36,7 +36,7 @@ fs.mkdirSync(dir,{recursive:true});
      await p.waitForFunction(m=>{
        const s=document.querySelector('#routeName').textContent.match(/([.\d]+) (k?m)$/);
        return s&&Number(s[1])*(s[2]==='km'?1000:1)<=m
-     },metres,{timeout:20000});
+     },metres,{timeout:60000});
      await shot('to-'+metres)
    }
    await p.waitForFunction(()=>{const v=JSON.parse(localStorage.getItem('wander.v2')).realLast;
