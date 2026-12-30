@@ -18,8 +18,8 @@ fs.mkdirSync(dir,{recursive:true});
  };
  const cdp=await p.context().newCDPSession(p);
  try{
-   const stitch=!!process.env.STITCH,river=!!process.env.RIVER,inlet=!!process.env.INLET,bridge=!!process.env.SOGANG;
-   await p.goto(url+'?street='+(stitch?'ribbonwalkback':bridge?'wingwalk':inlet?'ttukwalkback':river?'grovebankback':'forestback'));await ready();await p.waitForSelector('#trail');await time(20);
+   const campus=!!process.env.CAMPUS,stitch=!!process.env.STITCH,river=!!process.env.RIVER,inlet=!!process.env.INLET,bridge=!!process.env.SOGANG;
+   await p.goto(url+'?street='+(campus?'campuswalk':stitch?'ribbonwalkback':bridge?'wingwalk':inlet?'ttukwalkback':river?'grovebankback':'forestback'));await ready();await p.waitForSelector('#trail');await time(20);
    const profile=[];
    await tap('#runBtn');await tap('#trail');
    await p.evaluate(()=>{
@@ -31,7 +31,7 @@ fs.mkdirSync(dir,{recursive:true});
      requestAnimationFrame(frame)
    });
    const start=Date.now();
-   const marks=stitch?[800,756,695,637,585,526,488,442,395,349,320,295,257,206,151,129,105,77,28]:bridge?[1505,1415,1302,1256,1177,1075,965,877,756,713,685,668,598,513,398,264,166,89,26]:inlet?[2110,2010,1840,1710,1580,1510,1420,1320,1230,1110,960,879,844,809,753,590,475,302,148,58]:river?[1202,1154,1122,1058,971,867,781,670,579,535,420,356,240,139,56]:[1480,1390,1319,1296,1264,1236,1206,1178,1137,1030,926,805,690,532,393,262,111,38];
+   const marks=campus?[530,510,480,453,432,405,363,330,297,265,233,192,142,91,52,20]:stitch?[800,756,695,637,585,526,488,442,395,349,320,295,257,206,151,129,105,77,28]:bridge?[1505,1415,1302,1256,1177,1075,965,877,756,713,685,668,598,513,398,264,166,89,26]:inlet?[2110,2010,1840,1710,1580,1510,1420,1320,1230,1110,960,879,844,809,753,590,475,302,148,58]:river?[1202,1154,1122,1058,971,867,781,670,579,535,420,356,240,139,56]:[1480,1390,1319,1296,1264,1236,1206,1178,1137,1030,926,805,690,532,393,262,111,38];
    for(const m of marks){
      await p.waitForFunction(m=>{
        const s=document.querySelector('#routeName').textContent.match(/([.\d]+) (k?m)$/);
@@ -46,11 +46,11 @@ fs.mkdirSync(dir,{recursive:true});
        await name('수련등 색 고르기');await name('라일락빛');await shot('from-trail');
        await tap('#exitPhoto');await tap('#trail')
      }
-     if(m===(stitch?488:bridge?1075:inlet?1510:river?781:1178))await p.setViewportSize(wide);
+     if(m===(campus?363:stitch?488:bridge?1075:inlet?1510:river?781:1178))await p.setViewportSize(wide);
    }
    await p.waitForSelector('#trail',{state:'hidden',timeout:20000});await shot('finish');
    const saved=await diary();assert.equal(saved.realLast.id,undefined);
-   assert(saved.collection.includes(stitch?'신당 → 동대문 DDP · 퇴계로 수예길 산책 도장':bridge?'서강대교 북단 → 서강 나루 대여소 · 서강대교 산책길 산책 도장':inlet?'건대입구역 → 뚝섬 나루 대여소 · 뚝섬 나루길 산책 도장':river?'성수 강변 대여소 → 서울숲호수 · 서울숲 한강길 산책 도장':'서울숲호수 → 뚝섬역 · 서울숲 산책 도장'));
+   assert(saved.collection.includes(campus?'행당동 → 성동교 · 행당 대학가 산책 도장':stitch?'신당 → 동대문 DDP · 퇴계로 수예길 산책 도장':bridge?'서강대교 북단 → 서강 나루 대여소 · 서강대교 산책길 산책 도장':inlet?'건대입구역 → 뚝섬 나루 대여소 · 뚝섬 나루길 산책 도장':river?'성수 강변 대여소 → 서울숲호수 · 서울숲 한강길 산책 도장':'서울숲호수 → 뚝섬역 · 서울숲 산책 도장'));
    assert.deepEqual(errors,[]);console.log('PASS',url,(Date.now()-start)/1000,'s, Chromium emulated phone, stock game timing');
    fs.writeFileSync(dir+'/profile.json',JSON.stringify(profile))
  }catch(e){await shot('error');console.error(errors,(await diary())?.realLast);throw e}finally{await browser.close()}

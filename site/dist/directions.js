@@ -315,8 +315,14 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(auto)toggle();
     if(view?.target||view?.aim){
       const [x,z]=view.target||view.aim;
+      if(view.portrait){
+        const before=[ctx.yaw(),ctx.pitch()],hero=ctx.hero(),rotation=hero.rotation.y;
+        space.photoClosed=()=>{
+          hero.rotation.y=rotation;ctx.setLook(...before);space.photoClosed=null;remember()
+        }
+      }
       ctx.setLook(atan2(pos.x-x,pos.z-z),view.pitch??-.167);
-      ctx.hero().rotation.y=ctx.yaw()+Math.PI
+      ctx.hero().rotation.y=ctx.yaw()+(view.portrait?0:Math.PI)
     }
     remember();ctx.photo(true)
   }

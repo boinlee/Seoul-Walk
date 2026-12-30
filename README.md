@@ -68,7 +68,7 @@
 
 - **출발지** 번호를 누른 뒤 자유 산책이나 12개 연결 코스 중 하나를 고르세요. 북촌에서 익선동을 지나 청계천과 을지로까지, 홍대에서 한강까지, 성수에서 석촌호수까지 걸을 수 있어요. 코스 선택 시 해당 출발지로 이동합니다.
 - **목적지 선택**에서 다른 아홉 동네 중 하나를 고르면 12개 코스 중 총거리가 가장 짧은 조합을 찾아요. [홍대에서 잠실까지](shots/seoul/jangtong-plan.jpg)는 광화문, 청계천, 을지로, 성수를 거쳐 약 23.67km예요. 경유지에서 다음 구간으로 이어지고 구간별 도장은 수첩에 남아요. 도중에 게임을 닫아도 **마지막 위치에서 이어 걷기**로 같은 코스에 돌아올 수 있어요.
-- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 80곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
+- **[들를 곳](shots/seoul/waystops-plan.jpg)**에서 가게나 명소를 한 곳씩 골라 보세요. 홍대에서 잠실까지는 81곳이 있어요. 안내 거리는 본 코스에서 갈라지는 지점까지예요. **따라 걷기**를 켜면 골목 안까지 걸어간 뒤 멈춰요. [을지 활판소](shots/seoul/waystops-press.jpg)에서 엽서를 찍거나 [전차 381호](shots/seoul/waystops-tram.jpg)를 담은 다음, 화면 위 **코스 복귀** 또는 **따라 걷기**를 누르세요. 지도에서 다음에 들를 곳을 고를 수 있어요.
 - **따라 걷기**를 누르면 방향과 남은 거리를 보며 길을 따라가요. 달리기로 속도를 높이거나 조이스틱, 방향키로 직접 걸을 수 있어요. 모퉁이에 가까워지면 회전 방향과 거리가 표시돼요.
 - **[내 주변](shots/seoul/map-nearby.jpg)**에서 골목 이름과 보는 방향을, **[코스 전체](shots/seoul/map-course.jpg)**에서 출발지와 목적지를 확인하세요. **서울 전체**로 바꾸면 열 동네가 모두 보여요. 길을 벗어나면 파란 점선이 현재 코스와의 간격을 표시해요.
 - **안내 종료**를 누르면 그 자리에서 자유 산책을 이어갈 수 있어요. 현재 위치는 그대로 저장돼요.
@@ -100,6 +100,7 @@
 - **[연무장길 수제화 거리](https://seoul-walk-pink.vercel.app/?street=yeonmu)** · 성수에서 연무장7길과 11길을 돌아 건대입구역까지 1.67 km를 걸어 보세요. [우산 정원](https://seoul-walk-pink.vercel.app/?street=parasol)에서 하늘을 올려다보고, 아차산로에서 초록 전동차를 기다려 보세요. [건대입구역에서 거꾸로 걷기](https://seoul-walk-pink.vercel.app/?street=yeonmuback)도 가능해요.
 - **[왕십리 별밤극장](https://seoul-walk-pink.vercel.app/?street=marquee)** · 매표소의 은결에게서 한강, 한옥 지붕, 막차를 그린 포스터를 골라 보세요. **수첩에 담기**를 누르면 다시 접속해도 [포스터](shots/seoul/README.md#왕십리-별밤극장)를 꺼내 PNG로 저장할 수 있어요.
 - **[왕십리 시계탑 → 8번 출구](https://seoul-walk-pink.vercel.app/?street=wangwalk)** · 104m 동안 보행섬 세 곳과 횡단보도 네 곳을 지나가요. [8번 출구에서 출발](https://seoul-walk-pink.vercel.app/?street=wangwalkback)하거나 도착 후 지도의 **여기서 이어 걷기**를 눌러 양방향 도장을 모아 보세요. [건널목과 상왕십리 꽃길 전후 비교](shots/seoul/README.md#왕십리광장에서-상왕십리-꽃길까지)
+- **[행당동 → 대학가 골목 → 성동교 553 m](https://seoul-walk-pink.vercel.app/?street=campuswalk)** · 필름 골목을 돌아 은수의 과일청 노점과 작은 야외 그림전을 만나요. **지도 → 코스 전체 → 들를 곳**에서 [행당 색연필길](https://seoul-walk-pink.vercel.app/?street=pencils)을 고르면 사진 앞에서 잠시 멈춥니다. 성동교에서는 지도를 열어 성수 밤우편이나 연 공방으로 이어 가세요. [반대 방향](https://seoul-walk-pink.vercel.app/?street=campuswalkback) · [수정 전후 화면](shots/seoul/README.md#행당동에서-성동교까지)
 - **[신당 → 왕십리 → 행당동 2.87 km](https://seoul-walk-pink.vercel.app/?street=platform)** · [상왕십리 꽃열차](https://seoul-walk-pink.vercel.app/?street=bloomtrain)를 만나고 [왕십리 시계탑](https://seoul-walk-pink.vercel.app/?street=clocktower)에서 꼬마 기차를 출발시켜 보세요. [행당동 출발](https://seoul-walk-pink.vercel.app/?street=platformback)
 - **[건대입구 금붕어 그림방](https://seoul-walk-pink.vercel.app/?street=fishpaint)** · 금붕어에게 색과 이름을 선물하고 **연못까지 걸어가기**를 눌러 보세요. 왕관을 쓴 금붕어와 사진을 찍고 수첩에서 [나만의 엽서](shots/seoul/README.md#건대입구-하늘-연못과-금붕어-그림방)를 꺼낼 수 있어요. **지도 → 내 주변**에선 잠수부의 책장과 물방울 유리잔 등 여덟 가게를 찾아보세요.
 - **[건대입구역 고래극장](https://seoul-walk-pink.vercel.app/?street=orca)** · 아차산로의 [물고기등](shots/seoul/whale-rain.jpg)을 따라가면 역 아래 작은 바다가 나와요. **고래와 사진 찍기**에서 아기 고래를 부른 뒤 [범고래 가족사진](shots/seoul/whale-family.jpg)을 찍으면 수첩에 도장이 남아요.

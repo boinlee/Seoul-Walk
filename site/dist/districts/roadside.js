@@ -1,4 +1,5 @@
 import {sewingFront} from './sewingfront.js';
+import {pencilLane,pencilSight} from './pencils.js';
 import {sewingClear} from './sindang.js';
 import {paperLights} from './paperbirds.js';
 import {riverShop} from './sogangshop.js';
@@ -164,8 +165,14 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   function tree(x,z,size,kind){
     if(railBed(x,z))return;
     if(x>7544&&x<7551&&z>2399&&z<2410)return;
-    if(!windLane(x,z)&&(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
+    const flowers=pencilSight(x,z);
+    if(!flowers&&!windLane(x,z)&&(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
       k.tree(x,z,size,kind);return
+    }
+    if(flowers){
+      k.cyl(x,.074,z,1.42,.153,0xa05d42);
+      k.cyl(x,.163,z,1.453,.047,0xffc486);
+      k.cyl(x,.188,z,1.375,.037,0x727b41)
     }
     // Lower the planting beneath metal canopies and in front of signs so
     // the lettering and spinning paper vanes remain visible.
@@ -209,6 +216,15 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   bicycleStops(k,owns,X,Z,features,width);terraces(k,owns,X,Z);picnicWalk(k,owns,X,Z);
   junction(k,owns);boards(k,owns);
   if((X<7576&&X+width>7554||X<8679&&X+width>8655)&&Z<2528&&Z+width>2410)marketArt(k,owns);
+  if(X<12734&&X+width>12631&&Z<3774&&Z+width>3571)pencilLane(k,owns,occupied);
+  // At the right-angle turn after the film gallery, the old fruit cart
+  // straddled the following footway. Reserve the inside lot before sampling.
+  if(owns(12620.32,3554.23)){
+    cart(k,12620.32,3554.23,-Math.PI/2,2);
+    occupied.push([12620.32,3554.23]);
+    const w=k.walls.at(-1);
+    k.restoreStart=(x,z)=>x>w[0]-.19&&x<w[2]+.19&&z>w[1]-.19&&z<w[3]+.19?[12617,3554.23]:[x,z]
+  }
   // Keep the fish-shaped pastry stall on the stream side of the walking line.
   // The old procedural spot falls inside the new zebra crossing.
   if(owns(7558.55,2410.09)){

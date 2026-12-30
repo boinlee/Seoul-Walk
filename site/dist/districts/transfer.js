@@ -5,7 +5,7 @@ import {whale} from './whalepath.js';
 import {nearPaper,clearPaper} from './pagewalk.js';
 import {clearing,viewingLane} from './wildpath.js';
 import {filmLots,carousel} from './filmwalk.js';
-import {displays} from './airmail.js';
+import {displays,bridge} from './airmail.js';
 import {exhibition,inGallery,wheel} from './ceramics.js';
 import {exhibitNear,creekClear} from './creekpath.js';
 import {streetArt,artFootprint,narrowWalk} from './wausan.js';
@@ -27,9 +27,11 @@ export const exhibits=[
   const [x,z]=q.spot,[a,b]=q.target,angle=Math.atan2(x-a,z-b);
   return {...q,index:i,angle,c:Math.cos(angle),s:Math.sin(angle),radius:8.37}
 });
+export const haengdang=[12608.4,3541.1];
 const trips=[
-  ['platform',5,8,sindangGate,[12608.4,3541.1],['신당','왕십리','행당동'],'꽃열차와 시계탑'],
-  ['aquarium',8,9,[13864.7,5093.1],[16339.4,6355.6],['성수역','건대입구','자양로'],'하늘 수족관']
+  ['platform',5,8,sindangGate,haengdang,['신당','왕십리','행당동'],'꽃열차와 시계탑'],
+  ['aquarium',8,9,[13864.7,5093.1],[16339.4,6355.6],['성수역','건대입구','자양로'],'하늘 수족관'],
+  ['campuswalk',5,8,haengdang,bridge,['행당동','대학가 골목','성동교'],'행당 대학가',[12723.1,3746.6]]
 ];
 export function exhibitStarts(n){
   const [key,,,,,labels]=trips[n];
@@ -39,13 +41,13 @@ export function exhibitStarts(n){
 export function exhibitTrail(rows,id,from,unpack){
   const trip=trips.find(([key,district])=>district===from&&(id===key||id===key+'back'));
   if(!trip)return null;
-  const [key,a,b,start,end,labels,name]=trip;
+  const [key,a,b,start,end,labels,name,middle]=trip;
   const row=rows.find(r=>r[0]===a&&r[1]===b);
   if(!row)return null;
   const all=unpack(row[3]),index=p=>all.findIndex(q=>p[0]===q[0]&&p[1]===q[1]);
   const first=index(start),last=index(end);
   if(first<0||last<=first)return null;
-  return parkWalk(all.slice(first,last+1),[...labels],exhibits[from===5?1:2].spot,from,key,name,id!==key)
+  return parkWalk(all.slice(first,last+1),[...labels],middle??exhibits[from===5?1:2].spot,from,key,name,id!==key)
 }
 export const ticketStamp='왕십리에서 건대까지 · 네 장의 풍경';
 export const tunnelAngle=-.2902;

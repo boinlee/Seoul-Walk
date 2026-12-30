@@ -14,7 +14,7 @@ import {creekWalk} from './districts/creekpath.js';
 import {nextTrails} from './districts/hillpath.js';
 import {wausanWalk} from './districts/wausan.js';
 import {hillWalk} from './districts/hillpath.js';
-import {exhibitTrail} from './districts/transfer.js';
+import {exhibitTrail,haengdang} from './districts/transfer.js';
 import {marketWalk} from './districts/bangsan.js';
 import {jamsilWalk,jamsilCrossing,southApproach,sectionStarts} from './districts/jamsilway.js';
 import {lakeWalk} from './districts/ilgam.js';
@@ -91,7 +91,7 @@ export function restoreRoute(courses,saved){
   if(saved.from===5&&/^ribbonwalk(back)?$/.test(saved.id))return ribbonWalk(courses,saved.id==='ribbonwalkback',unpack);
   if(saved.from===5&&/^clothwalk(back)?$/.test(saved.id))return clothWalk(saved.id==='clothwalkback');
   if(saved.from===5&&/^wangwalk(back)?$/.test(saved.id))return plazaWalk(courses,saved.id==='wangwalkback',unpack);
-  if(/^(platform|aquarium)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
+  if(/^(platform|aquarium|campuswalk)(back)?$/.test(saved.id))return exhibitTrail(courses,saved.id,saved.from,unpack);
   if(saved.from===5&&['bangsan','bangsanback'].includes(saved.id))return marketWalk(saved.id==='bangsanback');
   if(/^(hanwalk|eastramble)(back)?$/.test(saved.id)||sectionStarts.some(([id])=>saved.id===id))return jamsilWalk(courses,saved.id,saved.from);
   if(saved.from===1){
@@ -154,14 +154,15 @@ export function onward(data,x,z){
   if(near(clockEnd))link(5,'wangwalk');
   if(near(exitEnd))link(5,'wangwalkback');
   if(near(ttukseom))link(8,'forest','jungnangback','railwalk','postwalkback');
-  if(from===5)link(5,'pildong');
+  if(from===5)link(5,'pildong','bangsan');
   if(near(foot)){link(3,'wildwalk','wildnorth');link(5,'pildongback')}
   if(near(fork))link(3,'wildsouth','wildnorthback');
   if(from===3)link(3,'wildwalkback','wildsouthback');
   if(near(westGate))link(7,'cinemawalk');
   if(near(eastGate))link(1,'donuimun','tramwalk','cinemawalkback');
   if(near(tramView.spot))link(1,'tramwalkback');
-  if(near(bridge))link(8,'airmail','kitewalk');
+  if(near(haengdang))link(5,'platformback','campuswalk');
+  if(near(bridge)){link(8,'airmail','kitewalk');link(5,'campuswalkback')}
   if(near(workshopEnd))link(8,'kitewalkback','postwalk');
   // Each leg keeps its own district for restoration, even at a shared
   // endpoint. In particular Jayang-ro joins a Seongsu and a Jamsil walk.

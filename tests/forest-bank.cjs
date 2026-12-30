@@ -4,6 +4,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const url=process.env.BASE_URL||'http://127.0.0.1:8945/',dir=process.env.SHOTS||'/tmp/forest-bank-play';
 fs.mkdirSync(dir,{recursive:true});
 const cases=[
+ ['campuswalk','성동교','campuswalk','성수','airmail'],
+ ['campuswalkback','행당동','campuswalkback','신당','platformback'],
  ['ribbonwalk','신당','ribbonwalk','행당동','platform'],
  ['ribbonwalkback','동대문 DDP','ribbonwalkback','새벽 재봉실 앞','clothwalkback'],
  ['mapowalk','서강대교 북단','mapowalk','서강 나루 대여소','wingwalk'],

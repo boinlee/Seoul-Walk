@@ -4,6 +4,31 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 행당동에서 성동교까지
+
+[행당동 출발](https://seoul-walk-pink.vercel.app/?street=campuswalk) · [그림전에서 사진 찍기](https://seoul-walk-pink.vercel.app/?street=pencils) · [성동교에서 돌아오기](https://seoul-walk-pink.vercel.app/?street=campuswalkback)
+
+![색연필 사이로 서울의 작은 풍경 그림이 보이는 대학가](hd-sunset.jpg)
+
+을지로에서 성수로 이어지는 지도상의 보행로 552.4 m를 짧은 코스로도 걸을 수 있어요. 지도에는 올림한 553 m로 표시돼요. **지도 → 코스 전체 → 들를 곳 → 행당 색연필길**을 선택하고 **따라 걷기**를 누르세요. 색연필 기둥 사이 그림 아홉 점은 게임을 위해 그린 서울의 하루예요.
+
+| 길을 고르기 | 길에서 만나기 |
+| --- | --- |
+| ![들를 곳과 553 m 코스](hd-map.jpg) | ![은수의 과일청 노점](hd-tea.jpg) |
+| ![불을 밝힌 색연필길](hd-evening.jpg) | [성동교에서 이어 걷기 화면](hd-join.jpg) |
+
+성동교에 도착해서 **지도 → 여기서 이어 걷기**에서 성수 방면을 고르면 [밤우편](https://seoul-walk-pink.vercel.app/?street=airmail)으로 이어집니다. 반대편 행당동에서는 신당 방면을 골라 [왕십리](https://seoul-walk-pink.vercel.app/?street=platformback)를 거쳐 돌아갈 수 있어요.
+
+| 같은 자리 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 필름 골목 모퉁이 | ![천막에 가린 길](hd-5870-before.jpg) | ![길 안쪽으로 옮긴 노점](hd-5870.jpg) |
+| 성수에서 돌아오는 방향 | ![천막 속의 시점](hd-2233-before.jpg) | ![노점 옆을 지나는 산책자](hd-2233.jpg) |
+| 대학가 | ![그늘진 빈터](hd-5975-before.jpg) | ![색연필길 입구](hd-5975.jpg) |
+| 밤길 | ![빈 광장](hd-1973-before.jpg) | ![서울을 담은 그림 세 점](hd-1973.jpg) |
+| 세로 인물 사진 | ![왼쪽 기둥을 가리던 나무](hd-tall-before.jpg) | ![가로수를 낮은 화단으로 바꾼 구도](hd-tall.jpg) |
+
+거리 비교는 로컬 Chromium에서 이동 계산을 가속해 같은 거리에서 멈췄습니다. 노을과 밤에 각각 20곳에서 캐릭터의 위치와 시선 방향을 대조했습니다. 세로 인물 사진은 명소에서 직접 시작했습니다. 완주와 도장, 사진 저장 및 이어 걷기는 별도로 게임 속도 그대로 검사했습니다.
+
 ## 동대문에서 신당까지 퇴계로 수예길
 
 [DDP에서 출발](https://seoul-walk-pink.vercel.app/?street=ribbonwalk) · [신당에서 거꾸로 걷기](https://seoul-walk-pink.vercel.app/?street=ribbonwalkback) · [신당에서 왕십리로](https://seoul-walk-pink.vercel.app/?street=platform)
