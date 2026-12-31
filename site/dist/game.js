@@ -53,10 +53,13 @@ const locationId=()=>streetVisit?streetVisit.street.current:room==='real'?extra.
 const activeScene=()=>roomScene||scene;
 const indoors=()=>!!roomScene;
 function setLook(a,b){yaw=a;pitch=b}
+// Aim partway back at the walker when the lens moves to one shoulder.
+// The route arrow and the rendered view must use the same bearing.
+function viewYaw(){return yaw+aside+shoulder*.67}
 function invalidate(){lastShadow.x=1000}
 
 let friendPose;
-let scene,camera,renderer,w,hero,keyLight,aim,point,camDist=5.24,aside=0,walk=0,yaw=0,pitch=.09,elapsed=0,clock=0,steady=0,scaleFactor=1;
+let scene,camera,renderer,w,hero,keyLight,aim,point,camDist=5.24,aside=0,shoulder=0,walk=0,yaw=0,pitch=.09,elapsed=0,clock=0,steady=0,scaleFactor=1;
 const pos=V(),feet=V(),keys=new Set(),stick=new T.Vector2(),cameraDrag=new Map();
 const nearMobile=navigator.maxTouchPoints>0||innerWidth<720;
 let padID=null,padOrigin,toastTimer,lastShadow=V(1000,1,1);
@@ -87,7 +90,7 @@ function floor(x,z){
 }
 function travel(x,z,a=0,b=.04){
   yaw=a;pitch=b;pos.set(x,floor(x,z),z);feet.copy(pos);hero.position.copy(pos);hero.rotation.y=yaw+PI;
-  camDist=5.24;aside=0;invalidate();close();updateCamera(1);prompts()
+  camDist=5.24;aside=shoulder=0;invalidate();close();updateCamera(1);prompts()
 }
 function safePoint(x,z,min=.4,max=4.2){
   for(let r=min;r<max;r+=.21)for(let j=0;j<20;j++){
@@ -454,7 +457,15 @@ function updateCamera(dt){
   const subject=data.photo&&extra?.subject;
   const span=subject?subject.span:0;
   const fit=subject?2*Math.atan(span/(2*camera.aspect*(5.1+hypot(pos.x-subject.target[0],pos.z-subject.target[1]))))*180/PI:0;
-  const fov=lift*7+Math.max(Math.min(96,fit),camera.aspect<.79?65:camera.aspect<1.2?59:53,53+Math.min(27,Math.max(0,-pitch)*76));
+  // An umbrella can hide the subject over the player's head. Only marked
+  // viewpoints request a side angle. Keep collision checks on the new ray.
+  const wet=room==='real'&&time.weather===1&&!cycling&&!data.photo&&!xr?.active;
+  const offset=wet&&extra?.umbrellaTurn?extra.umbrellaTurn(pos.x,pos.z,yaw,pitch):0;
+  shoulder=wet?mix(shoulder,offset,1-Math.exp(-12*dt)):0;
+  if(shoulder<.0001)shoulder=0;
+  const narrow=shoulder?Math.min(93,2*Math.atan(.414/camera.aspect)*180/PI):0;
+  const base=lift*7+Math.max(Math.min(96,fit),camera.aspect<.79?65:camera.aspect<1.2?59:53,53+Math.min(27,Math.max(0,-pitch)*76));
+  const fov=mix(base,Math.max(base,narrow),Math.min(1,shoulder/.44));
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   let radius=(camera.aspect<.79?5.28:5.65),d=radius;
   const theatre=room==='real'&&data.photo&&hypot(pos.x-2454.15,pos.z-6438.75)<10.6;
@@ -477,7 +488,7 @@ function updateCamera(dt){
     const turn=cameraDrag.size?0:Number(tight(-.94))-Number(tight(.94));
     aside=mix(aside,turn*.165,1-Math.exp(-5.6*dt))
   }else aside=0;
-  const orbit=yaw+aside,dx=sin(orbit),dz=cos(orbit);
+  const orbit=yaw+aside+shoulder,dx=sin(orbit),dz=cos(orbit);
   for(let s=.28;s<radius;s+=.145){
     const xx=pos.x+s*dx,zz=pos.z+s*dz;
     const hit=(roomKit||streetVisit)?(abs(xx)>5.85||zz< -5.8):blocked(xx,zz,true);
@@ -501,7 +512,7 @@ function updateCamera(dt){
   if(!room&&Math.abs(x)<14.3&&Math.abs(z+27)<3.15)y=Math.min(y,3.36);
   camera.position.set(x,y,z);camera.rotation.order='YXZ';
   const tilt=Math.atan2(y-pos.y-.922,r)-(theatre?.098:0)-Math.atan(framing*Math.tan(fov*PI/360))*(1-adj);
-  camera.rotation.set(-mix(tilt,pitch,Math.max(closeView,lift)),orbit,0);
+  camera.rotation.set(-mix(tilt,pitch,Math.max(closeView,lift)),viewYaw(),0);
   camera.updateMatrixWorld()
 }
 
@@ -838,7 +849,7 @@ async function start(){
     print:printShop,dress,cycle,now:()=>elapsed,position:()=>pos,rideUI,park:()=>town.active.get(9)?.group.userData});
   spawn();controls();travel(...routes[0]);
   const context={enterStore,wearCharm,wearRibbon,cycle,modal,toast,close,enter,travel,leave,renderer,camera,scene,hero:()=>hero,pos,xrStep:()=>go((locationId()+1)%places.length),state:data,room:()=>room,stick,
-    viewYaw:()=>yaw+aside,yaw:()=>yaw,pitch:()=>pitch,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
+    viewYaw,yaw:()=>yaw,pitch:()=>pitch,rotate:a=>yaw+=a,world:w,resetControls,sceneNow:activeScene,interact,now:()=>elapsed,climate:time,extra:()=>extra,locationId,setLook,photo};
   ({environment,network,xr}=extensions(context));
   window.addEventListener('pagehide',save);
   frame(performance.now());renderer.setAnimationLoop(frame);

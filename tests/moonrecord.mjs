@@ -25,6 +25,25 @@ for(let i=-29;i<=29;i++){
   const a=i/100,x=10.67*Math.sin(a),v=10.67*Math.cos(a);
   for(let n=0;n<=60;n++)assert(!obstructed(tile,...booth.at(x*n/60,1.85+(v-1.85)*n/60),true))
 }
+// The street camera shifts only at the mark. Sweep the path between the
+// original and rainy-day camera positions, including the reverse bearing.
+const {spot:[x,z],angle,pitch,umbrellaTurn}=booth;
+const full=umbrellaTurn(x,z,angle,pitch);
+assert(full>.4&&full<.5);
+for(const wrap of [-2*Math.PI,0,2*Math.PI]){
+  assert.equal(umbrellaTurn(x,z,angle+wrap,pitch),full);
+  assert.equal(umbrellaTurn(x,z,angle+wrap+Math.PI/2,pitch),0)
+}
+assert.equal(umbrellaTurn(x+3,z,angle,pitch),0);
+assert.equal(umbrellaTurn(x,z,angle,.056),0);
+assert(umbrellaTurn(x+1,z,angle,pitch)>0&&umbrellaTurn(x+1,z,angle,pitch)<full);
+for(let i=0;i<=24;i++){
+  const a=angle+full*i/24;
+  for(let j=0;j<=60;j++){
+    const r=5.65*j/60;
+    assert(!obstructed(tile,x+Math.sin(a)*r,z+Math.cos(a)*r,true),'rainy orbit '+i+' at '+r)
+  }
+}
 const runs=['sinchon','sinchonback','easttoy','easttoyback'].map(id=>restoreRoute(courses,{from:7,id})).concat(connect(courses,7,9),connect(courses,9,7));
 for(const path of runs){
   const stops=wayStops(path).filter(s=>s.pin.title===booth.name);
@@ -41,4 +60,4 @@ for(const i of [2,0,2,1,1]){
 assert.deepEqual(d.landmarkPhotos,['서울숲',booth.name]);
 assert.equal(d.collection.filter(s=>s===recordStamp).length,1);
 assert.deepEqual(new Set(d.collection),new Set(['기존 산책',recordStamp,...sleeves.map(([title])=>booth.name+' · '+title)]));
-console.log('PASS Sinchon record shop, 7 OSM edges, 3599 camera samples, 6 approaches, safe save restoration, unique sleeve rewards')
+console.log('PASS Sinchon record shop, 7 OSM edges, 3599 photo and 1525 rainy orbit samples, 6 approaches, safe save restoration, unique sleeve rewards')

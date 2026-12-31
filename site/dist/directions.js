@@ -662,6 +662,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     }
     if(fresh&&scene!==recordShop&&scene!==ringFair&&!skyLamps.includes(scene)&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
+    space.umbrellaTurn=view?.umbrellaTurn;
     space.subject=view===stampGarden?gardenFrame:view?.span?view:null;
     if(scene?.train&&ctx.state.photo&&!space.windowRide){
       if(!forecast){

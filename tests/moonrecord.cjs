@@ -26,7 +26,12 @@ fs.mkdirSync(dir,{recursive:true});
      await shot('plan');await press('계속 걷기');await tap('#runBtn');await tap('#trail');
      await p.waitForFunction(n=>JSON.parse(localStorage.getItem('wander.v2')).realLast.visitedStops?.includes(n),title,{timeout:90000})
    }
-   await shot('entry');await press('음반 재킷 만들기');await p.waitForSelector('.recordPick');
+   await shot('entry');
+   const arrival=(await read()).realLast;
+   if(!pc&&process.env.NIGHT){
+     await p.setViewportSize(tall);await shot('entry-portrait');await p.setViewportSize(wide)
+   }
+   await press('음반 재킷 만들기');await p.waitForSelector('.recordPick');
    const shutter=()=>pc?p.keyboard.press('Space'):tap('#shutter');
    for(let j=0;j<4;j++){
      const i=j%3;
@@ -47,6 +52,9 @@ fs.mkdirSync(dir,{recursive:true});
    await shot('street');await p.goto(url+'?map=seoul');await ready();await hit(p.getByText(/마지막 위치에서 이어 걷기/));
    await p.waitForSelector('#osmCredit');await shot('restore');
    const d=await read();
+   // The side view in rain must neither change the walking direction nor
+   // save the posed character's location when the cover camera closes.
+   for(const k of ['x','z','yaw','pitch'])assert.equal(d.realLast[k],arrival[k],k+' after reload');
    assert(d.landmarkPhotos.includes(title));
    for(const name of [stamp,...editions.map(s=>title+' · '+s)])assert.equal(d.collection.filter(v=>v===name).length,1);
    if(key!=='moonrecord')assert.equal(d.realLast.id,key);

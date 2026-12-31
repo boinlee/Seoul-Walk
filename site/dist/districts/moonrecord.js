@@ -4,7 +4,17 @@
 const wall=[3546,3442.9,3538.3,3443.2], [a,b,c,d]=wall;
 const angle=Math.atan2(b-d,c-a),s=Math.sin(angle),co=Math.cos(angle);
 const target=[(a+c)/2,(b+d)/2],spot=[3542,3437.5-.9*(3542-3537.9)/20];
+// The umbrella covers Dallae when viewed straight on. Ease the camera to
+// the open side near the mark, fading out as the player turns or walks on.
+// A saved bearing may differ by 2π after approaching from the other end.
+export function umbrellaTurn(x,z,yaw,pitch){
+  const fade=(n,a,b)=>Math.min(1,Math.max(0,(b-n)/(b-a)));
+  const distance=Math.hypot(x-spot[0],z-spot[1]);
+  const turn=Math.abs(Math.atan2(Math.sin(yaw-angle),Math.cos(yaw-angle)));
+  return .461*fade(distance,.26,2.45)*fade(turn,.09,.96)*fade(Math.abs(pitch-booth.pitch),.032,.174)
+}
 export const booth={
+  umbrellaTurn,
   wall,angle,target,spot,key:'moonrecord',name:'신촌 달토끼 음반사',short:'달토끼 음반사',
   view:'달래와 만든 음반 재킷',button:'음반 재킷 만들기',pitch:-.187,radius:6.15,maxGap:2,
   at:(u,v)=>[target[0]+co*u+s*v,target[1]-s*u+co*v]

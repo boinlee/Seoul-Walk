@@ -23,6 +23,15 @@
 | 신촌 출발 594 m | ![기존 사진관](sinchon-record-store-before.jpg) | ![움직이는 토끼와 턴테이블](sinchon-record-store.jpg) |
 | 이대 출발 386 m | ![밤의 신촌역로](sinchon-record-night-before.jpg) | ![플랫폼 서림과 첫차 엽서](sinchon-record-night.jpg) |
 
+### 비 오는 날의 음반사
+
+[달토끼 음반사 앞](https://seoul-walk-pink.vercel.app/?street=moonrecord)에서 **시간과 날씨 → 22시 → 여름 → 비**로 맞췄습니다. 산책자의 위치와 방향을 그대로 두고 가로 844 × 390, 세로 390 × 844 화면을 비교했습니다. 촬영 버튼을 누르기 전에도 달래의 두 눈과 가게 이름이 보입니다.
+
+| 우산이 얼굴을 가리던 화면 | 카메라 위치와 화각을 조정한 화면 |
+|---|---|
+| ![가로 화면 수정 전](sinchon-umbrella-wide-before.jpg) | ![가로 화면 수정 후](sinchon-umbrella-wide.jpg) |
+| ![세로 화면 수정 전](sinchon-umbrella-tall-before.jpg) | ![세로 화면 수정 후](sinchon-umbrella-tall.jpg) |
+
 ## 행당 별고리 마당
 
 [행당동에서 출발](https://seoul-walk-pink.vercel.app/?street=campuswalk) · [성동교에서 출발](https://seoul-walk-pink.vercel.app/?street=campuswalkback) · [별고리 마당 바로 가기](https://seoul-walk-pink.vercel.app/?street=ringfair)

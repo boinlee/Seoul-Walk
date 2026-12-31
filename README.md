@@ -6,7 +6,7 @@
 
 ![익선동의 저녁 산책](shots/wander/ikseon.jpg)
 
-**[개발 현황과 검증 결과](PROGRESS.md)**　·　[신촌 달토끼 음반사 체험](https://seoul-walk-pink.vercel.app/?street=moonrecord)　·　[신촌 거리 변경 전후](shots/seoul/README.md#신촌-달토끼-음반사)
+**[개발 현황과 검증 결과](PROGRESS.md)**　·　[열 동네를 잇는 산책길](PROGRESS.md#열-동네를-잇는-산책길)　·　[신촌 달토끼 음반사 체험](https://seoul-walk-pink.vercel.app/?street=moonrecord)　·　[신촌 거리 변경 전후](shots/seoul/README.md#신촌-달토끼-음반사)　·　[빗길 시점 비교](shots/seoul/README.md#비-오는-날의-음반사)
 
 ## 처음 걸어 보는 길
 
