@@ -1,3 +1,4 @@
+import {booth as recordShop} from './moonrecord.js';
 import {ringFair} from './ringfair.js';
 import {skyLamps} from './lanternpath.js';
 import {lanterns} from './wonhyo.js';
@@ -46,7 +47,7 @@ export const launch=[7547.58,2409.52];
 import {stage} from './majopath.js';
 import {fox} from './foxpath.js';
 export const landmarks=[
-  fox,stage,ringFair,...skyLamps,
+  fox,stage,ringFair,recordShop,...skyLamps,
   ...lanterns,tinyTrain,...wordViews,pencilView,spoolCat,flight,whale,windGarden,...threadWalk,...paperScenes,...wildlife,...historicViews,tramDesk,...cats,...murals,...riverViews,paperBird,kiteHouse,umbrellas,...skyViews,...riverScenes,ginkgo,eveningPaper,alleyTheatre,sealShop,fishView,tiger,gallery,bakery,...garlands,typewriter,...exhibits,...hillScenes,comic,...creekScenes,exhibition,airfield,stampGarden,carousel,cinema,
   {name:'을지로 빛마당',spot:lookout,target:orrery,stars:true,
     view:'별이 도는 밤',button:'별빛 고르기',radius:11,pitch:-.16},

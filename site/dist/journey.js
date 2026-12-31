@@ -1,3 +1,4 @@
+import {booth as recordShop,sleeves,recordStamp} from './districts/moonrecord.js';
 import {ringFair,friends as ringFriends,won,ringCount} from './districts/ringfair.js';
 import {showLampPrint} from './districts/lanternprint.js';
 import {skyLamps,lampTitle} from './districts/lanternpath.js';
@@ -316,6 +317,13 @@ export function makeDiary({modal,showGlobe,toast,close,go,showMap,capture}){
       }
       show(stock.find(p=>p.ink===diary.tramInk)||stock[0])
     },b,'main');
+    const pressed=sleeves.map(([title])=>diary.collection.includes(recordShop.name+' · '+title));
+    const count=pressed.filter(Boolean).length;
+    if(count)btn(recordShop.name+'  ·  '+count+'/3',()=>{
+      const panel=modal(recordShop.name,'card',count===3?recordStamp:'음반 모양 버튼으로 색을 바꾸고 셔터를 눌러 보세요.');
+      sleeves.forEach(([title],i)=>panel.append(el('p',(pressed[i]?'●  ':'○  ')+'ABC'[i]+'면   ·   '+title)));
+      btn('여행 앨범 보기',album,panel,'main');btn('산책 수첩으로',()=>journal(people),panel)
+    },b);
     const rings=ringCount(diary);
     if(rings)btn(ringFair.name+'  ·  '+rings+'/3',()=>{
       const panel=modal(ringFair.name,'card',rings===3?'세 친구의 금메달을 받았어요.':'행당동에서 성동교로 가는 길에 남은 고리를 걸어 보세요.');

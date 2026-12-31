@@ -59,8 +59,8 @@ for(const {wall,target:[x,z],spot:[a,b],key,name} of murals){
   for(let t=0;t<.93;t+=.01)free(a+t*(x-a),b+t*(z-b))
 }
 const shops=campusShops.flatMap(s=>s.units);
-assert.equal(new Set(shops.map(v=>v.slice(1))).size,70);
-assert.equal(shops.length,70);
+assert.equal(new Set(shops.map(v=>v.slice(1))).size,87);
+assert.equal(shops.length,87);
 for(const {id,x,z,units} of campusShops){
   const s=segment(id,x,z);
   assert(s.l/units.length>4.7);

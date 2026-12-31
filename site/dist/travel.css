@@ -824,3 +824,13 @@
   .ringBar b{margin-right:8px}
   .ringThrow,.ringPose{padding:10px 12px;min-width:0;font-size:14px}
 }
+
+/* The album sleeve uses the centre square in either orientation. */
+.recordFinder{position:absolute;inset:0;margin:auto;width:100vmin;height:100vmin;box-shadow:0 0 0 100vmax #140c216b;pointer-events:none}
+.recordFinder::after{content:"";position:absolute;inset:0 0 auto;height:87%;border-bottom:1px dashed #ffebbb99}
+#photo:has(.recordFinder)>:is(#toggleHero,#exitPhoto,#shutter,#zoom){z-index:1}
+.recordPick{position:absolute;left:50%;top:var(--t);transform:translateX(-50%);border-radius:30px;display:flex;align-items:center;gap:10px;background:#27182ced;color:#ffeed7;white-space:nowrap;min-height:44px;padding:6px 15px 6px 8px;border:1px solid var(--vinyl);font-size:14px}
+.recordPick b{background:var(--vinyl);color:#27182c;width:29px;line-height:29px;border-radius:50%}
+.recordPick span:last-child{font-size:20px;color:var(--vinyl)}
+@media(max-width:558px){.recordPick{top:calc(var(--t) + 54px)}}
+@media(orientation:landscape) and (max-height:530px){.recordPick{left:var(--l);top:auto;bottom:var(--b);transform:none;font-size:12px;gap:6px}}

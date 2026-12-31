@@ -1,3 +1,4 @@
+import {recordStart} from './districts/moonrecord.js';
 import {ringStart} from './districts/ringfair.js';
 import {addFinder,placeIndex} from './placefinder.js';
 import {lampStarts,lampRoute,lampTitle} from './districts/lanternpath.js';
@@ -95,7 +96,7 @@ const byways={0:northStarts,1:[...wordStarts,...bookStops.map(e=>e.start),...dis
 ],7:[
   ...dockStarts(7),...wausanStarts,
   ...companionStarts,
-  ...charmShops.map(b=>b.start),fairStart,flowerStart,...yeonStarts,...catStarts,...sinchonStarts,...hillStarts,...lampStarts,...filmStarts[0],...muralStarts,
+  ...charmShops.map(b=>b.start),fairStart,flowerStart,...yeonStarts,...catStarts,...sinchonStarts,recordStart,...hillStarts,...lampStarts,...filmStarts[0],...muralStarts,
   ['sangsu','상수 음반 골목',2317.82,4688.22,-1.617,.011],
   ['dokmak','독막로 찻집 거리',2713.8,4856.75,2.774,.018],
   ['redroad','홍대 레드로드',2331.26,3734.12,-.437,-.076],

@@ -1,3 +1,5 @@
+import {booth as recordShop} from './districts/moonrecord.js';
+import {recordPhoto} from './districts/recordsleeve.js';
 import {playRings} from './districts/ringplay.js';
 import {ringFair} from './districts/ringfair.js';
 import {skyLamps,lampRoute,lampTitle,lampStops,lampStamp} from './districts/lanternpath.js';
@@ -658,7 +660,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       if(away>26)stopShow();
       else concert.volume=.67*Math.min(1,(26-away)/11)
     }
-    if(fresh&&scene!==ringFair&&!skyLamps.includes(scene)&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
+    if(fresh&&scene!==recordShop&&scene!==ringFair&&!skyLamps.includes(scene)&&!scene.fireworks&&!scene.concert&&!scene.fountain&&view!==scene)toast(scene.name+(scene.pet?'  ·  이름을 불러 사진을 찍어 보세요.':scene.target?'  ·  명소 사진 지점':'  ·  한강 사진 지점'),2100);
     view=scene;
     space.subject=view===stampGarden?gardenFrame:view?.span?view:null;
     if(scene?.train&&ctx.state.photo&&!space.windowRide){
@@ -713,6 +715,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(creekScenes.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();creekPhoto(ctx,space,scene,remember)}};
     if(scene?.paper)space.viewpoint={label:scene.button,open:()=>{pause();openPrint(ctx,space,scene,remember)}};
     if(scene===comic)space.viewpoint={label:comic.button,open:()=>{pause();openComic(ctx,space,remember)}};
+    if(scene===recordShop)space.viewpoint={label:scene.button,open:()=>{pause();recordPhoto(ctx,space,remember)}};
     if(scene===ringFair)space.viewpoint={label:scene.button,open:()=>{pause();playRings(ctx,space,remember)}};
     if(skyLamps.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();lampPhoto(ctx,space,scene,remember)}};
     if(threadWalk.includes(scene))space.viewpoint={label:scene.button,open:()=>{pause();threadPortrait(ctx,space,scene,remember)}};
@@ -850,6 +853,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
       ctx.hero().rotation.y=facing+Math.PI
     }
     last=-1;refresh(ctx.now());remember();
+    if(pin.title===recordShop.name){toast('달토끼 음반사  ·  재킷을 만들어 봐요',1700);return}
     toast(pin.title+' 도착'+(route?'  ·  위쪽 안내를 누르면 산책을 이어가요.':''),2600)
   }
   // Move toward a waypoint through game.js's ordinary collision substeps.

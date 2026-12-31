@@ -1,3 +1,5 @@
+import {recordFront,recordLights} from './recordwindow.js';
+import {recordClear} from './moonrecord.js';
 import {drawBeacon,byBeacon,fairFront} from './fairlane.js';
 import {fairBooth} from './ringart.js';
 import {ringFair,ringSight} from './ringfair.js';
@@ -203,7 +205,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const plaza=features.find(f=>f.name==='동대문디자인플라자');
   const eaves=plaza&&segments(plaza.p,true);
   function tree(x,z,size,kind){
-    if(byBeacon(x,z)||ringSight(x,z)||railBed(x,z)||workClear(x,z)||postSpace(x,z)||reedSight(x,z))return;
+    if(recordClear(x,z)||byBeacon(x,z)||ringSight(x,z)||railBed(x,z)||workClear(x,z)||postSpace(x,z)||reedSight(x,z))return;
     if(x>7544&&x<7551&&z>2399&&z<2410)return;
     const flowers=cartSight(x,z)||pencilSight(x,z)||fairSight(x,z);
     if(!flowers&&!windLane(x,z)&&(!eaves||!eaves.some(s=>lineDistance(x,z,s)<9.25))&&shade(x,z)){
@@ -230,6 +232,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
   const shade=(x,z)=>!station||!segments(station.p,true).some(s=>lineDistance(x,z,s)<4.86);
   const roads=[],occupied=[],stores=[],markers=new Set(),rand=rng(X*183+Z*1973);
   const owns=(x,z)=>x>=X&&x<X+width&&z>=Z&&z<Z+width;
+  if(X<3690&&X+width>3475&&Z<3470&&Z+width>3430)recordLights(k,owns);
   if(owns(...ringFair.target))fairBooth(k);
   if(X<12776&&X+width>12690&&Z<3995&&Z+width>3735)drawBeacon(k,owns,occupied);
   if(X<7980&&X+width>7460&&Z<1790&&Z+width>774)chimeWalk(k,owns);
@@ -344,6 +347,7 @@ export function furnish(k,features,X,Z,width,points,transit=[]){
       const nx=sign*s.dz/s.l,nz=-sign*s.dx/s.l,angle=atan2(nx,nz);
       if(f.id===15657900&&nz<-.8&&s.l>8)continue;
       if(f.id===1480300&&s.x===7819&&s.z===2168.4)continue;
+      if(recordFront(k,f,s,angle,owns,occupied))continue;
       if(fairFront(k,f,s,angle,owns,occupied))continue;
       if(majoFront(k,f,s,angle,owns,occupied))continue;
       if(storyFront(k,f,s,angle,owns,occupied))continue;

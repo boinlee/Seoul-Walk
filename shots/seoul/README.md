@@ -4,6 +4,25 @@
 
 모든 이미지는 Chromium에서 촬영한 게임 화면입니다. 세로·가로 터치 화면은 휴대폰을 에뮬레이션했습니다. 직접 움직인 화면, 자동 보행 중의 화면과 출발지에서 시야를 비교하기 위해 같은 장소로 이동해 찍은 화면을 구분했습니다.
 
+## 신촌 달토끼 음반사
+
+[명물길에서 출발](https://seoul-walk-pink.vercel.app/?street=easttoy) · [이대에서 출발](https://seoul-walk-pink.vercel.app/?street=easttoyback) · [음반사 앞에서 시작](https://seoul-walk-pink.vercel.app/?street=moonrecord)
+
+**지도 → 코스 전체 → 들를 곳**에서 **신촌 달토끼 음반사**를 선택하면 가게 앞까지 걸어갈 수 있어요. **음반 재킷 만들기**를 누른 뒤 색깔 버튼으로 A·B·C를 고르세요. 셔터를 누르면 촬영한 장면이 재킷에 들어가요. **앨범에 담기**를 누르면 이 브라우저에서 다시 꺼내 볼 수 있습니다.
+
+| 노을 한 바퀴 | 비 갠 신촌 | 별빛 막차 |
+|---|---|---|
+| ![달래와 노을 사진](sinchon-record-noeul.jpg) | ![빗길에서 만든 재킷](sinchon-record-rain.jpg) | ![인물을 숨기고 찍은 재킷](sinchon-record-star.jpg) |
+
+실제 도로와 건물 외벽에 맞춰 게임 속 가게를 만들었습니다. 진열창 17곳과 음반사, 길 안내 벽화 6점, 전구 줄 7개가 명물길과 신촌역로를 따라 이어집니다. 아래는 신촌 산책 코스에서 같은 거리만큼 이동한 뒤 상점 쪽으로 시선을 돌려 찍은 화면입니다. 위치별 비교 촬영에서는 이동 계산을 가속했습니다. 방향별 18곳에서 두 버전의 위치를 대조했습니다.
+
+| 지점 | 변경 전 | 변경 후 |
+|---|---|---|
+| 신촌 출발 539 m | ![비어 있던 모퉁이](sinchon-record-bend-before.jpg) | ![기타와 토끼 길그림](sinchon-record-bend.jpg) |
+| 신촌 출발 556 m | ![상점 옆의 유리벽](sinchon-record-corner-before.jpg) | ![현악기 수리실과 오선지 서점](sinchon-record-corner.jpg) |
+| 신촌 출발 594 m | ![기존 사진관](sinchon-record-store-before.jpg) | ![움직이는 토끼와 턴테이블](sinchon-record-store.jpg) |
+| 이대 출발 386 m | ![밤의 신촌역로](sinchon-record-night-before.jpg) | ![플랫폼 서림과 첫차 엽서](sinchon-record-night.jpg) |
+
 ## 행당 별고리 마당
 
 [행당동에서 출발](https://seoul-walk-pink.vercel.app/?street=campuswalk) · [성동교에서 출발](https://seoul-walk-pink.vercel.app/?street=campuswalkback) · [별고리 마당 바로 가기](https://seoul-walk-pink.vercel.app/?street=ringfair)
