@@ -116,7 +116,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
   const streetTitle=el('span','','streetTitle'),measure=document.createTextNode('');
   let step=route&&Number.isInteger(saved?.step)&&saved.step>0&&saved.step<route.points.length?saved.step:1,auto=false,last=-2,record=-1,wasNear=false;
   let leg=route?.legs.findIndex(l=>step<=l.end),view=null;
-  let anchorX,anchorZ,stall=0,paused=null,rerouted=false;
+  let anchorX,anchorZ,stall=0,paused=null,rerouted=false,waitingForMap=false;
   const visitedStops=new Set(Array.isArray(saved?.visitedStops)?saved.visitedStops:[]);
   space.availableStops=()=>upcomingStops(route,step,space.remaining).filter(s=>!visitedStops.has(s.pin.title));
   let stop=upcomingStops(route,step).find(s=>s.pin.title===(saved?.stopName??route?.stopName));
@@ -777,7 +777,7 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     const toStop=stop&&!route.local?Math.max(0,remaining-stop.remaining):Infinity;
     const crossing=!cue.offCourse&&(sangwonCue(route,step,remaining)||foxCue(route,step,remaining)||marketCue(route,step,remaining)||namCue(route,step,remaining)||jongCue(route,step,remaining)||crossingCue(route,step,remaining)||bridgeCue(route,step,remaining)||reedCue(route,step,remaining)||clothCue(route,step,remaining)||arcadeCue(route,step,remaining)||samilCue(route,step,remaining));
     const bend=!cue.offCourse&&shelfCue(route,step,remaining,stop);
-    const message=bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
+    const message=auto&&waitingForMap?'지도 불러오는 중 · 잠시 후 출발':bend||(toStop<85&&!cue.offCourse?stop.pin.title+' · '+metres(toStop)+' 앞':crossing||cue.message||(route.legs.length>1?'다음 '+names[nextLeg.to]+' · '+metres(nextDistance):''));
     if(hint.textContent!==message)hint.textContent=message;
     hint.hidden=!message;
     follow.textContent=auto?'Ⅱ 멈춤':route.bike?'▶ 따라 타기':!route.local&&offCourse(cue.onLine)?'▶ 코스 복귀':'▶ 따라 걷기';
@@ -857,10 +857,26 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
     if(pin.title===recordShop.name){toast('달토끼 음반사  ·  재킷을 만들어 봐요',1700);return}
     toast(pin.title+' 도착'+(route?'  ·  위쪽 안내를 누르면 산책을 이어가요.':''),2600)
   }
+  // Missing terrain is temporary. Look around the next bends as well as
+  // along the current heading. Only the next 40 m need to be ready, well
+  // inside the 132 m terrain radius. Never bypass physical collisions.
+  function readyAhead(){
+    let x=pos.x,z=pos.z,left=40;
+    const end=Math.min(route.legs[leg].end,stop&&!route.local?stop.step:Infinity);
+    for(let i=step;i<=end&&left>0;i++){
+      const [a,b]=i===stop?.step&&!route.local?stop.anchor:route.points[i];
+      const dx=a-x,dz=b-z,d=hypot(dx,dz);
+      if(d>left)return space.loaded(x+dx*left/d,z+dz*left/d);
+      if(!space.loaded(a,b))return false;
+      x=a;z=b;left-=d
+    }
+    return true
+  }
   // Move toward a waypoint through game.js's ordinary collision substeps.
   // Direct joystick or keyboard input always hands steering back to the player.
   let approachPitch;
   space.steer=(dt,manual,sprint,drag)=>{
+    waitingForMap=false;
     if(drag||manual||!auto)approachPitch=undefined;
     if(!space.route)return;
     if(manual){auto=false;last=-1}
@@ -892,6 +908,10 @@ export function navigation(ctx,space,data,from,course,open,saved,boarding){
         ctx.setLook(ctx.yaw(),ctx.pitch()+(tilt-ctx.pitch())*ease);
         if(!look&&Math.abs(approachPitch-ctx.pitch())<.001)approachPitch=undefined
       }
+    }
+    if(!readyAhead()){
+      waitingForMap=true;stall=0;
+      return
     }
     if(hypot(pos.x-anchorX,pos.z-anchorZ)<.005)stall+=dt;
     else{anchorX=pos.x;anchorZ=pos.z;stall=0}

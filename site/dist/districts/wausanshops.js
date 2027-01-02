@@ -1,3 +1,4 @@
+import {posterStrip,boxOffice} from './bandposters.js';
 import {wowFronts} from './wausanfronts.js';
 import {face,iron,cream,ink,wood,strand} from './streets.js';
 import {shop} from './streetlife.js';
@@ -54,29 +55,13 @@ function upstairs(k,p,w,zone,{n,seed}){
     if(zone===3||seed%2)strand(k,p.point(-w*.46,6.032,.54),p.point(w*.46,6.032,.54),.782,10,[cream,t,0xffb16e],.069)
   }
 }
-// The path squeezes to 60 cm beside these panes. Flush posters keep both
-// the player and the over-the-shoulder camera clear of projecting awnings.
-function posterStrip(k,s,angle,owns,album){
-  const names=album?['드럼','합주실','베이스','일렉 기타']:['하루 한 컷','만화 전시','고양이 밴드','금요일 개막'];
-  const w=s.l/4;
-  for(let j=0;j<4;j++){
-    const x=s.x+s.dx*(j+.5)/4,z=s.z+s.dz*(j+.5)/4;
-    if(!owns(x,z))continue;
-    const p=face(k,x,z,angle),t=neon[j],base=album?0x32293f:0x164957;
-    p.box(0,1.871,.036,w-.04,3.704,.062,base);
-    p.box(0,3.64,.086,w-.08,.047,.044,t,0,0,0,true);
-    p.sign(names[j],0,2.805,.098,w*.827,.804,album?'#503457':'#124155','#ffedb7',true);
-    for(let i=-5;i<=5;i++){
-      const h=.2+1.486*Math.sin(i*.51+1.9*j)**2;
-      p.box(i*w*.071,.369+h/2,.092,w*.047,h,.03,t,0,0,0,true)
-    }
-    p.box(0,.246,.096,w-.04,.06,.043,t,0,0,0,true)
-  }
-}
 export function wausanShop(k,f,s,angle,owns,occupied,plushCounter){
   if(s.x<2060||s.x>3110||s.z<3520||s.z>3990)return false;
   if(f.id===10750100&&s.x===2611.4||f.id===10748300&&s.x===2631.6){
     posterStrip(k,s,angle,owns,f.id===10750100);return true
+  }
+  if(f.id===10748300&&s.x===2615.2&&s.z===3604.1){
+    boxOffice(k,s,angle,owns);return true
   }
   const row=wowWalls.get([f.id,s.x,s.z].join(':'));
   if(!row)return false;

@@ -20,6 +20,7 @@ import {clearTram} from './historyplots.js';
 import {clothSpan} from './clothwalk.js';
 import {bridgeGuide} from './kitepath.js';
 import {plazaSpan} from './wangwalk.js';
+import {palaceSpan} from './palacelights.js';
 import {footlights} from './footlights.js';
 import {traffic} from './traffic.js';
 import {clearCyclePath} from './cyclepath.js';
@@ -44,7 +45,7 @@ import {eveningCruise} from './cruise.js';
 import {summitLights} from './summit.js';
 import {sogangArch} from './riverart.js';
 
-const {floor,ceil,hypot}=Math,lot=48;
+const {floor,ceil,hypot}=Math,lot=48,frontMargin=22;
 const index=(x,z,s)=>floor(x/s)+'-'+floor(z/s);
 const gardenId=index(...fox.target,lot);
 function around(x,z,s,r){
@@ -140,7 +141,11 @@ export async function createSeoul(ctx,points,origin,saved){
       const [a,b]=fox.target.map(v=>floor(v/lot)*lot);
       wantProps.push({x:a,z:b,id:gardenId,d:gardenDistance})
     }
-    for(const id of tiles.keys())if(!wantTiles.has(id))tiles.delete(id);
+    // At the guitar-shop bend the path briefly leaves the fetch radius
+    // by only 7 m. Keep a small fringe of decoded data (at most 2×2 tiles)
+    // without requesting any more tiles or keeping their GPU meshes alive.
+    const retained=new Set(around(x,z,size,328).map(q=>q.id));
+    for(const id of tiles.keys())if(!retained.has(id))tiles.delete(id);
     for(const [active,needed] of [[land,wantLand],[props,wantProps]]){
       for(const [id,item] of active)if(!needed.some(q=>q.id===id)){
         item.dispose();active.delete(id);dirty=true
@@ -156,7 +161,7 @@ export async function createSeoul(ctx,points,origin,saved){
     if(front){
       const k=makeKit(new T.Group(),w.models,w.cache,navigator.maxTouchPoints||ctx.state.quality==='low'?320:512,true);
       k.viewer=pos;k.climate=ctx.climate;k.stalls=[];k.awnings=[];k.cx=q.x+lot/2;k.cz=q.z+lot/2;
-      furnish(k,getFeatures(q.x,q.z,lot,22),q.x,q.z,lot,points,transit(q.x,q.z,lot));
+      furnish(k,getFeatures(q.x,q.z,lot,frontMargin),q.x,q.z,lot,points,transit(q.x,q.z,lot));
       k.finish();k.green=[];
       k.group.traverse(o=>{if(o.material?.userData?.foliage!==undefined)k.green.push(o.material)});
       if(k.feature&&k.feature===props.get(q.id)?.feature)k.showtime=props.get(q.id).showtime;
@@ -167,17 +172,23 @@ export async function createSeoul(ctx,points,origin,saved){
     }
     dirty=true
   }
+  function canFurnish({x,z}){
+    // Use the same road/footprint margin as getFeatures. No partial shops
+    // on a seam, and no wait for distant map requests on the other side.
+    const left=Math.max(0,x-frontMargin),top=Math.max(0,z-frontMargin);
+    const right=Math.min(extent[0]-1,x+lot+frontMargin);
+    const bottom=Math.min(extent[1]-1,z+lot+frontMargin);
+    for(let i=floor(left/size);i<=floor(right/size);i++)
+      for(let j=floor(top/size);j<=floor(bottom/size);j++)
+        if(!tiles.has(i+'-'+j))return false;
+    return true
+  }
   function fill(){
-    // A slow neighbour must not prevent available streets from being drawn.
-    if([...wantTiles].some(id=>!tiles.has(id))){
-      const q=wantLand.find(q=>!land.has(q.id)&&tiles.has(index(q.x,q.z,size)));
-      if(q)build(q,false);
-      return
-    }
-    const a=wantLand.find(q=>!land.has(q.id)),b=wantProps.find(q=>!props.has(q.id));
+    const a=wantLand.find(q=>!land.has(q.id)&&tiles.has(index(q.x,q.z,size)));
+    const b=wantProps.find(q=>!props.has(q.id)&&canFurnish(q));
     if(a&&(!b||a.d<104))build(a,false);else if(b)build(b,true);
     else for(const [list,items,front] of [[wantLand,land,false],[wantProps,props,true]]){
-      const q=list.find(q=>items.get(q.id)?.refresh);
+      const q=list.find(q=>items.get(q.id)?.refresh&&(!front||canFurnish(q)));
       if(q){const old=items.get(q.id);build(q,front);old.dispose();break}
     }
   }
@@ -251,7 +262,7 @@ export async function createSeoul(ctx,points,origin,saved){
   }
   function update(t,cam,night,leaves,sunOffset){
     const {x,z}=pos,street=ctx.extra();
-    const plaza=street?.route?.foxSpan||marketSpan(street?.route,street?.step)||namSpan(street?.route,street?.step)||jongSpan(street?.route,street?.step)||plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step)||chungSpan(street?.route,street?.step)||arcadeSpan(street?.route,street?.step)||samilSpan(street?.route,street?.step);
+    const plaza=street?.route?.foxSpan||palaceSpan(street?.route,street?.step)||marketSpan(street?.route,street?.step)||namSpan(street?.route,street?.step)||jongSpan(street?.route,street?.step)||plazaSpan(street?.route,street?.step)||bridgeGuide(street?.route,street?.step)||clothSpan(street?.route,street?.step)||shelfSpan(street?.route,street?.step)||chungSpan(street?.route,street?.step)||arcadeSpan(street?.route,street?.step)||samilSpan(street?.route,street?.step);
     if((street?.route?.local||plaza)&&!guide)guide=footlights(scene);
     guide?.update(street?.route,street?.step,pos,t,ctx.state.photo||street?.windowRide,plaza);
     if(hypot(x-prevX,z-prevZ)>5)request(x,z);

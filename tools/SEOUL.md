@@ -767,4 +767,7 @@ BASE_URL=http://127.0.0.1:8945/ node tests/walk.cjs
 
 - `tests/city-length.cjs`는 지도에 저장된 홍대, 광화문, 청계천, 을지로, 성수, 잠실 사이의 다섯 구간을 합산한다. 구간 번호는 테스트에서 지정하고 지도에 표시되는 거리와 비교한다. 측량값이 바뀌어도 브라우저 검사마다 이전 거리 문자열을 따로 수정할 필요가 없다.
 - `node tests/through.cjs`는 양방향 경로 미리보기, 실제 입력, 재접속과 안내 종료를 확인한다. `node tests/local-pass.cjs`는 첫 구간에서 단거리 보행을 검사한다. `OFFLINE=1`은 이웃 경로 파일만 불러올 수 없는 상황을 재현한다.
-- `node tests/across-seoul.cjs`는 출발할 때 조이스틱을 움직인 뒤 달리기와 따라 걷기를 켜고, 다섯 구간의 도장 순서와 최종 수첩의 방향·거리까지 검사한다. 화면과 성능 표본은 `SHOTS`로 지정한 폴더에 쌓인다. `REVERSE=1`로 잠실에서 시작할 수 있다.
+- `WALK_ONLY=1 SHOTS=/tmp/seoul-walk node tests/across-seoul.cjs`로 홍대에서 잠실까지 일반 속도로 걷는다. 처음에 터치 조이스틱으로 출발하고 **따라 걷기**를 한 번 누른다. 화면을 찍을 때마다 달리기 버튼이 꺼져 있는지 검사한다. `WALK_ONLY`를 생략하면 게임의 달리기 버튼을 한 번 누른다. `REVERSE=1`은 반대 방향이다.
+- 다섯 구간의 도장 순서, 잠실 도착 후 안내 종료, 수첩의 방향과 총 거리를 검사한다. 매번 비어 있는 `SHOTS` 폴더를 사용한다. `CAPTURE_MS`는 화면 표본 사이의 최소 간격이다. 위치 값은 마지막 자동 저장을 읽으므로 화면과 최대 수 초 차이가 난다. `samples.jsonl`의 `sec`는 시스템 시각 기준, `observedSec`는 장시간 공백을 뺀 단조 시계 기준이다. 표본 확인 주기가 30초를 넘거나 두 시계의 증가분이 10초 넘게 달라지면 공백으로 기록하고 도착해도 연속 검사에 실패한다.
+- `node tests/street-recovery.cjs`는 북아현, `EAST=1 node tests/street-recovery.cjs`는 을지로에서 다음 지도를 여러 차례 차단한 뒤 다시 허용한다. 도로를 벗어나지 않고 기다리는지, 추가 입력 없이 경계를 넘는지 확인한다. `node tests/street-stream.cjs`는 홍대와 신촌에서 멀리 있는 지도 요청을 지연시켜 가까운 상점이 이미 보이는지 검사한다.
+- 화면 비교는 별도 로컬 실행이다. `PAN=-120,-249 node tests/street-views.cjs`로 신촌로를 촬영한다. `HOUR=22 STREET=saemunan MARKS=797,832 node tests/street-views.cjs`로 새문안로의 같은 거리를 밤 10시에 촬영한다. 이동 거리를 읽어 안내 버튼으로 잠시 멈추는 방식이다. 이 화면을 무정차 완주 증거에 포함하지 않는다.
